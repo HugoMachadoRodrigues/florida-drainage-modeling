@@ -45,7 +45,16 @@ parameter the model depends on most.
 
 ## Approach
 
-**Option C, watershed scale, using SWATDRAIN** (Golmohammadi et al., 2016),
+Two stages, field scale first.
+
+**Stage one, field scale, statewide.** Every monitored well in Florida becomes a
+DRAINMOD site: 68 wells spanning the panhandle to the Atlantic, four soil orders,
+a median 34-year daily water-table record each, and drain spacing derived from
+NHD at each location. Nine soil data sources gives 612 simulations. This is a
+complete study and depends on nothing that is not already in hand. See
+[`docs/08-field-scale-design.md`](docs/08-field-scale-design.md).
+
+**Stage two, watershed scale, using SWATDRAIN** (Golmohammadi et al., 2016),
 which embeds DRAINMOD's drainage equations inside SWAT. Field-scale DRAINMOD
 alone cannot be applied to a 25 mi² catchment without an approximation that
 SWATDRAIN exists to avoid.
@@ -57,7 +66,8 @@ volume is then decomposed into how much comes from the data source, how much
 from the soil, and how much from the two together.
 
 Two independent validation targets: 68 monitored surficial-aquifer wells for
-water table, and 121 gauged catchments for outflow.
+water table, and 121 gauged catchments for outflow. Stage one uses the wells;
+stage two adds the gauges.
 
 ## What is in here
 
@@ -70,6 +80,7 @@ water table, and 121 gauged catchments for outflow.
 | [`docs/05-required-inputs.md`](docs/05-required-inputs.md) | every input a simulation needs, with its status |
 | [`docs/06-open-gaps.md`](docs/06-open-gaps.md) | what is missing, ranked, with the route to closing each |
 | [`docs/07-verification-log.md`](docs/07-verification-log.md) | what was tested, how, and what was wrong along the way |
+| [`docs/08-field-scale-design.md`](docs/08-field-scale-design.md) | **the study to run first**: field scale, all 68 monitored wells, statewide |
 | [`REFERENCES.md`](REFERENCES.md) | citations, each with a verification status |
 
 Data inventories are in [`data/`](data/), verification scripts in
@@ -91,5 +102,6 @@ to this repository. See `drainmodR/LEGAL.md` for the full position.
 
 ## Status
 
-Specification complete. Data inventory complete. Modelling code early. Four data
+Specification complete. Data inventory complete. Field-scale design complete and
+unblocked. Modelling code early. Three data
 gaps open, listed in [`docs/06-open-gaps.md`](docs/06-open-gaps.md).
