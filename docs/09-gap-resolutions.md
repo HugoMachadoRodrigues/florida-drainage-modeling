@@ -35,6 +35,44 @@ One caveat to state whenever it is cited: the page-1 header reads *"This is not 
 peer-reviewed article."* There is no refereed DRAINMOD application anywhere in
 Florida.
 
+### And it hands us a complete starting parameter set
+
+Table 1, Bradford column, verbatim and verified:
+
+| parameter | value |
+|---|---|
+| soils | Surrency loamy sand, Mascotte fine sand |
+| drainage ditch depth | 30 cm |
+| ditch spacing | 500 m |
+| average surface storage | 15 cm |
+| **depth to restrictive layer** | **2.0 m** |
+| saturation water content | 0.36 |
+| wilting point | 0.10 |
+| effective rooting depth | 40 cm, constant |
+| saturated conductivity | 3.6 cm h⁻¹, one layer, 0–200 cm |
+| drainage coefficient | 25 cm day⁻¹ |
+| PET | Thornthwaite, monthly factors for West Palm Beach (Smajstrla et al., 1984) |
+
+Two things to carry forward carefully. The **30 cm ditch depth is a forested
+non-pattern system**, not an agricultural one; use Circular 1412 for pasture and
+cropland. And the **2.0 m restrictive layer** is stated in the narrative as
+*"estimated as 2 m based on data from Mansell et al. (2000)"* — an estimate, not
+a measurement, which is worth saying when it is adopted.
+
+Not reported anywhere in that paper: effective drain radius, Kirkham depth, weir
+settings (no controlled drainage was simulated), drainable porosity, or any
+rooting-depth schedule. Retention curves came from Guo (1989), an unpublished UF
+MS thesis.
+
+### One paper worth an interlibrary loan
+
+**Rogers (1985)** is the only other genuine Florida DRAINMOD evaluation, against
+ten years of measured drain outflow and water table, and it is paywalled. Its
+abstract says the model *was modified to improve the prediction of drain
+outflow*. If a decade-old Florida calibration exists with reported parameters,
+that paper has it. Worth requesting through UF interlibrary loan before any
+simulation is configured.
+
 **Two further Florida precedents, both verified exactly:**
 
 - **Rogers, J.S. (1985).** Water management model evaluation for shallow sandy
@@ -48,6 +86,17 @@ Florida.
   **FHANTM is DRAINMOD plus phosphorus transport and overland flow routing, built
   for the flat sandy high-water-table Spodosol pastures of the Kissimmee basin.**
   That is our exact system, and it is the precedent that the thing can be done.
+  Its abstract describes field instrumentation and monitoring wells at *"four
+  experimental pasture sites in the Kissimmee River Basin."*
+
+  The FHANTM lineage continues in **Tremwel, T.K. (1992)**, PhD dissertation,
+  University of Florida, and **Gornak, S.I., & Zhang, J. (1997)**, *Applied
+  Engineering in Agriculture*, who calibrated FHANTM operationally for SFWMD on a
+  closed dairy in the Lake Okeechobee watershed converted to Pangola hayfield,
+  using 1990–1994 observed data and projecting 35 years against a 0.35 mg L⁻¹
+  phosphorus limit. **That is a DRAINMOD-lineage model, calibrated on Florida
+  flatwoods grazing land, for a phosphorus objective** — which is the same
+  landscape, the same soils and the same policy driver as the present study.
 
 ---
 
