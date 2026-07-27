@@ -15,6 +15,38 @@ saturated hydraulic conductivity, from soil cores. Every major Florida soil orde
 represented. This is the reference against which the seven products were
 benchmarked in Paper 1.
 
+Completeness, measured rather than assumed:
+
+| | count |
+|---|---|
+| layers with a complete van Genuchten curve | 6,041 (100%) |
+| with laboratory Ksat on the same layer | 5,973 (99%) |
+| spodic layers with both | **589 of 589** |
+| profiles with three or more measured layers | 974 |
+| **profiles with a spodic layer and at least one other measured layer** | **294** |
+| layers with organic carbon | 3 |
+| layers with bulk density | 29 |
+
+The 294 stratified spodic profiles are what allow a layered DRAINMOD run instead
+of the uniform-conductivity assumption used in the only published Florida
+application. Organic carbon and bulk density are effectively absent, which
+constrains any pedotransfer work on this set.
+
+**Provenance and its limits.** The measurements are the University of Florida's
+own characterization data, reaching us through GSHP (Gupta et al., 2022,
+*Scientific Data* **9**:444). The data predates that compilation by decades: GSHP
+assembled and harmonised it, it did not create it. **Do not describe this set as
+newly available.** The `method` field is `unknown` for all 6,008 Florida records,
+so the laboratory procedure behind each curve is not recoverable.
+
+**Training contamination, which must appear in any results table.** This Florida
+block is **39.6% of the entire global GSHP database**. A globally trained product
+evaluated here is being tested largely on its own training data, and agreement
+measures memorisation as much as skill. `hydroPed` marks it with
+`is_training_block`. The corollary is the useful part: a product that saw these
+profiles in training and still fails on spodic drainable porosity is not failing
+for want of data.
+
 ### OpenLandMap-soildb
 
 **155,794 hydraulic horizon records worldwide, 6,943 of them in Florida.**

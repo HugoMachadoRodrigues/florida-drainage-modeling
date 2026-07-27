@@ -35,7 +35,52 @@ One caveat to state whenever it is cited: the page-1 header reads *"This is not 
 peer-reviewed article."* There is no refereed DRAINMOD application anywhere in
 Florida.
 
-### And it hands us a complete starting parameter set
+### What we have that they did not use — and the claim not to make
+
+**Do not claim the data did not exist.** It did. The Florida measured set is the
+University of Florida's own soil characterization data, collected over decades.
+It reached us through GSHP (Gupta et al., 2022, *Scientific Data* **9**:444),
+published in 2022, but the measurements long predate that compilation and
+predate Amatya et al. (2003). What GSHP did was assemble and harmonise it, not
+create it.
+
+The honest framing, which is a stronger paper than a novelty claim:
+
+> The data existed, scattered, for decades. Nobody had measured what the uniform
+> approximation costs.
+
+What we can actually put behind a layered profile, verified by querying the set:
+
+| | count |
+|---|---|
+| Florida layers with a complete van Genuchten curve (θr, θs, α, n) | **6,041** |
+| of those, with laboratory Ksat on the same layer | 5,973 |
+| spodic layers with **both** curve and Ksat | **589 of 589** |
+| profiles with three or more measured layers | 974 |
+| **profiles carrying a spodic layer *and* at least one other measured layer** | **294** |
+
+That last row is the one that matters. Amatya et al. assumed one conductivity
+over 0–200 cm because they had no layer-resolved measurement at their site. We
+have 294 Florida profiles where the spodic horizon and the horizons around it
+were each measured. That is what makes a stratified run possible, and it is
+availability rather than existence that changed.
+
+**One caveat that must travel with this set.** `hydroPed` records that the
+Florida block is **39.6% of the entire global GSHP database**, and flags it with
+`is_training_block`. Any globally trained product evaluated here is being tested
+substantially on its own training data, so agreement measures memorisation as
+much as skill.
+
+That cuts both ways, and the second way is the useful one: **if a product saw
+these profiles during training and still returns a concordance at or below 0.06
+for spodic drainable porosity, the failure is not a data gap. It is that a
+texture-driven functional form has no term capable of expressing cementation.**
+
+Provenance is thin in one respect worth stating: the `method` field is
+`unknown` for all 6,008 Florida records. The laboratory procedure behind each
+retention curve is not recoverable from the compilation.
+
+### And Amatya hands us a complete starting parameter set
 
 Table 1, Bradford column, verbatim and verified:
 
