@@ -1,0 +1,24 @@
+# Licensed DRAINMOD material is never committed. See drainmodR/LEGAL.md.
+data-raw/
+*.chm
+*.SIN
+*.sin
+*.WDV
+*.wdv
+*.MIS
+*.mis
+*.GEN
+*.gen
+*.PRJ
+*.prj
+*.CIN
+*.cin
+*.DAY
+*.OUT
+Drainmod*Setup.exe
+DRAINMOD*EULA*.rtf
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
