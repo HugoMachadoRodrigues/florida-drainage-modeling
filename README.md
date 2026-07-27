@@ -81,6 +81,7 @@ stage two adds the gauges.
 | [`docs/06-open-gaps.md`](docs/06-open-gaps.md) | what is missing, ranked, with the route to closing each |
 | [`docs/07-verification-log.md`](docs/07-verification-log.md) | what was tested, how, and what was wrong along the way |
 | [`docs/08-field-scale-design.md`](docs/08-field-scale-design.md) | **the study to run first**: field scale, all 68 monitored wells, statewide |
+| [`docs/09-gap-resolutions.md`](docs/09-gap-resolutions.md) | how the three open gaps were closed, with verified citations and two refuted claims |
 | [`REFERENCES.md`](REFERENCES.md) | citations, each with a verification status |
 
 Data inventories are in [`data/`](data/), verification scripts in
@@ -102,6 +103,7 @@ to this repository. See `drainmodR/LEGAL.md` for the full position.
 
 ## Status
 
-Specification complete. Data inventory complete. Field-scale design complete and
-unblocked. Modelling code early. Three data
-gaps open, listed in [`docs/06-open-gaps.md`](docs/06-open-gaps.md).
+Specification complete. Data inventory complete. Field-scale design complete.
+**All three data gaps that blocked it are now resolved** — see
+[`docs/09-gap-resolutions.md`](docs/09-gap-resolutions.md). What remains is code
+and delineation, which is effort rather than uncertainty.

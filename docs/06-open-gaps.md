@@ -1,5 +1,9 @@
 # Open gaps
 
+> **Superseded for gaps 2, 3 and 4 by
+> [`09-gap-resolutions.md`](09-gap-resolutions.md), which closes them.** This
+> document is kept for the record of what was open and why.
+
 Ranked by how much they block the study. Each carries the route to closing it,
 so that none of them is a shrug.
 
