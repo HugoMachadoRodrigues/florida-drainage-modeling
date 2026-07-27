@@ -1,5 +1,17 @@
 # Field-scale design, statewide
 
+> **SUPERSEDED. Do not build from this document.**
+> The site population it rests on does not work. Two screens in
+> [`10-geometry-screen.md`](10-geometry-screen.md) established that (a) the
+> `spacing_m` column used throughout below is drainage density inverted, not a
+> drain spacing, and the corrected median is 164 m rather than 1,369 m;
+> (b) the median well is 446 m from the nearest mapped ditch, so only 7 of 68
+> sit inside a parallel-drained block; and (c) 42 of 68 wells have a
+> majority-developed land-cover window, leaving **2 wells** that are both inside
+> a drained block and in farmed ground, neither of them a Spodosol.
+> The "3 km box" below is also wrong: the window was ~32 km2, about 5.7 km on a
+> side. Kept for the record of what was designed and why it failed.
+
 The study to run first. Field-scale DRAINMOD at every monitored well in Florida,
 validated against the water table each well actually recorded, comparing nine
 sources of soil hydraulic data.

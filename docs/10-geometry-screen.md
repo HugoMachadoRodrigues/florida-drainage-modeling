@@ -202,17 +202,79 @@ larger result than a variance decomposition — but it has to be posed as a
 question about **what kind of measurement a drainage model needs**, not as a
 ranking of products.
 
-## 6. What this changes
+## 6. The wells are not in fields
+
+USDA CDL 2024 at each well, on a 3 × 3 grid at 150 m — a single pixel is
+unreliable because the well pad and its access track are themselves mapped.
+
+Dominant class across the window, all 68 wells:
+
+| | wells |
+|---|---|
+| **developed** | **42** |
+| wetland | 12 |
+| pasture/grass | 9 |
+| forest | 3 |
+| shrubland | 2 |
+
+**Eight of 68 have a majority-agricultural window.** Forty-five have wetland or
+open water somewhere in the window.
+
+This is not a road-verge artifact. CDL's "developed" includes Open Space, which
+is lawn and verge, so the class was checked at the well itself: **31 of the 68
+centre pixels are Developed Low, Medium or High Intensity** — genuinely built-up
+land — and among the 42 developed-window wells the median agricultural fraction
+is **zero**.
+
+The explanation is mundane and should have been anticipated. A USGS
+surficial-aquifer monitoring well is sited to monitor supply and saltwater
+intrusion, which means it is sited where people are, on land the agency can
+access. It is not sited to observe a drained agricultural field.
+
+### The intersection
+
+| filter | wells |
+|---|---|
+| inside a parallel-drained block (§4) | 7 |
+| **and majority-agricultural window** | **2** |
+
+| site | order | years | spacing | to ditch | centre |
+|---|---|---|---|---|---|
+| 264046081022802 | Entisols | 15.4 | 174 m | 171 m | Grass/Pasture |
+| 270913080284901 | Alfisols | 33.5 | 110 m | 74 m | Grass/Pasture |
+
+**Two wells, and no Spodosol among them.** The soil order the entire project is
+about does not survive the intersection: all three admissible Spodosol and
+Alfisol candidates sit in developed or wetland windows.
+
+Widening the land-cover rule to "any agricultural pixel in the window" does not
+help — the answer is still 2. The geometry filter and the land-cover filter are
+not independent; they are two views of the same fact, which is that these wells
+are not in farmed, drained ground.
+
+## 7. What this changes
 
 1. **`spacing_m` in `florida_field_sites.csv` must not be used.** Superseded by
    `data/florida_well_geometry.csv`.
-2. **The primary design is a small-n study**, on the order of 5 to 15 sites, not
-   68. The source × soil-order interaction is not estimable at that n; the
-   design has to be restated, or a site population with known drain geometry
-   has to be found — UF/IFAS or water-control-district instrumented blocks.
-3. **The Ke question must be settled before any `.SIN` is written.** Options:
-   use field Ksat where it exists, calibrate Ke per site, or make the lab-versus-
-   field contrast an explicit treatment. Doing nothing means the measured arm
-   silently produces an undrained field.
-4. **`docs/08` needs correcting** on the "3 km box", on the 68-site claim, and
+2. **The USGS well network cannot validate a field-scale drainage study.** Not
+   at 68 sites, not at 7, and not with a Spodosol in the set. This is a property
+   of why the network exists, so no better filter recovers it. The screen cost
+   an afternoon; discovering it after six months of writers would have cost the
+   project.
+3. **Find a site population that was instrumented to observe drained fields.**
+   RCREC and the other UF/IFAS centres, the water control districts named in
+   AHED, NRCS demonstration sites. Ask for water-table records *with* the drain
+   geometry, because the geometry is the part public data cannot supply.
+4. **The Ke question must be settled before any `.SIN` is written.** Options:
+   field Ksat where it exists, calibrate Ke per site, or make the
+   laboratory-versus-field contrast an explicit treatment. Doing nothing means
+   the measured arm silently simulates an undrained field.
+5. **`docs/08` needs correcting** on the "3 km box", on the 68-site claim, and
    on the drain-spacing table derived from the old column.
+
+### What survives
+
+Everything that does not depend on the wells. The soil hydraulic data, the
+seven-product benchmark, the drained-volume relation, the DRAINMOD file
+specification, and the finding in §5 — which needs no well at all, because it is
+a statement about two measurements of the same soil, not about a simulation.

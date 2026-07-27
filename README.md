@@ -47,12 +47,16 @@ parameter the model depends on most.
 
 Two stages, field scale first.
 
-**Stage one, field scale, statewide.** Every monitored well in Florida becomes a
-DRAINMOD site: 68 wells spanning the panhandle to the Atlantic, four soil orders,
-a median 34-year daily water-table record each, and drain spacing derived from
-NHD at each location. Nine soil data sources gives 612 simulations. This is a
-complete study and depends on nothing that is not already in hand. See
-[`docs/08-field-scale-design.md`](docs/08-field-scale-design.md).
+**Stage one, field scale — the site population is being rebuilt.** The original
+plan made every monitored USGS well a DRAINMOD site: 68 wells, nine soil data
+sources, 612 simulations. Two screens killed it. Only 7 of the 68 sit inside a
+parallel-drained block, and only 2 of those are in farmed ground, neither a
+Spodosol. A USGS surficial-aquifer well is sited to monitor supply where people
+live, not to observe a drained field, so no better filter recovers the set. See
+[`docs/10-geometry-screen.md`](docs/10-geometry-screen.md); the superseded design
+is [`docs/08`](docs/08-field-scale-design.md). The replacement has to be sites
+instrumented to observe drainage, with the drain geometry known — UF/IFAS centres,
+the water control districts named in AHED, NRCS demonstration sites.
 
 **Stage two, watershed scale, using SWATDRAIN** (Golmohammadi et al., 2016),
 which embeds DRAINMOD's drainage equations inside SWAT. Field-scale DRAINMOD
@@ -82,6 +86,7 @@ stage two adds the gauges.
 | [`docs/07-verification-log.md`](docs/07-verification-log.md) | what was tested, how, and what was wrong along the way |
 | [`docs/08-field-scale-design.md`](docs/08-field-scale-design.md) | **the study to run first**: field scale, all 68 monitored wells, statewide |
 | [`docs/09-gap-resolutions.md`](docs/09-gap-resolutions.md) | how the three open gaps were closed, with verified citations and two refuted claims |
+| [`docs/10-geometry-screen.md`](docs/10-geometry-screen.md) | **read this before anything else**: the two screens that invalidated the 68-well site population, and the conductivity problem they exposed |
 | [`REFERENCES.md`](REFERENCES.md) | citations, each with a verification status |
 
 Data inventories are in [`data/`](data/), verification scripts in
@@ -103,7 +108,11 @@ to this repository. See `drainmodR/LEGAL.md` for the full position.
 
 ## Status
 
-Specification complete. Data inventory complete. Field-scale design complete.
-**All three data gaps that blocked it are now resolved** — see
-[`docs/09-gap-resolutions.md`](docs/09-gap-resolutions.md). What remains is code
-and delineation, which is effort rather than uncertainty.
+Specification complete. Data inventory complete. The three data gaps of
+[`docs/09`](docs/09-gap-resolutions.md) are resolved.
+
+**The site population is not.** [`docs/10`](docs/10-geometry-screen.md) shows the
+68-well field-scale design does not survive contact with the drainage geometry or
+the land cover, and that the measured and mapped conductivities disagree by a
+factor of thirty on the parameter that governs lateral drainage. Both have to be
+settled before any DRAINMOD input writer is worth building.
