@@ -67,8 +67,15 @@ boot_coef <- function(dat, form, B = NB) {
   mf <- model.frame(form, data = dat)
   X <- model.matrix(form, mf); y <- model.response(mf)
   cf <- qr.solve(X, y)
-  stopifnot(nrow(X) == nrow(dat))
+  ## Guards, because the earlier version of this function silently scrambled
+  ## the clusters and every interval it produced was invalid.
+  stopifnot(nrow(X) == nrow(dat),
+            !anyNA(dat$profile_id),
+            identical(rownames(mf), rownames(dat)))
   idx <- split(seq_len(nrow(X)), dat$profile_id)
+  stopifnot(sum(lengths(idx)) == nrow(dat),
+            all(lengths(idx) > 0),
+            !anyDuplicated(unlist(idx)))
   np <- length(idx)
   bb <- vapply(seq_len(B), function(b) {
     i <- unlist(idx[sample.int(np, np, replace = TRUE)], use.names = FALSE)
