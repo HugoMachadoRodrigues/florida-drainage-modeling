@@ -127,6 +127,93 @@ which is a different (Korean) title. The correct journal is Elsevier's
 (2017).** Water budget in a tile drained watershed under future climate change
 using SWATDRAIN model. *Climate*, **5**(2), 39. — *standard*
 
+## The models this work sits beside
+
+**Tian, S., Youssef, M.A., Chescheir, G.M., Skaggs, R.W., Cacho, J., &
+Nettles, J. (2016).** Development and preliminary evaluation of an integrated
+field scale model for perennial bioenergy grass ecosystems in lowland areas.
+*Environmental Modelling & Software*, **84**, 226–239. — *verified via Crossref,
+OpenAlex, OSTI 1396566, and DOE final report OSTI 1437923*
+→ DRAINMOD-GRASS. The model name is not in the title. Adds a perennial grass
+growth module to DRAINMOD-FOREST; the hydrology is unmodified DRAINMOD.
+
+**Golmohammadi, G. (2014).** Development and evaluation of SWATDRAIN, a new
+model to simulate the hydrology of agricultural tile drained watersheds. PhD
+thesis, Dept. of Bioresource Engineering, McGill University.
+DOI [10.82308/26419](https://doi.org/10.82308/26419) — *verified; full text
+openly available and far more detailed than any journal version, all of which
+are paywalled*
+→ **Cite this, not the journal paper, for anything about model internals.** The
+thesis and the published abstract disagree on tile-flow NSE and PBIAS, so name
+the source for any performance figure.
+
+## Prior art that must be answered
+
+**Workman, S.R., & Skaggs, R.W. (1994).** Sensitivity of water management models
+to approaches for determining soil hydraulic properties. *Transactions of the
+ASAE*, **37**(1), 95–102. — *citation confirmed from two independent sources;
+**full text not read***
+→ The closest antecedent to this study, thirty years earlier, by Skaggs himself.
+**Read before drafting an introduction.** Whether this project is an extension
+or a correction depends on what is in it.
+
+**Askar, M.H., Ghane, E., Youssef, M.A., Shedekar, V.S., King, K.W., &
+Bhattarai, R. (2024).** Feasibility of predicting subsurface drainage discharge
+with DRAINMOD parameterized by uncalibrated SSURGO soil properties and ROSETTA3.
+*Journal of Natural Resources and Agricultural Ecosystems*, **2**(2), 39–52.
+DOI [10.13031/jnrae.15735](https://doi.org/10.13031/jnrae.15735) — *verified via
+the ASABE eLibrary record*
+→ **The published null this study must beat.** Three sites, 15 site-years,
+monthly NSE 0.65–0.86 uncalibrated against 0.76–0.87 calibrated, difference not
+significant (p > 0.05). Concludes SSURGO + ROSETTA3 is "an acceptable approach".
+
+**Borin, M., Morari, F., Bonaiti, G., Paasch, M., & Skaggs, R.W. (2000).**
+Analysis of DRAINMOD performances with different detail of soil input data in
+the Veneto Region of Italy. *Agricultural Water Management*, **42**(3), 259–272.
+— *citation from search records; full text not read*
+→ Three levels of soil input detail against five years of measured water table
+and drain outflow. Texture and porosity of the top 30 cm sufficed. Skaggs
+coauthor, and no cemented horizon in the study soils.
+
+**Salazar, O., Wesström, I., & Joel, A. (2008).** Evaluation of DRAINMOD using
+saturated hydraulic conductivity estimated by a pedotransfer function model.
+*Agricultural Water Management*, **95**(10), 1135–1143. — *standard*
+→ ROSETTA Ksat performs as well as laboratory-measured Ksat **in coarse-textured
+soils**, which is this project's textural class.
+
+**Noa-Yarasca, E., Osorio Leyton, J.M., White, M.J., Gao, J., & Arnold, J.G.
+(2025).** Assessing the use of alternative soil data in hydrological and water
+quality modeling with SWAT+: SSURGO and POLARIS at sub-basin and field scales.
+*Water*, **17**(5), 670. — *verified via Semantic Scholar; MDPI returned 403*
+→ SSURGO-versus-POLARIS agreement "very good" in 88.9% of sub-basin comparisons,
+collapsing to 42.9% and 33.3% at field scale. The argument for working at field
+scale.
+
+**Qasemipour, E., Pahlow, M., Cochrane, T.A., Kitlasten, W., & Altaner, C.
+(2026).** The effect of different soil databases on parameter and prediction
+uncertainty quantification for hydrological modelling. *Stochastic Environmental
+Research and Risk Assessment*. — *verified via Semantic Scholar*
+→ Similar evaluation metrics across four soil databases while prediction
+uncertainty diverged sharply. Fit statistics will not detect the effect.
+
+**Weihermüller, L., Lehmann, P., Herbst, M., et al. (2021).** Choice of
+pedotransfer functions matters when simulating soil water balance fluxes.
+*JAMES*, **13**(3), e2020MS002404. — *verified via Semantic Scholar; publisher
+blocked, numeric spread not retrieved*
+
+**Zakizadeh Abkenar, F., & Rasoulzadeh, A. (2019).** Functional evaluation of
+pedotransfer functions for simulation of soil profile drainage. *Irrigation and
+Drainage*. DOI 10.1002/ird.2328 — *abstract verified verbatim*
+→ A PTF can be accurate on the properties and still fail on drainage, and
+ROSETTA failed worst on loam and **loamy sand**.
+
+**Mallants, D., Tseng, P.-H., Vanclooster, M., & Feyen, J. (1998).** Predicted
+drainage for a sandy loam soil: sensitivity to hydraulic property description.
+*Journal of Hydrology*. — *title and design from search records only*
+→ Every core-derived description underestimated outflow; only scaled properties
+matched. The precedent for defending the sign of the error rather than the point
+value of a core measurement.
+
 ## Soil data
 
 **Hengl, T., & Gupta, S. (2025).** *An open compendium of soil datasets: soil

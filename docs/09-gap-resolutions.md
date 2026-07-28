@@ -240,9 +240,24 @@ running the model on perennial grass.
 
 ### Precedents that the thing is legitimate
 
-- **Tian, S., Youssef, M.A., Sun, G., et al. (2016).** DRAINMOD-GRASS, a
-  dedicated perennial-grass version built by replacing DRAINMOD-FOREST's tree
-  growth modules, parameterised for switchgrass on a lowland North Carolina site.
+- **Tian, S., Youssef, M.A., Chescheir, G.M., Skaggs, R.W., Cacho, J., &
+  Nettles, J. (2016).** Development and preliminary evaluation of an integrated
+  field scale model for perennial bioenergy grass ecosystems in lowland areas.
+  *Environmental Modelling & Software* **84**, 226–239.
+  DOI [10.1016/j.envsoft.2016.06.029](https://doi.org/10.1016/j.envsoft.2016.06.029)
+  — *verified against Crossref, OpenAlex, OSTI 1396566 and DOE final report
+  OSTI 1437923.*
+  This is DRAINMOD-GRASS: DRAINMOD-FOREST with the tree growth module replaced
+  by a process-based perennial grass module. **The name appears only inside the
+  paper, never in the title**, which is why a title search returns nothing and
+  why one verification pass wrongly reported the model as non-existent. An
+  earlier version of this document cited it as "Tian, S., Youssef, M.A.,
+  Sun, G., et al." — Sun is not an author.
+  Validated at **one site only**: three 0.8 ha switchgrass plots, Lenoir County
+  NC, 2009–2013, on Pantego and Rains fine-loamy Ultisols. Daily water-table
+  NSE 0.86. **Never Florida, never bahiagrass, never grazed pasture**, and the
+  code is not distributed — it is absent from NCSU's model roster, which does
+  not list FOREST or DSSAT either. See [`11-positioning.md`](11-positioning.md).
 - **Bechtold, I., Köhne, S., Youssef, M.A., Lennartz, B., & Skaggs, R.W. (2007).**
   DRAINMOD-N II on a subsurface-drained grassland in northern Germany. Paywalled;
   parameters not retrieved.

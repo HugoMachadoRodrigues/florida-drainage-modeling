@@ -59,9 +59,13 @@ instrumented to observe drainage, with the drain geometry known — UF/IFAS cent
 the water control districts named in AHED, NRCS demonstration sites.
 
 **Stage two, watershed scale, using SWATDRAIN** (Golmohammadi et al., 2016),
-which embeds DRAINMOD's drainage equations inside SWAT. Field-scale DRAINMOD
-alone cannot be applied to a 25 mi² catchment without an approximation that
-SWATDRAIN exists to avoid.
+which embeds DRAINMOD's drainage equations inside SWAT and — verified against
+the McGill thesis — genuinely ingests a van Genuchten retention curve rather
+than SWAT's bucket properties. But it has no public code, no user outside the
+developing group, and every test site is Ontario loam to clay loam, so applying
+it to warm sandy Spodosols confounds any observed spread with model
+misspecification. See [`docs/11-positioning.md`](docs/11-positioning.md). It
+belongs in the introduction, not in the primary experiment.
 
 The design is factorial: the same catchments, the same weather, the same
 drainage configuration, changing only the source of the soil hydraulic input,
@@ -87,6 +91,7 @@ stage two adds the gauges.
 | [`docs/08-field-scale-design.md`](docs/08-field-scale-design.md) | **the study to run first**: field scale, all 68 monitored wells, statewide |
 | [`docs/09-gap-resolutions.md`](docs/09-gap-resolutions.md) | how the three open gaps were closed, with verified citations and two refuted claims |
 | [`docs/10-geometry-screen.md`](docs/10-geometry-screen.md) | **read this before anything else**: the two screens that invalidated the 68-well site population, and the conductivity problem they exposed |
+| [`docs/11-positioning.md`](docs/11-positioning.md) | what SWATDRAIN and DRAINMOD-GRASS actually do, the frozen soil core of the DRAINMOD family, and the three published papers whose conclusion is the opposite of this project's premise |
 | [`REFERENCES.md`](REFERENCES.md) | citations, each with a verification status |
 
 Data inventories are in [`data/`](data/), verification scripts in
