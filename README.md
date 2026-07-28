@@ -93,10 +93,25 @@ stage two adds the gauges.
 | [`docs/10-geometry-screen.md`](docs/10-geometry-screen.md) | **read this before anything else**: the two screens that invalidated the 68-well site population, and the conductivity problem they exposed |
 | [`docs/11-positioning.md`](docs/11-positioning.md) | what SWATDRAIN and DRAINMOD-GRASS actually do, the frozen soil core of the DRAINMOD family, and what the prior art says once read in full rather than cited from abstracts |
 | [`docs/12-preregistration.md`](docs/12-preregistration.md) | the two design decisions, settled: perturb curve **shape** not magnitude, and the spread-to-error ratio that decides whether there is a paper — with the outcome that would kill it written down in advance |
+| [`docs/13-paper2-skeleton.md`](docs/13-paper2-skeleton.md) | the one-page skeleton the manuscript was built from |
+| [`docs/14-frozen-results.md`](docs/14-frozen-results.md) | **the contract.** Every number the manuscript may assert, with its script, population, sampling unit, interval, and the sentence it licenses — plus the sentence it forbids, and fourteen claims withdrawn along the way with what killed each |
 | [`REFERENCES.md`](REFERENCES.md) | citations, each with a verification status |
 
-Data inventories are in [`data/`](data/), verification scripts in
-[`scripts/`](scripts/).
+### Directories
+
+| directory | contents | on the remote? |
+|---|---|---|
+| [`scripts/`](scripts/) | every analysis, each one runnable on its own | yes |
+| [`data/`](data/) | derived per-profile and per-layer results | yes |
+| [`figures/`](figures/) | the five manuscript figures, PDF and 300 dpi PNG | yes |
+| [`manuscript/`](manuscript/) | the VZJ draft, supplemental material, and the Word build | yes |
+| [`archive/`](archive/) | the deposit archive with its SHA-256 manifest | yes |
+| [`drainmod/`](drainmod/) | the simulation arm — see its own [README](drainmod/README.md) | probes only |
+| `literature/` | publisher PDFs, kept locally and cited in `REFERENCES.md` | no |
+
+`drainmod/` and `literature/` are largely gitignored on purpose: licensed
+software and publisher PDFs are not redistributed through this repository. Only
+material we wrote ourselves is pushed.
 
 ## Companion repositories
 
@@ -116,6 +131,16 @@ to this repository. See `drainmodR/LEGAL.md` for the full position.
 
 Specification complete. Data inventory complete. The three data gaps of
 [`docs/09`](docs/09-gap-resolutions.md) are resolved.
+
+The property-level paper is drafted: `manuscript/paper2_vzj_v2.md`, with five
+figures, five tables, four supplemental tables and a Word build for submission.
+Its results are frozen in [`docs/14`](docs/14-frozen-results.md), which is the
+authority — if a number in the manuscript and a number in `docs/14` disagree,
+`docs/14` is right and the manuscript is wrong.
+
+Outstanding before submission: correspondence address, the AI tool name and
+version in Section 2.7, acknowledgments and funding, the deposit DOI, and
+reading the two papers logged at the end of `REFERENCES.md`.
 
 **The site population is not.** [`docs/10`](docs/10-geometry-screen.md) shows the
 68-well field-scale design does not survive contact with the drainage geometry or

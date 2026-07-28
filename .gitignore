@@ -26,3 +26,31 @@ DRAINMOD*EULA*.rtf
 # docx build intermediates
 manuscript/build/
 manuscript/*.pdf
+
+# --- DRAINMOD arm -------------------------------------------------------
+# Extends the rule above. The model is licensed software: its inputs, its
+# outputs, its bundled example soils and its vendor documentation are kept in
+# the working tree so the analysis is reproducible on this machine, but none of
+# it is committed. Only material we wrote ourselves goes to the remote.
+*.MON
+*.CRO
+*.RNK
+*.YLD
+*.OST
+*.HYD
+*.SUM
+*.lst
+*.ros
+*.ROS
+dmssections.ini
+gensections.ini
+drainmod/inputs/
+drainmod/runs/
+drainmod/software/
+drainmod/vendor-docs/
+
+# Publisher PDFs are not redistributed; cite them in REFERENCES.md instead.
+literature/
+
+# macOS
+.DS_Store

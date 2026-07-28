@@ -303,3 +303,35 @@ Accessed July 2026. — *verified by query*
 
 **South Florida Water Management District.** AHED Canals and Streams; DBHYDRO.
 Accessed July 2026. — *verified by download*
+
+---
+
+## Recovered from the Desktop, 28 July 2026 — not yet read
+
+Two PDFs were sitting loose on the Desktop and are relevant enough to record
+here. Both are in `literature/`, which is gitignored: publisher PDFs are not
+redistributed through this repository. **Neither has been read yet**, so nothing
+in the manuscript rests on either; they are logged so they are not lost again.
+
+**Wadoux, A. M. J.-C., Heuvelink, G. B. M., de Bruin, S., & Brus, D. J. (2021).**
+*Spatial cross-validation is not the right way to evaluate map accuracy.*
+Ecological Modelling, 457, 109692. — *citation taken from the PDF, not
+independently verified*
+→ Directly adjacent to Section 3.4 of the manuscript, which argues that
+aggregate accuracy and between-site discrimination are separable properties of a
+gridded product. This paper argues about how map accuracy should be estimated at
+all. **Read before submission**: it may support the framing, sharpen it, or
+require the discrimination argument to be stated more carefully.
+
+**Timalsina, H., Hwang, S., Cooke, R. A., & Bhattarai, R. (2023).** *Comparative
+sensitivity analysis of hydrology and relative corn yield under different
+subsurface drainage design using DRAINMOD.* Applied Sciences, 13(16), 9252. —
+*citation read from the PDF metadata, not independently verified*
+→ Belongs with the prior art in `docs/11-positioning.md`. An LH-OAT sensitivity
+analysis of 17 DRAINMOD parameters over six objective functions, reporting that
+flow and yield are most sensitive to drainage depth and spacing, and winter flow
+and water balance to soil thermal parameters. That is the same class of result as
+Diab et al. (2025): the retention function is varied in magnitude, with its
+position on the pressure-head axis held fixed. It should be cited alongside
+Diab, and checked for whether any of the 17 parameters is in fact a position
+parameter, which would weaken our claim that the question has not been asked.
