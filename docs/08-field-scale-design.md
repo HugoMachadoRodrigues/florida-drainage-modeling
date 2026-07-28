@@ -95,7 +95,7 @@ Nine sources of soil hydraulic properties at each site.
 | ROSETTA 3 | pedotransfer |
 | CoGTF | estimated, 1 km |
 | HiHydroSoil v2.0 | estimated, 250 m |
-| Schaap et al. | estimated, global |
+| Schaap et al. (2024) | estimated, 100 m CONUS |
 
 **68 sites × 9 sources = 612 simulations.** Absurd through a graphical interface,
 one file write through `drainmodR::write_batch_list()`.

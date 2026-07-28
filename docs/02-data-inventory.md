@@ -119,7 +119,7 @@ Lin's concordance for drainable porosity in spodic horizons is given.
 | ROSETTA 3 | pedotransfer | 0.171 |
 | CoGTF | 1 km | 0.460 (in-sample) |
 | HiHydroSoil v2.0 | 250 m | 0.035 |
-| Schaap et al. | global | 0.034 |
+| Schaap et al. (2024), VZJ 23(6):e20377 | 100 m CONUS, 7 depths | 0.034 |
 
 None exceeds 0.06 on an out-of-sample basis. The CoGTF figure is in-sample and
 not comparable.
