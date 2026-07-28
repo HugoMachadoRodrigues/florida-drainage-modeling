@@ -151,11 +151,17 @@ the source for any performance figure.
 
 **Workman, S.R., & Skaggs, R.W. (1994).** Sensitivity of water management models
 to approaches for determining soil hydraulic properties. *Transactions of the
-ASAE*, **37**(1), 95–102. — *citation confirmed from two independent sources;
-**full text not read***
-→ The closest antecedent to this study, thirty years earlier, by Skaggs himself.
-**Read before drafting an introduction.** Whether this project is an extension
-or a correction depends on what is in it.
+ASAE*, **37**(1), 95–102. — *full text read*
+→ **Cite this for the premise.** Skaggs's own conclusion: "The ability to
+simulate soil-water storage and movement with PREFLO or DRAINMOD was more a
+function of input data accuracy than the model." It also made the
+shape-versus-magnitude distinction that Diab et al. (2025) did not: prior
+sensitivity studies altered "the magnitude of the K(h) values while maintaining
+the original shape... Thus, the sensitivity to the shape of the K(h) relationship
+was not studied." They then studied shape and found it mattered, most strongly at
+tensions between 0 and 1.5 m. The one sandy soil where estimation worked was
+free-draining at 186 cm/day. **This project is an extension of it, not a
+correction.**
 
 **Askar, M.H., Ghane, E., Youssef, M.A., Shedekar, V.S., King, K.W., &
 Bhattarai, R. (2024).** Feasibility of predicting subsurface drainage discharge
@@ -170,10 +176,18 @@ significant (p > 0.05). Concludes SSURGO + ROSETTA3 is "an acceptable approach".
 **Borin, M., Morari, F., Bonaiti, G., Paasch, M., & Skaggs, R.W. (2000).**
 Analysis of DRAINMOD performances with different detail of soil input data in
 the Veneto Region of Italy. *Agricultural Water Management*, **42**(3), 259–272.
-— *citation from search records; full text not read*
-→ Three levels of soil input detail against five years of measured water table
-and drain outflow. Texture and porosity of the top 30 cm sufficed. Skaggs
-coauthor, and no cemented horizon in the study soils.
+— *full text read*
+→ **Not adverse: it carves out this project's case by name.** The null is bounded
+by the authors to "soils where the profile is homogeneous", and they write that
+"if the model has to be used for soils with heterogeneous profile, a better
+description, as in H2, could be suggested." Their stated mechanism is that the
+estimated and measured curves agreed below 100 cm tension — the wet end that
+governs drainable porosity under a shallow water table — while disagreeing most
+at 100–1000 cm. Also a precedent for `hydroPed`'s method: their H3 derived
+drainable porosity from the rain-to-rise ratio μ = P/ΔH, citing Kabat (1988).
+Their own indices are weaker than the abstract: water-table efficiency index
+0.55/0.51/0.64 (measured inputs best) but drainage-volume efficiency index
+0.39/0.42/0.10 and monthly R² 0.32–0.46.
 
 **Salazar, O., Wesström, I., & Joel, A. (2008).** Evaluation of DRAINMOD using
 saturated hydraulic conductivity estimated by a pedotransfer function model.

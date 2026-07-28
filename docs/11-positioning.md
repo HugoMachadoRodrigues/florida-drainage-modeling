@@ -1,7 +1,7 @@
 # Positioning: SWATDRAIN, DRAINMOD-GRASS, and the prior art that says this does not matter
 
-What the neighbouring models actually do, where the gap is, and the three
-published papers whose conclusion is the opposite of this project's premise.
+What the neighbouring models actually do, where the gap is, and what the prior
+art actually says once read rather than cited from an abstract.
 
 Everything below was verified against primary sources in July 2026. Anything
 that could not be reached is marked. Several paywalls (ScienceDirect, Wiley,
@@ -315,53 +315,164 @@ Supporting evidence, by weight:
   behaviour. That is established, by others, at the property level. The
   drainage-model consequence is unclaimed.
 
-## 5. The prior art that says this does not matter
+## 5. The prior art, read in full — and it does not say what it looked like
 
-**The standing published answer is that the soil data source barely matters, and
-it was published by the people likely to referee this.**
+**This section previously claimed the project was "attempting to falsify three
+papers, two of them with Skaggs as coauthor". That was wrong, and reading the two
+papers is what corrected it.** They are not adverse. Each declares a boundary
+condition, in the authors' own words, and a Florida flatwoods Spodosol falls
+outside every one of them.
 
-| paper | design | conclusion |
-|---|---|---|
-| **Askar, Ghane, Youssef, Shedekar, King & Bhattarai (2024)**, *JNRAE* 2(2):39–52 | DRAINMOD on **uncalibrated** SSURGO + ROSETTA3, 3 sites, 15 site-years | monthly NSE 0.65–0.86 uncalibrated vs 0.76–0.87 calibrated, **p > 0.05**; "an acceptable approach" |
-| **Borin, Morari, Bonaiti, Paasch & Skaggs (2000)**, *AWM* 42:259–272 | DRAINMOD, three levels of soil input detail, 5 years of measured water table and outflow, Veneto | texture + porosity of the top 30 cm sufficed |
-| **Salazar, Wesström & Joel (2008)**, *AWM* 95(10):1135–1143 | DRAINMOD with ROSETTA Ksat vs laboratory Ksat | ROSETTA performs as well as measured **in coarse-textured soils** |
+### Workman & Skaggs (1994) is this project's thesis, written by Skaggs
 
-This project is not filling a gap. **It is attempting to falsify three papers,
-two of them with Skaggs as coauthor and one from Youssef's group, and the third
-lands squarely on this project's textural class.** That is publishable, but only
-if written as a falsification with a stated envelope.
-
-Three things must therefore change from the design in
-[`01-question-and-design.md`](01-question-and-design.md):
-
-1. **The claim.** Not "sources disagree" — that is foregone and has a published
-   null attached. It is: *the null holds because every validation soil in it was
-   texturally well-behaved, and it fails where the pedotransfer function has no
-   term for the controlling process.* Spodic cementation is a **structural**
-   failure, not a precision failure. Mechanisms survive review; magnitudes alone
-   do not.
-2. **The reported quantity.** Between-source spread **as a ratio to
-   model-versus-observation error** against measured water table depth. No paper
-   above does this. If the ratio exceeds 1 the source choice dominates model
-   error and the finding is decision-relevant. If it does not, there is no paper
-   — and that has to be known before writing, not after.
-3. **The response variable.** Qasemipour et al. (2026, *SERRA*) is the warning:
-   identical NSE and PBIAS across four soil databases while **prediction
-   uncertainty diverged sharply at low and high flows**. Fit statistics will not
-   detect this. Use a management threshold — days the water table sits within
-   *n* cm of the surface, duration of saturation above the spodic — and
-   pre-register it.
-
-### The unread paper that could reposition everything
-
-**Workman, S.R., & Skaggs, R.W. (1994).** Sensitivity of water management models
+**Workman, S.R. & Skaggs, R.W. (1994).** Sensitivity of water management models
 to approaches for determining soil hydraulic properties. *Transactions of the
-ASAE* **37**(1), 95–102.
+ASAE* **37**(1), 95–102. *Full text read.*
 
-Skaggs asked a version of this question thirty years ago and **nobody on this
-project has read it**. Whether this work is an extension or a correction depends
-on what is in it. UF library access; a research afternoon, not a research
-problem. Same category: the Borin 2000 full text, and DRAINMOD-urban.
+Measured versus estimated θ(h) and K(h) driven through DRAINMOD and PREFLO. Six
+input data sets — measured θ(h) or θ(h) predicted from texture (Baumer), crossed
+with measured K(h), K(h) from Millington-Quirk on measured θ(h), and K(h) from
+texture — on three soils: Aycock clay loam (30% clay, 45% sand), Coxville sandy
+clay loam (32% clay, 63% sand), and Upland sand (3.4% clay, 88.8% sand). Three
+years of Aurora NC weather, 1,180 mm mean rainfall. Drain depth 1,000 mm,
+spacing 15/25/35 m, 500 mm from drain to restrictive layer, Ksat 7.2/16.3/77.5
+mm/hr.
+
+The abstract's last sentence is the sentence this project has been trying to
+write:
+
+> **The ability to simulate soil-water storage and movement with PREFLO or
+> DRAINMOD was more a function of input data accuracy than the model.**
+
+**So the framing is extension, not correction.** Skaggs established in 1994 that
+input data accuracy dominates model choice in DRAINMOD. This project asks where
+that accuracy fails structurally, and it can cite Skaggs for the premise.
+
+**And it already made the shape-versus-magnitude distinction.** From the
+introduction, on the two prior sensitivity studies:
+
+> In both studies, the sensitivity to the K(h) relationship was investigated by
+> altering the magnitude of the K(h) values while maintaining the original shape
+> of the relationship. **Thus, the sensitivity to the shape of the K(h)
+> relationship was not studied.**
+
+They then studied shape, and found it matters. Summary: "Both models were
+sensitive to intermediate values (or shape) of the K(h) relationship in the
+prediction of ET. Errors in simulated ET caused subsequent errors in simulated
+D." Abstract: "The models were most sensitive to differences in the K(h) data at
+tensions between 0 and 1.5 m."
+
+That closes a thirty-one-year arc. **Workman & Skaggs warned in 1994 that a
+magnitude-only perturbation does not test shape sensitivity, and Diab et al.
+(2025) then perturbed the SWCC by ±30% at all heads — a magnitude-only
+perturbation — and reported it insensitive.** The criticism of the 2025 result in
+§3 is not this project's invention; it is Skaggs's, from 1994.
+
+**The adverse half, and its boundary.** Deviations in annual ET and drainage
+reached roughly ±100 mm on baselines of 457 mm (Aycock) and 437 mm (Coxville) —
+over 20%. But for the Upland **sand**, "the estimation procedures seemed to
+provide data in close agreement to the measured values... with the one exception
+being saturated water content", and deviations were small. The stated reason:
+"Because of the high saturated hydraulic conductivity of the Upland soil, most of
+the rainfall was predicted to infiltrate for all data sets." **The sand where
+estimation worked was a free-draining sand at 186 cm/day.**
+
+### Borin et al. (2000) carves out this project's case by name
+
+**Borin, M., Morari, F., Bonaiti, G., Paasch, M., & Skaggs, R.W. (2000).**
+*Agricultural Water Management* **42**(3), 259–272. *Full text read.*
+
+DRAINMOD 5.0, Padova, a **fulvi-calcaric Cambisol**, loamy in the upper 80 cm,
+silt rising to 68–75% at 2–2.4 m. Lateral Ksat 4.2 cm/hr **by the auger-hole
+method** — a field measurement, not a core. Drains at **8 m spacing**, 0.85 m
+depth. **No calibration attempted.** Three hypotheses: H1, texture and porosity
+of the top 30 cm only; H2, the same estimation applied to five layers to 200 cm;
+H3, measured retention curves and Ksat.
+
+The conclusion carries its own boundary condition, verbatim:
+
+> It should be pointed out, however, that **the soil profile was quite
+> homogeneous in the first layers** and that the average water table depth was
+> 111 cm. In this case, the good agreement in the low portion (<100 cm tension)
+> of the estimated and measured water retention curves allowed a relatively
+> accurate description of the relationships between drainage volumes and water
+> table depth.
+
+And, twice more:
+
+> ...a quick and easy survey of the main physical properties of the top soil could
+> be sufficient for mapping a territory in relation to its suitability to
+> drainage, using the DRAINMOD model, **at least in soils where the profile is
+> homogeneous.**
+
+> As a consequence, the authors believe that, **if the model has to be used for
+> soils with heterogeneous profile, a better description, as in H2, could be
+> suggested.**
+
+**Borin et al., with Skaggs as coauthor, recommend exactly what this project
+proposes, for exactly the profile type this project targets.** A flatwoods
+Spodosol with a cemented Bh at 40–120 cm is the canonical heterogeneous profile.
+
+**The mechanism behind their null is the mechanism this project attacks.** From
+§3.1: "the disagreement between measured and estimated data is greatest for
+tensions between 100 and 1000 cm, with a maximum for 300 cm. In the portion of
+the curve at less than 100 cm of tension, differences are not remarkable." The
+null holds **because the pedotransfer function happened to get the wet end
+right**, and the wet end is what governs drainable porosity under a shallow water
+table. Paper 1 found that in the spodic horizon it does not: Lin's concordance
+≤ 0.06 for drainable porosity. Same mechanism, opposite outcome.
+
+**Two more things worth taking from it.**
+
+Their H3 derived drainable porosity from the **rain-to-rise ratio**,
+μ = P/ΔH, citing Kabat (1988) — the same quantity `hydroPed`'s `syrecover()`
+computes. That is a published precedent for using the water-table-fluctuation
+estimate as a DRAINMOD input, and it should be cited as such.
+
+And the paper's own numbers are weaker than its abstract. Water table depth:
+R² 0.68/0.69/0.68, efficiency index 0.55/0.51/**0.64** — measured data (H3)
+clearly *did* improve the water table, which is this project's response variable.
+Drainage volume: monthly R² only 0.43/0.46/**0.32**, efficiency index
+0.39/0.42/**0.10**. "Even very limited input data gave good predictions" is
+generous; for drainage volume none of the three fitted well, and H3 fitted worst.
+
+### The pattern across all four nulls
+
+| paper | soil / system | why it drains freely | boundary the authors state |
+|---|---|---|---|
+| Workman & Skaggs 1994 | Upland sand, 88.8% sand | Ksat 186 cm/day, everything infiltrates | estimates agreed *for this soil*; the two finer soils deviated >20% |
+| Borin et al. 2000 | homogeneous loamy Cambisol | no restrictive layer in the profile | "at least in soils where the profile is homogeneous" |
+| Salazar et al. 2008 | coarse-textured | high conductivity | "in coarse-textured soils" |
+| Diab et al. 2025 | engineered bioretention media | underdrain, DC calibrated to 500 cm/day "to avoid restricting the drainage rate" | perturbed magnitude, not shape |
+
+**Every published null was obtained in a profile that drains freely, and every
+one of them declares its own envelope.** A Florida flatwoods Spodosol is
+simultaneously **coarse-textured**, which is where the nulls say pedotransfer
+functions work, and **vertically heterogeneous with a low-conductivity layer
+inside it**, which is where the same authors say they do not. That cell is
+unoccupied.
+
+### What must still change from the original design
+
+1. **The claim is mechanistic, not comparative.** Not "sources disagree". It is:
+   *the null holds where the profile drains freely and the pedotransfer function
+   gets the wet end of the retention curve right; it fails where a cemented
+   horizon controls the water table and the function has no term for cementation.*
+   Cite Workman & Skaggs for the premise and Borin for the carve-out.
+2. **Perturb shape in a depth band, not magnitude everywhere.** This is now
+   doubly required: it is what Diab et al. (2025) did not do, and it is what
+   Workman & Skaggs (1994) said had to be done.
+3. **Report between-source spread as a ratio to model-versus-observation error**
+   against measured water table depth. No paper in this set does it. If the ratio
+   does not exceed 1, there is no paper — and that has to be known before
+   writing.
+4. **Use a management threshold as the response variable.** Qasemipour et al.
+   (2026, *SERRA*) found identical NSE and PBIAS across four soil databases while
+   prediction uncertainty diverged sharply at the extremes. Fit statistics will
+   not detect this. Pre-register the threshold.
+5. **Water table depth, not drainage volume, is the defensible target.** Borin's
+   own indices say so: measured inputs improved the water table (e.i. 0.64 vs
+   0.55) while drainage volume fitted poorly under every hypothesis.
 
 ## 6. The measured-versus-mapped conductivity claim needs relabelling
 
@@ -472,16 +583,35 @@ Spodosols. This is a question to ask, not a fact to build on.**
 ## Summary
 
 Neither neighbour competes with this work, because **neither is about the soil**.
-One couples a field model to a watershed; the other couples it to a plant. The
-gap between them is real.
+One couples a field model to a watershed; the other couples it to a plant. No
+variant in the family ever revisited how soil hydraulic properties are
+represented or obtained.
 
-But it is narrow, and it is not the gap written into
-[`01-question-and-design.md`](01-question-and-design.md). It is not that soil
-data sources disagree — that is foregone, and Askar 2024, Borin 2000 and
-Salazar 2008 have already published the null. It is that **the null was
-established on texturally well-behaved soils, and a texture-and-bulk-density
-pedotransfer function has no term that can express spodic cementation, so the
-failure there is mechanistic rather than a matter of precision.**
+And the prior art, read in full rather than from abstracts, is **not adverse**.
+Skaggs wrote the premise in 1994 — "the ability to simulate soil-water storage and
+movement with PREFLO or DRAINMOD was more a function of input data accuracy than
+the model" — and warned in the same paper that perturbing magnitude while holding
+shape does not test shape. Borin et al. (2000), with Skaggs, then bounded their
+own null to "soils where the profile is homogeneous" and recommended better soil
+description for heterogeneous profiles. Salazar et al. (2008) bounded theirs to
+coarse-textured soils. Diab et al. (2025) perturbed the retention curve's
+magnitude, not its shape, in a cell with a deliberately unrestricted underdrain.
 
-That distinction is the whole paper. Everything else — which model, which sites,
-watershed or field scale — follows from it.
+**Every published null was obtained where the profile drains freely.** A Florida
+flatwoods Spodosol is coarse-textured — where the nulls say pedotransfer
+functions work — and vertically heterogeneous with a low-conductivity cemented
+layer inside it, where the same authors say they do not. That cell is unoccupied,
+and the authors of the nulls point at it.
+
+So the claim is not that soil data sources disagree. It is that **the wet end of
+the retention curve is what governs drainable porosity under a shallow water
+table, a texture-and-bulk-density function has no term for cementation, and in
+the one horizon where that matters every published product returns a concordance
+at or below 0.06.** Whether that propagates to a decision-relevant difference in
+simulated water table is the experiment, and the honest answer might be no.
+
+Three things now have to happen before anything is written: perturb curve shape
+in a depth band rather than magnitude everywhere; report between-source spread as
+a ratio to model-versus-observation error; and settle the measured-versus-mapped
+conductivity fork in §6 with an independent field method. The first two are
+design decisions. The third is an afternoon with an auger.
