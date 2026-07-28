@@ -59,10 +59,16 @@ for (g in c("Bh", "A", "E", "Bw/other B", "Bt", "C")) {
 ## the frame, and solving the normal equations directly, because the naive
 ## version is O(profiles) row-binds per replicate and does not finish.
 boot_coef <- function(dat, form, B = NB) {
+  ## Positional grouping. rownames(model.frame) are the data frame's own row
+  ## LABELS, not positions, so coercing them to integer scrambles the clusters -
+  ## which is what an audit of the gSSURGO interval turned up.
+  keepr <- complete.cases(dat[, all.vars(form), drop = FALSE])
+  dat <- dat[keepr, , drop = FALSE]
   mf <- model.frame(form, data = dat)
   X <- model.matrix(form, mf); y <- model.response(mf)
   cf <- qr.solve(X, y)
-  idx <- split(seq_len(nrow(X)), dat$profile_id[as.integer(rownames(mf))])
+  stopifnot(nrow(X) == nrow(dat))
+  idx <- split(seq_len(nrow(X)), dat$profile_id)
   np <- length(idx)
   bb <- vapply(seq_len(B), function(b) {
     i <- unlist(idx[sample.int(np, np, replace = TRUE)], use.names = FALSE)
