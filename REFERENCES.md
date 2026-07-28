@@ -308,25 +308,10 @@ Accessed July 2026. — *verified by download*
 
 ## Recovered from the Desktop, 28 July 2026 — not yet read
 
-Two PDFs were sitting loose on the Desktop and are relevant enough to record
-here. They were filed under `literature/`, which is gitignored, because publisher
-PDFs are not redistributed through this repository. **Neither has been read
-yet**, so nothing in the manuscript rests on either; they are logged so the
-pointer is not lost.
-
-**Wadoux, A. M. J.-C., Heuvelink, G. B. M., de Bruin, S., & Brus, D. J. (2021).**
-*Spatial cross-validation is not the right way to evaluate map accuracy.*
-Ecological Modelling, 457, 109692. — *citation taken from the PDF before it was
-deleted; not independently verified against the publisher record*
-→ **The PDF is no longer held locally** (deleted 28 July 2026). The citation is
-kept because the paper is directly adjacent to Section 3.4, which argues that
-aggregate accuracy and between-site discrimination are separable properties of a
-gridded product; this paper argues about how map accuracy should be estimated at
-all. Before submission, either obtain it again and read it — it may support the
-framing, sharpen it, or require the discrimination argument to be stated more
-carefully — or decide deliberately not to engage with it. Verify the volume,
-issue and article number against the publisher record before citing, since the
-source PDF is gone.
+One PDF was sitting loose on the Desktop and is relevant enough to record here.
+It is filed under `literature/`, which is gitignored, because publisher PDFs are
+not redistributed through this repository. **It has not been read yet**, so
+nothing in the manuscript rests on it; it is logged so the pointer is not lost.
 
 **Timalsina, H., Hwang, S., Cooke, R. A., & Bhattarai, R. (2023).** *Comparative
 sensitivity analysis of hydrology and relative corn yield under different
