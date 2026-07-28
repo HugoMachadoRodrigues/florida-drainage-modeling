@@ -35,6 +35,7 @@ cat("by the depth band it came from. cm of water. MEANS, so the bands add to the
 cat("total exactly; same profiles in every cell.\n\n")
 cat(sprintf("%-14s"," "))
 for (b in names(BANDS)) cat(sprintf("%12s", b)); cat(sprintf("%12s %8s\n","total","share 0-10"))
+BAND_OUT <- list()
 for (p in names(PR)) {
   acc <- matrix(NA_real_, nrow=length(sel), ncol=length(BANDS))
   a<-num(m[[paste0(p,"_alpha")]]);n<-num(m[[paste0(p,"_npar")]])
@@ -54,9 +55,12 @@ for (p in names(PR)) {
   ok <- complete.cases(acc)
   if (sum(ok) < 30) next
   mu <- colMeans(acc[ok,,drop=FALSE]); tot <- sum(mu)
+  BAND_OUT[[p]] <- c(mu, total = tot, n = sum(ok))
   cat(sprintf("%-14s", PR[[p]]))
   for (v in mu) cat(sprintf("%12.3f", v))
   cat(sprintf("%12.3f %7.0f%%  (n=%d)\n", tot, 100*mu[1]/tot, sum(ok)))
 }
+saveRDS(do.call(rbind, BAND_OUT),
+        "~/Documents/florida-drainage-modeling/data/band_contributions.rds")
 cat("\nCheck: the band means sum to the total by construction. The 'share 0-10'\n")
 cat("column is the top band as a fraction of the total excess.\n")

@@ -109,31 +109,51 @@ Product minus measured θ, cm³ cm⁻³, at ten standardised heads.
 
 ## 2. Pedological specificity — Bh against its own E
 
-- **script** `shape_mediation.R`, `verify_horizon_effect.R`, `spodic_controls.R`
-- **unit** profile (paired Bh–E within the same profile) · **n** 146–270 per product
-- **outcome** absolute bias at 30–60 cm · **interval** 1,000 bootstrap resamples
-  of **profiles**, never layers
+- **script** `verify_bh_vs_e.R` (the counts), `shape_mediation.R` (the
+  adjustment), `verify_horizon_effect.R`, `spodic_controls.R`
+- **unit** profile (paired Bh–E within the same profile), aggregated as the
+  median bias per horizon type per profile
+- **outcome** signed bias at 30–60 cm for direction; absolute bias for magnitude
+- **interval** 1,000–2,000 bootstrap resamples of **profiles**, never layers
 
-| product | Bh worse than its paired E | median difference | Bh effect adjusted for shape | reduction |
+**Two distinct quantities, and they are not interchangeable.** An earlier version
+counted `bias_Bh − bias_E < 0`, which measures *direction*, and reported it as
+though it measured *magnitude*. For a wet-biased product a more negative bias is
+a bias closer to zero, so that count reports "Bh worse" for horizons whose error
+is in fact smaller.
+
+| product | bias at E | **Bh drier than its E** | **Bh error larger than its E** | *n* |
 |---|---|---|---|---|
-| POLARIS | 86% of 270 | −0.050 | −0.019 (−0.025, −0.013) | 61% |
-| gSSURGO | 82% of 146 | −0.058 | −0.022 (−0.030, −0.013) | 63% |
-| ROSETTA 3 | 67% of 267 | −0.024 | −0.004 (−0.009, +0.001) | 87% |
-| SOLUS100+R3 | 80% of 269 | −0.049 | −0.030 (−0.037, −0.023) | 47% |
-| Schaap | 69% of 261 | −0.045 | −0.021 (−0.034, −0.007) | 58% |
-| CoGTF \* | 89% of 260 | −0.049 | −0.030 (−0.036, −0.024) | 33% |
+| POLARIS | −0.027 dry | 87% (83–91) | 76% (71–81) | 279 |
+| gSSURGO | −0.015 dry | 83% (77–88) | 73% (65–80) | 150 |
+| ROSETTA 3 | −0.072 dry | 68% (62–73) | 65% (59–71) | 279 |
+| SOLUS100+R3 | −0.096 dry | 81% (76–85) | 80% (75–85) | 278 |
+| Schaap | **+0.073 wet** | 69% (64–75) | **41% (35–46)** | 275 |
+| CoGTF \* | **+0.039 wet** | 89% (85–93) | **47% (41–53)** | 269 |
 
-Shape is the non-parametric P60 = (θ20 − θ60)/(θ20 − θ100), the fraction of
-20–100 cm drainage completed by 60 cm. Adjustment removes 33–87%; the residual
-excludes zero in five of six.
+In Table 3 the same distinction appears at stratum level: the **signed** bias is
+most negative in the Bh stratum for all six products, but the **absolute** bias
+is largest in Bh for only four — for Schaap it is the smallest in its row
+(+0.013 against +0.065 at E) and for CoGTF the third largest.
 
-> **Allowed** "Adjustment for the observed position of water release
-> substantially attenuated, but generally did not eliminate, the Bh-associated
-> difference."
+**Shape adjustment** (on the 260–270 profiles per product where P60 is defined;
+P60 = (θ20 − θ60)/(θ20 − θ100), the fraction of 20–100 cm drainage completed by
+60 cm): the Bh coefficient falls by 33% (CoGTF), 47% (SOLUS100+R3), 58% (Schaap),
+61% (POLARIS), 63% (gSSURGO), 87% (ROSETTA 3). The residual excludes zero in five
+of six; only ROSETTA 3 reaches −0.004 (−0.009, +0.001).
+
+> **Allowed** "Every product placed the Bh horizon drier than the paired E
+> horizon of the same profile, in 68–89% of profiles." / "This became a larger
+> absolute error only in the four products already biased dry." / "Adjustment for
+> the observed position of water release substantially attenuated, but generally
+> did not eliminate, the Bh-associated difference."
 >
-> **Forbidden** the word *mediation* in its formal sense. "Bh is worse because
-> its curves are flat" — the residual excludes zero in five of six. Any use of
-> log₁₀α as the outcome.
+> **Forbidden** "the error was larger in Bh in 67–89% of profiles" — that mixes
+> the directional count with a magnitude claim, and is false for Schaap (41%) and
+> CoGTF (47%). "Bh has the largest absolute bias in every product" — four of six.
+> The word *mediation* in its formal sense. "Bh is worse because its curves are
+> flat" — the residual excludes zero in five of six. Any use of log₁₀α as the
+> outcome.
 
 ---
 
@@ -267,6 +287,10 @@ Claims tested and abandoned, with what killed each:
   a horizontal factor leaves 14–17% irreducible shape
 - "the U-shape is the training centroid" — died against a non-parametric metric
 - "Bh is worse because its curves are flat" — residual excludes zero in five of six
+- "the error was larger in Bh in 67-89% of profiles" — that was the DIRECTIONAL
+  count (Bh drier than E) presented as a magnitude claim; on absolute error it is
+  65-80% for the four dry-biased products but 41% (Schaap) and 47% (CoGTF)
+- "Bh has the largest absolute bias in every stratum table row" — four of six
 - "CoGTF gets D1 right by vertical compensation" — compensation index median 0.21
 - "horizon error does not predict profile error" — signed net error ρ 0.50–0.68
 - "POLARIS concentrates its error in the top 20 cm" — 38%, below ROSETTA's 56%
