@@ -25,10 +25,17 @@ Whichever is chosen, fill the three placeholders: the `## External repository`
 and `## Citation` blocks in `archive/README.md`, and the Data Availability
 Statement in the manuscript.
 
-**The Data Article designation.** VZJ allows any article type to be submitted as
-a Data Article when it is accompanied by a code-and-data archive. This paper
-qualifies and the archive is already in the required shape. It is a submission-
-time choice, not a rewrite.
+**The Data Article designation.** The guidance is at
+sciencesocieties.org/publications/journals/author-resources/vzj-instructions/reproducible-research.
+Any VZJ article type may be submitted as a Data Article when accompanied by a
+code-and-data archive. This paper qualifies and the archive is already in the
+required shape. It is a submission-time choice, not a rewrite.
+
+**One thing to know about supplemental material.** It undergoes peer review but
+is **not** copy-edited: Wiley states supporting information "will not be
+copyedited, checked, or changed from its original format", and you do not see it
+at proof stage. Whatever is submitted is what publishes. Individual files should
+stay under 10 MB.
 
 **Acknowledgments and funding.** Follow the per-author attribution Schaap et al.
 (2024) use rather than a lumped statement. The Florida Cattle Enhancement Board

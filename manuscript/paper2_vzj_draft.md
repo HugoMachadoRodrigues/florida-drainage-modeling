@@ -214,7 +214,7 @@ Neither organic carbon nor bulk density is reported for any of the 589 horizons.
 The soil series at these locations, taken from the gSSURGO map-unit component at
 the coordinate, were resolved for 585 of the 589 horizons; 67 series occur and
 the taxonomic class of each was read from its USDA-NRCS Official Series
-Description (Table S1). By great group the horizons are **Alaquods 393,
+Description (Supplemental Table S1). By great group the horizons are **Alaquods 393,
 Alorthods 130, Quartzipsamments 40, Psammaquents 12, Endoaqualfs 7, Argiaquolls
 2 and Haplosaprists 1**, so **523 of 589 (88.8%) sit in Spodosol series** and the
 rest in spodic-intergrade Entisols and in wetter Alfisols, Mollisols and
@@ -593,24 +593,32 @@ without simulation.
 
 ## Supplemental Material Statement
 
-Supplemental material accompanies this manuscript. **Table S1** gives the USDA
+Supplemental material accompanies this manuscript. **Supplemental Table S1** gives the USDA
 soil series at each sampled coordinate with its taxonomic class read verbatim
 from the Official Series Description. A code-and-data archive containing the R
 sources, the derived per-profile results, and the figures in vector form is
 deposited separately and cited under Data Availability.
 
-## AI Declaration Statement
+## Declaration of Generative AI and AI-Assisted Technologies
 
-*[Complete before submission and check the wording against the current ACSESS
-and Wiley generative-AI policies. Generative AI cannot be listed as an author.
-If AI assistance was used in drafting text or code, the following is the form to
-adapt:]*
+*[The heading above is the one ACSESS prescribes verbatim, and the section
+belongs before the reference list. Edit the text to what was actually used; the
+authors are accountable for it.]*
 
-The authors used a generative artificial intelligence assistant during
-preparation of the analysis code and of an early draft of this manuscript. All
-analyses were specified, executed and checked by the authors, who reviewed and
-edited all generated material and take full responsibility for the content of
-this work.
+During the preparation of this work the authors used a generative
+artificial-intelligence assistant to draft portions of the R analysis code
+archived with this article and to draft sections of the manuscript text. After
+using this tool the authors reviewed and edited the content as needed and take
+full responsibility for the content of the published article. All code was
+reviewed, executed and validated by the authors, who confirm the accuracy and
+reproducibility of every reported result. No generative AI was used to create,
+alter or manipulate original research data or results, and no AI tool is listed
+or cited as an author.
+
+*[Wiley requires a second, separate disclosure in Materials and Methods when AI
+assisted with programming, giving the tool name and version, the date of use,
+its role, and the authors' role in directing and reviewing it. Add one sentence
+there naming the tool and version once that is settled.]*
 
 ## Data Availability Statement
 
@@ -637,8 +645,12 @@ editing.
 
 ## Acknowledgments
 
-*[To be completed. Follow the per-author funding attribution used by Schaap et
-al. (2024) rather than a lumped statement.]*
+*[To be completed. ACSESS has no separate Funding section: grant support belongs
+here, and the section is formally optional. Schaap et al. (2024) itemise support
+per author, which is the better form when coauthors sit on different awards.
+Funder names should follow the Crossref Open Funder Registry rather than a local
+abbreviation, because that is what is deposited with the article; include award
+numbers in the prose as well as in the submission form.]*
 
 ## Conflict of Interest Statement
 
