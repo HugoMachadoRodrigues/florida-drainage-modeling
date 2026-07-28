@@ -36,7 +36,7 @@ framing cannot separate an estimate that holds the right amount of water from on
 that releases it at the wrong depth, and the second failure is the one that
 matters where a water table occupies the rooting zone. We compared six products
 against 589 laboratory van Genuchten curves from cemented spodic horizons in 294
-Florida Spodosol profiles. Saturated water content was reproduced to within
+Florida profiles, 89% of them mapped to Spodosol series. Saturated water content was reproduced to within
 0.036 cm³ cm⁻³ by every product. The air-entry scale was not: a measured median
 of 44.9 cm against 11.6 cm and 13.8 cm for the two poorest. Parameters were
 propagated to the layered hydrostatic drained-volume relation and to the
@@ -211,14 +211,33 @@ begins at a median 76 cm (IQR 53–119 cm) and is a median 16 cm thick. Texture 
 uniform and sandy: median 92.5% sand (IQR 89.9–94.9), 3.8% silt, 3.3% clay.
 Neither organic carbon nor bulk density is reported for any of the 589 horizons.
 
-The soil series at these locations, from gSSURGO at 585 of the 589 horizons, are
-dominated by Alaquods and Alorthods, the aquic and better-drained great groups of
-the Spodosols; 67 series occur, the commonest being Leon (49 horizons), Immokalee
-(34), Smyrna (29), Chaires (28), Myakka (26), Pomona (26), Wabasso (22),
-Mandarin (21), Sapelo (18) and EauGallie (16). *[Before submission, verify each
-series' subgroup and complete family name against the Official Series
-Descriptions, as the ACSESS Style Manual requires soils to be named to at least
-the subgroup.]*
+The soil series at these locations, taken from the gSSURGO map-unit component at
+the coordinate, were resolved for 585 of the 589 horizons; 67 series occur and
+the taxonomic class of each was read from its USDA-NRCS Official Series
+Description (Table S1). By great group the horizons are **Alaquods 393,
+Alorthods 130, Quartzipsamments 40, Psammaquents 12, Endoaqualfs 7, Argiaquolls
+2 and Haplosaprists 1**, so **523 of 589 (88.8%) sit in Spodosol series** and the
+rest in spodic-intergrade Entisols and in wetter Alfisols, Mollisols and
+Histosols that carry an *h* horizon without qualifying as Spodosols. The
+commonest series are Leon (49 horizons, Sandy, siliceous, thermic Aeric
+Alaquods), Immokalee (34, hyperthermic Arenic Alaquods), Smyrna (29,
+hyperthermic Aeric Alaquods), Chaires (28, thermic Alfic Alaquods), Myakka (26,
+hyperthermic Aeric Alaquods) and Pomona (26, hyperthermic Ultic Alaquods).
+
+**Eight of the 67 series carry the `ortstein` family modifier** — Ankona,
+Jonathan, Lawnwood, Nettles, Pendarvis, Pepper, Salerno and Waveland — which
+accounts for 48 horizons, 8.1% of the set. That modifier is applied when the
+spodic horizon is at least 25 mm thick and at least 50% cemented (Soil Survey
+Staff, 2022), so for those horizons cementation is a taxonomic fact rather than
+an inference. It is a lower bound on cementation in the set: the modifier is
+assigned to the series as a whole, and a horizon may be cemented in a series that
+does not carry it.
+
+Two caveats attach to this. The series is the soil map's opinion at the
+coordinate, not the sampled pedon's own classification, and the two can disagree.
+And one dataset entry is recorded as "Electra variant", for which no Official
+Series Description exists; the class of ELECTRA is reported for it, but a variant
+is by definition outside the series range and its own placement may differ.
 
 **Two properties of this reference set must be carried through the
 interpretation.** First, the laboratory procedure behind each curve is not
@@ -249,16 +268,27 @@ PTF applied to SOLUS100 texture and bulk density (Nauman et al., 2024).
 depths, the R3H3 member of ROSETTA3 applied to the SoilGrids+ property maps of
 Ramcharan et al. (2018).
 
-Two limitations of the product side are stated here rather than in the
-discussion. The ROSETTA 3 interface returns a code identifying which input
-combination, and therefore which hierarchical model, was used; this was not
-retained in the archived extraction, so we cannot report the distribution of
-members for our standalone ROSETTA 3 arm. Schaap et al. (2024) name R3H3
-explicitly for theirs, and any repetition of this work should do the same. And
-the number of profiles for which a product supplies a complete parameter set for
-every layer varies from 292 to 110 (Table 1); comparisons are therefore made per
-product against the measurements at the same horizons, never across products at
-different horizons.
+**The ROSETTA 3 hierarchical member differs between the two arms that use it, and
+it matters.** ROSETTA selects a model from the inputs supplied: H2 from sand,
+silt and clay; H3 adds bulk density; H4 and H5 add water contents at 33 and
+1500 kPa. Re-querying the interface and recording the returned model code
+(archived as `rosetta3_model_codes.csv`) shows that the **standalone ROSETTA 3
+arm ran as R3H2 on 582 of the 586 spodic horizons with texture**, because bulk
+density is absent from the measured records; the remaining four returned no
+estimate. The **SOLUS100 + ROSETTA 3 arm ran as R3H3 on 588 of 588**, because
+SOLUS100 supplies bulk density. Schaap et al. (2024) state R3H3 for theirs. The
+re-query reproduced the archived parameters exactly, to the last digit, for both
+arms over 5,912 and 5,866 layers respectively.
+
+So the standalone ROSETTA arm is the weakest member of the hierarchy, and not by
+choice: it is what a legacy characterization archive without bulk density
+affords. That is the common case for such archives, and it should be read as part
+of the result rather than as a defect of the comparison.
+
+One limitation remains on the product side. The number of profiles for which a
+product supplies a complete parameter set for every layer varies from 292 to 110
+(Table 1); comparisons are therefore made per product against the measurements at
+the same horizons, never across products at different horizons.
 
 ### 2.3 Drained volume and drainable porosity
 
@@ -514,6 +544,10 @@ cannot test whether products that use them fail for want of them.
 **Sample sizes differ by product** (Table 1), and every comparison is paired
 within product.
 
+**The soil series is the map's, not the pedon's.** Taxonomic class comes from the
+gSSURGO component at the coordinate rather than from the sampled pedon's own
+classification, so the composition reported in Section 2.1 is indicative.
+
 **The λ family is one choice among several**, and similar-media theory has known
 limitations for natural soils (Sadeghi et al., 2016).
 
@@ -524,7 +558,8 @@ predicted water table in a drainage or land-surface model is a separate question
 
 Six published soil hydraulic products were evaluated against 589 laboratory
 measured van Genuchten curves from cemented spodic horizons in 294 Florida
-Spodosol profiles, at the property level and without simulation.
+profiles, 89% of them mapped to Spodosol series, at the property level and
+without simulation.
 
 - **Saturated water content is reproduced** to within 0.036 cm³ cm⁻³ by every
   product.
@@ -558,27 +593,39 @@ Spodosol profiles, at the property level and without simulation.
 
 ## Supplemental Material Statement
 
-*[State here whether supplemental material accompanies the manuscript. If the
-Data Article track is used, the archive must contain a top-level README.md with
-creator, year, title, version, repository, description of files, licence,
-citation information and instructions for use.]*
+Supplemental material accompanies this manuscript. **Table S1** gives the USDA
+soil series at each sampled coordinate with its taxonomic class read verbatim
+from the Official Series Description. A code-and-data archive containing the R
+sources, the derived per-profile results, and the figures in vector form is
+deposited separately and cited under Data Availability.
 
 ## AI Declaration Statement
 
-*[Required by VZJ. Declare any use of generative artificial intelligence in the
-preparation of this manuscript, in accordance with the journal's editorial
-policy.]*
+*[Complete before submission and check the wording against the current ACSESS
+and Wiley generative-AI policies. Generative AI cannot be listed as an author.
+If AI assistance was used in drafting text or code, the following is the form to
+adapt:]*
+
+The authors used a generative artificial intelligence assistant during
+preparation of the analysis code and of an early draft of this manuscript. All
+analyses were specified, executed and checked by the authors, who reviewed and
+edited all generated material and take full responsibility for the content of
+this work.
 
 ## Data Availability Statement
 
-All analysis code is in R and is available at *[repository URL]*. The measured
-soil hydraulic data are the Florida block of GSHP (Gupta et al., 2022a),
-publicly archived by those authors. Derived quantities — the layered drained
-volume and drainable porosity profiles, the error partition, the release depths
-and the concordance decomposition, for every profile and product — are archived
-at *[DOI]*. Product extractions rely on POLARIS, gSSURGO via Soil Data Access,
-ROSETTA 3, SOLUS100, CoGTF and the maps of Schaap et al. (2024); access routes
-are documented in the code.
+The measured soil hydraulic data are the Florida block of GSHP (Gupta et al.,
+2022a), publicly archived by those authors and not redistributed here. All
+analysis code and every derived quantity — the layered drained volume and
+drainable porosity profiles on a 1 cm grid for each profile and product, the
+three-way error partition with its bootstrap intervals, the fitted horizontal
+scale factors, the release depths, the concordance decomposition, the ROSETTA 3
+model member per layer, and the series taxonomy table — are deposited as a
+code-and-data archive with a top-level `README.md` and a SHA-256 manifest, at
+*[repository and version DOI, to be inserted on deposit]*. Product extractions
+rely on POLARIS, gSSURGO via Soil Data Access, the ROSETTA 3 interface,
+SOLUS100, CoGTF and the maps of Schaap et al. (2024); the access route for each
+is documented in the code.
 
 ## Author Contributions
 
@@ -877,8 +924,8 @@ supplies a complete van Genuchten parameter set for every layer.
 |---|---|---|---|
 | POLARIS (Probabilistic Remapping of SSURGO) | 30 m | all four, stored as log₁₀ | 292 |
 | CoGTF (covariate-based geotransfer function) | 1 km | all four | 282 |
-| ROSETTA 3 | point pedotransfer function | all four | 277 |
-| SOLUS100 (Soil Landscapes of the United States, 100 m) + ROSETTA 3 | 100 m | all four | 228 |
+| ROSETTA 3 (R3H2, texture only) | point pedotransfer function | all four | 277 |
+| SOLUS100 (Soil Landscapes of the United States, 100 m) + ROSETTA 3 (R3H3) | 100 m | all four | 228 |
 | gSSURGO (Gridded Soil Survey Geographic database) | map unit | none supplied; fitted from θ(33 kPa), θ(1500 kPa), θ<sub>sat</sub> | 150 |
 | Schaap et al. (2024) | 100 m, seven depths | all four, R3H3 member on SoilGrids+ | 110 |
 

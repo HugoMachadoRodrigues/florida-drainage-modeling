@@ -32,34 +32,30 @@ and PNG at 300 dpi. Figure width is 180 mm, the VZJ two-column size.
 
 ## Before submission
 
-1. **Verify each series' subgroup and complete family name** against the
-   Official Series Descriptions. The Style Manual requires soils named to at
-   least the subgroup; the draft currently names the great groups (Alaquods,
-   Alorthods) and the series.
-2. **Acknowledgments, funding, AI Declaration and Supplemental Material** are
-   placeholders.
-3. **Data Availability** needs the repository URL and an archive DOI.
-4. **The ROSETTA 3 model member** was not retained in the archived extraction.
-   Schaap et al. (2024) name R3H3 explicitly and a reviewer will ask. Either
-   re-run retaining the model code or keep the stated omission.
-5. **Author order and affiliations** are provisional and are the PI's call.
-6. **Consider the Data Article track.** VZJ has a formal designation for papers
-   whose claim rests on code and derived data; it requires an external public
-   archive with a top-level README.md naming creator, year, title, version,
-   repository, file descriptions, licence, citation and instructions. This paper
-   fits it.
-7. **Two people to expect as reviewers.** Marcel Schaap is an author of one of
-   the six products and the style template; Binayak Mohanty was the handling
-   Associate Editor for that paper.
+Two of the original seven items are closed; see the git history for what changed.
 
-## One framing sentence that had to be corrected
+**Closed — the ROSETTA 3 model member.** The interface was re-queried and the
+returned model code archived (`data/rosetta3_model_codes.csv`). The standalone
+ROSETTA 3 arm ran as **R3H2**, texture only, on 582 of 586 spodic horizons,
+because measured bulk density is absent; the SOLUS100 arm ran as **R3H3** on
+588 of 588. The re-query reproduced the archived parameters exactly for both.
+Named in Table 1 and Section 2.2.
 
-An earlier draft described the spodic horizon as a low-conductivity barrier.
-Lambert and Hole (1971), the earliest measurement of ortstein hydraulic
-properties, found it *more* permeable than the overlying profile when wet and
-less as it dried, with retention up to 40% higher. The draft now says what the
-measurements say: occluded coarse porosity, elevated retention, a displaced
-air-entry point — not a uniform barrier.
+**Closed — soil taxonomy.** All 67 series were resolved against their Official
+Series Descriptions (`data/series_taxonomy.csv`). By great group the 589 spodic
+horizons are Alaquods 393, Alorthods 130, Quartzipsamments 40, Psammaquents 12,
+Endoaqualfs 7, Argiaquolls 2, Haplosaprists 1 — so 88.8% sit in Spodosol series,
+not 100%, and the manuscript no longer says "294 Florida Spodosol profiles".
+Eight series carry the `ortstein` family modifier (48 horizons, 8.1%), which
+makes cementation a taxonomic fact for those and is now stated as such.
+
+**Prepared, awaiting a decision.** The Data Article archive is built in
+`../archive/` and the Supplemental Material and AI Declaration statements are
+drafted in the manuscript. See `DEPOSIT.md`.
+
+**Still yours.** The repository and DOI, the funding and acknowledgments, the
+final AI declaration wording, and author order. `DEPOSIT.md` gives the routes
+and the exact placeholders to fill.
 
 ## Word export
 
