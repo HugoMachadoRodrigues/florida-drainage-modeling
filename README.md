@@ -91,7 +91,8 @@ stage two adds the gauges.
 | [`docs/08-field-scale-design.md`](docs/08-field-scale-design.md) | **the study to run first**: field scale, all 68 monitored wells, statewide |
 | [`docs/09-gap-resolutions.md`](docs/09-gap-resolutions.md) | how the three open gaps were closed, with verified citations and two refuted claims |
 | [`docs/10-geometry-screen.md`](docs/10-geometry-screen.md) | **read this before anything else**: the two screens that invalidated the 68-well site population, and the conductivity problem they exposed |
-| [`docs/11-positioning.md`](docs/11-positioning.md) | what SWATDRAIN and DRAINMOD-GRASS actually do, the frozen soil core of the DRAINMOD family, and the three published papers whose conclusion is the opposite of this project's premise |
+| [`docs/11-positioning.md`](docs/11-positioning.md) | what SWATDRAIN and DRAINMOD-GRASS actually do, the frozen soil core of the DRAINMOD family, and what the prior art says once read in full rather than cited from abstracts |
+| [`docs/12-preregistration.md`](docs/12-preregistration.md) | the two design decisions, settled: perturb curve **shape** not magnitude, and the spread-to-error ratio that decides whether there is a paper — with the outcome that would kill it written down in advance |
 | [`REFERENCES.md`](REFERENCES.md) | citations, each with a verification status |
 
 Data inventories are in [`data/`](data/), verification scripts in
