@@ -1,5 +1,16 @@
 # Pre-registration: the two design decisions, settled before any model runs
 
+> **AMENDED after review.** Decision 1 originally specified a *shape*
+> perturbation of the retention curve. Refitting over a two-parameter family
+> showed the product error is **not** predominantly shape: irreducible shape is
+> only 14–17% of the squared error in Sy(d), while **depth displacement is 34–49%**
+> and amplitude 23–42%. The perturbation to run is therefore a **displacement of
+> the drainable porosity profile along the depth axis**, parameterised by λ, with
+> the amplitude factor c as a separate arm. See
+> [`13-paper2-skeleton.md`](13-paper2-skeleton.md) for the corrected numbers and
+> the terminology, which also had to be fixed: in soil physics α is a *scale*
+> parameter on the head axis, not a shape parameter.
+
 Two things had to be decided before writing code or text: **what to perturb**, and
 **what number decides whether there is a paper**. Both are settled here, with the
 evidence that forced each choice, and with the result that would kill the study
