@@ -431,6 +431,13 @@ accumulates almost evenly across 0–10, 10–20 and 20–30 cm (1.49, 1.48, 0.9
 38% from the top band), whereas ROSETTA 3 and SOLUS100 + ROSETTA 3 concentrate it
 in the top band (56% and 58%).
 
+A complementary decomposition of the same error, partitioning it into an
+amplitude factor, a relocation along the depth axis and an irreducible shape
+mismatch, is given in Supplemental Table S4. It attributes 42–53% of the
+drainable-porosity error to depth relocation for POLARIS, ROSETTA 3 and
+SOLUS100 + ROSETTA 3, against 15% for Schaap et al., whose error is
+predominantly one of amplitude (80%); irreducible shape is 5–21% throughout.
+
 Two constraints on reading Table 4 must be kept. The values are the contribution
 of the 0–30 cm interval, and a residual remains wherever *D*₁ exceeds 30 cm; for
 POLARIS the median total excess over all depths is 4.09 cm (IQR 3.24–5.03),
@@ -495,8 +502,11 @@ skill may reflect direct learning of these observations, overfitting, or
 covariates correlated with its training data.
 
 The result is not an artefact of differing coverage. On the 84 profiles for which
-all six products supply complete parameters, CoGTF retains *r* = 0.70 while every
-external product remains at or below 0.09 (Supplemental Table S3).
+all six products supply complete parameters (Supplemental Table S3), CoGTF
+retains *r* = 0.70 and a dispersion ratio of 0.77, while no external product
+exceeds *r* = 0.09; on this subset POLARIS and gSSURGO are both weakly inverse
+(−0.28 and −0.40). Restricting to a common population therefore does not rescue
+any product, and if anything sharpens the result.
 
 A concrete illustration, offered as such and not as the test: dividing profiles
 at observed *D*₁ = 30 cm gives groups whose observed medians differ by 13.2 cm
@@ -534,11 +544,12 @@ the honest possibility is that under some geometries it does not.
 **Cementation is not documented in this material.** Not one measured horizon
 carries an *m* suffix. Eight of the soil series present carry the *ortstein*
 family modifier, applied when a spodic horizon is at least 25 mm thick and at
-least 50% cemented (Soil Survey Staff, 2022), accounting for 48 layers (8.1% of
-the spodic subset), and the contrast between those and other spodic layers is
-underpowered — the smallest
-detectable difference on 48 layers is 0.10 to 0.26 in the units used, larger than
-any plausible effect. The material is described as spodic horizons, not as
+least 50% cemented (Soil Survey Staff, 2022). Within the evaluated population
+that accounts for **43 of the 559 spodic layers, 7.7%** (Supplemental Table S1),
+and a contrast between those and the remaining spodic layers on so few
+observations is underpowered against any effect of a plausible size. The series
+is in any case the soil map's component at the coordinate, not the sampled
+pedon's own classification, and the two can disagree. The material is described as spodic horizons, not as
 cemented spodic horizons, and no mechanism involving cementation is asserted.
 
 **Three of six products share a pedotransfer core**, so the number of independent
@@ -601,8 +612,8 @@ read verbatim from the Official Series Description. **Supplemental Table S2**
 gives the retention bias at each measured head under each alternative population
 definition. **Supplemental Table S3** repeats the discrimination statistics on
 the 84 profiles common to all six products. **Supplemental Table S4** reports the
-three-way orthogonal partition of the drained-volume error into amplitude, depth
-displacement and irreducible shape. A code-and-data archive containing the R
+three-way orthogonal partition of the drainable-porosity error into amplitude,
+depth displacement and irreducible shape over the same eligible profiles. A code-and-data archive containing the R
 sources, the derived per-profile results, and the figures in vector form is
 deposited separately and cited under Data Availability.
 
