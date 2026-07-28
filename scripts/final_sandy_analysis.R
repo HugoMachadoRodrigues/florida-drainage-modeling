@@ -72,11 +72,11 @@ bias_table <- function(sub, label) {
 cat("\n\n=========== BIAS IN THETA AT EACH MEASURED HEAD ===========\n")
 cat("product minus measured, cm3 cm-3, median over layers. No fit on the\n")
 cat("measured side. Positive = product too wet.\n")
-bias_table(m[m$sand >= 85, ], "sand >= 85%")
-bias_table(m[m$sand >= 92 & m$clay <= 6, ], "sand >= 92%, clay <= 6% (sensitivity)")
-bias_table(m[m$usda == "sand", ], "USDA texture class: sand")
-bias_table(m[m$usda == "loamy sand", ], "USDA texture class: loamy sand")
-bias_table(m[m$sand >= 85 & !m$compound, ], "sand >= 85%, compound designations excluded")
+bias_table(m[which(m$sand >= 85), ], "sand >= 85%")
+bias_table(m[which(m$sand >= 92 & m$clay <= 6), ], "sand >= 92%, clay <= 6% (sensitivity)")
+bias_table(m[which(m$usda == "sand"), ], "USDA texture class: sand")
+bias_table(m[which(m$usda == "loamy sand"), ], "USDA texture class: loamy sand")
+bias_table(m[which(m$sand >= 85 & !m$compound), ], "sand >= 85%, compound designations excluded")
 
 cat("\n\n=========== PEAK BIAS AND WHERE IT SITS, BY SAND THRESHOLD ===========\n")
 cat("largest absolute median bias over the 10 heads, and the head at which it occurs\n\n")
@@ -86,7 +86,7 @@ for (p in c(names(EXT), names(BENCH))) {
   nm <- if (p %in% names(EXT)) EXT[[p]] else paste0(BENCH[[p]], " *")
   cat(sprintf("%-14s", nm))
   for (t in c(85, 90, 92)) {
-    s <- m[m$sand >= t, ]
+    s <- m[which(m$sand >= t), ]
     a <- num(s[[paste0(p, "_alpha")]]); n <- num(s[[paste0(p, "_npar")]])
     tr <- num(s[[paste0(p, "_theta_r")]]); ts <- num(s[[paste0(p, "_theta_s")]])
     b <- vapply(HD, function(hh) median(vg(hh, a, n, tr, ts) - s[[paste0("w.", hh)]],
@@ -101,7 +101,7 @@ cat("\n\n=========== BIAS AT 30-60 cm BY HORIZON STRATUM, sand >= 85% ==========
 cat("mean of the median biases at 30, 45 and 60 cm; the spodic horizon is one\n")
 cat("stratum, not the inclusion criterion\n\n")
 GG <- c("A", "E", "Bh", "Bw/other B", "Bt", "C")
-s <- m[m$sand >= 85, ]
+s <- m[which(m$sand >= 85), ]
 cat(sprintf("%-14s", "product")); for (g in GG) cat(sprintf("%12s", g)); cat("\n")
 cat(sprintf("%-14s", "n")); for (g in GG) cat(sprintf("%12d", sum(s$hz == g))); cat("\n")
 cat(strrep("-", 14 + 12 * length(GG)), "\n")

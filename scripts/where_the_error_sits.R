@@ -11,7 +11,7 @@
 
 suppressWarnings(suppressMessages(library(stats)))
 set.seed(20260728)
-m <- readRDS("data/final_sandy_set.rds"); D1 <- readRDS("data/d1_sensitivity.rds")
+m <- readRDS("data/final_sandy_set.rds"); D1 <- readRDS("data/d1_all_eligible.rds")
 num <- function(x) suppressWarnings(as.numeric(x))
 vg <- function(h,a,n,tr,ts) tr+(ts-tr)/(1+(a*h)^n)^(1-1/n)
 for (k in c("alpha","npar","theta_r","theta_s","hzn_top","hzn_bot")) m[[k]] <- num(m[[k]])

@@ -1,52 +1,189 @@
-# Frozen results
+# Frozen results — the contract
 
-Everything the manuscript may assert, and nothing else. Each number below has a
-script that produces it and a check that could have falsified it. Claims that
-did not survive are in the withdrawal list at the end, because a reader of this
-repository should be able to see what was tried and abandoned.
+Every number the manuscript may assert, with its provenance and the sentence it
+licenses. Nothing goes into the abstract, a table, a figure caption or the
+conclusions unless it appears below. Each entry carries a **forbidden** line,
+because most of these numbers arrived by killing an earlier claim and the
+earlier claim must not return during writing.
 
-## Population and sample flow
+Read the fields as: **script** → **object** → **population and filters** →
+**sampling unit** → **n** → **statistic** → **interval** → **CoGTF**.
+
+---
+
+## 0. Population and sample flow
 
     6,008 layers with a full measured retention curve
     1,003 profiles represented
       992 with at least two measured layers
       579 with >=70% of layers at sand >=85%          <- the eligible population
 
-Subsets, each used only where it is required:
+- **script** `final_sandy_analysis.R`, `d1_full_and_dispersion.R`
+- **object** `data/final_sandy_set.rds`, `data/d1_all_eligible.rds`
+- **filters** sand ≥ 85% at layer level; ≥ 70% of a profile's layers sandy
+- **unit** layer for retention, profile for everything propagated
+- **texture** sand median 92.2% (IQR 80.2–96.2); 4,077 layers at sand ≥ 85%;
+  USDA class sand 3,797, loamy sand 551; 242 layers (4%) carry compound
+  designations such as Bw/Bh
+
+Subsets, each used only where required:
 
 | subset | n | why |
 |---|---|---|
 | eligible | 579 | headline D1 analysis, all products |
-| reaching 30 cm | 279 | the 0-30 cm fixed-depth band decomposition needs D1_obs >= 30 |
-| common to all six products | 84 | cross-product sensitivity only |
-| per product | 229-578 | coverage differs; every comparison is paired within product |
+| reaching 30 cm | 320 | the 0–30 cm fixed-depth band decomposition needs D1_obs ≥ 30 |
+| common to all six | 84 | cross-product sensitivity only, never the headline |
+| per product | 229–578 | coverage differs; comparisons paired within product |
 
 Product coverage: POLARIS 578, ROSETTA 3 555, CoGTF 554, SOLUS100+R3 459,
 gSSURGO 310, Schaap 229.
 
-The 279 are compositionally similar to the remaining sampled profiles - sand
-95.3 vs 95.5%, depth 203 cm, six layers, Bh in 41 vs 46% - but intentionally
-represent later-releasing profiles, because D1_obs >= 30 cm is the selection
-criterion. They are not representative of the hydraulic behaviour of the whole
-set, and the band decomposition is stated for the 279 only.
+> **Allowed** "579 profiles in which at least 70% of measured layers contained
+> ≥85% sand." / "Coverage differed among products, so every comparison was
+> paired within product against the same measured horizons."
+>
+> **Forbidden** "589 spodic horizons in 294 profiles" — that was the abandoned
+> population. "1,003 profiles with at least two layers" — 992. "44,231 sandy
+> Florida records" — those were long-format rows, not layers.
 
-An earlier run capped the D1 computation at 500 of the 579 profiles: a simple
-random, unstratified draw with `set.seed(7)`, reproducible and matching the
-stored result row for row, with the 500 and the 79 left out indistinguishable on
-sand, depth, layer count, layer thickness, theta at 3.5 cm and Bh frequency
-(all p >= 0.49). The cap was a runtime bound on the per-centimetre raw-point
-integration. It has been lifted: the integrator is vectorised - the required
-heads take only 150 distinct values, so a profile is one 150x150 matrix - and
-reproduces the stored result at exactly zero difference. The final analysis uses
-all 579. The median moved from 31.8 to 31.7 cm. The cap belongs in the
-reproducibility record, not in the manuscript.
+### The 500-profile cap, retired
 
-## D1: the water-table depth releasing 1 cm of water
+A simple random, unstratified draw, `set.seed(7)`, reproducible and matching the
+stored result row for row; the 500 and the 79 left out were indistinguishable on
+sand, depth, layer count, layer thickness, θ at 3.5 cm and Bh frequency (all
+p ≥ 0.49). It bounded the runtime of the per-centimetre raw-point integration,
+not a λ grid. The integrator is now vectorised — the required heads take only
+150 distinct values, so a profile is one 150×150 matrix — and reproduces the
+stored result at **exactly zero difference**. All 579 are used; the median moved
+31.8 → 31.7 cm.
 
-Median, cm, paired within product. `raw_log` reference: measured points,
-interpolated linearly in log h.
+> **Allowed** in the reproducibility record only: "The final analysis used all
+> 579 eligible profiles."
+>
+> **Forbidden** presenting 500 as the analysis population, or attributing the
+> cap to the λ grid.
 
-| | median | SD | IQR | p1 | p99 | p99-p1 |
+### The 320-profile band subset
+
+Compositionally similar to the 259 excluded — sand 95.4 vs 95.5% (p = 0.19),
+depth 203 cm (p = 0.08), six layers (p = 0.51), Bh in 42 vs 46% (p = 0.32) — and
+**intentionally later-releasing**, because D1_obs ≥ 30 cm is the criterion.
+
+> **Allowed** "compositionally similar to the remaining profiles but
+> intentionally representing profiles with later observed release."
+>
+> **Forbidden** "representative of the set", or transferring the band
+> decomposition to the excluded profiles.
+
+---
+
+## 1. Transferability — near-saturated retention bias
+
+Product minus measured θ, cm³ cm⁻³, at ten standardised heads.
+
+- **script** `final_sandy_analysis.R` · **unit** layer · **n** 4,077 at sand ≥ 85%
+- **statistic** median over layers, no fit on the measured side
+- **interval** none reported; sensitivity instead — thresholds 85/90/92%, USDA
+  sand and loamy sand separately, compound designations excluded (n = 3,861),
+  and the pattern holds in all
+- **CoGTF** separated, marked, never averaged with the five
+
+| head, cm | 4 | 20 | 30 | 45 | 60 | 80 | 100 | 150 | 200 | 345 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| measured θ | 0.387 | 0.361 | 0.339 | 0.261 | 0.187 | 0.137 | 0.113 | 0.090 | 0.080 | 0.068 |
+| POLARIS | +0.021 | −0.073 | −0.088 | −0.046 | 0.000 | +0.027 | +0.033 | +0.032 | +0.027 | +0.018 |
+| gSSURGO | −0.025 | −0.067 | −0.082 | −0.036 | +0.012 | +0.035 | +0.042 | +0.037 | +0.030 | +0.016 |
+| ROSETTA 3 | −0.023 | −0.041 | −0.083 | −0.081 | −0.055 | −0.037 | −0.027 | −0.020 | −0.017 | −0.011 |
+| SOLUS100+R3 | −0.017 | −0.041 | −0.106 | −0.113 | −0.082 | −0.055 | −0.042 | −0.029 | −0.023 | −0.014 |
+| Schaap | +0.013 | +0.016 | +0.018 | +0.060 | +0.096 | +0.113 | +0.114 | +0.095 | +0.082 | +0.059 |
+| CoGTF \* | +0.012 | +0.010 | +0.005 | +0.021 | +0.034 | +0.036 | +0.031 | +0.017 | +0.011 | +0.007 |
+
+> **Allowed** "Errors were systematic and product-specific, and their sign
+> reversed with pressure head for four of the six."
+>
+> **Forbidden** "four independent products agree, so the reference is wrong" —
+> three of six are ROSETTA 3 underneath. Any claim framed on α as a ratio;
+> the analysis is on water contents.
+
+---
+
+## 2. Pedological specificity — Bh against its own E
+
+- **script** `shape_mediation.R`, `verify_horizon_effect.R`, `spodic_controls.R`
+- **unit** profile (paired Bh–E within the same profile) · **n** 146–270 per product
+- **outcome** absolute bias at 30–60 cm · **interval** 1,000 bootstrap resamples
+  of **profiles**, never layers
+
+| product | Bh worse than its paired E | median difference | Bh effect adjusted for shape | reduction |
+|---|---|---|---|---|
+| POLARIS | 86% of 270 | −0.050 | −0.019 (−0.025, −0.013) | 61% |
+| gSSURGO | 82% of 146 | −0.058 | −0.022 (−0.030, −0.013) | 63% |
+| ROSETTA 3 | 67% of 267 | −0.024 | −0.004 (−0.009, +0.001) | 87% |
+| SOLUS100+R3 | 80% of 269 | −0.049 | −0.030 (−0.037, −0.023) | 47% |
+| Schaap | 69% of 261 | −0.045 | −0.021 (−0.034, −0.007) | 58% |
+| CoGTF \* | 89% of 260 | −0.049 | −0.030 (−0.036, −0.024) | 33% |
+
+Shape is the non-parametric P60 = (θ20 − θ60)/(θ20 − θ100), the fraction of
+20–100 cm drainage completed by 60 cm. Adjustment removes 33–87%; the residual
+excludes zero in five of six.
+
+> **Allowed** "Adjustment for the observed position of water release
+> substantially attenuated, but generally did not eliminate, the Bh-associated
+> difference."
+>
+> **Forbidden** the word *mediation* in its formal sense. "Bh is worse because
+> its curves are flat" — the residual excludes zero in five of six. Any use of
+> log₁₀α as the outcome.
+
+---
+
+## 3. Cross-scale propagation
+
+- **script** `scale_coupling.R`, `where_the_error_sits.R`
+- **unit** profile · **statistic** Spearman ρ within product; band means
+
+Signed net horizon error against signed D1 error: ρ = 0.50–0.68 for the five
+external products (all p < 10⁻⁴), 0.18 for CoGTF. Mean absolute horizon error
+against |ΔD1|: ρ = 0.07–0.33, much weaker.
+
+Excess volume already released at each profile's **observed** D1, by the band it
+came from — means, so the bands add to the total exactly; **320 profiles**
+(per product 158–320 by coverage); all bands lie inside 0–D1_obs:
+
+| product | 0–10 cm | 10–20 | 20–30 | total | share 0–10 | n |
+|---|---|---|---|---|---|---|
+| POLARIS | 1.487 | 1.479 | 0.983 | 3.949 | 38% | 320 |
+| gSSURGO | 0.867 | 0.920 | 0.625 | 2.413 | 36% | 175 |
+| ROSETTA 3 | 0.761 | 0.476 | 0.130 | 1.367 | 56% | 314 |
+| SOLUS100+R3 | 1.100 | 0.633 | 0.160 | 1.892 | 58% | 255 |
+| Schaap | 0.057 | 0.136 | 0.041 | 0.234 | 25% | 158 |
+| CoGTF \* | 0.197 | 0.108 | −0.009 | 0.295 | 67% | 312 |
+
+Identity check: V_obs = 0.999 cm at the observed D1 by construction; POLARIS
+V_prod = 5.354; median excess 4.09 cm (IQR 3.24–5.03).
+
+> **Allowed** "the contribution of the 0–30 cm interval"; "intervals that had
+> not yet contributed before the observed release threshold".
+>
+> **Forbidden** calling this a decomposition of the whole profile — it covers
+> 0–30 cm only. "POLARIS concentrates its error in the top 20 cm" — its 0–10 cm
+> share is 38%, lower than ROSETTA's 56%. "ROSETTA errs uniformly over
+> 0–150 cm" — nothing was measured below 30 cm. Any table where band medians are
+> compared with a median of sums.
+
+---
+
+## 4. Spatial discrimination
+
+- **script** `d1_full_and_dispersion.R`, `d1_distribution_shape.R`
+- **unit** profile · **n** 229–578 by product · **interval** 2,000 bootstrap
+  resamples of profiles
+- **CoGTF** separated as a **positive control on the outcome variable**
+
+D1 = the water-table depth at which the layered hydrostatic relation V(d) first
+releases 1 cm of water.
+
+| | median | SD | IQR | p1 | p99 | **p99−p1** |
 |---|---|---|---|---|---|---|
 | MEASURED | 31.7 | 9.39 | 13.0 | 13.7 | 55.3 | **41.6** |
 | POLARIS | 15.2 | 2.00 | 1.5 | 13.3 | 25.3 | 12.0 |
@@ -54,103 +191,100 @@ interpolated linearly in log h.
 | ROSETTA 3 | 29.4 | 0.81 | 0.8 | 28.7 | 32.5 | **3.7** |
 | SOLUS100+R3 | 28.2 | 1.20 | 1.3 | 27.3 | 32.8 | 5.5 |
 | Schaap | 34.6 | 4.49 | 5.9 | 30.5 | 50.9 | 20.4 |
-| CoGTF * | 32.4 | 7.19 | 8.7 | 17.4 | 51.8 | 34.4 |
+| CoGTF \* | 32.4 | 7.19 | 8.7 | 17.4 | 51.8 | 34.4 |
 
-\* training-domain benchmark, not an external product.
+| product | r (95% CI) | Spearman (95% CI) | slope | SD ratio | **SD ratio, 5% trimmed** | IQR ratio | ρ_c |
+|---|---|---|---|---|---|---|---|
+| POLARIS | 0.00 (−0.07, +0.07) | 0.02 (−0.06, +0.10) | 0.00 | 0.21 | 0.13 | 0.12 | 0.000 |
+| gSSURGO | **−0.11 (−0.21, −0.03)** | **−0.24 (−0.35, −0.13)** | −0.12 | 1.07 | 0.48 | 0.30 | −0.080 |
+| ROSETTA 3 | 0.04 (−0.04, +0.12) | 0.06 (−0.02, +0.14) | 0.00 | 0.09 | 0.07 | 0.06 | 0.006 |
+| SOLUS100+R3 | −0.01 (−0.09, +0.08) | 0.00 (−0.09, +0.10) | −0.00 | 0.13 | 0.10 | 0.10 | −0.002 |
+| Schaap | 0.02 (−0.11, +0.15) | −0.02 (−0.16, +0.11) | 0.01 | 0.53 | 0.51 | 0.53 | 0.011 |
+| CoGTF \* | **0.72 (+0.67, +0.77)** | 0.72 (+0.67, +0.77) | 0.55 | 0.78 | 0.72 | 0.68 | 0.692 |
 
-## The four contributions
+**Discreteness.** Distinct D1 values emitted, rounded to 0.1 cm, and the share of
+profiles in the five commonest values: measured 283 of 579 (5%); ROSETTA 3
+**43 of 555 (41%)**; SOLUS100+R3 54 of 459 (33%); POLARIS 78 of 578 (24%);
+gSSURGO 108 of 310 (17%); Schaap 108 of 229 (10%); CoGTF 237 of 554 (6%).
 
-**1. Transferability.** Systematic, product-specific errors in near-saturated
-retention, robust to the textural threshold and to the interpolation method.
+**The gSSURGO tail.** Six of 310 profiles carry **75%** of its variance, one
+predicting release below 100 cm in a 150 cm domain. Remove them: SD 5.17 against
+9.77 measured on the same profiles. IQR ratio 0.30 throughout.
 
-**2. Pedological specificity.** Error larger in Bh than in the paired E of the
-same profile in 67-89% of profiles. The observed position of water release
-accounts statistically for a substantial but incomplete part of that difference;
-the residual excludes zero in five of six products. Not a formal mediation
-analysis, and not asserted as one.
+**Consistency.** The pattern holds on the 84 profiles common to all six products
+(CoGTF r = 0.70; all others ≤ 0.09).
 
-**3. Cross-scale propagation.** Within products, signed net horizon error is
-associated with the sign of the D1 error (rho 0.50-0.68), but whole-profile mean
-absolute error misrepresents the size of the operational consequence, because it
-includes intervals that had not yet contributed before the observed release
-threshold.
+**Illustration, not test.** Splitting at D1_obs ≥ 30 cm, observed D1 differs by
+13.2 cm between groups (37.3 vs 24.1); POLARIS predicts 15.2 in both, ROSETTA 3
+29.4 and 29.3, SOLUS100+R3 28.2 and 28.2; only CoGTF follows (35.2 vs 27.6). The
+split uses the outcome, so this illustrates; the continuous analysis tests.
 
-**4. Spatial discrimination.** External products preserved essentially no useful
-between-profile discrimination in D1.
+### The paragraph, as it goes into the manuscript
 
-| product | r (95% CI) | Spearman | slope | SD ratio | SD ratio, 5% trimmed | IQR ratio |
-|---|---|---|---|---|---|---|
-| POLARIS | 0.00 (-0.07, +0.07) | 0.02 | 0.00 | 0.21 | 0.13 | 0.12 |
-| gSSURGO | **-0.11 (-0.21, -0.03)** | **-0.24 (-0.35, -0.13)** | -0.12 | 1.07 | 0.48 | 0.30 |
-| ROSETTA 3 | 0.04 (-0.04, +0.12) | 0.06 | 0.00 | 0.09 | 0.07 | 0.06 |
-| SOLUS100+R3 | -0.01 (-0.09, +0.08) | 0.00 | -0.00 | 0.13 | 0.10 | 0.10 |
-| Schaap | 0.02 (-0.11, +0.15) | -0.02 | 0.01 | 0.53 | 0.51 | 0.53 |
-| CoGTF * | **0.72 (+0.67, +0.77)** | 0.72 | 0.55 | 0.78 | 0.72 | 0.68 |
+> External products preserved little useful between-profile discrimination in
+> water-release depth. Four showed no detectable association with observed *D*₁,
+> whereas gSSURGO showed a weak inverse association. The central distributions of
+> all five products were substantially compressed relative to the measurements.
+> ROSETTA 3 placed 98% of profiles within a 3.7 cm release-depth range, compared
+> with 41.6 cm in the observations. Although the untrimmed standard deviation of
+> gSSURGO appeared comparable to that observed, six of 310 profiles accounted for
+> 75% of its variance; after their removal its standard-deviation ratio declined
+> to 0.53, consistent with its interquartile ratio of 0.30. The training-domain
+> CoGTF benchmark recovered substantial between-profile structure on the same
+> observations, indicating that the outcome contained recoverable signal and that
+> measurement noise alone was unlikely to explain the lack of discrimination in
+> the external products.
 
-Four are indistinguishable from zero; gSSURGO is weakly but detectably inverted.
-It is not correct to describe all five as indistinguishable from zero.
+Carried with it, as a methodological point inside contribution 4, not a fifth:
+**a standard deviation alone can create a false impression of preserved spatial
+variability when the distribution is dominated by a few extreme predictions.**
 
-All five collapse toward product-specific constants. ROSETTA 3 emits 43 distinct
-values over 555 profiles with 41% of profiles in five of them, against 283
-distinct values over 579 measurements with 5% in the top five. gSSURGO's
-apparently matching SD is a tail: **six of 310 profiles carry 75% of its
-variance**, one of them predicting release below 100 cm in a 150 cm domain.
-Remove them and its SD is 5.17 against 9.77 measured on the same profiles. Its
-IQR ratio is 0.30 throughout. "gSSURGO reproduces the observed dispersion" is
-false and must not be written.
+> **Allowed** "no detectable association" for the four; "weak inverse
+> association" for gSSURGO; "substantially compressed the typical between-profile
+> distribution toward product-specific ranges"; "recoverable signal"; "measurement
+> noise alone was unlikely to explain".
+>
+> **Forbidden** "indistinguishable from zero for all five" — gSSURGO is not.
+> "gSSURGO reproduces the observed dispersion" — six profiles do. "All five
+> collapsed toward product-specific constants" — true of three, and gSSURGO keeps
+> an extreme tail. "Attenuation cannot account for the external results" — CoGTF
+> is in-sample; its skill may reflect direct learning of these observations,
+> overfitting, or covariates correlated with its training data. "CoGTF proves the
+> measurements are right." Any explanation of *why* ROSETTA 3 repeats values —
+> input classes, covariate discretisation, rounding, PTF architecture — none was
+> tested; the phenomenon is measured, the cause is not.
 
-The pattern holds on the 84 profiles common to all six products (CoGTF r = 0.70,
-all others <= 0.09), so it is not an artefact of differing coverage.
-
-**The attenuation objection, and its limit.** A near-zero r would follow
-trivially if D1_obs were mostly noise. CoGTF reaches r = 0.72 on the same
-observations, so the outcome contains recoverable between-profile structure and
-measurement noise alone is unlikely to explain the external products' results.
-This does not prove attenuation is absent: CoGTF's Florida layers are inside its
-training block, so its performance may reflect direct learning of these
-observations, overfitting, or covariates correlated with the training data. The
-defensible claim is "unlikely to explain", not "cannot account for".
-
-**Why contribution 4 matters.** ROSETTA 3's median D1 is 29.4 cm against 31.7
-observed - 2.3 cm, which reads as accurate in any aggregate evaluation - while
-its SD ratio is 0.09 and its correlation with the observation is 0.04.
-Calibration, dispersion and discrimination are independent properties, and a
-product can pass the first while failing the other two completely. For digital
-soil mapping, where the purpose is to say which site differs from which, that is
-the property that matters.
+---
 
 ## Withdrawn
 
-Claims tested and abandoned, with what killed them:
+Claims tested and abandoned, with what killed each:
 
-- "cemented spodic horizons" - zero of 589 horizons carry an `m` suffix
-- "four independent products agree" - three of six are ROSETTA 3 underneath
-- "the error is a shape error" - alpha is a head-axis scale parameter; refitting
-  with a horizontal factor leaves only 14-17% irreducible shape
-- "the U-shape is the training centroid" - did not survive a non-parametric
-  shape metric
-- "Bh is worse because its curves are flat" - shape accounts for 33-87%, and the
-  residual excludes zero in five of six
-- "CoGTF gets D1 right by vertical compensation" - compensation index median
-  0.21; its D1 is good because its horizon errors are smallest
-- "horizon error does not predict profile error" - signed net error rho 0.50-0.68
-- "POLARIS concentrates its error in the top 20 cm" - its 0-10 cm share is 38%,
-  lower than ROSETTA's 55%
-- "ROSETTA errs uniformly over 0-150 cm" - nothing was measured below 30 cm
-- "the products compress observed variability" - true of four; gSSURGO's SD
-  matches and is tail-driven, so the finding is loss of discrimination, of which
-  compression is one of two mechanisms
-- "attenuation cannot account for the external results" - CoGTF is in-sample and
-  cannot license an absolute claim
+- "cemented spodic horizons" — zero of 589 carry an `m` suffix
+- "a factor of four in α" — inflated; the non-parametric test gave less
+- "four independent products agree" — three of six are ROSETTA 3 underneath
+- "the error is a shape error" — α is a head-axis scale parameter; refitting with
+  a horizontal factor leaves 14–17% irreducible shape
+- "the U-shape is the training centroid" — died against a non-parametric metric
+- "Bh is worse because its curves are flat" — residual excludes zero in five of six
+- "CoGTF gets D1 right by vertical compensation" — compensation index median 0.21
+- "horizon error does not predict profile error" — signed net error ρ 0.50–0.68
+- "POLARIS concentrates its error in the top 20 cm" — 38%, below ROSETTA's 56%
+- "ROSETTA errs uniformly over 0–150 cm" — nothing measured below 30 cm
+- "the products compress observed variability" — as first written it was false for
+  gSSURGO; compression is recovered only with robust statistics
+- "attenuation cannot account for the external results" — CoGTF is in-sample
+- "measuring α in the field would test this" — inverse-estimated α is a different
+  quantity, and there is no field campaign
+- the 68-well design — 2 of 68 wells qualify, none on a Spodosol
 
 ## Scripts
 
 | script | produces |
 |---|---|
-| `final_sandy_analysis.R` | population, bias at each measured head |
+| `final_sandy_analysis.R` | population, bias at each measured head (contribution 1) |
+| `shape_mediation.R`, `verify_horizon_effect.R`, `spodic_controls.R` | contribution 2 |
+| `scale_coupling.R`, `vertical_compensation.R`, `where_the_error_sits.R` | contribution 3 |
 | `d1_full_and_dispersion.R` | sample audit, D1 on all 579, contribution 4 |
 | `d1_distribution_shape.R` | tail and discreteness diagnosis of the SD ratios |
-| `where_the_error_sits.R` | the 0-30 cm band decomposition, 279 profiles |
-| `shape_mediation.R`, `vertical_compensation.R`, `scale_coupling.R` | contributions 2 and 3 |
-| `spodic_controls.R`, `verify_horizon_effect.R` | comparability controls |
 | `d1_sensitivity.R` | threshold and interpolation sensitivity |
