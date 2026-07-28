@@ -1,77 +1,92 @@
-# Proposed paper
+# Proposed article
 
-**Do published soil hydraulic products get Florida sand right?**
+**Evaluation of near-saturated water retention and profile-scale water release
+in Florida sandy soils**
 
-H. R. Machado, for G. Golmohammadi — 28 July 2026
+H. R. Machado, for G. Golmohammadi. 28 July 2026
 
-> **Nothing has been run yet.** We have the data and the products in hand. This
-> is the plan, not results.
+**Status: no analysis has been performed.** The measurements and the products
+have been assembled. This document describes the proposed study.
 
-## The idea
+## Rationale
 
-Several groups publish maps and equations that estimate soil water retention.
-Models use them instead of measurements, which are slow and expensive.
+Published soil hydraulic property products supply the retention parameters used
+in hydrologic modelling, drainage assessment and water management. They are
+evaluated in three standard ways: agreement of fitted parameters, water-content
+error at selected pressure heads, and whole-profile average error.
 
-These estimates are almost always checked by asking one question: **is the water
-content about right, on average?**
+None of these tests two properties that determine whether a product is useful in
+a shallow water-table setting.
 
-We want to ask two questions that nobody checks.
+1. Whether the product places water release at the correct position along the
+   retention curve. A product can reproduce the total quantity of water held and
+   still misplace the suction at which the soil drains.
+2. Whether the product distinguishes one profile from another. A gridded product
+   is used to differentiate sites. An average error statistic cannot detect a
+   product that assigns similar values everywhere.
 
-- **Where along the curve does the water come out?** A product can get the total
-  amount right and still put the release at the wrong suction.
-- **Can the product tell one soil from another?** A map exists to say this site
-  differs from that one. If it gives nearly the same value everywhere, it fails
-  at its purpose — and an average error will not reveal it.
+Florida sandy soils are a demanding test of both properties. Water tables are
+shallow, so the operationally relevant quantity is the water-table depth at
+which the profile releases water. Many of these soils contain a Bh horizon in
+which illuvial organic matter and aluminium bridge the sand grains, altering
+retention relative to the E horizon above it. Texture and bulk density are the
+principal inputs to most products, and neither carries a term for this.
 
-## Why Florida sand
+## Objectives
 
-- Water tables are shallow. What matters is how far the table must drop before
-  the soil gives water up.
-- Many of these soils carry a Bh horizon, where organic matter and aluminium
-  bridge the sand grains. It retains water differently from the E horizon
-  directly above it.
-- Texture and bulk density are what most products are built from. Neither
-  carries any information about that Bh horizon.
+1. Quantify product-specific error in near-saturated retention against
+   laboratory measurements at standardised pressure heads.
+2. Determine whether that error differs among horizon classes, using paired Bh
+   and E horizons from the same profile.
+3. Determine how horizon-scale error propagates to the water-table depth
+   required to release 1 cm of water, and whether the products preserve
+   differences among individual profiles.
 
-## What we have
+## Data
 
-- Laboratory retention curves for Florida soils, through the Global Soil
-  Hydraulic Properties database.
-- Layers with at least 85% sand as the working population. Stricter thresholds
-  as a check.
-- Six products: **POLARIS, gSSURGO, ROSETTA 3, SOLUS100 with ROSETTA 3, Schaap
-  et al., CoGTF.**
-- CoGTF is reported on its own. The Florida measurements are inside its training
-  data, so it is a reference point, not a competitor.
+1. Laboratory water-retention curves for Florida soils, obtained through the
+   Global Soil Hydraulic Properties database.
+2. Working population: layers containing at least 85% sand. Stricter textural
+   thresholds will be applied as sensitivity analyses.
+3. Six products: POLARIS, gSSURGO, ROSETTA 3, SOLUS100 with ROSETTA 3, Schaap et
+   al., and CoGTF.
+4. CoGTF will be reported separately. The Florida observations lie within its
+   training data, so it serves as a reference bound and not as a product under
+   test.
 
-## What we would do
+## Methods
 
-1. Compare each product against the measurements, at every measured pressure
+1. Compare product and measured water content at each standardised pressure
    head.
-2. Break that comparison down by horizon type.
-3. Compare Bh against the E horizon directly above it, **in the same profile**.
-   Same site, same campaign, same laboratory — so what is left is the horizon.
-4. Describe where the release sits on the curve using the measured points
-   themselves, not fitted parameters.
-5. For each profile, compute how far the water table must drop to release 1 cm
-   of water. Do it from the measurements and from each product, and compare.
+2. Summarise that comparison by horizon designation.
+3. Pair the Bh horizon against the E horizon directly above it within the same
+   profile. This controls for site, sampling campaign and laboratory procedure
+   without requiring a statistical model.
+4. Characterise the position of water release using a non-parametric index
+   computed from the measured points, so that the result does not depend on
+   fitted parameters.
+5. Propagate measured and product curves to a profile-scale cumulative release
+   function, and compute the water-table depth at which each profile releases
+   1 cm of water. Evaluate each product on bias, on agreement with the observed
+   ordering of profiles, and on reproduction of the observed between-profile
+   variability.
 
-## What we expect to find
+## Expected outcomes
 
-- Each product is wrong in its own particular way near saturation. Not randomly.
-- Products place Bh drier than the E horizon above it.
-- Whether that makes the *error* larger is a separate question. It depends on
-  which way the product already leans — too dry compounds it, too wet does not.
-  We report both.
-- Some products get the regional average roughly right while failing to
-  distinguish individual profiles.
+1. Systematic error in the near-saturated portion of the curve, specific to each
+   product rather than common to all.
+2. Products placing the Bh horizon drier than the paired E horizon of the same
+   profile. Whether this increases the absolute error is a separate question,
+   and is expected to depend on the sign of each product's overall bias. Both
+   will be reported.
+3. Divergence among products in how horizon-scale error reaches the profile
+   scale. Some products may reproduce the regional average while failing to
+   preserve differences among individual profiles.
 
-## Why it matters
+## Significance
 
-- Drainage design, irrigation scheduling and runoff models all draw on these
-  products.
-- A product that is right on average but cannot tell one site from the next will
-  pass a conventional accuracy check and still be useless for deciding anything
-  about a particular field.
-- The paper delivers an evaluation that tests for this directly, which the
-  standard checks do not.
+Drainage design, irrigation scheduling and runoff modelling all draw on these
+products. A product that reproduces a regional mean but does not distinguish one
+site from another will satisfy a conventional accuracy assessment and remain
+unsuitable for site-specific decisions. The proposed evaluation tests for that
+property directly, which the standard assessments do not.
