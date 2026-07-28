@@ -347,8 +347,9 @@ and the median *D*₁ moved from 31.8 to 31.7 cm.
 
 ### 3.1 Errors in near-saturated retention are systematic and product-specific
 
-Table 2 gives the median difference between each product and the measurements at
-ten standardised pressure heads over the 4,077 layers at ≥85% sand. The
+Figure 1 and Table 2 give the median difference between each product and the
+measurements at ten standardised pressure heads over the 4,077 layers at
+≥85% sand. The
 measurements fall steeply between 30 and 60 cm — median θ from 0.339 to
 0.187 cm³ cm⁻³ — which is the interval a shallow water table traverses.
 
@@ -422,7 +423,7 @@ error are thus coupled, but through the sign and the location of the error rathe
 than through its magnitude.
 
 The reason is visible when the excess release is attributed to depth bands at
-each profile's observed *D*₁ (Table 4, 320 profiles). At the depth where the
+each profile's observed *D*₁ (Figure 3 and Table 4, 320 profiles). At the depth where the
 measurements have released 1.0 cm, POLARIS has already released 3.9 cm more,
 gSSURGO 2.4, SOLUS100 + ROSETTA 3 1.9 and ROSETTA 3 1.4; Schaap et al. and CoGTF
 are close to the measurements (0.23 and 0.30 cm). For POLARIS the excess
@@ -467,8 +468,8 @@ products with no detectable association. gSSURGO differs: its correlation is
 statistically detectable **inverse** association. Regression slopes are 0.00 to
 0.01 for the four and −0.12 for gSSURGO, and Theil–Sen slopes agree.
 
-Dispersion ratios are 0.09 (ROSETTA 3), 0.13 (SOLUS100 + ROSETTA 3), 0.21
-(POLARIS), 0.53 (Schaap et al.) and 1.07 (gSSURGO). The last would suggest that
+Dispersion ratios (Figure 5) are 0.09 (ROSETTA 3), 0.13 (SOLUS100 + ROSETTA 3),
+0.21 (POLARIS), 0.53 (Schaap et al.) and 1.07 (gSSURGO). The last would suggest that
 gSSURGO alone reproduces the observed between-profile variability, and it does
 not. Its interquartile ratio is 0.30, and **six of its 310 profiles account for
 75% of its variance**, one of them predicting release below 100 cm within a

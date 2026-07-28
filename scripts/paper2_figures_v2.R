@@ -56,12 +56,15 @@ logax <- function(side, at, lab = at) {
   mm <- as.vector(outer(2:9, 10^(floor(log10(min(at))):ceiling(log10(max(at))))))
   axis(side, at = mm[mm >= min(at) & mm <= max(at)], labels = FALSE, tcl = 0.2)
 }
-toplegend <- function(ncol = 3) {
+toplegend <- function(ncol = 3, measured = TRUE) {
   op <- par(fig = c(0, 1, 0, 1), oma = c(0, 0, 0, 0), mar = c(0, 0, 0, 0), new = TRUE)
   plot(0, 0, type = "n", axes = FALSE, xlab = "", ylab = "")
+  lg <- if (measured) c("Measured", ALL) else ALL
   legend("top", ncol = ncol, bty = "n", cex = 0.68, seg.len = 2.2, xpd = TRUE,
-         legend = c("Measured", ALL), col = c("black", COL[names(ALL)]),
-         lty = c(1, LTY[names(ALL)]), lwd = c(2.4, rep(1.6, 6)))
+         legend = lg,
+         col = if (measured) c("black", COL[names(ALL)]) else COL[names(ALL)],
+         lty = if (measured) c(1, LTY[names(ALL)]) else LTY[names(ALL)],
+         lwd = if (measured) c(2.4, rep(1.6, 6)) else rep(1.6, 6))
   par(op)
 }
 
@@ -70,7 +73,7 @@ gp <- function(s, p, w) num(s[[paste0(p, "_", w)]])
 
 ## ============================================================ FIGURE 1
 ## Measured retention and product bias at the ten standardised heads.
-render("fig1_retention_bias", 6.9, 3.5, oma = c(0, 0, 1.6, 0), draw = function() {
+render("fig1_retention_bias", 6.9, 3.8, oma = c(0, 0, 2.1, 0), draw = function() {
   par(mfrow = c(1, 2), mar = c(3.4, 3.6, 0.6, 0.8))
   hs <- exp(seq(log(3.5), log(345), length.out = 200))
 
@@ -147,9 +150,9 @@ for (p in names(ALL)) {
   pairn[p] <- length(a); drier[p] <- 100 * mean(a < e); worse[p] <- 100 * mean(abs(a) > abs(e))
 }
 
-render("fig2_horizon_bias", 6.9, 4.2, oma = c(0, 0, 1.6, 0), draw = function() {
+render("fig2_horizon_bias", 6.9, 4.6, oma = c(0, 0, 1.8, 0), draw = function() {
   par(mar = c(3.4, 3.8, 0.6, 0.8))
-  plot(NA, xlim = c(0.6, length(GG) + 0.4), ylim = c(-0.20, 0.12), axes = FALSE,
+  plot(NA, xlim = c(0.6, length(GG) + 0.4), ylim = c(-0.275, 0.115), axes = FALSE,
        xlab = "USDA horizon designation",
        ylab = expression("Bias at 30-60 cm suction (cm"^3*" cm"^-3*")"))
   axis(1, at = seq_along(GG), labels = GG); axis(2); box(); abline(h = 0, lwd = 1.1)
@@ -161,30 +164,30 @@ render("fig2_horizon_bias", 6.9, 4.2, oma = c(0, 0, 1.6, 0), draw = function() {
     points(xx, BOOT[p,,"est"], col = COL[p], pch = if (p == "cogtf") 24 else 19,
            bg = "white", cex = 0.75)
   }
-  rect(0.62, -0.201, 3.15, -0.100, col = "white", border = "grey55")
-  text(0.74, -0.111, "Bh against the E above it, same profile", adj = 0, cex = 0.62, font = 3)
-  text(c(2.44, 2.94), -0.128, c("drier", "larger\nerror"), cex = 0.55, font = 3)
+  rect(0.62, -0.274, 3.30, -0.171, col = "white", border = "grey55")
+  text(0.74, -0.182, "Bh against the E above it, same profile", adj = 0, cex = 0.62, font = 3)
+  text(c(2.56, 3.08), -0.200, c("drier", "larger\nerror"), cex = 0.55, font = 3)
   for (i in seq_along(ALL)) {
     p <- names(ALL)[i]
-    yy <- -0.146 - (i - 1) * 0.0095
+    yy <- -0.218 - (i - 1) * 0.0098
     text(0.76, yy, ALL[[p]], adj = 0, cex = 0.56, col = COL[p])
-    text(2.44, yy, sprintf("%2.0f%%", drier[p]), cex = 0.56, col = COL[p])
-    text(2.94, yy, sprintf("%2.0f%%", worse[p]), cex = 0.56, col = COL[p],
+    text(2.56, yy, sprintf("%2.0f%%", drier[p]), cex = 0.56, col = COL[p])
+    text(3.08, yy, sprintf("%2.0f%%", worse[p]), cex = 0.56, col = COL[p],
          font = if (worse[p] < 50) 2 else 1)
   }
-  toplegend()
+  toplegend(measured = FALSE)
 })
 
 ## ============================================================ FIGURE 3
 ## Where the excess release accumulates, at each profile's own observed D1.
 render("fig3_band_contributions", 6.9, 3.8, oma = c(0, 0, 0.4, 0), draw = function() {
-  par(mar = c(5.6, 3.8, 0.6, 0.8))
+  par(mar = c(6.0, 3.8, 0.6, 0.8))
   ord <- c("polaris","ssurgo","solus_rosetta","rosetta","cogtf","schaap")
   ord <- ord[ord %in% rownames(BC)]
   M <- t(BC[ord, 1:3, drop = FALSE])
   sh <- c("grey25", "grey55", "grey82")
   bp <- barplot(M, beside = FALSE, col = sh, border = "white", axes = FALSE,
-                names.arg = rep("", length(ord)), ylim = c(0, 4.3),
+                names.arg = rep("", length(ord)), ylim = c(0, 4.75),
                 ylab = "Excess water already released (cm)")
   axis(2); box()
   text(bp, par("usr")[3] - 0.45, labels = ALL[ord], srt = 30, adj = 1, xpd = TRUE, cex = 0.75)
@@ -192,16 +195,20 @@ render("fig3_band_contributions", 6.9, 3.8, oma = c(0, 0, 0.4, 0), draw = functi
     text(bp[i], BC[ord[i], "total"] + 0.14,
          sprintf("%.2f\n(n=%d)", BC[ord[i], "total"], BC[ord[i], "n"]), cex = 0.6)
   abline(h = 0)
+  segments(par("usr")[1], 1, par("usr")[2], 1, lty = 2, lwd = 1.2, col = "grey30")
+  text(par("usr")[2] - 0.15, 1.13, "measured release at this depth = 1.0 cm",
+       adj = 1, cex = 0.62, font = 3, col = "grey30")
   legend("topright", bty = "n", cex = 0.72, fill = sh, border = "white",
          legend = c("0-10 cm", "10-20 cm", "20-30 cm"),
          title = "depth band the water came from", title.adj = 0)
-  mtext(expression("Measured release at this depth = 1.0 cm by construction"),
-        3, line = -1.4, adj = 0.03, cex = 0.68, font = 3)
+  mtext("Excess released by the product at each profile's own observed D1, so the measured release is 1.0 cm in every bar",
+        1, line = 4.4, adj = 0, cex = 0.6, font = 3)
 })
 
 ## ============================================================ FIGURE 4
 ## The discrimination figure: predicted against observed D1, one panel each.
 bootr <- function(x, y, B = 2000) {
+  set.seed(20260728)          # matches boot_ci() in d1_full_and_dispersion.R
   n <- length(x); b <- replicate(B, { i <- sample.int(n, n, TRUE); cor(x[i], y[i]) })
   quantile(b, c(.025, .975))
 }
@@ -236,7 +243,7 @@ render("fig4_discrimination", 6.9, 4.8, oma = c(2.6, 2.8, 0.4, 0.4), draw = func
 ## ============================================================ FIGURE 5
 ## The dispersion figure: how wide is each product's distribution of D1?
 render("fig5_dispersion", 6.9, 3.9, oma = c(0, 0, 0.4, 0), draw = function() {
-  par(mar = c(3.6, 9.4, 0.6, 2.4))
+  par(mar = c(4.4, 9.4, 1.4, 5.2))
   rows <- c("raw_log", "cogtf", "schaap", "ssurgo", "polaris", "solus_rosetta", "rosetta")
   labs <- c("MEASURED", ALL[rows[-1]])
   plot(NA, xlim = c(0, 95), ylim = c(0.4, length(rows) + 0.6), axes = FALSE,
@@ -254,12 +261,14 @@ render("fig5_dispersion", 6.9, 3.9, oma = c(0, 0, 0.4, 0), draw = function() {
          border = cl, lwd = 1.2)
     segments(qq[3], yy - 0.20, qq[3], yy + 0.20, col = cl, lwd = 2.2)
     if (rows[i] == "ssurgo") points(v[v > 40], rep(yy, sum(v > 40)), pch = 1, cex = 0.7, col = cl)
-    text(94, yy, sprintf("%.1f", qq[5] - qq[1]), adj = 1, cex = 0.7, col = cl)
+    text(104, yy, sprintf("%.1f", qq[5] - qq[1]), adj = 1, cex = 0.72, col = cl, xpd = NA)
     axis(2, at = yy, labels = labs[i], tick = FALSE, cex.axis = 0.78)
   }
-  mtext("p99 - p1\n(cm)", 3, line = -1.5, adj = 0.995, cex = 0.62, font = 3)
-  mtext("box: interquartile range   whiskers: 1st to 99th percentile", 1, line = 2.4,
-        adj = 0, cex = 0.64, font = 3)
+  text(104, length(rows) + 0.95, "p99 - p1\n(cm)", adj = 1, cex = 0.62, font = 3, xpd = NA)
+  mtext("box: interquartile range   whiskers: 1st to 99th percentile   open circles: the six gSSURGO profiles carrying 75% of its variance",
+        1, line = 3.2, adj = 0, cex = 0.6, font = 3)
+  mtext("grey band: 1st to 99th percentile of the measurements", 3, line = 0.1,
+        adj = 0.02, cex = 0.6, font = 3)
 })
 
 cat("figures written to", FIG, "\n")

@@ -26,17 +26,17 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "manuscript" / "paper2_vzj_draft.md"
+SRC = ROOT / "manuscript" / "paper2_vzj_v2.md"
 FIGDIR = ROOT / "figures"
 BUILD = ROOT / "manuscript" / "build"
 OUT = ROOT / "manuscript" / "Machado_Golmohammadi_VZJ_submission.docx"
 
 FIG_FILES = {
-    1: "fig1_retention.png",
-    2: "fig2_depth_profiles.png",
-    3: "fig3_partition.png",
-    4: "fig4_release_depth.png",
-    5: "fig5_oneone_sy.png",
+    1: "fig1_retention_bias.png",
+    2: "fig2_horizon_bias.png",
+    3: "fig3_band_contributions.png",
+    4: "fig4_discrimination.png",
+    5: "fig5_dispersion.png",
 }
 FIG_WIDTH_MM = 180          # VZJ two-column figure width
 
