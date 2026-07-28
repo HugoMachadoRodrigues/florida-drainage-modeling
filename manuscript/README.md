@@ -60,3 +60,34 @@ properties, found it *more* permeable than the overlying profile when wet and
 less as it dried, with retention up to 40% higher. The draft now says what the
 measurements say: occluded coarse porosity, elevated retention, a displaced
 air-entry point — not a uniform barrier.
+
+## Word export
+
+`Machado_Golmohammadi_VZJ_submission.docx` — built by
+`../scripts/build_docx.py`, which is a rebuild rather than a hand edit: change
+the markdown, re-run the script.
+
+What the script does beyond format conversion:
+
+- **Redistributes tables and figures into the body at first mention**, which the
+  Style Manual requires at submission. Table 1 lands in §2.2, Figures 1–5 and
+  Tables 2–5 through §3. A mention of "Figure 1b" counts as the first mention of
+  Figure 1.
+- **Rewrites HTML sub/superscripts** as pandoc markup so they become real Word
+  sub/superscripts rather than literal tags.
+- **Patches the package** for the three things pandoc does not emit: double
+  spacing, continuous line numbering, and a centred page-number footer. All three
+  are VZJ submission requirements.
+- **Sets US Letter with 1-inch margins** explicitly rather than inheriting.
+- **Single-spaces tables at 9 pt** via the `Compact` style. At double-spaced
+  11 pt every numeric column in these five tables wraps.
+- **Black headings.** Pandoc's default theme colour reads as decoration.
+- Fixes two pandoc outputs that fail schema validation: over-long `w:nsid`
+  values in `numbering.xml`, and images declared only by `Override` with no
+  `Default` extension in `[Content_Types].xml`.
+
+Verified: `validate.py` reports **All validations PASSED**; 32 pages, 1.31 MB
+against the 10 MB limit. Figures embed at 180 mm, the VZJ two-column width.
+
+Equations convert to native Word equation objects, so they are editable in Word
+rather than images.

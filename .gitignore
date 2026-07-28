@@ -22,3 +22,7 @@ DRAINMOD*EULA*.rtf
 .Rhistory
 .RData
 .Rproj.user/
+
+# docx build intermediates
+manuscript/build/
+manuscript/*.pdf
