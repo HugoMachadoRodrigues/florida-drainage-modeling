@@ -181,6 +181,24 @@ saturated hydraulic conductivity estimated by a pedotransfer function model.
 → ROSETTA Ksat performs as well as laboratory-measured Ksat **in coarse-textured
 soils**, which is this project's textural class.
 
+**Diab, G., Brown, R.A., Hunt, W.F., & Hathaway, J.M. (2025).** Drainmod-urban
+for bioretention hydrology: a comprehensive sensitivity analysis. *Journal of
+Hydrology*, **663**, 134138.
+DOI [10.1016/j.jhydrol.2025.134138](https://doi.org/10.1016/j.jhydrol.2025.134138)
+— *full text read*
+→ **Cuts both ways, and both edges matter.** Supplies the strongest published
+statement of this project's premise: estimating drained volume as saturation
+minus field capacity, rather than from the soil water characteristic curve, errs
+by up to **−6017%** at shallow water table depth where capillary rise occurs
+(quoting Brown et al. 2013) — which is the Florida flatwoods regime, and which is
+the shortcut SWATDRAIN uses at `IWTDN = 1`. But it is also the fourth and most
+rigorous paper in the "soil data does not matter" line: a Sobol analysis over
+22,528 runs found the SWCC **the least influential of ten parameters**, with
+S_T ≤ 0.023 on every output, and daily drainage NSE moving only 0.76–0.79 under a
+±30% perturbation of θ at all heads. The perturbation was multiplicative, so it
+preserved curve shape; the cell had an unrestricted underdrain. Answer it
+explicitly.
+
 **Noa-Yarasca, E., Osorio Leyton, J.M., White, M.J., Gao, J., & Arnold, J.G.
 (2025).** Assessing the use of alternative soil data in hydrological and water
 quality modeling with SWAT+: SSURGO and POLARIS at sub-basin and field scales.

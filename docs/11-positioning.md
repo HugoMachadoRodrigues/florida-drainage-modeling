@@ -183,11 +183,104 @@ Two variants reach the core and neither is a counterexample:
   represented, parameterised or obtained, and has no more ability to express
   cementation than the 1978 core.
 
-**One open item.** *DRAINMOD-urban* (J. Hydrol. 2025, PII S0022169425014763),
-for engineered bioretention media, is the one place someone plausibly *had* to
-revisit the hydraulic representation. ScienceDirect 403; authors and content
-unverified. If it did, it is prior art for this framing. **Chase it through UF
-library access before drafting.**
+### DRAINMOD-urban: resolved, and it cuts both ways
+
+**Diab, G., Brown, R.A., Hunt, W.F., & Hathaway, J.M. (2025).** Drainmod-urban
+for bioretention hydrology: a comprehensive sensitivity analysis. *Journal of
+Hydrology* **663**, 134138. DOI
+[10.1016/j.jhydrol.2025.134138](https://doi.org/10.1016/j.jhydrol.2025.134138).
+NSF grant 1553475. *Full text read.*
+
+This was flagged as the one variant that plausibly *had* to revisit the soil
+hydraulic representation. **It did not.** DM-Urban (Lisenbee et al., 2020) uses
+the soil water characteristic curve exactly as DRAINMOD does — to derive
+Green-Ampt infiltration parameters and to compute the volume drained at each
+water table level. Underdrain flow is still Hooghoudt and Kirkham. **The
+frozen-core claim in this section survives.**
+
+But the paper matters twice over, once in each direction.
+
+#### It states this project's argument better than this project has
+
+Verbatim, §2.2, on why DM-Urban derives drained volume from the SWCC:
+
+> This is an improvement over other models, where volume of water drained from
+> the media is estimated as the difference between water content at saturation
+> and field capacity which can yield a large error. For instance, Brown et al.
+> (2013) compared this approach to volume of water drained estimate using the
+> SWCC and found that the percent error in drained volume estimates ranged
+> between **−6017 %** to −14 % at shallow water table depth where capillary rise
+> occurs to −14 % at a higher water table depth below the soil surface.
+
+Two things follow.
+
+**The shortcut fails worst in exactly the Florida flatwoods regime.** The −6017%
+error is *at shallow water table depth where capillary rise occurs*. NRCS Forage
+Suitability Group G156BC141FL puts the seasonal high water table at 0–30 cm below
+surface in wet periods. That is the regime, not an edge case.
+
+**And SWATDRAIN's middle branch uses precisely that shortcut.** At `IWTDN = 1`
+the water-table factor is porosity minus field-capacity water content — the
+approach Brown et al. (2013) measured as wrong by up to three orders of magnitude
+at a shallow water table. So the `IWTDN` = 0 / 1 / 2 contrast is not a
+bookkeeping detail; it is the difference between the shortcut and the curve, and
+somebody has already quantified what that difference costs.
+
+#### It is also the strongest adverse result against this project's premise
+
+Sobol variance-based sensitivity analysis, 10 parameters, N = 1024 (22,528 model
+runs), on a bioretention cell in Nashville NC. The SWCC was perturbed by −30% to
++30% in volumetric water content **at all pressure heads**. It came out **the
+least influential of all ten parameters, on every output**:
+
+| output | SWCC S₁ | SWCC S_T | output range under ±30% |
+|---|---|---|---|
+| drainage volume, daily | 0.002 | 0.002 | annual ratio 0.60–0.63 |
+| overflow volume, daily | −0.003 | 0.009 | 0.07–0.08 |
+| drainage peak flow, 5-min | 0.002 | 0.004 | 0.53–0.60 cm/5min |
+| drainage NSE, daily | 0.003 | 0.018 | **0.76–0.79** |
+| drainage NSE, 5-min | 0.013 | 0.023 | 0.42–0.45 |
+
+The paper says it plainly: "conductivities of soil layers and the SWCC fell below
+the threshold for parameters fixing (S_T < 0.01)" and "the SWCC could be fixed
+during calibration to any value within the specified range." Figure 9 places the
+SWCC in the lowest sensitivity category for all four outputs.
+
+**Scaling the entire retention curve by ±30% moved daily drainage NSE by 0.03.**
+That is a rigorous, current, variance-based result and it is the fourth paper in
+the "the soil data does not matter" line, after Borin 2000, Salazar 2008 and
+Askar 2024. It must be cited and answered, not omitted.
+
+#### The three answers, and they are specific
+
+**1. The perturbation cannot test what this project claims.** Scaling θ by ±30%
+at every pressure head is a *multiplicative* change: it scales the drained-volume
+relation but **preserves its shape**. Paper 1's finding is not that drainable
+porosity is 30% off — it is a concordance of ≤ 0.06, near-zero correlation, and
+it is localised to the narrow depth band where the Bh sits. A uniform scaling
+cannot produce that, so this analysis has not tested it. **Any Paper 3 design
+must perturb curve shape in a depth band, not curve magnitude everywhere, and
+must say why.**
+
+**2. The system is engineered to make storage irrelevant.** Sixty centimetres of
+bioretention media (Ksat 4.5–5.5 cm/hr) over sand (15) over gravel (200), with an
+underdrain, and a **drainage coefficient calibrated to 500 cm/day — deliberately
+set large "to avoid restricting the drainage rate"**. When the outlet is
+unrestricted, storage properties cannot control the output; water leaves as fast
+as it arrives. What dominated instead was seepage geometry (thickness of the
+restricting layer, S_T = 0.847 for daily drainage NSE) and ponding depth. A
+Florida flatwoods pasture has no underdrain, no gravel layer and no engineered
+media: the perched water table on the Bh *is* the hydrology, and the restrictive
+layer is the thing being parameterised rather than a calibration nuisance.
+
+**3. The regime is different, by the paper's own citation.** See the −6017%
+figure above — it is largest exactly where this project works and smallest where
+that cell works.
+
+**What this does not excuse.** These are answers, not a dismissal. A reviewer can
+reasonably say that the burden is now on this project to demonstrate a shape
+perturbation that matters where a magnitude perturbation did not, in a system
+where the drainage outlet is restrictive. That demonstration is the paper.
 
 ## 4. The gap
 
