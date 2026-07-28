@@ -1,63 +1,72 @@
-# A paper we can write now, with data already in hand
+# Do published soil hydraulic products reproduce near-saturated water release in Florida spodic horizons?
 
 **Hugo Rodrigues Machado — for Golmar Golmohammadi**
 
-**The idea.** Published soil maps get the *amount* of water in Florida's cemented
-spodic horizons about right, and the *depth* at which that water is released
-badly wrong — and the way these maps are normally checked cannot see it. In the
-flatwoods the water table sits in the top 0–30 cm in wet periods, so what governs
-grazing, trafficability and drainage design is not how much water the soil holds
-but how far the table must fall before the soil gives water up. Our measurements
-say **31 cm to release 1 cm of water. POLARIS says 15 cm** — and says roughly the
-same for every soil we tested.
+**The question.** Products can reproduce how *much* water a soil releases while
+misplacing the *pressure-head interval over which the release happens*. Those are
+different failures, and conventional checks — water content at a few fixed
+suctions, or a cumulative storage error — cannot separate them. We have the data
+to test this in a material where it should matter most.
 
-**The data.** 589 laboratory retention curves from cemented spodic (Bh) horizons
-in 294 Florida profiles, reaching us through GSHP but originally from UF's own
-soil characterization programme. Six published products compared at the same
-horizons: POLARIS, gSSURGO, ROSETTA 3, SOLUS100, CoGTF and Schaap et al. (2024).
-All 67 soil series checked against their Official Series Descriptions: 89% are
-Spodosol series, and eight carry the *ortstein* family modifier, so cementation
-is a taxonomic fact rather than our inference. **Nothing here needs a model run** —
-no DRAINMOD, no calibration, no field site.
+**The data.** 589 laboratory water-retention curves from spodic (Bh) horizons in
+294 Florida profiles, 67 soil series, reaching us through GSHP but originally
+from UF's own characterization programme. Six published products queried at the
+same coordinate and depth interval:
 
-**Skaggs warned about this in 1994.** Workman & Skaggs (*Trans. ASAE* 37:95–102 —
-Workman and Skaggs, not Schaap) concluded that "the ability to simulate soil-water
-storage and movement with PREFLO or DRAINMOD was more a function of input data
-accuracy than the model." In the same paper they noted that earlier sensitivity
-studies varied only the *magnitude* of the hydraulic functions while holding
-*shape* fixed, so shape sensitivity "was not studied". They then studied it, and
-it mattered.
+| Product | What it is | Resolution | *n* profiles |
+|---|---|---|---|
+| POLARIS | machine-learned remap of SSURGO | 30 m | 292 |
+| CoGTF | global, from environmental covariates | 1 km | 282 |
+| ROSETTA 3 | pedotransfer function on our own texture (R3H2) | point | 277 |
+| SOLUS100 + ROSETTA 3 | same PTF on mapped texture and bulk density (R3H3) | 100 m | 228 |
+| gSSURGO | survey map units; no curve supplied, fitted from θ(33), θ(1500) | polygon | 150 |
+| Schaap et al. 2024 | ROSETTA3 on SoilGrids+ | 100 m, 7 depths | 110 |
 
-**The thirty years since went upward, not downward.** DRAINMOD-N and N II added
-nitrogen; DRAINMOD-FOREST (Tian et al., 2012) added forest growth, changing only
-above-ground hydrology — Penman-Monteith ET and canopy interception; DRAINMOD-
-GRASS did the same for perennial grass; DRAINMOD-P added phosphorus; -GIS,
--DUFLOW and -W added routing. **This is not a criticism.** A plant module has no
-business rewriting the soil core, and each solved the problem it set out to
-solve. The point is only where the effort went: everything above the soil, and
-nothing about how the soil hydraulic numbers get in.
+They differ in three ways that matter: the **input** (our measured texture, a
+mapped texture, or remote covariates), the **PTF member** (R3H2 uses texture
+only, R3H3 adds bulk density), and whether a van Genuchten curve is **supplied or
+fitted**. *n* differs because coverage and completeness differ, so every
+comparison is paired within product.
 
-**SWATDRAIN is the exception, in the right direction.** It is the one model in the
-family that carries a real van Genuchten curve into a watershed — it requires
-DRAINMOD .SIN and .MIS files and overwrites SWAT's stored-water variable
-through the retention curve, which standard SWAT cannot do. What it does not ask
-is where that curve comes from: the documented path is Rosetta, a texture-driven
-function with no term for cementation.
+**What we find.** Saturated water content is reproduced by all six, within
+0.036 cm³ cm⁻³. The air-entry scale 1/α is not: measured median 44.9 cm against
+11.6 cm (POLARIS) and 13.8 cm (gSSURGO). Propagating the parameters to the
+layered hydrostatic drained-volume relation *V*(*d*), where *d* is water-table
+depth, and to its slope *S*<sub>y</sub>(*d*) = d*V*/d*d*, the error decomposes as
+**23–49% displacement of the drainage transition, 30–42% amplitude, 19–24%
+irreducible shape**. Because suction above a hydrostatic water table equals
+height above it, an error in α *is* a displacement in *d* — which is why the
+result reads as a depth.
 
-**And when the retention curve was finally tested, the test could not see this.**
-Diab et al. (2025, *J. Hydrol.* 663:134138) ran a Sobol analysis on
-DRAINMOD-urban and found the curve the least influential of ten parameters. They
-perturbed water content by ±30% *at every pressure head* — magnitude changed,
-shape held fixed. That is exactly the design Workman & Skaggs objected to in
-1994. Our measurement shows the products' real error is **not** magnitude: it is
-a displacement along the depth axis, 23–49% of the total, which their
-perturbation never touched.
+Stated as one number: **D₁ = the water-table depth at which *V*(*d*) first
+reaches 1 cm.** Measured median 30.9 cm; POLARIS 14.7 cm, gSSURGO 22.5 cm
+(paired Wilcoxon, *p* < 0.001). And the products compress the between-soil
+signal: measured *S*<sub>y</sub> is 1.4 to 2.8 times more variable than any
+product's prediction, and POLARIS's interquartile range for 1/α spans 0.9 cm
+against 33.7 cm in the measurements.
 
-**The claim.** That checking these maps by water content at fixed suctions, or by
-cumulative drained volume, averages the failure away — and that reporting the
-*slope* instead of the *integral* exposes it. Target: *Vadose Zone Journal*,
-which publishes property-level evaluations without simulation.
+**Why this material.** Illuvial organic matter and aluminium bridging the sand
+grains reduce the coarse pore fraction that drains at low suction, and texture
+and bulk density carry no term for it. Eight of the 67 series carry the
+*ortstein* family modifier, so cementation is documented for part of the set —
+**48 horizons, 8.1%**. It is not documented for the rest: no horizon in the
+dataset carries an "m" suffix, so we will describe the material as spodic
+horizons including ortstein-bearing series, and stratify by that, rather than
+call all 589 cemented.
 
-**Then what.** Whether this displacement moves a simulated water table is a
-DRAINMOD or SWATDRAIN study, needs sites with known drain geometry, and the
-honest answer may be that it does not. Worth doing second.
+**The literature, in one paragraph.** Workman and Skaggs (1994) concluded that
+simulating soil-water storage "was more a function of input data accuracy than
+the model", and noted that earlier sensitivity work varied only the *magnitude*
+of the hydraulic functions with *shape* held fixed. Since then the DRAINMOD
+family has grown upward — nitrogen, forest, grass, phosphorus, routing — and your
+SWATDRAIN is the one member that carries a real retention curve into a watershed,
+which standard SWAT cannot do. When the curve was finally tested directly, Diab
+et al. (2025) perturbed water content by ±30% at every pressure head and found it
+the least influential of ten parameters; that is a magnitude change with shape
+held fixed, so it could not detect a displacement. None of this needs a
+simulation to state, and the paper will not run one.
+
+**Where it goes.** *Vadose Zone Journal*, which publishes property-level
+evaluation without simulation. Whether the displacement moves a simulated water
+table is the second paper, needs sites with known drain geometry, and the honest
+answer may be that it does not.

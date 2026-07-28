@@ -147,6 +147,13 @@ def patch_package(docx_path):
     doc = work / "word" / "document.xml"
     xml = doc.read_text(encoding="utf-8")
 
+    # Strip Word bookmarks. pandoc wraps every heading in a bookmarkStart /
+    # bookmarkEnd pair; they are invisible on the page but populate Word's
+    # bookmark list and navigation pane, which makes a hand-written document
+    # look machine-generated.
+    xml = re.sub(r'<w:bookmarkStart[^>]*/>', '', xml)
+    xml = re.sub(r'<w:bookmarkEnd[^>]*/>', '', xml)
+
     # The children of w:sectPr are schema-ordered: headerReference,
     # footerReference, footnotePr, endnotePr, type, pgSz, pgMar, paperSrc,
     # pgBorders, lnNumType, pgNumType, cols... So the footer reference goes at

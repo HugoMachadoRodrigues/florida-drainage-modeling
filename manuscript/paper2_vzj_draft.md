@@ -1,4 +1,4 @@
-# Soil hydraulic products misplace the release depth of cemented spodic horizons
+# Soil hydraulic products misplace the release depth of Florida spodic horizons
 
 **H. R. Machado¹\*, G. Golmohammadi¹**
 
@@ -17,7 +17,7 @@ Ona, FL 33865, USA
 
 ## Core Ideas
 
-- Six soil hydraulic products reproduce saturated water content in cemented
+- Six soil hydraulic products reproduce saturated water content in Florida
   spodic horizons.
 - The air-entry scale is misplaced by up to a factor of four in the same
   horizons.
@@ -35,7 +35,7 @@ their evaluations report agreement in water content at fixed pressure heads. Tha
 framing cannot separate an estimate that holds the right amount of water from one
 that releases it at the wrong depth, and the second failure is the one that
 matters where a water table occupies the rooting zone. We compared six products
-against 589 laboratory van Genuchten curves from cemented spodic horizons in 294
+against 589 laboratory van Genuchten curves from spodic horizons in 294
 Florida profiles, 89% of them mapped to Spodosol series. Saturated water content was reproduced to within
 0.036 cm³ cm⁻³ by every product. The air-entry scale was not: a measured median
 of 44.9 cm against 11.6 cm and 13.8 cm for the two poorest. Parameters were
@@ -55,9 +55,9 @@ cannot detect this failure.
 
 Computer maps now estimate how much water soils hold and how easily water drains
 from them, across whole countries. These maps are usually judged on whether they
-get the amount of water right. In Florida's flatwoods, a hard, dark, cemented
-layer sits part-way down the soil, and the water table often rises into the top
-30 cm. What matters there is not only how much water the soil holds but how far
+get the amount of water right. In Florida's flatwoods a dark, organic-rich layer sits part-way
+down the soil, sometimes hard enough to be called cemented, and the water table
+often rises into the top 30 cm. What matters there is not only how much water the soil holds but how far
 the water table has to drop before the soil starts giving water up. We compared
 six published maps against 589 laboratory measurements from these cemented
 layers. All six got the total amount of water about right. Most got the depth
@@ -224,14 +224,24 @@ Alaquods), Immokalee (34, hyperthermic Arenic Alaquods), Smyrna (29,
 hyperthermic Aeric Alaquods), Chaires (28, thermic Alfic Alaquods), Myakka (26,
 hyperthermic Aeric Alaquods) and Pomona (26, hyperthermic Ultic Alaquods).
 
-**Eight of the 67 series carry the `ortstein` family modifier** — Ankona,
+**How much of this material is actually cemented, and how we know.** Not one of
+the 589 horizons carries an *m* suffix in its own designation: they are Bh, Bh1
+to Bh5, or combination designations such as Bw/Bh. Cementation is therefore not
+documented at the horizon level anywhere in the set, and the material is
+described throughout as **spodic horizons**, not as cemented spodic horizons.
+Thirty of the 589 carry a combination designation, meaning the sample spans a
+horizon boundary.
+
+What is documented is at the series level. **Eight of the 67 series carry the
+`ortstein` family modifier** — Ankona,
 Jonathan, Lawnwood, Nettles, Pendarvis, Pepper, Salerno and Waveland — which
 accounts for 48 horizons, 8.1% of the set. That modifier is applied when the
 spodic horizon is at least 25 mm thick and at least 50% cemented (Soil Survey
-Staff, 2022), so for those horizons cementation is a taxonomic fact rather than
-an inference. It is a lower bound on cementation in the set: the modifier is
-assigned to the series as a whole, and a horizon may be cemented in a series that
-does not carry it.
+Staff, 2022). For those 48 horizons cementation is documented, subject to the
+caveat below that the series is the map's and not the pedon's; for the remaining
+541 it is neither documented nor excluded, since the modifier attaches to the
+series as a whole. Results are reported for the full set and separately for the
+ortstein-bearing subset.
 
 Two caveats attach to this. The series is the soil map's opinion at the
 coordinate, not the sampled pedon's own classification, and the two can disagree.
@@ -501,10 +511,12 @@ in its most consequential part and complicated in another.
 Confirmed: θ<sub>s</sub>, a scale parameter bounded by porosity, is recovered;
 α, the scale parameter on the head axis and the one carrying the structural
 signature of cementation, is not, and it is the dominant error component once
-propagated. Cementation of sand grains by illuvial organic matter and
-sesquioxides occludes the coarse pore fraction that would otherwise drain at low
-suction (Rabenhorst & Hill, 1993; Lipiec et al., 2018), and no argument of sand,
-silt, clay and bulk density can express that.
+propagated. Illuvial organic matter and aluminium bridging the sand grains occlude the coarse
+pore fraction that would otherwise drain at low suction (Rabenhorst & Hill, 1993;
+Lipiec et al., 2018), and no argument of sand, silt, clay and bulk density can
+express that. The mechanism does not require full cementation — it is what makes
+a Bh a Bh — but it is strongest where cementation is present, which is why the
+ortstein-bearing subset is reported separately.
 
 Complicated: *n* is also missed, in inconsistent directions across products, so
 shape is not simply predictable here. Two explanations are available from these
@@ -544,6 +556,12 @@ cannot test whether products that use them fail for want of them.
 **Sample sizes differ by product** (Table 1), and every comparison is paired
 within product.
 
+**Cementation is documented for 8.1% of the set, not all of it.** No horizon
+carries an *m* suffix, so the evidence is the `ortstein` family modifier at the
+series level and nothing at the horizon level. The paper therefore claims a
+result about spodic horizons, of which an ortstein-bearing minority is
+identifiable, and not about cemented horizons as a class.
+
 **The soil series is the map's, not the pedon's.** Taxonomic class comes from the
 gSSURGO component at the coordinate rather than from the sampled pedon's own
 classification, so the composition reported in Section 2.1 is indicative.
@@ -557,7 +575,7 @@ predicted water table in a drainage or land-surface model is a separate question
 ## 4 Conclusions
 
 Six published soil hydraulic products were evaluated against 589 laboratory
-measured van Genuchten curves from cemented spodic horizons in 294 Florida
+measured van Genuchten curves from spodic horizons in 294 Florida
 profiles, 89% of them mapped to Spodosol series, at the property level and
 without simulation.
 
