@@ -81,7 +81,9 @@ depth 203 cm (p = 0.08), six layers (p = 0.51), Bh in 42 vs 46% (p = 0.32) — a
 
 Product minus measured θ, cm³ cm⁻³, at ten standardised heads.
 
-- **script** `final_sandy_analysis.R` · **unit** layer · **n** 4,077 at sand ≥ 85%
+- **script** `aiia_corrections.R` (screened), `final_sandy_analysis.R` (population)
+- **unit** layer · **n** at sand ≥ 85% after the physical screen: POLARIS 4,072,
+  ROSETTA 3 4,062, CoGTF 3,943, SOLUS100+R3 3,935, Schaap 3,120, gSSURGO 2,035
 - **statistic** median over layers, no fit on the measured side
 - **interval** none reported; sensitivity instead — thresholds 85/90/92%, USDA
   sand and loamy sand separately, compound designations excluded (n = 3,861),
@@ -92,10 +94,10 @@ Product minus measured θ, cm³ cm⁻³, at ten standardised heads.
 |---|---|---|---|---|---|---|---|---|---|---|
 | measured θ | 0.387 | 0.361 | 0.339 | 0.261 | 0.187 | 0.137 | 0.113 | 0.090 | 0.080 | 0.068 |
 | POLARIS | +0.021 | −0.073 | −0.088 | −0.046 | 0.000 | +0.027 | +0.033 | +0.032 | +0.027 | +0.018 |
-| gSSURGO | −0.025 | −0.067 | −0.082 | −0.036 | +0.012 | +0.035 | +0.042 | +0.037 | +0.030 | +0.016 |
+| gSSURGO | −0.023 | −0.065 | −0.080 | −0.033 | +0.015 | +0.037 | +0.044 | +0.038 | +0.031 | +0.018 |
 | ROSETTA 3 | −0.023 | −0.041 | −0.083 | −0.081 | −0.055 | −0.037 | −0.027 | −0.020 | −0.017 | −0.011 |
 | SOLUS100+R3 | −0.017 | −0.041 | −0.106 | −0.113 | −0.082 | −0.055 | −0.042 | −0.029 | −0.023 | −0.014 |
-| Schaap | +0.013 | +0.016 | +0.018 | +0.060 | +0.096 | +0.113 | +0.114 | +0.095 | +0.082 | +0.059 |
+| Schaap | +0.021 | +0.022 | +0.023 | +0.067 | +0.103 | +0.120 | +0.118 | +0.098 | +0.084 | +0.061 |
 | CoGTF \* | +0.012 | +0.010 | +0.005 | +0.021 | +0.034 | +0.036 | +0.031 | +0.017 | +0.011 | +0.007 |
 
 > **Allowed** "Errors were systematic and product-specific, and their sign
@@ -103,7 +105,10 @@ Product minus measured θ, cm³ cm⁻³, at ten standardised heads.
 >
 > **Forbidden** "four independent products agree, so the reference is wrong" —
 > three of six are ROSETTA 3 underneath. Any claim framed on α as a ratio;
-> the analysis is on water contents.
+> the analysis is on water contents. The pre-screen Schaap row
+> (+0.013, +0.016, +0.018, ...) — 899 of 4,077 sandy layers entered it through
+> vg() at n = 1, where the exponent is 0 and vg returns theta_s, which is 0 for
+> the full sentinels.
 
 ---
 
