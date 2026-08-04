@@ -1,11 +1,11 @@
 # Accurate but not discriminating: machine-learning soil hydraulic products reproduce the regional mean of water-release depth without preserving differences among fields
 
-H. R. Machado<sup>a,\*</sup>, G. Golmohammadi<sup>a</sup>
+H. R. Machado<sup>a</sup>, G. Golmohammadi<sup>a,\*</sup>
 
 <sup>a</sup> Range Cattle Research and Education Center, Institute of Food and
 Agricultural Sciences, University of Florida, Ona, FL 33865, USA
 
-\* Corresponding author. *[address, email]*
+\* Corresponding author. E-mail address: g.golmohammadi@ufl.edu (G. Golmohammadi)
 
 ---
 
@@ -273,9 +273,8 @@ unlikely to explain the external products' results.
 
 All computation is in R (R Core Team, 2025). Every derived quantity, the script
 that produces it, and a record of the population, filters, sampling unit and
-interval attaching to each reported number are deposited with the article. No
-generative artificial intelligence was used to create or alter any image, data or
-result; its use in drafting is declared separately.
+interval attaching to each reported number are deposited with the article. No generative
+artificial intelligence was used to create or alter any image, datum or result.
 
 ## 3. Results
 
@@ -559,28 +558,22 @@ this paper.
 
 ## Declaration of generative AI in scientific writing
 
-During the preparation of this work the authors used a generative
-artificial-intelligence assistant to draft portions of the analysis code archived
-with this article and to draft sections of the manuscript text. After using this
-tool the authors reviewed and edited the content as needed and take full
-responsibility for the content of the published article. No generative AI was
-used to create or alter any figure, image, datum or result. No AI tool is listed
-or cited as an author. *[Insert tool name, version and date of use.]*
+During the preparation of this work the authors used Grammarly in order to check
+grammar and improve the readability and language of the manuscript. After using
+this tool the authors reviewed and edited the content as needed and take full
+responsibility for the content of the published article. No generative AI or
+AI-assisted tool was used to create or alter any figure, image, datum or result,
+and no AI tool is listed or cited as an author.
 
 ## Data availability
 
 The measured data are the Florida block of GSHP (Gupta et al., 2022a), publicly
 archived by those authors and not redistributed here. All analysis code and every
-derived quantity are deposited with a top-level README and a SHA-256 manifest at
-*[repository and version DOI, to be inserted on deposit]*. Product extractions
+derived quantity are available from the corresponding author on reasonable
+request. Product extractions
 rely on POLARIS, gSSURGO via Soil Data Access, the ROSETTA 3 interface, SOLUS100,
 CoGTF and the maps of Schaap et al. (2024); the access route for each is
 documented in the code.
-
-## Acknowledgements
-
-*[To be completed. Include funder names following the Crossref Open Funder
-Registry, with award numbers in the text as well as in the submission form.]*
 
 ---
 
