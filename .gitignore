@@ -54,3 +54,16 @@ literature/
 
 # macOS
 .DS_Store
+
+# --- generated artefacts ------------------------------------------------
+# Documents and high-resolution rasters are rebuilt from the sources in
+# analysis/ by a single command, and every rebuild was adding a new
+# multi-megabyte blob to history. They are deliverables, not sources.
+#   .docx   analysis/build_aiia_docx.py
+#   .tif    analysis/aiia_figures.R
+# Vector figures (.eps) and 300 dpi previews (.png) stay tracked: they are the
+# submission format and the thing you look at on the web.
+*.docx
+*.tif
+*.pdf
+manuscript/build_aiia/
