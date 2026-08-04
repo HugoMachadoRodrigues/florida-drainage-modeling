@@ -21,7 +21,12 @@ D   <- "~/Documents/florida-drainage-modeling"
 FIG <- file.path(D, "figures/aiia"); dir.create(FIG, showWarnings = FALSE, recursive = TRUE)
 
 m  <- readRDS(file.path(D, "data/final_sandy_set.rds"))
-R  <- readRDS(file.path(D, "data/d1_all_eligible.rds"))
+## corrected D1: physical guards on the parameters, and both saturation
+## references. Column "obs" replaces the old "raw_log".
+R  <- readRDS(file.path(D, "data/d1_corrected.rds"))
+R$raw_log <- R$obs
+SW <- readRDS(file.path(D, "data/filter_sweep.rds"))
+RA <- readRDS(file.path(D, "data/d1_all992.rds"))
 BC <- readRDS(file.path(D, "data/band_contributions.rds"))
 num <- function(v) suppressWarnings(as.numeric(v))
 for (k in c("alpha","npar","theta_r","theta_s","hzn_top","hzn_bot","sand"))
@@ -313,16 +318,19 @@ lin <- function(x, y) { n <- length(x)
   r <- mean((x-mean(x))*(y-mean(y)))/(s1*s2); v <- s2/s1; u <- (mean(y)-mean(x))/sqrt(s1*s2)
   c(r*2/(v+1/v+u^2), r) }
 tsd <- function(v) { q <- quantile(v, c(.05,.95)); sd(v[v >= q[1] & v <= q[2]]) }
+nse_db <- function(o, p) { p <- p - (mean(p) - mean(o)); 1 - sum((p-o)^2)/sum((o-mean(o))^2) }
 MET <- t(vapply(names(PR), function(p) {
   ok <- is.finite(R$raw_log) & is.finite(R[[p]]); x <- R$raw_log[ok]; y <- R[[p]][ok]
-  c(err = median(y) - median(x), sdr = sd(y)/sd(x), sdt = tsd(y)/tsd(x),
+  cl <- R[[paste0(p, ".c")]][ok]
+  c(err = median(cl) - median(x), sdr = sd(y)/sd(x), sdt = tsd(y)/tsd(x),
     rho = suppressWarnings(cor(x, y, method = "spearman")),
     lo = unname(bootci(x,y,function(a,b) suppressWarnings(cor(a,b,method="spearman")))[1]),
-    hi = unname(bootci(x,y,function(a,b) suppressWarnings(cor(a,b,method="spearman")))[2]))
-}, numeric(6)))
+    hi = unname(bootci(x,y,function(a,b) suppressWarnings(cor(a,b,method="spearman")))[2]),
+    nse = nse_db(x, y))
+}, numeric(7)))
 
-render("fig5_three_axes", 7.2, 4.0, oma = c(0, 0, 0.2, 0), draw = function() {
-  par(mfrow = c(1, 3), mar = c(4.8, 6.6, 2.9, 1.5))
+render("fig5_four_axes", 7.6, 4.0, oma = c(0, 0, 0.2, 0), draw = function() {
+  par(mfrow = c(1, 4), mar = c(4.8, 6.2, 2.9, 1.2))
   ord <- rev(names(PR)); yy <- seq_along(ord)
   lab <- function() { axis(2, at = yy, labels = PR[ord], lwd = 0, cex.axis = 0.78, hadj = 1) }
 
@@ -362,6 +370,53 @@ render("fig5_three_axes", 7.2, 4.0, oma = c(0, 0, 0.2, 0), draw = function() {
   mtext("0 = no information on which site is which", 1, line = 3.2, cex = 0.62, col = "grey35")
   mtext("3. Discrimination", 3, line = 1.35, font = 2, cex = 0.9)
   mtext("95% bootstrap over profiles", 3, line = 0.35, cex = 0.6, col = "grey35", font = 3)
+
+  ## The decisive panel. Debiased Nash-Sutcliffe against a constant prediction of
+  ## the population mean. Zero means the product is worth exactly as much as
+  ## predicting the mean everywhere; below zero means it is worth less.
+  plot(NA, xlim = c(-1.55, 0.75), ylim = c(0.4, 6.6), axes = FALSE, xlab = "", ylab = "")
+  rect(-1.6, 0.2, 0, 6.8, col = "#FBEEEE", border = NA)
+  axgrid(v = seq(-1.5, 0.5, 0.5)); abline(v = 0, lwd = 1.4)
+  for (i in yy) { p <- ord[i]
+    segments(0, i, MET[p,"nse"], i, col = COL[p], lwd = 7, lend = 1)
+    text(MET[p,"nse"] + ifelse(MET[p,"nse"] < 0, -0.05, 0.05), i,
+         sprintf("%+.2f", MET[p,"nse"]), adj = ifelse(MET[p,"nse"] < 0, 1, 0),
+         cex = 0.66, xpd = NA) }
+  axis(1, at = seq(-1.5, 0.5, 0.5), lwd = 0, lwd.ticks = 0.8); lab(); box(lwd = 0.9)
+  mtext("Debiased Nash-Sutcliffe", 1, line = 2.2, cex = 0.72)
+  mtext("below 0: worse than predicting the mean", 1, line = 3.2, cex = 0.62, col = "grey35")
+  mtext("4. Beats a constant?", 3, line = 1.35, font = 2, cex = 0.9)
+  mtext("shaded: no better than a constant", 3, line = 0.35, cex = 0.6, col = "grey35", font = 3)
+})
+
+## ===================================================== FIGURE 6  filter sweep
+## The disclosure figure. If restricting the population to a narrow texture class
+## mechanically compressed predictions, every line would fall together. The
+## covariate-driven control does not move.
+render("fig6_filter_sweep", 7.2, 4.2, oma = c(0, 0, 2.1, 0), draw = function() {
+  par(mar = c(3.6, 3.9, 0.8, 8.8))
+  sw <- as.data.frame(SW); sw <- sw[sw$f == 0.7 | sw$t == 0, ]
+  sw <- sw[order(sw$t), ]
+  xs <- ifelse(sw$t == 0, 50, sw$t)
+  plot(NA, xlim = c(48, 92), ylim = c(0, 0.80), axes = FALSE,
+       xlab = "Sand threshold defining the population (%)",
+       ylab = "Trimmed SD ratio, predicted / observed")
+  axgrid(v = seq(50, 90, 10), h = seq(0.1, 0.7, 0.1))
+  for (p in names(PR)) {
+    lines(xs, sw[[p]], col = COL[p], lty = LTY[p], lwd = 2)
+    points(xs, sw[[p]], col = COL[p], bg = "white", pch = PCH[p], cex = 0.7, lwd = 1.1)
+    ## nudge the two arms that end within 0.02 of each other apart
+    yend <- sw[[p]][nrow(sw)] + switch(p, rosetta = -0.018, solus_rosetta = 0.018, 0)
+    text(92.6, yend, PR[[p]], adj = 0, cex = 0.62, col = COL[p], xpd = NA)
+  }
+  axis(1, at = c(50, 60, 70, 80, 90), labels = c("none", "60", "70", "80", "90"),
+       lwd = 0, lwd.ticks = 0.8)
+  axis(2, lwd = 0, lwd.ticks = 0.8); box(lwd = 0.9)
+  text(51, 0.76, "no filter", cex = 0.58, col = "grey35", font = 3, adj = 0)
+  mtext("Restricting the population does not compress predictions mechanically",
+        3, line = 1.15, cex = 0.8, font = 2)
+  mtext("the covariate-driven benchmark is flat across every setting; the texture-only arms collapse",
+        3, line = 0.25, cex = 0.62, font = 3, col = "grey35")
 })
 
 ## ===================================================== GRAPHICAL ABSTRACT
@@ -379,7 +434,7 @@ render("graphical_abstract", 5.9, 3.4, oma = c(0, 0, 0, 0), dpi = 500, draw = fu
   qo <- quantile(o, c(.01,.99)); qr <- quantile(r3, c(.01,.99))
   arrows(qo[1], 0.032, qo[2], 0.032, code = 3, length = 0.05, lwd = 1.7, col = "grey10")
   arrows(qr[1], 0.672, qr[2], 0.672, code = 3, length = 0.045, lwd = 1.7, col = "#0072B2")
-  text(mean(qo), 0.115, "41.6 cm measured spread", cex = 0.78, font = 2, col = "grey10")
+  text(mean(qo), 0.115, "42.0 cm measured spread", cex = 0.78, font = 2, col = "grey10")
   text(qr[2] + 1.6, 0.672, "3.7 cm", cex = 0.8, font = 2, col = "#0072B2", adj = 0)
   text(61.5, 1.16, "ROSETTA 3\npredicted", adj = 1, cex = 0.74, font = 2, col = "#0072B2")
   text(61.5, 0.40, "measured", adj = 1, cex = 0.74, font = 2, col = "grey20")
@@ -387,11 +442,11 @@ render("graphical_abstract", 5.9, 3.4, oma = c(0, 0, 0, 0), dpi = 500, draw = fu
   mtext(expression(italic(D)[1]*", water-table depth releasing 1 cm of water (cm)"),
         1, line = 2.1, cex = 0.78)
   mtext("Accurate on average, blind between fields", 3, line = 3.35, font = 2, cex = 1.02)
-  mtext("579 Florida sandy profiles span 41.6 cm of water-release depth.", 3,
+  mtext("On 555 paired profiles the measurements span 42.0 cm of water-release depth.", 3,
         line = 2.15, cex = 0.76)
   mtext("A neural-network hydraulic product places 98% of them within 3.7 cm.", 3,
         line = 1.25, cex = 0.76, col = "#0072B2", font = 2)
-  mtext("Median error 2.5 cm. Rank correlation r = 0.06. Conventional accuracy metrics pass.",
+  mtext("Median error 2.5 cm, rank correlation 0.06, and no better than predicting the mean.",
         3, line = 0.30, cex = 0.68, col = "grey30", font = 3)
   box(lwd = 0.9)
 })

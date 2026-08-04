@@ -29,16 +29,19 @@ systematic and specific to each learner, reversing sign with pressure head in
 four products. Every product placed spodic Bh horizons drier than the paired
 eluvial E horizon of the same profile, in 68 to 89% of profiles. At the profile
 scale the results diverged sharply by criterion. The neural network ROSETTA 3
-reproduced the observed median *D*<sub>1</sub> to 2.5 cm, yet its predictions
-spanned 3.7 cm between the 1st and 99th percentiles against 41.6 cm in the
-measurements, its trimmed standard-deviation ratio was 0.07, and its rank
-correlation with the observations was 0.06 (95% CI −0.02 to 0.14). No external
-product exceeded a rank correlation of 0.06; gSSURGO was weakly inverse at −0.24
-(−0.35 to −0.13). An in-domain benchmark trained on these observations reached
-0.72 on the same target, establishing that the outcome carried recoverable
-between-site structure. Aggregate accuracy, reproduction of dispersion, and
-preservation of ordering are separable properties of a learned spatial product,
-and the products tested here possess only the first. We recommend that
+reproduced the observed median *D*<sub>1</sub> to 2.5 cm, yet on the same paired
+profiles its predictions spanned 3.7 cm between the 1st and 99th percentiles
+against 42.0 cm measured, its trimmed standard-deviation ratio was 0.07, and its
+rank correlation with the observations was 0.06 (95% CI −0.02 to 0.14). No
+external product exceeded a rank correlation of 0.06, gSSURGO was weakly inverse
+at −0.29 (−0.40 to −0.17), and none beat a constant prediction of the population
+mean (debiased Nash-Sutcliffe −1.38 to −0.00). A filter sweep across 19 population
+definitions shows the compression tracks the products' texture-only inputs and not
+the sampling: an in-domain benchmark predicting from environmental covariates held
+a dispersion ratio of 0.71 to 0.74 and a rank correlation of 0.72 at every
+setting. Aggregate accuracy, reproduction of dispersion, and preservation of
+ordering are separable properties of a learned spatial product, and the products
+tested here possess only the first. We recommend that
 evaluations of machine-learning agricultural data products report a robust
 dispersion ratio and a rank correlation alongside any error statistic.
 
@@ -241,8 +244,26 @@ all intervals derive from bootstrap resampling of profiles, never of layers.
 
 For each product the following are computed across profiles.
 
-**Accuracy.** The paired difference between the median predicted and median
-observed *D*<sub>1</sub> on that product's own profiles.
+**Parameter screening.** Before any integration, each product's parameters are
+screened against physical bounds: α between 10<sup>-4</sup> and 0.5 cm<sup>-1</sup>,
+*n* > 1, θ<sub>s</sub> > θ<sub>r</sub>, and θ<sub>s</sub> within a possible
+porosity. The bounds are stated rather than tuned and span every published sandy
+value with margin. The screen removes 33 gSSURGO layers whose fits diverged, with
+α up to 4.1 × 10<sup>10</sup> cm<sup>-1</sup>, and 1,154 Schaap et al. nodata
+sentinels, which carry *n* exactly 1 and are reported as valid by the accompanying
+status field. Counts removed are given per product in Supplementary Table S5.
+
+**Saturation reference.** The measurements begin at 3.5 cm suction, so the measured
+drained volume is referenced to the water content at that head. Each product is
+computed twice: once referenced to its own θ<sub>s</sub> at zero suction, which is
+the definition of the drained-volume relation, and once clamped to its own water
+content at 3.5 cm, which is the like-for-like comparison. The two differ by 2.8 cm
+of median *D*<sub>1</sub> for POLARIS and 1.9 cm for gSSURGO, and by less than
+0.1 cm for the ROSETTA-based arms, because the size of the difference is set by how
+much a product drains between 0 and 3.5 cm suction. Both are reported.
+
+**Accuracy.** The difference between the median predicted and median observed
+*D*<sub>1</sub> on that product's own profiles, on the clamped reference.
 
 **Dispersion.** The ratio of predicted to observed standard deviation and the
 ratio of interquartile ranges. Because a standard deviation is a second moment
@@ -255,6 +276,11 @@ and Theil-Sen slopes of predicted on observed, and Lin's concordance coefficient
 decomposed as ρ<sub>c</sub> = *r* · *C*<sub>b</sub> (Lin, 1989). The correlation
 addresses whether a product orders the profiles correctly, which is independent of
 whether it spreads them correctly.
+
+**Utility against a constant.** Debiased Nash-Sutcliffe efficiency, computed after
+removing each product's mean offset, so that it answers one question only: does the
+product carry more information than predicting the population mean at every site?
+Zero means it does not.
 
 Intervals are 2,000 bootstrap resamples of profiles.
 
@@ -356,80 +382,114 @@ contributed anything before the operational threshold was reached.
 
 ### 3.4. Accuracy is achieved; dispersion and discrimination are not
 
-Fig. 5 and Table 5 place the three criteria side by side, and they separate
-sharply.
+Fig. 5 and Table 5 place four criteria side by side, and they separate sharply.
 
-**On accuracy**, ROSETTA 3 reproduces the observed median *D*<sub>1</sub> to
-within 2.5 cm on its 555 paired profiles, CoGTF to 0.5 cm, and SOLUS100 with
-ROSETTA 3 to 3.4 cm. POLARIS is 16.6 cm too shallow and gSSURGO 9.2 cm. By the
-criterion under which such products are normally accepted, ROSETTA 3 and SOLUS100
-with ROSETTA 3 pass.
+**On accuracy**, ROSETTA 3 reproduces the observed median *D*<sub>1</sub> to within
+2.5 cm on its 555 paired profiles, CoGTF to 0.7 cm and SOLUS100 with ROSETTA 3 to
+3.4 cm. POLARIS is 13.8 cm too shallow and gSSURGO 7.1 cm. By the criterion under
+which such products are normally accepted, ROSETTA 3 and SOLUS100 with ROSETTA 3
+pass.
 
-**On dispersion**, they do not. The untrimmed standard-deviation ratios are 0.09
-for ROSETTA 3, 0.13 for SOLUS100 with ROSETTA 3, 0.21 for POLARIS, 0.53 for
-Schaap et al. and 1.07 for gSSURGO. The last would suggest that gSSURGO alone
-reproduces the observed variability. It does not. Its interquartile ratio is
-0.30, and six of its 310 profiles account for 75% of its variance, one of them
-predicting release below 100 cm within a 150 cm domain. With the extreme 5%
-discarded at each end the ratios become 0.07, 0.10, 0.13, 0.51 and 0.48
-respectively. Every external product compresses the typical between-profile
-distribution to between a tenth and a half of the observed. A standard deviation
-alone can therefore create a false impression of preserved spatial variability
-when the distribution is dominated by a few extreme predictions.
+**On dispersion**, they do not. Trimmed standard-deviation ratios are 0.07 for
+ROSETTA 3, 0.10 for SOLUS100 with ROSETTA 3, 0.13 for POLARIS, 0.37 for gSSURGO
+and 0.51 for Schaap et al. Measured *D*<sub>1</sub> spans 41.6 cm between the 1st
+and 99th percentiles across the 579 eligible profiles. On the 555 profiles where
+the measurement and ROSETTA 3 are both defined the paired spans are **42.0 cm
+measured against 3.7 cm predicted**, a ratio of 0.089. ROSETTA 3 emits 43 distinct
+values of *D*<sub>1</sub> across those profiles, with 41% of profiles receiving one
+of just five values, whereas the measurements take 283 distinct values with 5% in
+the five commonest. We report this discretisation as observed and do not attribute
+it to a mechanism.
 
-The compression is visible in the raw distributions. Measured *D*<sub>1</sub>
-spans 41.6 cm between the 1st and 99th percentiles. ROSETTA 3 spans **3.7 cm**,
-SOLUS100 with ROSETTA 3 5.5 cm, POLARIS 12.0 cm, Schaap et al. 20.4 cm and CoGTF
-34.4 cm. ROSETTA 3 emits 43 distinct values of *D*<sub>1</sub> across 555
-profiles, with 41% of profiles receiving one of just five values, whereas the
-measurements take 283 distinct values across 579 profiles with 5% in the five
-commonest. We report this discretisation as observed and do not attribute it to a
-mechanism, since input class boundaries, covariate discretisation, rounding and
-network architecture are all candidates and none was tested here.
+gSSURGO is the exception that proves the value of robust statistics. Its untrimmed
+ratio of 1.05 would suggest it alone reproduces the observed variability. Its
+interquartile ratio is 0.24 and its trimmed ratio 0.37, and its 1st to 99th
+percentile span is 82.9 cm against 41.0 cm measured on the same profiles. It does
+not reproduce the distribution; it has a compressed body and heavy tails.
 
 **On discrimination**, no external product carries usable information (Fig. 4).
-Spearman rank correlations with observed *D*<sub>1</sub> are 0.02 for POLARIS
-(95% CI −0.06 to 0.10), 0.06 for ROSETTA 3 (−0.02 to 0.14), 0.00 for SOLUS100
-with ROSETTA 3 (−0.09 to 0.10) and −0.02 for Schaap et al. (−0.16 to 0.11): four
-products with no detectable association. gSSURGO differs, at −0.24 (−0.35 to
-−0.13), a weak but statistically detectable inverse association. Regression
-slopes are 0.00 to 0.01 for the four and −0.12 for gSSURGO, and Theil-Sen slopes
-agree. Lin's decomposition locates the failure in the correlation term rather
-than the bias-correction term for all four.
+Spearman rank correlations with observed *D*<sub>1</sub> are 0.03 for POLARIS
+(95% CI −0.06 to 0.11), 0.06 for ROSETTA 3 (−0.02 to 0.14), 0.00 for SOLUS100 with
+ROSETTA 3 (−0.09 to 0.10) and −0.02 for Schaap et al. (−0.16 to 0.11): four
+products with no detectable association. gSSURGO is −0.29 (−0.40 to −0.17), a weak
+but statistically detectable inverse association. Fitted slopes are 0.00 for the
+four and −0.14 for gSSURGO.
+
+**On whether the product beats a constant**, none does. Debiased Nash-Sutcliffe
+efficiency against a constant prediction of the population mean is −0.00 for
+ROSETTA 3, −0.02 for SOLUS100 with ROSETTA 3, −0.03 for POLARIS, −0.27 for Schaap
+et al. and −1.38 for gSSURGO. A value of zero means the product is worth exactly
+as much as predicting the population mean at every site; below zero it is worth
+less. ROSETTA 3 sits at zero to two decimal places. This is the most direct
+statement the data support, and it does not depend on any dispersion ratio.
 
 The in-domain benchmark reaches a Spearman correlation of 0.72 (0.67 to 0.77) on
-the same observations, with a slope of 0.55 and a trimmed dispersion ratio of
-0.72. The target therefore contains substantial recoverable between-site
-structure, and measurement noise alone is unlikely to explain the external
-results. This bounds the outcome variable; it does not validate CoGTF, whose
+the same observations through the identical integrator, with a slope of 0.54, a
+trimmed dispersion ratio of 0.72 and a debiased Nash-Sutcliffe efficiency of
++0.51. The target therefore admits an ordered, well-dispersed prediction. This
+bounds what is attainable on this population; it does not validate CoGTF, whose
 Florida layers lie inside its training data.
 
-The result is not an artefact of differing coverage. On the 84 profiles for which
-all six products supply complete parameters (Supplementary Table S3), CoGTF
-retains a correlation of 0.70 while no external product exceeds 0.09, and on that
-subset POLARIS and gSSURGO are both weakly inverse at −0.28 and −0.40.
+### 3.5. The result is not produced by the population restriction
+
+The evaluated population is defined by texture, and texture is the only input the
+three texture-driven arms receive. A reader may reasonably ask whether the
+compression is manufactured by evaluating a texture-only predictor inside a nearly
+constant texture class. Profile-median sand in the eligible population has a
+standard deviation of 2.9 percentage points, against 15.6 points across all 992
+profiles with at least two measured layers. Three tests separate the two
+explanations, and all are reported in full in Supplementary Table S5.
+
+First, a filter sweep across 19 settings (Fig. 6). If restriction compressed
+predictions mechanically, every product would compress together. CoGTF, which
+predicts from environmental covariates rather than texture, holds a trimmed
+dispersion ratio between 0.71 and 0.74 at every setting including no filter at
+all, while ROSETTA 3 falls monotonically from 0.35 with no filter to 0.05 at the
+strictest. The compression tracks the covariate set, not the sampling.
+
+Second, relaxing the filter buys spread but not skill. On all 992 profiles ROSETTA
+3's trimmed dispersion ratio rises from 0.07 to 0.35 and its predicted span from
+3.7 to 43.0 cm, while its root-mean-square error rises from 9.6 to 12.8 cm and its
+debiased Nash-Sutcliffe efficiency falls from −0.00 to −0.08. The wider
+distribution is not better placed.
+
+Third, the pooled rank correlation that de-restriction appears to recover is a
+between-stratum artefact. Observed median *D*<sub>1</sub> is 31.7 cm inside the
+eligible stratum and 37.5 cm outside it (Wilcoxon *p* = 1.1 × 10<sup>-15</sup>),
+so pooling two populations that differ in both predictor and outcome manufactures
+association. ROSETTA 3's pooled Spearman of 0.20 falls to 0.08 on demeaning within
+stratum, to 0.01 on demeaning within sand decile, and to −0.07 on partialling out
+profile sand. CoGTF holds 0.72, 0.71, 0.73 and 0.72 under the identical
+operations.
 
 ## 4. Discussion
 
 ### 4.1. Why aggregate error conceals the failure
 
-The pattern reported here is the expected consequence of how these models are
-trained and evaluated, not an anomaly of one implementation. A learner fitted
-under squared error estimates the conditional mean of the target given its
-covariates. Where the covariates are weakly informative, that conditional mean
-approaches the unconditional mean and the fitted surface approaches a constant.
-Ensembling compounds this: averaging over 1,000 bootstrap replicas of a neural
-network, or over the trees of a random forest, is a variance-reduction operation
-applied to the prediction. The predicted distribution is narrower than the target
-distribution by construction, and the shortfall grows as the covariates lose
-explanatory power.
+The pattern reported here is the expected consequence of a weak covariate set, not
+of machine learning as such. A learner fitted under squared error estimates the
+conditional mean of the target given its covariates. Where the covariates are
+weakly informative, that conditional mean approaches the unconditional mean and
+the fitted surface approaches a constant.
+
+Squared-error training and ensembling alone do not account for the result, and the
+data rule that explanation out. CoGTF is also a squared-error tree ensemble, and
+it holds a trimmed dispersion ratio of 0.72 and a rank correlation of 0.72 on the
+identical profiles through the identical integrator, at every one of the 19
+population definitions tested. What separates it from the texture-driven arms is
+not the learner but what the learner is given. Bulk density is absent from all
+6,008 measured records, so ROSETTA 3 ran in its texture-only configuration on
+5,883 of 5,951 layers, and profile-median sand in this population has a standard
+deviation of 2.9 percentage points. A prediction can carry no more between-site
+information than its inputs contain.
 
 A mean or root-mean-square error criterion does not penalise this. The constant
 that minimises squared error is the mean, so a model that has collapsed toward the
 mean scores well on precisely the statistic used to accept it. ROSETTA 3 is the
 clean demonstration. Its median error of 2.5 cm on a quantity whose measured
-values span 41.6 cm would be reported as a good result in any conventional
-validation, while its rank correlation with those same measurements is 0.06.
+values span 42.0 cm on the same profiles would be reported as a good result in any
+conventional validation, while its rank correlation with those measurements is
+0.06 and its debiased Nash-Sutcliffe efficiency against a constant is −0.00.
 
 The soil physics explains why the covariates are weak here. Texture and bulk
 density are the principal inputs to every learned product tested, and neither
@@ -503,6 +563,37 @@ that the two must be evaluated separately.
 **Three products share a pedotransfer core**, so the number of independent lines
 of evidence is smaller than the number of products.
 
+**Two products carry data defects that had to be screened before integration.**
+gSSURGO supplies no van Genuchten parameters; its curve was solved from satiated
+water content and water contents at 33 and 1500 kPa, so the entire 0 to 150 cm
+head window that determines *D*<sub>1</sub> is extrapolated from pressures at
+least five times outside it. That is the correct reading of its inverse rank
+correlation. Thirty-three of its layers additionally carried divergent fits with
+α above 1 cm<sup>-1</sup>, and 3,071 layers returned no satiated water content at
+all. In the Schaap et al. extraction, 1,160 rows are nodata sentinels carrying
+*n* exactly 1 and, in 647 cases, θ<sub>s</sub> = 0, while the accompanying status
+field reports them as valid; that field is therefore not a usability filter. Both
+are removed by the physical screen described in Section 2.5, and the *D*<sub>1</sub>
+path was already protected, which is why Schaap et al. covers 229 of 579 profiles.
+
+***D*<sub>1</sub> is a near-surface statistic.** Its sensitivity to a change of
+0.01 cm<sup>3</sup> cm<sup>-3</sup> in measured water content is −2.5 cm at 3.5 cm
+suction, +1.6 cm at 20 cm, +0.8 cm at 30 cm, and zero at 60 cm and deeper. The
+layered propagation is faithful but the answer is governed by the wettest part of
+the curve in the upper profile. Products are evaluated at the same heads, so the
+comparison is fair, but the result should not be read as a statement about the
+whole retention curve.
+
+**The reference itself is mostly unresolvable by soil class.** The intraclass
+correlation of observed *D*<sub>1</sub> by mapped soil series is 0.16, while the
+same labels resolve profile sand content at 0.61. A single series, Leon, spans
+46.2 cm across 19 profiles. Only 13% of the within-series variance is measurement
+error, so the variation is real pedon-to-pedon behaviour, but it is not variation
+that any survey-resolution product can be expected to reproduce from class
+membership alone. Stripping within-series variation from both sides leaves a
+between-series dispersion ratio of 0.13 for ROSETTA 3, so the compression finding
+survives the objection rather than depending on it.
+
 **Cementation is not documented in this material.** No measured horizon carries an
 *m* suffix. Eight soil series present carry the ortstein family modifier, applied
 when a spodic horizon is at least 25 mm thick and at least 50% cemented (Soil
@@ -513,32 +604,39 @@ cementation is asserted.
 ## 5. Conclusions
 
 Six published soil hydraulic products, five of them machine-learning models, were
-evaluated against 6,008 measured Florida retention curves and propagated to the
-water-table depth releasing 1 cm of water.
+evaluated against 6,008 measured Florida water-retention curves and propagated to
+the water-table depth releasing 1 cm of water on 579 sandy profiles.
 
-Errors in near-saturated retention were systematic and specific to each learner,
+Errors in near-saturated retention were systematic and specific to each product,
 robust to the textural threshold, the class boundary, the treatment of compound
 horizons and the interpolation method. Every product placed the spodic horizon
 drier than the eluvial horizon immediately above it, in 68 to 89% of profiles,
 which became a larger absolute error only in the products already biased dry.
 
-At the profile scale the three evaluation criteria separated. Two products
-reproduced the observed median release depth to within 3.5 cm. None of the five
-external products preserved the observed dispersion: trimmed
-standard-deviation ratios ranged from 0.07 to 0.51. None preserved the ordering
-among profiles: four showed no detectable rank correlation and one was weakly
-inverse. A neural network product placed 98% of profiles within a 3.7 cm range of
-release depth where the measurements span 41.6 cm, while reproducing the regional
-median to 2.5 cm. An in-domain benchmark reached a rank correlation of 0.72 on the
-same target, so the outcome contains recoverable structure and measurement noise
-alone does not explain the external results.
+At the profile scale the evaluation criteria separated. Two products reproduced
+the observed median release depth to within 3.5 cm. None of the five external
+products preserved the observed dispersion, with trimmed standard-deviation ratios
+from 0.07 to 0.51; none preserved the ordering among profiles, with rank
+correlations from −0.29 to 0.06; and none beat a constant prediction of the
+population mean, with debiased Nash-Sutcliffe efficiencies from −1.38 to −0.00. A
+neural network product placed 98% of profiles within a 3.7 cm range of release
+depth where the same profiles span 42.0 cm measured, while reproducing the
+regional median to 2.5 cm.
+
+The failure is a property of the covariate set and not of the learner, the
+reference, the population or the metric. An in-domain benchmark predicting from
+environmental covariates held a dispersion ratio of 0.71 to 0.74 and a rank
+correlation of 0.72 across all 19 population definitions tested, including no
+textural filter at all, while the texture-driven arms collapsed monotonically as
+the textural range narrowed. Bulk density was unavailable for every measured
+record, so the pedotransfer arms ran on texture alone.
 
 Accuracy, dispersion and discrimination are separable properties of a learned
-spatial product. The products evaluated here possess the first and largely lack
-the other two, and the evaluation practice that accepted them could not have
-detected the difference. Where such products inform site-specific agricultural
-decisions, we recommend that a robust dispersion ratio and a rank correlation be
-reported alongside any error statistic.
+spatial product. The products evaluated here possess the first and lack the other
+two, and the evaluation practice that accepted them could not have detected the
+difference. Where such products inform site-specific agricultural decisions, we
+recommend that a robust dispersion ratio, a rank correlation and an efficiency
+against a constant prediction be reported alongside any error statistic.
 
 ---
 
@@ -570,7 +668,9 @@ and no AI tool is listed or cited as an author.
 The measured data are the Florida block of GSHP (Gupta et al., 2022a), publicly
 archived by those authors and not redistributed here. All analysis code and every
 derived quantity are available from the corresponding author on reasonable
-request. Product extractions
+request. Supplementary Table S5 reports the parameter screen counts per product,
+the full 19-setting filter sweep, the unrestricted 992-profile run, and the
+stratum-demeaning and partialling analysis. Product extractions
 rely on POLARIS, gSSURGO via Soil Data Access, the ROSETTA 3 interface, SOLUS100,
 CoGTF and the maps of Schaap et al. (2024); the access route for each is
 documented in the code.
@@ -719,9 +819,9 @@ statistics (Rosetta3). J. Hydrol. 547, 39–53.
 
 - Five machine-learning soil hydraulic products evaluated on 6,008 measured curves.
 - A neural network reproduced the regional median release depth to 2.5 cm.
-- The same product placed 98% of profiles within 3.7 cm, against 41.6 cm measured.
-- No external product ranked profiles: rank correlations from -0.24 to 0.06.
-- Report a robust dispersion ratio and a rank correlation, not error alone.
+- The same product placed 98% of profiles within 3.7 cm, against 42.0 cm measured.
+- None beat a constant prediction: debiased Nash-Sutcliffe from -1.38 to -0.00.
+- A 19-setting filter sweep shows the failure is the covariates, not the sampling.
 
 ---
 
@@ -762,20 +862,34 @@ give the Pearson correlation with its 95% bootstrap interval over profiles, the
 fitted slope, the ratio of standard deviations, and the number of profiles. CoGTF
 is framed separately as an in-domain benchmark on the outcome variable.
 
-**Fig. 5.** The three evaluation criteria, side by side. (1) Accuracy, the paired
-difference between median predicted and median observed *D*<sub>1</sub>, which is
-what a conventional validation reports. (2) Dispersion, the ratio of predicted to
-observed standard deviation, shown untrimmed in pale and after discarding the
-extreme 5% at each end in solid; a value of 1.0 would reproduce the observed
-spread. (3) Discrimination, the Spearman rank correlation with 95% bootstrap
-intervals over profiles; zero indicates no information about which site is which.
-ROSETTA 3 is second best on the first criterion and worst on the second.
+**Fig. 5.** The four evaluation criteria, side by side. (1) Accuracy, the
+difference between median predicted and median observed *D*<sub>1</sub> on the
+like-for-like saturation reference, which is what a conventional validation
+reports. (2) Dispersion, the ratio of predicted to observed standard deviation,
+shown untrimmed in pale and after discarding the extreme 5% at each end in solid;
+1.0 would reproduce the observed spread. (3) Discrimination, the Spearman rank
+correlation with 95% bootstrap intervals over profiles; zero indicates no
+information about which site is which. (4) Debiased Nash-Sutcliffe efficiency
+against a constant prediction of the population mean; the shaded region is where a
+product is worth no more than that constant. ROSETTA 3 is second best on the first
+criterion and worst on the second, and sits at zero on the fourth.
 
-**Graphical abstract.** Distribution of *D*<sub>1</sub> across 579 Florida sandy
-profiles, measured and predicted by the ROSETTA 3 neural network. The measured
-distribution spans 41.6 cm between the 1st and 99th percentiles; the predicted
-distribution spans 3.7 cm. The median error is 2.5 cm and the rank correlation is
-0.06, so conventional accuracy metrics are satisfied.
+**Fig. 6.** Trimmed dispersion ratio against the textural threshold defining the
+evaluated population, across 19 filter settings. If restricting the population to
+a narrow texture class compressed predictions mechanically, every product would
+fall together. The in-domain benchmark, which predicts from environmental
+covariates rather than texture, holds 0.71 to 0.74 at every setting including no
+filter at all, while the texture-driven arms collapse monotonically as the
+retained textural range narrows. The compression therefore tracks the products'
+covariate set, not the sampling.
+
+**Graphical abstract.** Distribution of *D*<sub>1</sub> across the 555 Florida
+sandy profiles where the measurement and the ROSETTA 3 neural network are both
+defined. The measured distribution spans 42.0 cm between the 1st and 99th
+percentiles; the predicted distribution spans 3.7 cm. The median error is 2.5 cm,
+the rank correlation is 0.06, and the debiased Nash-Sutcliffe efficiency against a
+constant prediction of the mean is −0.00, so conventional accuracy metrics are
+satisfied while no site-level information is carried.
 
 ---
 
@@ -809,7 +923,7 @@ indicate the prediction is too wet.
 | gSSURGO | -0.025 | -0.067 | -0.082 | -0.036 | +0.012 | +0.035 | +0.042 | +0.037 | +0.030 | +0.016 |
 | ROSETTA 3 | -0.023 | -0.041 | -0.083 | -0.081 | -0.055 | -0.037 | -0.027 | -0.020 | -0.017 | -0.011 |
 | SOLUS100 + ROSETTA 3 | -0.017 | -0.041 | -0.106 | -0.113 | -0.082 | -0.055 | -0.042 | -0.029 | -0.023 | -0.014 |
-| Schaap et al. | +0.013 | +0.016 | +0.018 | +0.060 | +0.096 | +0.113 | +0.114 | +0.095 | +0.082 | +0.059 |
+| Schaap et al. | +0.021 | +0.022 | +0.023 | +0.067 | +0.103 | +0.120 | +0.118 | +0.098 | +0.084 | +0.061 |
 | CoGTF <sup>a</sup> | +0.012 | +0.010 | +0.005 | +0.021 | +0.034 | +0.036 | +0.031 | +0.017 | +0.011 | +0.007 |
 
 <sup>a</sup> In-domain benchmark, not a product under test.
@@ -851,22 +965,31 @@ decomposition of the whole profile.
 <sup>a</sup> In-domain benchmark.
 
 **Table 5.** Accuracy, dispersion and discrimination for *D*<sub>1</sub>, the
-water-table depth releasing 1 cm of water, across eligible profiles. Intervals
+water-table depth releasing 1 cm of water, across eligible profiles. Accuracy is
+reported on a like-for-like saturation reference, with each product clamped to its
+own water content at 3.5 cm suction, which is where the measurements begin; the
+value on the products' own saturation reference is given in parentheses. Intervals
 are 95% bootstrap over profiles, 2,000 replicates. SD, standard deviation; IQR,
-interquartile range.
+interquartile range; dbNSE, debiased Nash-Sutcliffe efficiency against a constant
+prediction of the population mean.
 
-| Product | *n* | Accuracy: median error (cm) | SD ratio | SD ratio, 5% trimmed | IQR ratio | Spearman ρ (95% CI) | Slope | p99 - p1 (cm) |
-|---|---|---|---|---|---|---|---|---|
-| Measured | 579 | reference | reference | reference | reference | reference | reference | 41.6 |
-| POLARIS | 578 | -16.6 | 0.21 | 0.13 | 0.12 | 0.02 (-0.06, 0.10) | 0.00 | 12.0 |
-| gSSURGO | 310 | -9.2 | 1.07 | 0.48 | 0.30 | **-0.24 (-0.35, -0.13)** | -0.12 | 83.3 |
-| ROSETTA 3 | 555 | **-2.5** | 0.09 | **0.07** | 0.06 | 0.06 (-0.02, 0.14) | 0.00 | **3.7** |
-| SOLUS100 + ROSETTA 3 | 459 | -3.4 | 0.13 | 0.10 | 0.10 | 0.00 (-0.09, 0.10) | -0.00 | 5.5 |
-| Schaap et al. | 229 | +3.7 | 0.53 | 0.51 | 0.53 | -0.02 (-0.16, 0.11) | 0.01 | 20.4 |
-| CoGTF <sup>a</sup> | 554 | +0.5 | 0.78 | 0.72 | 0.68 | **0.72 (0.67, 0.77)** | 0.55 | 34.4 |
+| Product | *n* | Median error (cm) | SD ratio | SD ratio, 5% trimmed | IQR ratio | Spearman ρ (95% CI) | Slope | dbNSE | p99 − p1 (cm) |
+|---|---|---|---|---|---|---|---|---|---|
+| Measured | 579 | reference | reference | reference | reference | reference | reference | reference | 41.6 |
+| POLARIS | 574 | −13.8 (−16.6) | 0.19 | 0.13 | 0.11 | 0.03 (−0.06, 0.11) | 0.00 | −0.03 | 9.7 |
+| gSSURGO | 290 | −7.1 (−9.0) | 1.05 | 0.37 | 0.24 | **−0.29 (−0.40, −0.17)** | −0.14 | **−1.38** | 82.9 |
+| ROSETTA 3 | 555 | **−2.5** (−2.5) | 0.09 | **0.07** | 0.06 | 0.06 (−0.02, 0.14) | 0.00 | **−0.00** | **3.7** |
+| SOLUS100 + ROSETTA 3 | 459 | −3.4 (−3.4) | 0.13 | 0.10 | 0.10 | 0.00 (−0.09, 0.10) | −0.00 | −0.02 | 5.5 |
+| Schaap et al. | 229 | +4.4 (+3.8) | 0.53 | 0.51 | 0.53 | −0.02 (−0.16, 0.11) | 0.01 | −0.27 | 20.4 |
+| CoGTF <sup>a</sup> | 554 | +0.7 (+0.5) | 0.78 | 0.72 | 0.68 | **0.72 (0.67, 0.77)** | 0.54 | **+0.51** | 34.4 |
 
-Bold marks the two rank correlations distinguishable from zero and the ROSETTA 3
-combination of best-but-one accuracy with worst dispersion. Six of the 310
-gSSURGO profiles account for 75% of its variance, which is why its untrimmed SD
-ratio so greatly exceeds its trimmed and IQR ratios. <sup>a</sup> In-domain
-benchmark, not a product under test.
+Bold marks the two rank correlations distinguishable from zero, the ROSETTA 3
+combination of best-but-one accuracy with worst dispersion, and the debiased
+Nash-Sutcliffe values. A dbNSE of zero means the product is worth exactly as much
+as predicting the population mean at every site. gSSURGO's untrimmed SD ratio so
+greatly exceeds its trimmed and IQR ratios because its distribution has a
+compressed body and heavy tails. Parameters were screened before integration
+against physical bounds (α between 10<sup>-4</sup> and 0.5 cm<sup>-1</sup>,
+*n* > 1, θ<sub>s</sub> > θ<sub>r</sub> and within a possible porosity), which
+removes 33 divergent gSSURGO fits and the Schaap et al. nodata sentinels described
+in Section 2.2. <sup>a</sup> In-domain benchmark, not a product under test.

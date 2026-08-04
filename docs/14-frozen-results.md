@@ -195,86 +195,68 @@ V_prod = 5.354; median excess 4.09 cm (IQR 3.24–5.03).
 
 ## 4. Spatial discrimination
 
-- **script** `d1_full_and_dispersion.R`, `d1_distribution_shape.R`
-- **unit** profile · **n** 229–578 by product · **interval** 2,000 bootstrap
-  resamples of profiles
-- **CoGTF** separated as a **positive control on the outcome variable**
+- **script** `aiia_corrections.R` (guards, both saturation references, dbNSE),
+  `aiia_disclosure.R` (filter sweep, unrestricted run, demeaning)
+- **object** `data/d1_corrected.rds`, `data/aiia_corrected_metrics.rds`,
+  `data/d1_all992.rds`, `data/filter_sweep.rds`
+- **unit** profile · **interval** 2,000 bootstrap resamples of profiles
+- **CoGTF** separated, and used as the control that the population restriction
+  does not compress mechanically
 
-D1 = the water-table depth at which the layered hydrostatic relation V(d) first
-releases 1 cm of water.
+**Parameters are screened before integration.** α in [1e-4, 0.5] cm⁻¹, n > 1,
+θs > θr, θs in a possible porosity. The old guard tested only α > 0 and n > 1.
+The screen removes 33 divergent gSSURGO fits (α up to 4.09e10 cm⁻¹) and 1,154
+Schaap nodata sentinels, which carry n exactly 1 and `schaap_status == "ok"`.
 
-| | median | SD | IQR | p1 | p99 | **p99−p1** |
-|---|---|---|---|---|---|---|
-| MEASURED | 31.7 | 9.39 | 13.0 | 13.7 | 55.3 | **41.6** |
-| POLARIS | 15.2 | 2.00 | 1.5 | 13.3 | 25.3 | 12.0 |
-| gSSURGO | 22.8 | 10.44 | 4.1 | 7.3 | 90.6 | 83.3 |
-| ROSETTA 3 | 29.4 | 0.81 | 0.8 | 28.7 | 32.5 | **3.7** |
-| SOLUS100+R3 | 28.2 | 1.20 | 1.3 | 27.3 | 32.8 | 5.5 |
-| Schaap | 34.6 | 4.49 | 5.9 | 30.5 | 50.9 | 20.4 |
-| CoGTF \* | 32.4 | 7.19 | 8.7 | 17.4 | 51.8 | 34.4 |
+**Accuracy is reported on the clamped, like-for-like saturation reference.** The
+measurement begins at 3.5 cm suction; each product was integrating its own θs from
+h = 0. Clamping products to their own θ(3.5) moves median D1 by +2.77 cm (POLARIS),
++2.20 (gSSURGO), +0.64 (Schaap), +0.16 (CoGTF), +0.04 (ROSETTA 3), +0.01 (SOLUS).
+Free-reference values in parentheses.
 
-| product | r (95% CI) | Spearman (95% CI) | slope | SD ratio | **SD ratio, 5% trimmed** | IQR ratio | ρ_c |
-|---|---|---|---|---|---|---|---|
-| POLARIS | 0.00 (−0.07, +0.07) | 0.02 (−0.06, +0.10) | 0.00 | 0.21 | 0.13 | 0.12 | 0.000 |
-| gSSURGO | **−0.11 (−0.21, −0.03)** | **−0.24 (−0.35, −0.13)** | −0.12 | 1.07 | 0.48 | 0.30 | −0.080 |
-| ROSETTA 3 | 0.04 (−0.04, +0.12) | 0.06 (−0.02, +0.14) | 0.00 | 0.09 | 0.07 | 0.06 | 0.006 |
-| SOLUS100+R3 | −0.01 (−0.09, +0.08) | 0.00 (−0.09, +0.10) | −0.00 | 0.13 | 0.10 | 0.10 | −0.002 |
-| Schaap | 0.02 (−0.11, +0.15) | −0.02 (−0.16, +0.11) | 0.01 | 0.53 | 0.51 | 0.53 | 0.011 |
-| CoGTF \* | **0.72 (+0.67, +0.77)** | 0.72 (+0.67, +0.77) | 0.55 | 0.78 | 0.72 | 0.68 | 0.692 |
+| product | n | accuracy (cm) | SD ratio | trimmed | IQR | Spearman (95% CI) | slope | **dbNSE** | p99−p1 |
+|---|---|---|---|---|---|---|---|---|---|
+| MEASURED | 579 | ref | ref | ref | ref | ref | ref | ref | 41.6 |
+| POLARIS | 574 | −13.8 (−16.6) | 0.19 | 0.13 | 0.11 | +0.03 (−0.06, +0.11) | 0.00 | −0.03 | 9.7 |
+| gSSURGO | 290 | −7.1 (−9.0) | 1.05 | 0.37 | 0.24 | **−0.29 (−0.40, −0.17)** | −0.14 | **−1.38** | 82.9 |
+| ROSETTA 3 | 555 | −2.5 (−2.5) | 0.09 | **0.07** | 0.06 | +0.06 (−0.02, +0.14) | 0.00 | **−0.00** | **3.7** |
+| SOLUS100+R3 | 459 | −3.4 (−3.4) | 0.13 | 0.10 | 0.10 | +0.00 (−0.09, +0.10) | −0.00 | −0.02 | 5.5 |
+| Schaap | 229 | +4.4 (+3.8) | 0.53 | 0.51 | 0.53 | −0.02 (−0.16, +0.11) | 0.01 | −0.27 | 20.4 |
+| CoGTF \* | 554 | +0.7 (+0.5) | 0.78 | 0.72 | 0.68 | **+0.72 (+0.67, +0.77)** | 0.54 | **+0.51** | 34.4 |
 
-**Discreteness.** Distinct D1 values emitted, rounded to 0.1 cm, and the share of
-profiles in the five commonest values: measured 283 of 579 (5%); ROSETTA 3
-**43 of 555 (41%)**; SOLUS100+R3 54 of 459 (33%); POLARIS 78 of 578 (24%);
-gSSURGO 108 of 310 (17%); Schaap 108 of 229 (10%); CoGTF 237 of 554 (6%).
+**Paired spans** (measured and predicted on the same profiles): ROSETTA 3 42.0
+against 3.7 cm, ratio 0.089. SOLUS 42.0 against 5.5. POLARIS 41.6 against 9.7.
+Schaap 37.3 against 20.4. CoGTF 41.8 against 34.4. gSSURGO 41.0 against 82.9.
 
-**The gSSURGO tail.** Six of 310 profiles carry **75%** of its variance, one
-predicting release below 100 cm in a 150 cm domain. Remove them: SD 5.17 against
-9.77 measured on the same profiles. IQR ratio 0.30 throughout.
+**The restriction objection is answered, not assumed away.** Filter sweep over 19
+settings: CoGTF's trimmed ratio stays 0.710 to 0.742, including no filter at all,
+while ROSETTA 3 falls monotonically 0.353 → 0.053 as the sand threshold rises. A
+mechanical consequence of restriction would move both. De-restriction buys spread
+but not skill: ROSETTA RMSE 9.63 → 12.82 cm, dbNSE −0.00 → −0.08. The pooled rank
+correlation is a between-stratum artefact: ROSETTA pooled +0.204, stratum-demeaned
++0.082, sand-decile-demeaned +0.011, partialled on sand −0.073; CoGTF +0.723,
++0.710, +0.726, +0.716. Observed median D1 is 31.7 cm inside the stratum and 37.5
+outside (Wilcoxon p = 1.1e-15).
 
-**Consistency.** The pattern holds on the 84 profiles common to all six products
-(CoGTF r = 0.70; all others ≤ 0.09).
+**Context for the reference.** ICC of observed D1 by mapped soil series is 0.156
+(526 profiles, 100 series), against 0.586 for profile sand. Leon spans 46.2 cm on
+19 profiles. Only 13% of within-series variance is measurement error. Stripping
+within-series variation from both sides still leaves a between-series dispersion
+ratio of 0.13 for ROSETTA 3, so the compression survives the objection.
 
-**Illustration, not test.** Splitting at D1_obs ≥ 30 cm, observed D1 differs by
-13.2 cm between groups (37.3 vs 24.1); POLARIS predicts 15.2 in both, ROSETTA 3
-29.4 and 29.3, SOLUS100+R3 28.2 and 28.2; only CoGTF follows (35.2 vs 27.6). The
-split uses the outcome, so this illustrates; the continuous analysis tests.
-
-### The paragraph, as it goes into the manuscript
-
-> External products preserved little useful between-profile discrimination in
-> water-release depth. Four showed no detectable association with observed *D*₁,
-> whereas gSSURGO showed a weak inverse association. The central distributions of
-> all five products were substantially compressed relative to the measurements.
-> ROSETTA 3 placed 98% of profiles within a 3.7 cm release-depth range, compared
-> with 41.6 cm in the observations. Although the untrimmed standard deviation of
-> gSSURGO appeared comparable to that observed, six of 310 profiles accounted for
-> 75% of its variance; after their removal its standard-deviation ratio declined
-> to 0.53, consistent with its interquartile ratio of 0.30. The training-domain
-> CoGTF benchmark recovered substantial between-profile structure on the same
-> observations, indicating that the outcome contained recoverable signal and that
-> measurement noise alone was unlikely to explain the lack of discrimination in
-> the external products.
-
-Carried with it, as a methodological point inside contribution 4, not a fifth:
-**a standard deviation alone can create a false impression of preserved spatial
-variability when the distribution is dominated by a few extreme predictions.**
-
-> **Allowed** "no detectable association" for the four; "weak inverse
-> association" for gSSURGO; "substantially compressed the typical between-profile
-> distribution toward product-specific ranges"; "recoverable signal"; "measurement
-> noise alone was unlikely to explain".
+> **Allowed** "no detectable association" for the four; "weak inverse association"
+> for gSSURGO at −0.29; "none beat a constant prediction of the population mean";
+> "42.0 cm measured against 3.7 cm predicted **on the same 555 profiles**";
+> "the compression tracks the covariate set, not the sampling".
 >
-> **Forbidden** "indistinguishable from zero for all five" — gSSURGO is not.
-> "gSSURGO reproduces the observed dispersion" — six profiles do. "All five
-> collapsed toward product-specific constants" — true of three, and gSSURGO keeps
-> an extreme tail. "Attenuation cannot account for the external results" — CoGTF
-> is in-sample; its skill may reflect direct learning of these observations,
-> overfitting, or covariates correlated with its training data. "CoGTF proves the
-> measurements are right." Any explanation of *why* ROSETTA 3 repeats values —
-> input classes, covariate discretisation, rounding, PTF architecture — none was
-> tested; the phenomenon is measured, the cause is not.
-
----
+> **Forbidden** "41.6 cm against 3.7 cm" without naming the population and without
+> pairing, since the paired measured span is 42.0. Quoting accuracy on the free
+> reference without saying so. Any use of the pre-screen gSSURGO Spearman of
+> −0.24 or the pre-screen Schaap bias row. Attributing the compression to
+> squared-error training or to ensembling: CoGTF is a squared-error tree ensemble
+> and holds 0.72 at every filter setting. Using CoGTF to argue that measurement
+> noise is excluded: reliability of D1_obs is 0.89 estimated directly from
+> residual resampling, which is the argument that works.
 
 ## Withdrawn
 
@@ -298,6 +280,17 @@ Claims tested and abandoned, with what killed each:
 - "the products compress observed variability" — as first written it was false for
   gSSURGO; compression is recovered only with robust statistics
 - "attenuation cannot account for the external results" — CoGTF is in-sample
+- "the products compress because squared-error training and ensembling shrink
+  variance" — CoGTF is a squared-error tree ensemble and does not compress
+- "gSSURGO reproduces the observed dispersion" (untrimmed SD 1.07) — its trimmed
+  ratio is 0.37 and its IQR ratio 0.24 once divergent fits are screened
+- "POLARIS median error −16.6 cm" as a like-for-like figure — that is the free
+  saturation reference; clamped it is −13.8
+- the Schaap retention bias row as published — 899 of 4,077 sandy layers entered
+  it through vg() at n = 1, where the exponent is 0 and vg returns theta_s = 0
+- "the analysis is broken" — an independently written integrator reproduced
+  data/d1_all_eligible.rds at exactly 0.000e+00 on all 579 profiles, is exact
+  against analytic solutions, and is grid-converged
 - "measuring α in the field would test this" — inverse-estimated α is a different
   quantity, and there is no field campaign
 - the 68-well design — 2 of 68 wells qualify, none on a Spodosol
