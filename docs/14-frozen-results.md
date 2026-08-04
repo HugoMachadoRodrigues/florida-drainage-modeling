@@ -302,11 +302,23 @@ Claims tested and abandoned, with what killed each:
 
 ## Scripts
 
+All paths are relative to the repository root and every script is run from there.
+
 | script | produces |
 |---|---|
-| `final_sandy_analysis.R` | population, bias at each measured head (contribution 1) |
-| `shape_mediation.R`, `verify_horizon_effect.R`, `spodic_controls.R` | contribution 2 |
-| `scale_coupling.R`, `vertical_compensation.R`, `where_the_error_sits.R` | contribution 3 |
-| `d1_full_and_dispersion.R` | sample audit, D1 on all 579, contribution 4 |
-| `d1_distribution_shape.R` | tail and discreteness diagnosis of the SD ratios |
-| `d1_sensitivity.R` | threshold and interpolation sensitivity |
+| `analysis/final_sandy_analysis.R` | population, retention bias at each measured head |
+| `analysis/aiia_corrections.R` | parameter screen, D1 on both saturation references, dbNSE |
+| `analysis/aiia_disclosure.R` | filter sweep, unrestricted population, demeaning |
+| `analysis/verify_bh_vs_e.R` | the Bh against E contrast, direction and magnitude |
+| `analysis/shape_mediation.R` | the P60 shape adjustment |
+| `analysis/where_the_error_sits.R` | the 0 to 30 cm band attribution |
+| `analysis/d1_distribution_shape.R` | tail and discreteness diagnosis |
+| `analysis/d1_sensitivity.R` | threshold and interpolation sensitivity |
+| `analysis/d1_full_and_dispersion.R` | the sample audit and the pre-correction baseline |
+| `analysis/aiia_supplement.R` | supplementary tables S1 to S6 |
+| `analysis/aiia_figures.R` | the six figures |
+| `analysis/build_aiia_docx.py` | the submission .docx |
+| `analysis/checks/*` | comparability controls, horizon effect, cross-scale coupling, vertical compensation |
+
+Superseded scripts are in `archive/vzj/` and `archive/field-design/`. Nothing
+there produces a number in the current manuscript.

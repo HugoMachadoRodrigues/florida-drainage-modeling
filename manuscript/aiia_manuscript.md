@@ -194,7 +194,7 @@ product against the measurements at the same horizons, and no statistic is
 computed across products at different horizons. Because that leaves open whether
 differences among products reflect their populations, all cross-product
 comparisons are repeated on the 84 profiles for which every product supplies
-complete parameters (Supplementary Table S3). That subset is never the primary
+complete parameters (Supplementary Table S6). That subset is never the primary
 analysis, as it discards most of the data.
 
 ### 2.3. Propagation to an agronomic target
@@ -251,7 +251,8 @@ porosity. The bounds are stated rather than tuned and span every published sandy
 value with margin. The screen removes 33 gSSURGO layers whose fits diverged, with
 α up to 4.1 × 10<sup>10</sup> cm<sup>-1</sup>, and 1,154 Schaap et al. nodata
 sentinels, which carry *n* exactly 1 and are reported as valid by the accompanying
-status field. Counts removed are given per product in Supplementary Table S5.
+status field. Counts removed are given per product in
+Supplementary Table S1.
 
 **Saturation reference.** The measurements begin at 3.5 cm suction, so the measured
 drained volume is referenced to the water content at that head. Each product is
@@ -438,7 +439,7 @@ compression is manufactured by evaluating a texture-only predictor inside a near
 constant texture class. Profile-median sand in the eligible population has a
 standard deviation of 2.9 percentage points, against 15.6 points across all 992
 profiles with at least two measured layers. Three tests separate the two
-explanations, and all are reported in full in Supplementary Table S5.
+explanations, and all are reported in full in Supplementary Tables S3 to S5.
 
 First, a filter sweep across 19 settings (Fig. 6). If restriction compressed
 predictions mechanically, every product would compress together. CoGTF, which
@@ -668,9 +669,11 @@ and no AI tool is listed or cited as an author.
 The measured data are the Florida block of GSHP (Gupta et al., 2022a), publicly
 archived by those authors and not redistributed here. All analysis code and every
 derived quantity are available from the corresponding author on reasonable
-request. Supplementary Table S5 reports the parameter screen counts per product,
-the full 19-setting filter sweep, the unrestricted 992-profile run, and the
-stratum-demeaning and partialling analysis. Product extractions
+request. Supplementary material accompanies the article: Table S1 gives the
+parameter screen counts per product, Table S2 the retention bias under five
+population definitions, Table S3 the 19-setting filter sweep, Table S4 the
+unrestricted 992-profile run, and Table S5 the stratum-demeaning and partialling
+analysis. Product extractions
 rely on POLARIS, gSSURGO via Soil Data Access, the ROSETTA 3 interface, SOLUS100,
 CoGTF and the maps of Schaap et al. (2024); the access route for each is
 documented in the code.
