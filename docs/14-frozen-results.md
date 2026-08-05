@@ -43,18 +43,21 @@ water-release depth" until revision 3, which contradicted the body on the one
 line a reader sees first, and became "measurement-derived" there. At revision 4
 it was cut to eleven words for the journal's limit and is now
 
-> Regional agreement without site discrimination in six soil hydraulic property products
+> Regional agreement need not imply site discrimination in soil hydraulic products
 
 which drops Florida, the target and the word measured altogether. The **running
 title**, "Water-release depth in Florida sandy soils", now carries the setting and
 the target and is the only place they appear before the abstract.
 
-> **Note for anyone editing it** the title asserts regional agreement of six
-> products where Table 3 gives it for two: POLARIS is 13.8 cm out and gSSURGO 7.1
-> cm. Read as naming the phenomenon rather than quantifying over the six it is
-> defensible, and the body states the count plainly, but a reviewer may press on
-> it. An accurate alternative at the same length is "Regional agreement need not
-> imply site discrimination in soil hydraulic products".
+**It quantifies over nothing, and that is deliberate.** An intermediate version
+read "Regional agreement without site discrimination in six soil hydraulic
+property products", which asserts regional agreement of six products where Table 3
+gives it for two: POLARIS is 13.8 cm out and gSSURGO 7.1 cm. The title now states
+the general claim the paper demonstrates and leaves every count to the text.
+
+> **Forbidden** any title or running head that attributes a criterion to all six
+> products. Two of the six achieve regional agreement, one of the six achieves
+> discrimination, and that one is the in-domain benchmark.
 
 ---
 

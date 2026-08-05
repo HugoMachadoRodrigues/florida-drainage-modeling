@@ -51,7 +51,7 @@ con <- file(OUT, "w"); wr <- function(...) cat(..., "\n", sep="", file=con)
 
 wr("# Supplementary material")
 wr("")
-wr("**Regional agreement without site discrimination in six soil hydraulic property products**")
+wr("**Regional agreement need not imply site discrimination in soil hydraulic products**")
 wr("")
 wr("H. R. Machado and G. Golmohammadi")
 wr("")

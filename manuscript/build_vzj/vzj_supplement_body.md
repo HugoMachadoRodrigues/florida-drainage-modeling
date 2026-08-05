@@ -1,6 +1,6 @@
 # Supplementary material
 
-**Regional agreement without site discrimination in six soil hydraulic property products**
+**Regional agreement need not imply site discrimination in soil hydraulic products**
 
 H. R. Machado and G. Golmohammadi
 

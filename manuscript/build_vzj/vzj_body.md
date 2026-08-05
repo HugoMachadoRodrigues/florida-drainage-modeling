@@ -8,7 +8,7 @@ Running title: Water-release depth in Florida sandy soils
 - Of the five under test none beat a constant here: efficiency -1.22 to -0.00.
 - Three arms share one pedotransfer model; their dispersion ratios differ sevenfold.
 
-# Regional agreement without site discrimination in six soil hydraulic property products
+# Regional agreement need not imply site discrimination in soil hydraulic products
 
 H. R. Machado, G. Golmohammadi\*
 
