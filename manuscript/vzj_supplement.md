@@ -354,16 +354,16 @@ CoGTF spans 0.695 to 0.726 across all 19 settings. ROSETTA 3 spans 0.056 to 0.39
 - gSSURGO: -0.320 to -0.275
 - CoGTF: +0.718 to +0.747
 
-**(b) The unrestricted population.** The identical code on every profile with at least two measured layers, no textural filter. De-restriction widens the predicted distribution of the texture-driven arms but does not improve their placement: root-mean-square error rises and the efficiency against a constant prediction of the mean does not.
+**(b) The unrestricted population**, on the clamped reference. The identical code on every profile with at least two measured layers, no textural filter. De-restriction widens the predicted distribution of the texture-driven arms but does not improve their placement: root-mean-square error rises and the efficiency against a constant prediction of the mean does not.
 
 | Product | n eligible | trimmed gamma | Spearman | RMSE (cm) | dbNSE | n all | trimmed gamma | Spearman | RMSE (cm) | dbNSE |
 |---|---|---|---|---|---|---|---|---|---|---|
-| POLARIS | 574 | 0.126 | +0.025 | 18.73 | -0.03 | 973 | 0.193 | +0.097 | 21.74 | +0.01 |
-| ROSETTA 3 | 555 | 0.073 | +0.060 | 9.63 | -0.00 | 918 | 0.353 | +0.204 | 12.82 | -0.08 |
-| SOLUS100 + ROSETTA 3 | 459 | 0.098 | +0.004 | 10.04 | -0.02 | 854 | 0.311 | +0.136 | 13.13 | -0.03 |
-| Schaap et al. | 229 | 0.507 | -0.021 | 10.55 | -0.27 | 473 | 0.564 | +0.056 | 14.85 | -0.19 |
-| gSSURGO | 290 | 0.366 | -0.286 | 17.23 | -1.38 | 446 | 0.583 | -0.293 | 21.72 | -2.68 |
-| CoGTF | 554 | 0.720 | +0.721 | 6.52 | +0.51 | 958 | 0.722 | +0.712 | 9.60 | +0.36 |
+| POLARIS | 574 | 0.122 | +0.029 | 16.39 | -0.03 | 973 | 0.194 | +0.104 | 19.45 | +0.01 |
+| ROSETTA 3 | 555 | 0.080 | +0.061 | 9.62 | -0.00 | 918 | 0.394 | +0.209 | 12.85 | -0.09 |
+| SOLUS100 + ROSETTA 3 | 459 | 0.101 | +0.004 | 10.04 | -0.02 | 854 | 0.342 | +0.137 | 13.14 | -0.04 |
+| Schaap et al. | 229 | 0.547 | -0.023 | 10.99 | -0.31 | 473 | 0.596 | +0.056 | 15.11 | -0.21 |
+| gSSURGO | 290 | 0.269 | -0.288 | 15.64 | -1.21 | 446 | 0.537 | -0.275 | 20.56 | -2.50 |
+| CoGTF | 554 | 0.703 | +0.722 | 6.54 | +0.51 | 958 | 0.705 | +0.718 | 9.54 | +0.36 |
 
 Reference D1 has SD 9.39 cm on the eligible population and 11.96 cm unrestricted. Profile-median sand has SD 2.87 percentage points against 15.56.
 
@@ -371,14 +371,14 @@ Reference D1 has SD 9.39 cm on the eligible population and 11.96 cm unrestricted
 
 | Product | Pooled | Demeaned within stratum | Demeaned within sand decile | Partialled on profile sand |
 |---|---|---|---|---|
-| POLARIS | +0.100 | +0.028 | +0.046 | -0.024 |
-| ROSETTA 3 | +0.204 | +0.082 | +0.011 | -0.073 |
-| SOLUS100 + ROSETTA 3 | +0.150 | +0.050 | -0.007 | -0.051 |
-| Schaap et al. | +0.065 | -0.086 | -0.082 | -0.089 |
-| gSSURGO | -0.287 | -0.305 | -0.265 | -0.316 |
-| CoGTF | +0.723 | +0.710 | +0.726 | +0.716 |
+| POLARIS | +0.107 | +0.029 | +0.045 | -0.026 |
+| ROSETTA 3 | +0.209 | +0.080 | +0.010 | -0.084 |
+| SOLUS100 + ROSETTA 3 | +0.151 | +0.048 | -0.010 | -0.055 |
+| Schaap et al. | +0.065 | -0.087 | -0.084 | -0.092 |
+| gSSURGO | -0.267 | -0.293 | -0.256 | -0.314 |
+| CoGTF | +0.729 | +0.712 | +0.726 | +0.716 |
 
-Within each stratum taken separately, ROSETTA 3 gives Spearman +0.060 on the eligible profiles and +0.046 on the excluded ones.
+Within each stratum taken separately, ROSETTA 3 gives Spearman +0.061 on the eligible profiles and +0.049 on the excluded ones.
 
 ## Supplementary Table S8. Simultaneous band and cross-validated recalibration
 

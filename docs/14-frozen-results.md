@@ -250,7 +250,7 @@ The screen removes **70** divergent gSSURGO fits (α up to 4.09e10 cm⁻¹) and 
 Schaap nodata sentinels, which carry n exactly 1 and `schaap_status == "ok"`. See
 the screen-count note below: 33 counts only α above 1 cm⁻¹ and is not the screen.
 
-**Accuracy is reported on the clamped, like-for-like saturation reference.** The
+**Regional agreement is reported on the clamped, like-for-like reference.** The
 measurement begins at 3.5 cm suction; each product was integrating its own θs from
 h = 0. Clamping products to their own θ(3.5) moves D1 by a **paired median** of +2.77 cm
 (POLARIS), +2.14 (gSSURGO), +0.64 (Schaap), +0.16 (CoGTF), +0.04 (ROSETTA 3),
@@ -263,7 +263,7 @@ Free-reference values in parentheses.
 manuscript reports. Free-reference values live in the comparison block above and
 in Supplementary Table S4, nowhere else.
 
-| product | n | accuracy (cm) | SD ratio | trimmed | IQR | Spearman (95% CI) | slope | **dbNSE** | **ceiling** | p99−p1 |
+| product | n | agreement (cm) | SD ratio | trimmed | IQR | Spearman (95% CI) | slope | **dbNSE** | **ceiling** | p99−p1 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | MEASURED | 579 | ref | ref | ref | ref | ref | ref | ref | ref | 41.6 |
 | POLARIS | 574 | −13.8 | 0.192 | 0.122 | 0.111 | +0.029 (−0.05, +0.11) | 0.00 | −0.029 | 0.0004 | 9.7 |
@@ -522,9 +522,11 @@ Non-overlapping increments, ROSETTA 3: +0.029 (0 to 30 cm), +0.371 (30 to 60),
 > drain depth" or any wording implying the products gain skill with depth: the
 > control refutes it. Stating any rank correlation without naming the target.
 
-**Paired spans** (measured and predicted on the same profiles): ROSETTA 3 42.0
-against 3.7 cm, ratio 0.089. SOLUS 42.0 against 5.5. POLARIS 41.6 against 9.7.
-Schaap 37.3 against 20.4. CoGTF 41.8 against 34.4. gSSURGO 41.0 against 82.9.
+**Paired spans**, reference and predicted on the same profiles, **CLAMPED**:
+ROSETTA 3 42.0 against 4.2 cm, ratio 0.100. SOLUS 42.0 against 6.0. POLARIS 41.6
+against 9.7. Schaap 37.3 against 21.5. CoGTF 41.8 against 33.0. gSSURGO 41.0
+against 77.5. The native-reference predicted spans (3.7, 5.5, 9.7, 20.4, 34.4,
+82.9) are superseded and forbidden.
 
 **The restriction objection is answered, not assumed away.** `population_sensitivity.R`
 now runs on the **CLAMPED** reference throughout; every number below moved when it
@@ -542,9 +544,11 @@ De-restriction buys spread, and for four of five it buys no skill: ROSETTA trimm
 992. **POLARIS is the exception**: dbNSE −0.03 → **+0.01** and Spearman +0.029 →
 +0.104, so it crosses zero on the wider population.
 
-The pooled rank correlation is a between-stratum artefact: ROSETTA pooled +0.204,
-stratum-demeaned +0.082, sand-decile-demeaned +0.011, partialled on sand −0.084;
-CoGTF +0.723, +0.710, +0.726, +0.716. Reference median D1 is 31.7 cm inside the
+The pooled rank correlation is a between-stratum artefact: ROSETTA pooled +0.209,
+stratum-demeaned +0.080, sand-decile-demeaned +0.010, partialled on sand −0.084;
+CoGTF +0.729, +0.712, +0.726, +0.716. The demeaning block had been mixing
+references, taking the pooled and demeaned columns on the native reference and
+the partial on the clamped one; all four are clamped now. Reference median D1 is 31.7 cm inside the
 stratum and 37.5 outside (Wilcoxon p = 1.1e-15).
 
 > **Forbidden** the native-reference sweep values (CoGTF 0.710–0.742, ROSETTA
@@ -579,18 +583,19 @@ distinguishable from zero by at most **0.003** and gSSURGO's by **0.013**.
 > measurement noise is excluded; the reliability is the argument that works.
 
 > **Allowed** "no detectable association" for the four; "weak inverse association"
-> for gSSURGO at −0.29; "none beat a constant prediction of the population mean";
-> "42.0 cm measured against 3.7 cm predicted **on the same 555 profiles**";
+> for gSSURGO at −0.29; "of the five under test, none beat a constant prediction
+> of the population mean at this target"; "42.0 cm for the reference against
+> 4.2 cm predicted **on the same 555 profiles**";
 > "the compression tracks the covariate set, not the sampling".
 >
 > **Forbidden** "41.6 cm against 3.7 cm" without naming the population and without
-> pairing, since the paired measured span is 42.0. Quoting accuracy on the free
-> reference without saying so. Any use of the pre-screen gSSURGO Spearman of
+> pairing, since the paired reference span is 42.0. Quoting regional agreement on
+> the native reference without saying so. Any use of the pre-screen gSSURGO Spearman of
 > −0.24 or the pre-screen Schaap bias row. Attributing the compression to
 > squared-error training or to ensembling: CoGTF is a squared-error tree ensemble
-> and holds 0.72 at every filter setting. Using CoGTF to argue that measurement
-> noise is excluded: reliability of D1_obs is 0.89 estimated directly from
-> residual resampling, which is the argument that works.
+> and holds 0.72 to 0.75 at every filter setting. Using CoGTF to argue that
+> measurement noise is excluded: the reliability of the reference D1 is **0.92**,
+> estimated by residual resampling, and that is the argument that works.
 
 ## Scoping rules added at revision 2
 

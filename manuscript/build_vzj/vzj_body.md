@@ -27,28 +27,28 @@ function; SOLUS, Soil Landscapes of the United States; VG, van Genuchten.
 
 ## Abstract
 
-Soil hydraulic property products, most of them now produced by machine learning,
-supply the retention parameters used for drainage design and irrigation
-scheduling where measurements are unavailable. They are accepted chiefly on
-aggregate error, a criterion a model minimises by predicting the
-conditional mean, so a product collapsed toward that mean is rewarded rather
-than penalised. Our objective was to test whether products passing that
-criterion retain between-site information. Six products were evaluated against
-6,008 measured Florida water-retention curves and propagated under hydrostatic
-equilibrium to *D*~1~, the water-table depth releasing 1 cm of water, on 579
-profiles in which at least 70% of layers held at least 85% sand. Regional agreement, dispersion and discrimination
-were reported separately. Two products reproduced the reference median *D*~1~ to
+Soil hydraulic property products, most now produced by machine learning, supply
+retention parameters for drainage design and irrigation scheduling where
+measurements are unavailable. They are accepted chiefly on aggregate error, a
+criterion a model minimises by predicting the conditional mean, so a collapsed
+product is rewarded rather than penalised. We tested whether products passing
+that criterion retain between-site information.
+Six products were evaluated against 6,008 measured Florida water-retention curves
+and propagated under hydrostatic equilibrium to *D*~1~, the water-table depth
+releasing 1 cm of water, on 579 profiles with at least 70% of layers at 85% sand
+or more. The sixth, whose training data contain these records, is reported apart
+as an in-domain benchmark. Regional agreement, dispersion and discrimination were
+reported separately. Two products reproduced the reference median *D*~1~ to
 within 3.4 cm, and one placed 98% of profiles inside a 4.2 cm window where the
-reference values for the same profiles spanned 42.0 cm. Of the five products
-under test, none preserved the reference dispersion, with trimmed
-standard-deviation ratios of 0.08 to 0.55, none preserved the ordering among
-profiles, with rank correlations of -0.29 to 0.06, and at this target none beat a
-constant prediction of the mean. Out-of-fold recalibration lifted none above
-zero. The results indicate that the available covariates, rather than the class
-of learner, were the primary limitation: three arms use one pedotransfer model
-and differ in what is supplied to it. A
-robust dispersion ratio, a rank correlation and an efficiency against a constant
-should accompany any reported error statistic.
+reference spanned 42.0 cm. Of the five products under test, none preserved the
+reference dispersion, with trimmed standard-deviation ratios of 0.08 to 0.55,
+none preserved the ordering among profiles, with rank correlations of -0.29 to
+0.06, and at this target none beat a constant prediction of the mean. Out-of-fold
+recalibration lifted none above zero. The results indicate that the available
+covariates, rather than the class of learner, were the primary limitation: three
+arms use one pedotransfer model and differ in what is supplied to it. A robust
+dispersion ratio, a rank correlation and an efficiency against a constant should
+accompany any reported error statistic.
 
 ## 1. Introduction
 
@@ -454,14 +454,13 @@ prediction is too wet.
 Four of the six carry a bias of one sign at every head and two reverse. POLARIS and
 gSSURGO are too dry through the steep interval, by 0.088 and 0.080 cm^3^
 cm^-3^ at 30 cm, and too wet beyond it, by 0.033 and 0.044 at 100 cm, so their
-sign reverses near 60 cm. That combination is characteristic of a curve whose
-air-entry region is placed at too low a suction and whose slope is too shallow:
-the product drains water the soil still holds, then retains water the soil has
-released. ROSETTA 3 and SOLUS100 with ROSETTA 3 are too dry throughout, most
+sign reverses near 60 cm. That combination is consistent with an air-entry region
+placed at too low a suction together with an overly shallow slope: the product
+drains water the soil still holds, then retains water the soil has released. ROSETTA 3 and SOLUS100 with ROSETTA 3 are too dry throughout, most
 severely at 30 to 45 cm. Schaap et al. are too wet throughout, most at 80 to 100
-cm. The two arms sharing the ROSETTA 3 network differ from each other by up to
-0.032 cm^3^ cm^-3^, which is the effect of substituting machine-learned particle
-size fractions and bulk density for measured ones.
+cm. The standalone and SOLUS100-fed ROSETTA 3 arms differ from each other by up
+to 0.032 cm^3^ cm^-3^, which is what substituting machine-learned particle size
+fractions and bulk density for measured ones does to the retention curve.
 
 Raising the threshold to 92% sand with 6% clay or less, restricting to the USDA
 sand class, and excluding compound horizon designations each leave the sign, the
@@ -546,8 +545,8 @@ negative. In the shaded region a product cannot order sites.
 
 **On regional agreement**, ROSETTA 3 reproduces the reference median *D*~1~ to
 within 2.5 cm on its 555 paired profiles, CoGTF to 0.7 cm and SOLUS100 with
-ROSETTA 3 to 3.4 cm. POLARIS is 13.8 cm too shallow and gSSURGO 7.1 cm. By the
-criterion under which such products are normally accepted, two of them pass.
+ROSETTA 3 to 3.4 cm. POLARIS is 13.8 cm too shallow and gSSURGO 7.1 cm. Judged
+only by regional agreement, two of them would appear to perform well.
 
 **On dispersion**, none does. Trimmed standard-deviation ratios are 0.08 for
 ROSETTA 3, 0.10 for SOLUS100 with ROSETTA 3, 0.12 for POLARIS, 0.27 for gSSURGO
@@ -638,10 +637,8 @@ sample. The reference *D*~1~ on this subset has a median of 28.7 cm and a 1st to
 
 The dispersion and efficiency conclusions of Section 3.4 hold unchanged: no
 product under test exceeds a trimmed dispersion ratio of 0.54 or reaches a
-positive efficiency, and the ordering by dispersion is the same. One result
-changes. POLARIS, whose rank correlation on its own 574 profiles is 0.03 and not
-distinguishable from zero, is −0.33 here, so on this subset two products carry a
-detectable inverse association rather than one. † In-domain benchmark.
+positive efficiency, and the ordering by dispersion is the same. The one result
+that does change, POLARIS, is treated in Section 3.5. † In-domain benchmark.
 ‡ Survey-derived comparison.
 
 One result does change. On its own 574 profiles POLARIS has a rank correlation of
@@ -758,7 +755,7 @@ marginally better than a constant, and on the evaluated population it is not.
 between-stratum artefact.** Reference median *D*~1~ is 31.7 cm inside the eligible
 stratum and 37.5 cm outside it (Wilcoxon *p* = 1.1 × 10^-15^), and ROSETTA 3's
 pooled Spearman of 0.21 falls to 0.08 on demeaning within stratum, to 0.01 within
-sand decile, and to −0.08 on partialling out profile sand, while CoGTF holds 0.72,
+sand decile, and to −0.08 on partialling out profile sand, while CoGTF holds 0.73,
 0.71, 0.73 and 0.72 under the identical operations.
 
 **The dispersion result does not depend on the robust scale, the trimming
@@ -926,7 +923,8 @@ the water-table depth releasing 1 cm of water on 579 sandy profiles.
 Regional agreement, dispersion and discrimination separated. Two products
 reproduced the reference median release depth to within 3.4 cm, and one placed
 98% of profiles inside a 4.2 cm window where the reference values for the same
-profiles spanned 42.0 cm. Of the five products under test, none preserved the
+profiles spanned 42.0 cm. Of the five products under test, the four supplying
+retention parameters and the reconstructed survey comparison, none preserved the
 reference dispersion, none preserved the ordering among profiles, and at this
 target none beat a constant prediction of the mean. No affine rescaling could
 have repaired this, and out-of-fold recalibration did not. The same conclusions

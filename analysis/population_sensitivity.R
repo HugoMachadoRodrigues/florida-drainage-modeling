@@ -152,11 +152,11 @@ dm <- function(v, g) { g <- as.character(g); v - unname(tapply(v,g,mean,na.rm=TR
 RA$dec <- cut(RA$sand, quantile(RA$sand, seq(0,1,.1), na.rm=TRUE), include.lowest=TRUE)
 cat(sprintf("%-16s %10s %12s %14s %14s\n","product","pooled","by stratum","sand-decile","partial on sand"))
 for (p in names(PR)) {
-  ok <- is.finite(RA$obs) & is.finite(RA[[p]]) & !is.na(RA$dec)
+  ok <- is.finite(RA$obs) & is.finite(RA[[cc(p)]]) & !is.na(RA$dec)
   d <- RA[ok,]
-  pooled <- cor(d$obs, d[[p]], method="spearman")
-  strat  <- cor(dm(d$obs, d$elig), dm(d[[p]], d$elig), method="spearman")
-  decl   <- cor(dm(d$obs, d$dec),  dm(d[[p]], d$dec),  method="spearman")
+  pooled <- cor(d$obs, d[[cc(p)]], method="spearman")
+  strat  <- cor(dm(d$obs, d$elig), dm(d[[cc(p)]], d$elig), method="spearman")
+  decl   <- cor(dm(d$obs, d$dec),  dm(d[[cc(p)]], d$dec),  method="spearman")
   rx <- resid(lm(d$obs ~ d$sand)); ry <- resid(lm(d[[cc(p)]] ~ d$sand))
   part <- cor(rx, ry, method="spearman")
   cat(sprintf("%-16s %+10.3f %+12.3f %+14.3f %+14.3f\n", PR[[p]], pooled, strat, decl, part))

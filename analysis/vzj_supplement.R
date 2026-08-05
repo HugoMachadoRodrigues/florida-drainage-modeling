@@ -494,7 +494,8 @@ for (p in ORD)
   wr("- ", PR[[p]], ": ", sprintf("%+.3f to %+.3f", min(SW[[paste0("rho_",p)]]),
      max(SW[[paste0("rho_",p)]])))
 wr("")
-wr("**(b) The unrestricted population.** The identical code on every profile with ",
+wr("**(b) The unrestricted population**, on the clamped reference. The identical ",
+   "code on every profile with ",
    "at least two measured layers, no textural filter. De-restriction widens the ",
    "predicted distribution of the texture-driven arms but does not improve their ",
    "placement: root-mean-square error rises and the efficiency against a constant ",
@@ -502,7 +503,7 @@ wr("**(b) The unrestricted population.** The identical code on every profile wit
 wr("")
 wr("| Product | n eligible | trimmed gamma | Spearman | RMSE (cm) | dbNSE | n all | trimmed gamma | Spearman | RMSE (cm) | dbNSE |")
 wr("|---|---|---|---|---|---|---|---|---|---|---|")
-for (p in ORD) { a <- st(E,p); b <- st(RA,p)
+for (p in ORD) { a <- st(E,paste0(p,".c")); b <- st(RA,paste0(p,".c"))
   wr("| ", PR[[p]], " | ", sprintf("%.0f | %.3f | %+.3f | %.2f | %+.2f | ", a[1],a[2],a[3],a[4],a[5]),
      sprintf("%.0f | %.3f | %+.3f | %.2f | %+.2f |", b[1],b[2],b[3],b[4],b[5])) }
 wr("")
@@ -524,17 +525,18 @@ RA$dec <- cut(RA$sand, quantile(RA$sand, seq(0,1,.1), na.rm=TRUE), include.lowes
 wr("| Product | Pooled | Demeaned within stratum | Demeaned within sand decile | Partialled on profile sand |")
 wr("|---|---|---|---|---|")
 for (p in ORD) {
-  ok <- is.finite(RA$obs)&is.finite(RA[[p]])&!is.na(RA$dec); d <- RA[ok,]
-  rx <- resid(lm(d$obs ~ d$sand)); ry <- resid(lm(d[[p]] ~ d$sand))
+  cp <- paste0(p, ".c")
+  ok <- is.finite(RA$obs)&is.finite(RA[[cp]])&!is.na(RA$dec); d <- RA[ok,]
+  rx <- resid(lm(d$obs ~ d$sand)); ry <- resid(lm(d[[cp]] ~ d$sand))
   wr("| ", PR[[p]], " | ", sprintf("%+.3f | %+.3f | %+.3f | %+.3f |",
-     cor(d$obs,d[[p]],method="spearman"),
-     cor(dm(d$obs,d$elig), dm(d[[p]],d$elig), method="spearman"),
-     cor(dm(d$obs,d$dec),  dm(d[[p]],d$dec),  method="spearman"),
+     cor(d$obs,d[[cp]],method="spearman"),
+     cor(dm(d$obs,d$elig), dm(d[[cp]],d$elig), method="spearman"),
+     cor(dm(d$obs,d$dec),  dm(d[[cp]],d$dec),  method="spearman"),
      cor(rx,ry,method="spearman"))) }
 wr("")
 wr("Within each stratum taken separately, ROSETTA 3 gives Spearman ",
-   sprintf("%+.3f", st(E,"rosetta")[3]), " on the eligible profiles and ",
-   sprintf("%+.3f", st(RA[!(RA$elig %in% TRUE),],"rosetta")[3]), " on the excluded ones.")
+   sprintf("%+.3f", st(E,"rosetta.c")[3]), " on the eligible profiles and ",
+   sprintf("%+.3f", st(RA[!(RA$elig %in% TRUE),],"rosetta.c")[3]), " on the excluded ones.")
 wr("")
 
 ## ------------------------------------------------------------------- S8
