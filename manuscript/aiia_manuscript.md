@@ -37,9 +37,12 @@ value any affine rescaling could attain is 0 to 0.0015 for the five products
 under test, and two already sit at that ceiling.
 Across 19 population definitions the compression tracked the covariate set and
 not the sampling. Evaluated instead on the drained volume at 30 to 120 cm, rank
-correlations rise to 0.51, but partialling out measured texture collapses them to
-0.01: the target becomes texture-resolvable with depth while the products deliver
-only the textural component. A product returning nearly the same depth for every
+correlations rise to 0.51 for three products under a component-clustered
+simultaneous band, but partialling out measured texture collapses them to 0.01:
+the target becomes texture-resolvable with depth while the products deliver only
+the textural component. Out-of-fold affine recalibration lifts no external
+product above zero at *D*<sub>1</sub>, and lifts ROSETTA 3 only to 0.23 at
+*V*(120). A product returning nearly the same depth for every
 field cannot indicate where to place drains. Accuracy, dispersion and discrimination
 are separable, and a robust dispersion ratio, a rank correlation and an
 efficiency against a constant should accompany every reported error statistic.
@@ -277,7 +280,26 @@ after removing each product's mean offset, so that it answers one question: does
 the product carry more information than predicting the population mean at every
 site? Zero means it does not.
 
-Intervals are 2,000 bootstrap resamples of profiles.
+Intervals are 2,000 bootstrap resamples. For quantities reported at a single
+target the resampling unit is the profile. For the family of targets in Section
+3.6 it is the **mapped soil component**, because many profiles share one, and the
+band is **simultaneous**: the deviation at each target is standardised by its own
+bootstrap standard error, the maximum over targets is taken within each
+replicate, and the 95th percentile of that maximum supplies a common multiplier.
+The band then covers the whole curve with 95% probability rather than each point
+separately. The 579 profiles fall in 153 components, with a median of 2 profiles
+each and the largest holding 3.3% of the sample; the resulting multipliers are
+2.32 to 2.44 against the 1.96 a pointwise normal interval would use.
+
+**Recalibration, tested rather than argued.** The ceiling above is derived under
+affine recalibration with non-negative slope, and a reader may object that the
+restriction is a property of the parameterisation rather than of the repairs
+available to a user. We therefore also fit the recalibration empirically and
+without that restriction: ten folds formed by mapped component, so no component
+appears in both training and test, a free-slope affine model of observation on
+prediction fitted on the training folds, and the pooled out-of-fold predictions
+scored. This is the strongest repair a user could apply, and it concedes the
+objection in advance.
 
 **The three criteria are linked, and the link sets a ceiling.** This is not a new
 result and we use it as a diagnostic rather than claim it. Murphy (1988)
@@ -524,10 +546,14 @@ evaluation on the drained volume itself at water-table depths of 30, 60, 90 and
 120 cm, which spans the range over which drains are set, using the same profiles,
 the same screen and the same reference (Fig. 6, Supplementary Table S7).
 
-The rank correlations rise with depth. For ROSETTA 3 the Spearman coefficient is
-0.06 at *D*<sub>1</sub>, 0.03 at *V*(30), 0.33 at *V*(60), 0.41 at *V*(90) and
-0.51 at *V*(120); for SOLUS100 with ROSETTA 3 it rises from 0.00 to 0.31, and for
-gSSURGO from −0.29 to 0.21. Two qualifications attach immediately. Part of the
+The rank correlations rise with depth for three of the six products. For ROSETTA
+3 the Spearman coefficient is 0.06 at *D*<sub>1</sub>, 0.03 at *V*(30), 0.33 at
+*V*(60), 0.41 at *V*(90) and 0.51 at *V*(120); for SOLUS100 with ROSETTA 3 it
+rises from 0.00 to 0.31, and for gSSURGO from −0.29 to 0.21. Under a
+component-clustered simultaneous band the rise separates *D*<sub>1</sub> from
+*V*(120) for those three only. For POLARIS, Schaap et al. and the benchmark the
+bands overlap, so no change with target is established for them. Two further
+qualifications attach immediately. Part of the
 rise is the target's own variance growing, from a standard deviation of 0.95 cm
 at *V*(30) to 6.12 cm at *V*(120), which is why the standard deviation and
 root-mean-square error are reported beside every correlation. And the cumulative
@@ -547,7 +573,19 @@ same time the ceiling set by measured texture alone rises from *r* = 0.160 at
 The products therefore do not improve with depth. The target becomes resolvable
 from texture with depth, and each texture-driven product delivers that textural
 component and nothing else at every target: ROSETTA 3 captures 24% of the
-texture ceiling at *D*<sub>1</sub> and 97% of it at *V*(120). The claim of this
+texture ceiling at *D*<sub>1</sub> and 97% of it at *V*(120).
+
+Cross-validated recalibration confirms this without relying on the algebra of
+Section 2.5. Fitting a free-slope affine recalibration out of fold, at
+*D*<sub>1</sub> no external product reaches zero: the best is ROSETTA 3 at
+−0.006, and the benchmark reaches +0.502. gSSURGO illustrates the gap between
+what recalibration can attain in principle and what it attains honestly, at
++0.012 in sample against −0.420 out of fold. At *V*(120) the picture changes, and
+we report it rather than suppress it: a recalibrated ROSETTA 3 reaches +0.233 and
+SOLUS100 with ROSETTA 3 +0.071, so at that target a user could extract usable
+skill from these products by fitting a local correction. The texture control
+identifies what that skill is. It is the measured-texture component, which is
+also available from a particle-size measurement at the site. The claim of this
 paper is not that these products fail at one arbitrary threshold. It is that
 their between-site information is the textural information their covariates
 already contain, which is why the benchmark, predicting from environmental
@@ -581,10 +619,13 @@ what a covariate set blind to illuvial organic matter and aluminium would
 produce. A prediction cannot carry more between-site information than its inputs
 contain.
 
-The identity also disposes of a natural objection, that the products are merely
-poorly calibrated and could be repaired by rescaling. They could not. The ceiling
-for the five products under test lies between 0 and 0.0015, and two of them
-already sit at it. A product whose covariates carry no information about the
+The identity also addresses a natural objection, that the products are merely
+poorly calibrated and could be repaired by rescaling. At *D*<sub>1</sub> they
+could not. The ceiling for the five products under test lies between 0 and
+0.0015, and two of them already sit at it. Because that ceiling is derived under
+non-negative slope, we also tested the repair empirically with a free slope and
+out of fold, and no external product reached zero. The argument therefore does
+not rest on the restriction. A product whose covariates carry no information about the
 target cannot be rescaled into one that does, and the two products emitting the
 widest output are the furthest below their own ceilings precisely because that
 output is uncorrelated with the target.
@@ -715,7 +756,10 @@ correlations rise to 0.51 for ROSETTA 3, but partialling out measured texture
 collapses that correlation to 0.01 while leaving the in-domain benchmark at 0.71.
 The target becomes texture-resolvable with depth; the products deliver the
 textural component and nothing beyond it at any target, and none has skill in the
-upper 30 cm.
+upper 30 cm. Out-of-fold recalibration lifts no external product above zero at
+*D*<sub>1</sub>, so the conclusion at that target does not depend on the algebraic
+ceiling; at *V*(120) a recalibrated ROSETTA 3 reaches 0.23, which the texture
+control identifies as the particle-size component.
 
 The failure is a property of the covariate set and not of the learner. Three arms
 share one neural network and differ only in what is fed to it, and their
@@ -762,8 +806,8 @@ request. Supplementary material accompanies the article: Table S1 gives the
 parameter screen counts per product, Table S2 the retention bias under five
 population definitions, Table S3 the 19-setting filter sweep, Table S4 the
 unrestricted 992-profile run, Table S5 the stratum-demeaning and partialling
-analysis, Table S6 the profiles common to all six products, and Table S7 the
-target family with its texture control. Product
+analysis, Table S6 the profiles common to all six products, Table S7 the target family with its texture control
+and simultaneous band, and Table S8 the cross-validated recalibration. Product
 extractions rely on POLARIS, gSSURGO via Soil Data Access, the ROSETTA 3
 interface, SOLUS100, CoGTF and the maps of Schaap et al. (2024); the access route
 for each is documented in the code.

@@ -304,6 +304,42 @@ ROSETTA 3, shortfall 0.0025; CoGTF, 0.0035.
 > is calibrated, and the ceiling is what is low. Presenting α = r as a guarantee
 > for a fitted model out of sample rather than as a diagnostic.
 
+### Clustered simultaneous band, and cross-validated recalibration
+
+- **script** `aiia_bootstrap_recal.R` · **objects** `data/target_family_band.rds`,
+  `data/cv_recalibration.rds`
+
+**Clustering unit is the mapped soil component**, not the profile: 579 profiles in
+153 components, median 2 each, largest holding 3.3%. For the target family the
+band is **simultaneous** (sup-t): one draw reused at every target, deviation
+standardised by its own bootstrap SE, 95th percentile of the maximum as the
+common multiplier. Multipliers 2.32 to 2.44 against 1.96 pointwise.
+
+**Under that band the rise with target separates for ROSETTA 3, SOLUS100+R3 and
+gSSURGO only.** POLARIS, Schaap and CoGTF overlap; no change with target is
+established for them.
+
+**Cross-validated free-slope affine recalibration**, 10 folds by component:
+
+| product | D1 as issued | D1 in-sample | **D1 out-of-fold** | V(120) out-of-fold |
+|---|---|---|---|---|
+| POLARIS | −0.029 | 0.000 | **−0.008** | +0.035 |
+| gSSURGO | −1.215 | +0.012 | **−0.420** | +0.017 |
+| ROSETTA 3 | −0.002 | +0.001 | **−0.006** | **+0.233** |
+| SOLUS100+R3 | −0.021 | 0.000 | **−0.011** | +0.071 |
+| Schaap | −0.307 | 0.000 | **−0.025** | +0.002 |
+| CoGTF \* | +0.510 | +0.512 | **+0.502** | +0.535 |
+
+> **Allowed** "at D1 no external product reaches zero even under a free-slope
+> recalibration fitted out of fold, so the conclusion does not depend on the
+> non-negative-slope restriction". / "the rise with target is established for
+> three products, not six".
+>
+> **Forbidden** "none beats a constant" without naming the target: at V(120) a
+> recalibrated ROSETTA 3 reaches +0.233. Quoting gSSURGO's in-sample +0.012 as
+> attainable; out of fold it is −0.420. Reading the family as six rising curves;
+> only three separate under the simultaneous band.
+
 ### The target family
 
 - **script** `aiia_target_family.R` · **object** `data/target_family.rds`
