@@ -134,8 +134,13 @@ S$hz <- m$hz[which(m$sand >= 85)]
 b3 <- function(s,p) rowMeans(vapply(c(30,45,60), function(hh)
   vg(hh, gp(s,p,"alpha"), gp(s,p,"npar"), gp(s,p,"theta_r"), gp(s,p,"theta_s")) -
     s[[paste0("w.",hh)]], numeric(nrow(s))))
+ADMIS <- function(p){ g <- function(w) num(S[[paste0(p,"_",w)]])
+  a <- g("alpha"); n <- g("npar"); tr <- g("theta_r"); ts <- g("theta_s")
+  ok <- is.finite(a)&is.finite(n)&is.finite(tr)&is.finite(ts)&a>=1e-4&a<=0.5&
+        n>1&ts>tr&ts>=0.15&ts<=0.80
+  if (p=="schaap") ok <- ok & !(a==1|n==1|ts==0); ok }
 PAIR <- lapply(names(PR), function(p){
-  b <- b3(S,p); k <- is.finite(b)
+  b <- b3(S,p); k <- is.finite(b) & ADMIS(p)
   d1 <- tapply(b[S$hz=="Bh"&k], S$profile_id[S$hz=="Bh"&k], median)
   d2 <- tapply(b[S$hz=="E" &k], S$profile_id[S$hz=="E" &k], median)
   cm <- intersect(names(d1), names(d2)); a <- as.numeric(d1[cm]); e <- as.numeric(d2[cm])
@@ -158,9 +163,9 @@ render("fig2_bh_horizon", 6.9, 4.0, oma=c(0,0,0.3,0), draw=function(){
   axis(1, at=seq_along(ORD), labels=PR[ORD], lwd=0, cex.axis=0.68)
   axis(2, lwd=0, lwd.ticks=0.9); box(lwd=0.9)
   mtext(expression("Prediction bias at 30 to 60 cm suction ("*cm^3~cm^-3*")"), 2, line=3.0, las=0, cex=0.95)
-  mtext("Every product places the spodic horizon drier than the horizon above it",
+  mtext("Every product under-predicts the rise in retention from E to Bh",
         3, line=1.25, font=2, cex=1.0)
-  mtext("arrows run from the eluvial E horizon to the Bh of the same profile; the percentage is how often the arrow points down",
+  mtext("arrows run from the eluvial E horizon to the Bh of the same profile; the percentage is how often the product falls further behind at Bh",
         3, line=0.3, cex=0.6, font=3, col="grey35")
   text(length(ORD)+0.75, -0.06, "too dry", adj=0, cex=0.66, font=3, col="grey35", xpd=NA)
   text(length(ORD)+0.75, 0.06, "too wet", adj=0, cex=0.66, font=3, col="grey35", xpd=NA)

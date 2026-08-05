@@ -4,7 +4,7 @@ Running title: Water-release depth in Florida sandy soils
 
 - Six soil hydraulic products tested against 6,008 measured Florida retention curves.
 - Two products reproduced the regional median release depth to within 3.4 cm.
-- One placed 98% of profiles within 4.2 cm, against 42.0 cm measured on the same sites.
+- One placed 98% of profiles within 4.2 cm, against a 42.0 cm reference span.
 - Of the five under test none beat a constant here: efficiency -1.22 to -0.00.
 - Three arms share one pedotransfer model; their dispersion ratios differ sevenfold.
 
@@ -176,7 +176,7 @@ from environmental covariates with random forests.
 
 **Survey-derived, curve reconstructed.** gSSURGO (Soil Survey Staff, n.d.)
 supplies expert-delineated map unit components with no hydraulic parameters. Its
-curve was solved here from satiated water content together with water contents at
+curve was solved here from the saturated water content together with water contents at
 33 and 1500 kPa. No anchor lies between saturation and 336 cm, which is the
 interval that determines the release depth, so part of its performance is
 attributable to that reconstruction rather than to the survey. It is reported
@@ -258,12 +258,17 @@ stratified by USDA designation.
 
 The spodic comparison is made within profiles, against the eluvial E horizon
 immediately above, which controls for site, parent material, climate and
-laboratory batch without a statistical model. Two distinct quantities are
-reported and are not interchangeable: whether the product places Bh **drier**
-than its own E, which is directional, and whether the Bh **absolute error is
-larger**, which is a magnitude and depends on the sign of the product's own bias.
-Because 6,008 layers come from 1,003 profiles, all intervals derive from
-bootstrap resampling of profiles, never of layers.
+laboratory batch without a statistical model. The measurements place Bh wetter
+than its paired E in 91% of profiles, by a median of 0.072 cm^3^ cm^-3^ over
+those heads, which is what illuviation of organic matter and aluminium into a
+sandy horizon does to retention. Three quantities are therefore distinguished and
+are not interchangeable: whether the product **inverts** that ordering, placing
+Bh drier than E; whether it **under-predicts the rise** from E to Bh, which is
+the comparison bias~Bh~ < bias~E~ and does not require an inversion; and whether
+the Bh **absolute error is larger**, which is a magnitude and depends on the sign
+of the product's own bias. Because 6,008 layers come from 1,003 profiles, all
+intervals derive from bootstrap resampling of profiles, never of layers. The
+physical parameter screen of Section 2.5 is applied here as everywhere else.
 
 ### 2.5. Evaluation criteria
 
@@ -332,9 +337,12 @@ prediction, fitted out of fold over ten folds formed by mapped soil component.
 correlation would follow trivially if the reference *D*~1~ were dominated by
 measurement noise, since that would attenuate every association. Its reliability,
 estimated by resampling measured-minus-fitted residuals through the same
-integrator over 40 replicates, is 0.92, so disattenuation moves the four
-correlations not distinguishable from zero by at most 0.003 and gSSURGO's by
-0.013 (Supplementary Table S9). Separately, and for a different purpose, CoGTF
+integrator over 40 replicates, is 0.92. Dividing each rank correlation by the
+square root of that reliability moves the four coefficients not distinguishable
+from zero by at most 0.003 and gSSURGO's by 0.013 (Supplementary Table S9). That
+division is the classical attenuation correction, which is derived for Pearson
+correlations under additive error, so it is used here as a sensitivity check on
+the size of the effect rather than as a formal correction to a rank statistic. Separately, and for a different purpose, CoGTF
 reaches a rank correlation of 0.72 through the same integrator, which bounds what
 is attainable on this population. Because its Florida layers lie inside its
 training data, that bound establishes only that an ordered prediction is possible
@@ -345,7 +353,7 @@ horizon-scale quantities of Section 2.4, which use 1,000. For quantities
 reported at a single target the resampling unit is the profile. For the family of
 targets in Section 3.6 it is the mapped soil component, because many profiles
 share one, and the band is simultaneous rather than pointwise, so that it covers
-the whole curve with 95% probability. The 579 profiles fall in 153 components,
+all five evaluated targets jointly with 95% probability. The 579 profiles fall in 153 components,
 with a median of 2 profiles each and the largest holding 3.3% of the sample.
 Construction and multipliers are in Supplementary Table S8.
 
@@ -400,27 +408,35 @@ sign, CoGTF turns slightly dry beyond 60 cm, and the POLARIS peak bias moves to
 45 cm. The patterns reported here are properties of the sandy population and not
 of every texture class in the archive.
 
-### 3.2. Every product places the Bh horizon drier than the horizon above it
+### 3.2. Every product under-predicts the rise in retention from E to Bh
 
-Within profiles containing both, every product places the Bh horizon drier than
-its own E horizon in 68 to 89% of profiles: 87% of 279 profiles for
-POLARIS, 83% of 150 for gSSURGO, 68% of 279 for ROSETTA 3, 81% of 278 for
-SOLUS100 with ROSETTA 3, 69% of 275 for Schaap et al., and 89% of 269 for CoGTF
-(Fig. 2). The displacement is common to all six, including the in-domain
-benchmark, and is in the same direction in every case. It is compatible with the
-omission of spodic-horizon properties that texture and bulk density do not
-represent, although the responsible mechanism cannot be isolated from the
+Within profiles containing both, the measurements rise from E to Bh by a median
+of 0.072 cm^3^ cm^-3^ and every product reproduces only part of that rise (Fig.
+2). The predicted rise is 0.047 cm^3^ cm^-3^ for ROSETTA 3, which is 64% of the
+measured one, and 0.005 to 0.011 for the other five, which is 9 to 15%. Counted
+per profile, each product under-predicts the rise in 67 to 89% of profiles: 86%
+of 279 for POLARIS, 83% of 145 for gSSURGO, 67% of 279 for ROSETTA 3, 81% of 278
+for SOLUS100 with ROSETTA 3, 86% of 176 for Schaap et al., and 89% of 269 for
+CoGTF.
+
+Under-predicting a rise is not the same as inverting it, and the products rarely
+invert it: they place Bh drier than its own E in 7% of profiles for ROSETTA 3,
+13% for gSSURGO, 19% for POLARIS, 23% for CoGTF, 25% for Schaap et al. and 31%
+for SOLUS100 with ROSETTA 3. The shortfall is common to all six, including the
+in-domain benchmark, which reproduces 15% of the measured rise. It is compatible
+with the omission of spodic-horizon properties that texture and bulk density do
+not represent, although the responsible mechanism cannot be isolated from the
 available data: no product tested carries organic carbon, extractable aluminium
 or a quantitative index of spodicity as an input, so the omission cannot be
 varied experimentally here.
 
-Whether that displacement becomes a larger error depends on the sign of the
+Whether the shortfall becomes a larger error at Bh depends on the sign of the
 product's own bias, and the two must not be conflated. For the four products
-already too dry at the E horizon, the extra dryness at Bh compounds and the Bh
-error is larger in 65 to 80% of profiles. For Schaap et al. and CoGTF, which are
-too wet at the E horizon, the same dryness moves the estimate toward the
-measurement, and the Bh error is larger in only 41% (95% CI 35 to 46) and 47%
-(41 to 53) of profiles.
+already too dry at the E horizon, the shortfall compounds and the Bh error is
+larger in 65 to 80% of profiles. For Schaap et al. and CoGTF, which are too wet
+at the E horizon, the same shortfall moves the estimate toward the measurement,
+and the Bh error is larger in only 36% (95% CI 29 to 43) and 45% (39 to 51) of
+profiles.
 
 Adjusting for a non-parametric index of where release occurs along the curve,
 computed from the measured points, attenuates the Bh coefficient by 33 to 87%
@@ -686,7 +702,7 @@ statement is deliberately weaker than a demonstration. The three ROSETTA arms
 share a pedotransfer model but not a fitted hierarchical member, a training
 domain, a spatial support, an input map or a depth-aggregation rule, and the
 present design cannot separate those from the covariate set itself. The pedological reading in Section 3.2 is subject to the
-same limit: the consistent Bh displacement is compatible with the omission of
+same limit: the consistent shortfall at Bh is compatible with the omission of
 spodic-horizon properties not represented by texture and bulk density, but no
 product tested carries organic carbon or extractable aluminium, so the omission
 could not be varied and the mechanism was not tested.
@@ -1030,9 +1046,12 @@ prediction is too wet.
 **Fig. 2.** Within-profile comparison of the spodic Bh horizon against the
 eluvial E horizon directly above it. Each arrow runs from the median bias at E to
 the median bias at Bh for the same product, and the percentage is the share of
-paired profiles in which the arrow points down. Every arrow points down. For the
-four products biased dry the displacement compounds into a larger absolute error;
-for the two biased wet it moves the estimate toward the measurement, which is why
+paired profiles in which the product under-predicts the measured rise in
+retention from E to Bh. Every arrow points down, which means every product falls
+further behind the measurement at Bh than at E; it does not mean the product
+places Bh drier than E, which happens in 7 to 31% of profiles. For the four
+products biased dry the shortfall compounds into a larger absolute error; for the
+two biased wet it moves the estimate toward the measurement, which is why
 direction and magnitude are reported separately.
 
 **Fig. 3.** Regional agreement against discrimination for *D*~1~, the water-table

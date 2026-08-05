@@ -169,14 +169,25 @@ though it measured *magnitude*. For a wet-biased product a more negative bias is
 a bias closer to zero, so that count reports "Bh worse" for horizons whose error
 is in fact smaller.
 
-| product | bias at E | **Bh drier than its E** | **Bh error larger than its E** | *n* |
-|---|---|---|---|---|
-| POLARIS | −0.027 dry | 87% (83–91) | 76% (71–81) | 279 |
-| gSSURGO | −0.015 dry | 83% (77–88) | 73% (65–80) | 150 |
-| ROSETTA 3 | −0.072 dry | 68% (62–73) | 65% (59–71) | 279 |
-| SOLUS100+R3 | −0.096 dry | 81% (76–85) | 80% (75–85) | 278 |
-| Schaap | **+0.073 wet** | 69% (64–75) | **41% (35–46)** | 275 |
-| CoGTF \* | **+0.039 wet** | 89% (85–93) | **47% (41–53)** | 269 |
+**THREE quantities, corrected at revision 4.** The measurements place Bh
+**wetter** than its paired E in **91%** of profiles, by a median of **+0.072**
+cm³ cm⁻³ at 30–60 cm. So `bias_Bh < bias_E` means the product **under-predicts
+that rise**, not that it places Bh drier. Computed directly, inversion is rare.
+The **physical screen is now applied**, which it never was before: Schaap loses
+99 of 275 pairs and gSSURGO 5.
+
+| product | bias at E | **inverts** (pred_Bh < pred_E) | **under-predicts the rise** | **larger absolute error** | *n* |
+|---|---|---|---|---|---|
+| POLARIS | −0.028 dry | 19% (14–24) | 86% (82–90) | 75% (70–80) | 279 |
+| ROSETTA 3 | −0.072 dry | **7% (4–10)** | 67% (61–72) | 65% (59–70) | 279 |
+| SOLUS100+R3 | −0.095 dry | 31% (26–36) | 81% (76–86) | 80% (76–85) | 278 |
+| Schaap | **+0.085 wet** | 25% (19–31) | 86% (81–91) | **36% (29–43)** | **176** |
+| gSSURGO | −0.015 dry | 13% (8–19) | 83% (77–88) | 72% (65–79) | **145** |
+| CoGTF \* | **+0.039 wet** | 23% (18–28) | 89% (86–93) | **45% (39–51)** | 269 |
+
+**Share of the measured rise reproduced**: ROSETTA 3 64%, POLARIS 15%, CoGTF 15%,
+SOLUS100+R3 13%, gSSURGO 11%, Schaap 9%. Measured gap +0.072; predicted +0.047
+for ROSETTA 3 and +0.005 to +0.011 for the rest.
 
 In Table 3 the same distinction appears at stratum level: the **signed** bias is
 most negative in the Bh stratum for all six products, but the **absolute** bias
@@ -189,15 +200,21 @@ P60 = (θ20 − θ60)/(θ20 − θ100), the fraction of 20–100 cm drainage com
 61% (POLARIS), 63% (gSSURGO), 87% (ROSETTA 3). The residual excludes zero in five
 of six; only ROSETTA 3 reaches −0.004 (−0.009, +0.001).
 
-> **Allowed** "Every product placed the Bh horizon drier than the paired E
-> horizon of the same profile, in 68–89% of profiles." / "This became a larger
-> absolute error only in the four products already biased dry." / "Adjustment for
-> the observed position of water release substantially attenuated, but generally
-> did not eliminate, the Bh-associated difference."
+> **Allowed** "Every product under-predicted the rise in retention from E to Bh,
+> in 67–89% of profiles." / "The products reproduce 9 to 64% of the measured
+> rise." / "They invert the ordering in only 7 to 31% of profiles." / "This became
+> a larger absolute error only in the four products already biased dry." /
+> "Adjustment for the observed position of water release substantially attenuated,
+> but generally did not eliminate, the Bh-associated difference."
 >
-> **Forbidden** "the error was larger in Bh in 67–89% of profiles" — that mixes
-> the directional count with a magnitude claim, and is false for Schaap (41%) and
-> CoGTF (47%). "Bh has the largest absolute bias in every product" — four of six.
+> **Forbidden** "every product places the Bh horizon drier than its own E in
+> 68–89% of profiles" — that count is `bias_Bh < bias_E`, a shortfall against a
+> **rising** measured contrast; inversion is 7–31%. The claim stood in the
+> heading, the text and the Fig. 2 caption for four revisions. The unscreened
+> pair counts 275 (Schaap) and 150 (gSSURGO); screened they are 176 and 145.
+> "the error was larger in Bh in 67–89% of profiles" — that mixes
+> the directional count with a magnitude claim, and is false for Schaap (36%) and
+> CoGTF (45%). "Bh has the largest absolute bias in every product" — four of six.
 > The word *mediation* in its formal sense. "Bh is worse because its curves are
 > flat" — the residual excludes zero in five of six. Any use of log₁₀α as the
 > outcome.
