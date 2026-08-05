@@ -32,12 +32,11 @@ BUILD = ROOT / "manuscript" / "build_aiia"
 OUT = ROOT / "manuscript" / "Machado_Golmohammadi_AIIA_submission.docx"
 
 FIG_FILES = {
-    1: "fig1_workflow.png",
+    1: "fig1_accuracy_vs_discrimination.png",
     2: "fig2_retention_bias.png",
-    3: "fig3_horizon.png",
+    3: "fig3_bh_horizon.png",
     4: "fig4_discrimination.png",
-    5: "fig5_four_axes.png",
-    6: "fig6_filter_sweep.png",
+    5: "fig5_filter_sweep.png",
 }
 
 W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
