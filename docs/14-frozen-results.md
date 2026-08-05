@@ -38,6 +38,12 @@ level set. It is the **reference** *D*₁, or measurement-derived *D*₁.
 > thesis. "observed *D*₁" or "measured *D*₁" for the propagated quantity; only
 > the water contents were measured. α for the dispersion ratio.
 
+**The rule reaches the title.** It read "against measured water-release depth"
+until revision 3, which contradicted the body on the one line a reader sees
+first. It is now "against **measurement-derived** water-release depth". The
+running title, "Water-release depth in Florida sandy soils", never carried the
+word and is unchanged.
+
 ---
 
 ## 0. Population and sample flow

@@ -8,7 +8,7 @@ Running title: Water-release depth in Florida sandy soils
 - Of the five under test none beat a constant here: efficiency -1.22 to -0.00.
 - Three arms share one pedotransfer model; their dispersion ratios differ sevenfold.
 
-# Evaluation of six soil hydraulic property products against measured water-release depth in Florida sandy soils
+# Evaluation of six soil hydraulic property products against measurement-derived water-release depth in Florida sandy soils
 
 H. R. Machado, G. Golmohammadi\*
 

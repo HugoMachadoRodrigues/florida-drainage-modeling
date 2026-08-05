@@ -1,6 +1,6 @@
 # Supplementary material
 
-**Evaluation of six soil hydraulic property products against measured water-release depth in Florida sandy soils**
+**Evaluation of six soil hydraulic property products against measurement-derived water-release depth in Florida sandy soils**
 
 H. R. Machado and G. Golmohammadi
 
