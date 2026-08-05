@@ -67,3 +67,6 @@ literature/
 *.tif
 *.pdf
 manuscript/build_aiia/
+
+# derived: rebuilt by analysis/assemble_submission.py
+submission/

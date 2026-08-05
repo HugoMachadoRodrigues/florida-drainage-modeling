@@ -972,14 +972,17 @@ than carrying any step required to follow the argument.
 
 ## Data Availability Statement
 
-The measured data are the Florida block of GSHP (Gupta et al., 2022a), publicly
-archived by those authors and not redistributed here. All analysis code and every
-derived quantity are held in a repository that will be made publicly available at
+The measured data are the Florida block of the GSHP database (Gupta et al.,
+2022a), archived by those authors at https://doi.org/10.5281/zenodo.6640246 under
+a Creative Commons Attribution 4.0 licence. The harmonised Florida extract used
+here, the analysis code, and every derived quantity are held in a repository that
+will be made publicly available at
 https://github.com/HugoMachadoRodrigues/florida-drainage-modeling on acceptance,
-and are available from the corresponding author before then. Product extractions
-rely on POLARIS, gSSURGO via Soil Data Access, the ROSETTA 3 interface, SOLUS100,
-CoGTF and the maps of Schaap et al. (2024); the access route for each is
-documented in the code.
+and are available from the corresponding author before then; the GSHP extract is
+redistributed there under that licence with attribution to its authors. Product
+extractions rely on POLARIS, gSSURGO via Soil Data Access, the ROSETTA 3
+interface, SOLUS100, CoGTF and the maps of Schaap et al. (2024); the access route
+for each is documented in the code.
 
 ## Author Contributions
 

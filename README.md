@@ -18,6 +18,8 @@ no more information than predicting the population mean at every site.
 | [`manuscript/vzj_manuscript.md`](manuscript/vzj_manuscript.md) | the manuscript. Edit this, never the .docx |
 | `manuscript/Machado_Golmohammadi_VZJ_submission.docx` | the submission file, generated from the ACSESS template |
 | [`docs/14-frozen-results.md`](docs/14-frozen-results.md) | **the contract.** Every number the manuscript may assert, with its script, population, sampling unit and interval, the sentence it licenses and the sentence it forbids |
+| [`manuscript/vzj_supplement.md`](manuscript/vzj_supplement.md) | the supplement, Text S1 and Tables S1 to S9, generated end to end by script |
+| `submission/` | everything the journal is given, with a manifest. Derived; rebuild rather than edit |
 
 If a number in the manuscript disagrees with `docs/14`, the manuscript is wrong.
 
@@ -36,10 +38,17 @@ Rscript analysis/efficiency_ceiling.R
 Rscript analysis/dispersion_and_reference.R
 Rscript analysis/verify_bh_vs_e.R
 Rscript analysis/where_the_error_sits.R
+Rscript analysis/reference_reliability.R
 Rscript analysis/vzj_supplement.R
 Rscript analysis/figures.R
 python3 analysis/build_vzj_docx.py
+python3 analysis/build_vzj_supplement_docx.py
+python3 analysis/assemble_submission.py
 ```
+
+The last three build the two Word files on the ACSESS template and gather them
+with the figures into `submission/`, which is what the journal is given. That
+directory is derived: never edit anything in it, rebuild instead.
 
 In order: population and retention bias; parameter screen, *D*₁ and both
 saturation references; the filter sweep and unrestricted population; the depth
@@ -69,6 +78,7 @@ the path above because no number in the manuscript depends on rerunning them.
 | `data/` | derived per-profile and per-layer results | yes |
 | `docs/` | the contract, and the record of how the design was arrived at | yes |
 | `archive/` | superseded work, kept for provenance | yes |
+| `submission/` | the two Word files, six figures as EPS and TIFF, and a manifest | no, derived |
 | `drainmod/` | the simulation arm, see its own [README](drainmod/README.md) | probes only |
 | `literature/` | publisher PDFs, cited in `REFERENCES.md` | no |
 
@@ -110,6 +120,13 @@ about storage precision.
 DRAINMOD is licensed software of NC State University and is neither redistributed
 nor reverse engineered here. No file from any DRAINMOD installation is committed.
 Publisher PDFs are not redistributed either; they are cited in `REFERENCES.md`.
+
+`data/final_sandy_set.rds` and `data/raw_curves_florida.rds` contain the
+harmonised Florida extract of the GSHP database, which Gupta et al. publish at
+<https://doi.org/10.5281/zenodo.6640246> under CC BY 4.0. Redistributing it here
+with attribution is what that licence permits, and the Data Availability
+Statement says so. An earlier version of that statement claimed the measured data
+were not redistributed, which was false of this repository.
 
 ## Status
 
