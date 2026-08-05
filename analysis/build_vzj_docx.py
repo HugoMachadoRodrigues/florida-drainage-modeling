@@ -79,6 +79,26 @@ def insert_at_first_mention(text, blocks, cite, label):
     return "\n\n".join(out)
 
 
+# Pandoc names its paragraph styles Heading1, BodyText, Compact and so on. The
+# ACSESS template names the same things H1, ParaText and TableBody. Nothing
+# matched, so --reference-doc supplied the journal's fonts and none of its
+# formatting: every heading rendered as body text, and Compact, used once per
+# table cell, fell back to the document default of 1.15 line spacing with 10 pt
+# after. Two thousand of those turned the supplement into 148 pages.
+STYLE_MAP = {
+    "Heading1": "H1", "Heading2": "H2", "Heading3": "H3", "Heading4": "H4",
+    "BodyText": "ParaText", "FirstParagraph": "ParaText",
+    "Compact": "TableBody", "SourceCode": "FlushLeft",
+}
+
+
+def remap_styles(xml):
+    for a, b in STYLE_MAP.items():
+        xml = xml.replace(f'<w:pStyle w:val="{a}"/>', f'<w:pStyle w:val="{b}"/>')
+        xml = xml.replace(f'<w:pStyle w:val="{a}" />', f'<w:pStyle w:val="{b}"/>')
+    return xml
+
+
 def main():
     for f in (SRC, TPL):
         if not f.exists():
@@ -118,12 +138,35 @@ def main():
             data = HEADER_XML.encode("utf8"); n_hdr += 1
         if item.filename == "word/document.xml":
             xml = data.decode("utf8")
+            xml = remap_styles(xml)
             n_bm = len(re.findall(r"<w:bookmark(?:Start|End)", xml))
             xml = re.sub(r"<w:bookmarkStart[^>]*/>", "", xml)
             xml = re.sub(r"<w:bookmarkEnd[^>]*/>", "", xml)
             xml = xml.replace(
                 "<w:sectPr>",
                 '<w:sectPr><w:lnNumType w:countBy="1" w:restart="continuous"/>', 1)
+            # Pandoc writes tables with a FIXED layout and column widths taken
+            # from the width of the markdown source columns, which is why a cell
+            # holding a sentence renders one broken word per line. Autofit lets
+            # Word size the columns from what is actually in them.
+            xml = xml.replace('<w:tblLayout w:type="fixed" />',
+                              '<w:tblLayout w:type="autofit"/>')
+            xml = xml.replace('<w:tblLayout w:type="fixed"/>',
+                              '<w:tblLayout w:type="autofit"/>')
+            data = xml.encode("utf8")
+        if item.filename == "word/styles.xml":
+            # ACSESS asks for a double-spaced manuscript. The template's own body
+            # style is single, so it is overridden here, as is the document
+            # default that anything unstyled falls back to. Table cells keep the
+            # template's single spacing: a double-spaced seven-column table is
+            # exactly the unreadable object the journal is trying to avoid.
+            xml = data.decode("utf8")
+            xml = re.sub(r'(<w:docDefaults>.*?)<w:spacing[^/>]*/>',
+                         r'\1<w:spacing w:after="0" w:line="480" w:lineRule="auto"/>',
+                         xml, count=1, flags=re.S)
+            xml = re.sub(r'(<w:style [^>]*w:styleId="ParaText".*?)<w:spacing[^/>]*/>',
+                         r'\1<w:spacing w:before="0" w:after="0" w:line="480" w:lineRule="auto"/>',
+                         xml, count=1, flags=re.S)
             data = xml.encode("utf8")
         zout.writestr(item, data)
     zout.close()

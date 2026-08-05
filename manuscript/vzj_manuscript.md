@@ -456,8 +456,10 @@ and the Bh error is larger in only 36% (95% CI 29 to 43) and 45% (39 to 51) of
 profiles.
 
 Adjusting for a non-parametric index of where release occurs along the curve,
-computed from the measured points, attenuates the Bh coefficient by 33 to 87%
-across products. The adjusted coefficient still excludes zero in five of the six.
+computed from the measured points, attenuates the signed-bias Bh coefficient by
+33 to 87% across products. The adjusted coefficient still excludes zero in five
+of the six. The outcome is the signed bias, consistent with the shortfall
+reported above, and not the absolute error.
 
 ### 3.3. Horizon error reaches the profile scale through its sign
 

@@ -76,7 +76,10 @@ for (p in c("polaris","rosetta")) {
 }
 
 cat("\n\n=== 3. DECOMPOSITION: how much of the Bh effect survives adjusting for shape? ===\n")
-cat("outcome = absolute bias at 30-60 cm; Bh coefficient against all other horizons;\n")
+cat("outcome = SIGNED bias at 30-60 cm, which is what lm(b ~ Bh) fits; abs() is\n")
+cat("not applied anywhere here, and the label read 'absolute bias' until\n")
+cat("revision 5. Signed is the consistent choice: Section 3.2 reports the Bh\n")
+cat("shortfall as a signed quantity. Bh coefficient against all other horizons;\n")
 cat("95% intervals from 1000 bootstrap resamples of PROFILES\n\n")
 x <- s[s$hz %in% c("A","E","Bh","Bw/other B"), ]
 x$Bh <- as.numeric(x$hz == "Bh")
