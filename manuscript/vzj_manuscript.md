@@ -5,7 +5,7 @@ Running title: Water-release depth in Florida sandy soils
 - Six soil hydraulic products tested against 6,008 measured Florida retention curves.
 - Two products reproduced the regional median release depth to within 3.4 cm.
 - One placed 98% of profiles within 4.2 cm, against 42.0 cm measured on the same sites.
-- None beat a constant prediction: debiased Nash-Sutcliffe from -1.22 to -0.00.
+- At this target none beat a constant: Nash-Sutcliffe from -1.22 to -0.00.
 - Three arms share one network; their dispersion ratios differ sevenfold.
 
 # Evaluation of six soil hydraulic property products against measured water-release depth in Florida sandy soils
@@ -464,7 +464,7 @@ ROSETTA 3 (−0.02 to 0.14), 0.00 for SOLUS100 with ROSETTA 3 (−0.09 to 0.10) 
 weak but statistically detectable inverse association. Fitted slopes are 0.01 or
 smaller in absolute value for the four, and −0.14 for gSSURGO.
 
-**On whether the product beats a constant**, none does. Debiased Nash-Sutcliffe
+**On whether the product beats a constant at this target**, none does. Debiased Nash-Sutcliffe
 efficiency is −0.00 for ROSETTA 3, −0.02 for SOLUS100 with ROSETTA 3, −0.03 for
 POLARIS, −0.31 for Schaap et al. and −1.22 for gSSURGO. Zero means the product is
 worth exactly as much as predicting the population mean at every site. ROSETTA 3

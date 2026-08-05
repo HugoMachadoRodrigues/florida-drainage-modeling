@@ -219,15 +219,19 @@ h = 0. Clamping products to their own θ(3.5) moves median D1 by +2.77 cm (POLAR
 +2.20 (gSSURGO), +0.64 (Schaap), +0.16 (CoGTF), +0.04 (ROSETTA 3), +0.01 (SOLUS).
 Free-reference values in parentheses.
 
-| product | n | accuracy (cm) | SD ratio | trimmed | IQR | Spearman (95% CI) | slope | **dbNSE** | p99−p1 |
-|---|---|---|---|---|---|---|---|---|---|
-| MEASURED | 579 | ref | ref | ref | ref | ref | ref | ref | 41.6 |
-| POLARIS | 574 | −13.8 (−16.6) | 0.19 | 0.13 | 0.11 | +0.03 (−0.06, +0.11) | 0.00 | −0.03 | 9.7 |
-| gSSURGO | 290 | −7.1 (−9.0) | 1.05 | 0.37 | 0.24 | **−0.29 (−0.40, −0.17)** | −0.14 | **−1.38** | 82.9 |
-| ROSETTA 3 | 555 | −2.5 (−2.5) | 0.09 | **0.07** | 0.06 | +0.06 (−0.02, +0.14) | 0.00 | **−0.00** | **3.7** |
-| SOLUS100+R3 | 459 | −3.4 (−3.4) | 0.13 | 0.10 | 0.10 | +0.00 (−0.09, +0.10) | −0.00 | −0.02 | 5.5 |
-| Schaap | 229 | +4.4 (+3.8) | 0.53 | 0.51 | 0.53 | −0.02 (−0.16, +0.11) | 0.01 | −0.27 | 20.4 |
-| CoGTF \* | 554 | +0.7 (+0.5) | 0.78 | 0.72 | 0.68 | **+0.72 (+0.67, +0.77)** | 0.54 | **+0.51** | 34.4 |
+**All values below are on the CLAMPED reference**, which is what Table 3 of the
+manuscript reports. Free-reference values live in the comparison block above and
+in Supplementary Table S4, nowhere else.
+
+| product | n | accuracy (cm) | SD ratio | trimmed | IQR | Spearman (95% CI) | slope | **dbNSE** | **ceiling** | p99−p1 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| MEASURED | 579 | ref | ref | ref | ref | ref | ref | ref | ref | 41.6 |
+| POLARIS | 574 | −13.8 | 0.192 | 0.122 | 0.111 | +0.029 (−0.05, +0.11) | 0.00 | −0.029 | 0.0004 | 9.7 |
+| gSSURGO | 290 | −7.1 | 0.998 | 0.269 | 0.186 | **−0.288 (−0.40, −0.18)** | −0.14 | **−1.215** | **0** | 77.5 |
+| ROSETTA 3 | 555 | **−2.5** | 0.096 | **0.080** | 0.067 | +0.061 (−0.02, +0.14) | 0.00 | **−0.002** | **0.0015** | **4.2** |
+| SOLUS100+R3 | 459 | −3.4 | 0.136 | 0.101 | 0.101 | +0.004 (−0.09, +0.10) | −0.00 | −0.021 | **0** | 6.0 |
+| Schaap | 229 | +4.4 | 0.567 | 0.547 | 0.586 | −0.023 (−0.16, +0.11) | 0.01 | −0.307 | 0.0002 | 21.5 |
+| CoGTF \* | 554 | +0.7 | 0.759 | 0.703 | 0.665 | **+0.722 (+0.67, +0.77)** | 0.54 | **+0.510** | 0.5123 | 33.0 |
 
 **Screen counts.** The physical screen removes **70** gSSURGO layers (α above
 0.5 cm⁻¹, maximum 4.09e10) and 1,154 Schaap nodata sentinels. An earlier audit
