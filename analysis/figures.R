@@ -23,7 +23,7 @@
 suppressWarnings(suppressMessages(library(stats)))
 set.seed(20260728)
 D   <- "~/Documents/florida-drainage-modeling"
-FIG <- file.path(D, "figures/aiia"); dir.create(FIG, showWarnings = FALSE, recursive = TRUE)
+FIG <- file.path(D, "figures"); dir.create(FIG, showWarnings = FALSE, recursive = TRUE)
 
 m  <- readRDS(file.path(D, "data/final_sandy_set.rds"))
 R  <- readRDS(file.path(D, "data/d1_corrected.rds"))

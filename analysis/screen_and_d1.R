@@ -165,5 +165,5 @@ for (p in names(PR)) {
 }
 rownames(BIAS) <- names(PR); colnames(BIAS) <- HD
 saveRDS(list(free = MF, clamped = MC, bias = BIAS, admissible = ADM),
-        file.path(D, "data/aiia_corrected_metrics.rds"))
-cat(sprintf("\nwritten: data/d1_corrected.rds and data/aiia_corrected_metrics.rds\n"))
+        file.path(D, "data/corrected_metrics.rds"))
+cat(sprintf("\nwritten: data/d1_corrected.rds and data/corrected_metrics.rds\n"))

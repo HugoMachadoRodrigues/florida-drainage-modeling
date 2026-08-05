@@ -27,15 +27,15 @@ Run from the repository root, in this order:
 
 ```bash
 Rscript analysis/final_sandy_analysis.R
-Rscript analysis/aiia_corrections.R
-Rscript analysis/aiia_disclosure.R
-Rscript analysis/aiia_target_family.R
-Rscript analysis/aiia_bootstrap_recal.R
-Rscript analysis/aiia_identity.R
+Rscript analysis/screen_and_d1.R
+Rscript analysis/population_sensitivity.R
+Rscript analysis/target_family.R
+Rscript analysis/band_and_recalibration.R
+Rscript analysis/efficiency_ceiling.R
 Rscript analysis/verify_bh_vs_e.R
 Rscript analysis/where_the_error_sits.R
 Rscript analysis/vzj_supplement.R
-Rscript analysis/aiia_figures.R
+Rscript analysis/figures.R
 python3 analysis/build_vzj_docx.py
 ```
 
@@ -46,9 +46,6 @@ the cross-validated recalibration; the per-product efficiency ceiling; the Bh
 against E contrast; depth-band attribution; supplementary tables S1 to S8; six
 figures as EPS and TIFF; and the submission .docx built on the ACSESS template.
 
-The `aiia_` prefix on several scripts is historical: the analysis was first
-written for a different journal and the names were left alone rather than
-churning every path in `docs/14`.
 
 `analysis/checks/` holds the supporting verification cited in `docs/14`:
 comparability controls for the spodic stratum, the horizon-effect test, the
@@ -61,7 +58,7 @@ the path above because no number in the manuscript depends on rerunning them.
 |---|---|---|
 | `analysis/` | everything that produces a number in the manuscript | yes |
 | `manuscript/` | the current submission and its source | yes |
-| `figures/aiia/` | six figures as EPS, LZW TIFF at 500 dpi and PNG | yes |
+| `figures/` | six figures as EPS, LZW TIFF at 500 dpi and PNG | yes |
 | `data/` | derived per-profile and per-layer results | yes |
 | `docs/` | the contract, and the record of how the design was arrived at | yes |
 | `archive/` | superseded work, kept for provenance | yes |

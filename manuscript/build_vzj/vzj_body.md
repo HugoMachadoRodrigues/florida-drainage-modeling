@@ -382,7 +382,7 @@ measurements fall steeply between 30 and 60 cm, from a median water content of
 0.339 to 0.187 cm^3^ cm^-3^, which is the interval a shallow
 water table traverses.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/figures/aiia/fig2_retention_bias.png){width=100%}
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/figures/fig2_retention_bias.png){width=100%}
 
 **Fig. 2.** Water retention and prediction bias over the 4,077 measured layers
 containing at least 85% sand. (a) Median measured water content against matric
@@ -423,7 +423,7 @@ benchmark, and is in the same direction in every case. This is what a covariate
 set blind to illuvial organic matter and aluminium would be expected to produce
 at the one horizon where the omission is visible.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/figures/aiia/fig3_bh_horizon.png){width=100%}
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/figures/fig3_bh_horizon.png){width=100%}
 
 **Fig. 3.** Within-profile comparison of the spodic Bh horizon against the
 eluvial E horizon directly above it. Each arrow runs from the median bias at E to
@@ -523,7 +523,7 @@ do not justify. Untrimmed
 standard-deviation and interquartile ratios are in Supplementary Table S4.
  In-domain benchmark, not a product under test.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/figures/aiia/fig1_accuracy_vs_discrimination.png){width=100%}
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/figures/fig1_accuracy_vs_discrimination.png){width=100%}
 
 **Fig. 1.** Accuracy against discrimination for *D*~1~, the water-table
 depth releasing 1 cm of water, over the eligible profiles. Symbols are the median
@@ -562,7 +562,7 @@ ROSETTA 3 (−0.02 to 0.14), 0.00 for SOLUS100 with ROSETTA 3 (−0.09 to 0.10) 
 weak but statistically detectable inverse association. Fitted slopes are 0.01 or
 smaller in absolute value for the four, and −0.14 for gSSURGO.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/figures/aiia/fig4_discrimination.png){width=100%}
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/figures/fig4_discrimination.png){width=100%}
 
 **Fig. 4.** Predicted against observed *D*~1~, one panel per product,
 over all eligible profiles for which that product supplies complete parameters
@@ -628,7 +628,7 @@ range narrows. What the sweep establishes is that this is a property of the
 covariate set, since a product not driven by texture is unaffected by the same
 restriction.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/figures/aiia/fig5_filter_sweep.png){width=100%}
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/figures/fig5_filter_sweep.png){width=100%}
 
 **Fig. 5.** Trimmed dispersion ratio against the sand threshold defining the
 evaluated population, across the filter sweep. A texture-driven prediction
@@ -659,7 +659,7 @@ evaluation on the drained volume itself at water-table depths of 30, 60, 90 and
 120 cm, which spans the range over which drains are set, using the same profiles,
 the same screen and the same reference (Fig. 6, Supplementary Table S7).
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/figures/aiia/fig6_target_family.png){width=100%}
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/figures/fig6_target_family.png){width=100%}
 
 **Fig. 6.** Rank correlation with the observations for the drained volume taken
 at four water-table depths, (a) as computed and (b) after partialling out

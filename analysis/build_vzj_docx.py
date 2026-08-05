@@ -27,7 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "manuscript" / "vzj_manuscript.md"
 TPL = ROOT / "manuscript" / "Journal Template-Non-Standard NSE-VZJ-TPPJ-CFTM_en_US.docx"
-FIGDIR = ROOT / "figures" / "aiia"
+FIGDIR = ROOT / "figures"
 BUILD = ROOT / "manuscript" / "build_vzj"
 OUT = ROOT / "manuscript" / "Machado_Golmohammadi_VZJ_submission.docx"
 

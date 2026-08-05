@@ -81,7 +81,7 @@ depth 203 cm (p = 0.08), six layers (p = 0.51), Bh in 42 vs 46% (p = 0.32) — a
 
 Product minus measured θ, cm³ cm⁻³, at ten standardised heads.
 
-- **script** `aiia_corrections.R` (screened), `final_sandy_analysis.R` (population)
+- **script** `screen_and_d1.R` (screened), `final_sandy_analysis.R` (population)
 - **unit** layer · **n** at sand ≥ 85% after the physical screen: POLARIS 4,072,
   ROSETTA 3 4,062, CoGTF 3,943, SOLUS100+R3 3,935, Schaap 3,120, gSSURGO 2,035
 - **statistic** median over layers, no fit on the measured side
@@ -200,9 +200,9 @@ V_prod = 5.354; median excess 4.09 cm (IQR 3.24–5.03).
 
 ## 4. Spatial discrimination
 
-- **script** `aiia_corrections.R` (guards, both saturation references, dbNSE),
-  `aiia_disclosure.R` (filter sweep, unrestricted run, demeaning)
-- **object** `data/d1_corrected.rds`, `data/aiia_corrected_metrics.rds`,
+- **script** `screen_and_d1.R` (guards, both saturation references, dbNSE),
+  `population_sensitivity.R` (filter sweep, unrestricted run, demeaning)
+- **object** `data/d1_corrected.rds`, `data/corrected_metrics.rds`,
   `data/d1_all992.rds`, `data/filter_sweep.rds`
 - **unit** profile · **interval** 2,000 bootstrap resamples of profiles
 - **CoGTF** separated, and used as the control that the population restriction
@@ -267,7 +267,7 @@ Supplementary Table S4 only.
 
 ### The identity linking the criteria, and the ceiling
 
-- **script** `aiia_identity.R` · **object** `data/identity_ceiling.rds`
+- **script** `efficiency_ceiling.R` · **object** `data/identity_ceiling.rds`
 
 The debiased Nash-Sutcliffe efficiency is exactly **NSE_db = 2αr − α²**, with
 α = SD(pred)/SD(obs) and r the **Pearson** correlation. Verified against the
@@ -306,7 +306,7 @@ ROSETTA 3, shortfall 0.0025; CoGTF, 0.0035.
 
 ### Clustered simultaneous band, and cross-validated recalibration
 
-- **script** `aiia_bootstrap_recal.R` · **objects** `data/target_family_band.rds`,
+- **script** `band_and_recalibration.R` · **objects** `data/target_family_band.rds`,
   `data/cv_recalibration.rds`
 
 **Clustering unit is the mapped soil component**, not the profile: 579 profiles in
@@ -342,7 +342,7 @@ established for them.
 
 ### The target family
 
-- **script** `aiia_target_family.R` · **object** `data/target_family.rds`
+- **script** `target_family.R` · **object** `data/target_family.rds`
 
 D1 is one level set of V(d). Evaluated on the drained volume itself, Spearman
 rises with depth: ROSETTA 3 from +0.061 at D1 to +0.508 at V(120), SOLUS from
@@ -444,17 +444,17 @@ All paths are relative to the repository root and every script is run from there
 | script | produces |
 |---|---|
 | `analysis/final_sandy_analysis.R` | population, retention bias at each measured head |
-| `analysis/aiia_corrections.R` | parameter screen, D1 on both saturation references, dbNSE |
-| `analysis/aiia_disclosure.R` | filter sweep, unrestricted population, demeaning |
+| `analysis/screen_and_d1.R` | parameter screen, D1 on both saturation references, dbNSE |
+| `analysis/population_sensitivity.R` | filter sweep, unrestricted population, demeaning |
 | `analysis/verify_bh_vs_e.R` | the Bh against E contrast, direction and magnitude |
 | `analysis/shape_mediation.R` | the P60 shape adjustment |
 | `analysis/where_the_error_sits.R` | the 0 to 30 cm band attribution |
 | `analysis/d1_distribution_shape.R` | tail and discreteness diagnosis |
 | `analysis/d1_sensitivity.R` | threshold and interpolation sensitivity |
 | `analysis/d1_full_and_dispersion.R` | the sample audit and the pre-correction baseline |
-| `analysis/aiia_supplement.R` | supplementary tables S1 to S6 |
-| `analysis/aiia_figures.R` | the six figures |
-| `analysis/build_aiia_docx.py` | the submission .docx |
+| `analysis/vzj_supplement.R` | supplementary tables S1 to S6 |
+| `analysis/figures.R` | the six figures |
+| `analysis/build_vzj_docx.py` | the submission .docx |
 | `analysis/checks/*` | comparability controls, horizon effect, cross-scale coupling, vertical compensation |
 
 Superseded scripts are in `archive/vzj/` and `archive/field-design/`. Nothing
