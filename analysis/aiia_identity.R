@@ -55,8 +55,10 @@ bootci <- function(x, y, f, B = 2000) { set.seed(20260728); n <- length(x)
 
 OUT <- NULL
 for (p in names(PR)) {
-  ok <- is.finite(R$obs) & is.finite(R[[p]])
-  x <- R$obs[ok]; y <- R[[p]][ok]
+  ## clamped reference throughout: both sides referenced to 3.5 cm suction
+  cp <- paste0(p, ".c")
+  ok <- is.finite(R$obs) & is.finite(R[[cp]])
+  x <- R$obs[ok]; y <- R[[cp]][ok]
   a <- sd(y) / sd(x); r <- cor(x, y)
   emp <- nse_db(x, y); ana <- 2 * a * r - a^2
   ceil <- if (r >= 0) r^2 else 0
@@ -104,5 +106,27 @@ for (i in seq_len(nrow(OUT))) {
       o$product, o$nse_emp, o$ceiling, gap,
       if (gap < 0.01) "   (at its ceiling)" else ""))
 }
+cat("\n\n=== THE FULL TABLE 3, CLAMPED REFERENCE ===\n\n")
+tsd <- function(v){ q <- quantile(v,c(.05,.95)); sd(v[v>=q[1]&v<=q[2]]) }
+cat(sprintf("%-16s %5s %8s %8s %8s %8s %22s %8s %8s\n","product","n","err",
+            "SD rat","trimSD","IQR rat","Spearman (95% CI)","dbNSE","ceiling"))
+for (p in names(PR)) {
+  cp <- paste0(p, ".c")
+  ok <- is.finite(R$obs) & is.finite(R[[cp]]); x <- R$obs[ok]; y <- R[[cp]][ok]
+  ci <- bootci(x, y, function(u,v) suppressWarnings(cor(u,v,method="spearman")))
+  rr <- cor(x, y)
+  cat(sprintf("%-16s %5d %8.2f %8.3f %8.3f %8.3f %+7.3f (%+.2f,%+.2f) %8.3f %8.4f\n",
+      PR[[p]], length(x), median(y)-median(x), sd(y)/sd(x), tsd(y)/tsd(x),
+      IQR(y)/IQR(x), suppressWarnings(cor(x,y,method="spearman")), ci[1], ci[2],
+      nse_db(x,y), if (rr>=0) rr^2 else 0))
+}
+o <- R$obs[is.finite(R$obs)]
+cat(sprintf("\n  measured: median %.1f cm, SD %.2f, trimmed SD %.2f, IQR %.1f, p1-p99 span %.1f cm\n",
+    median(o), sd(o), tsd(o), IQR(o), diff(quantile(o,c(.01,.99)))))
+cat("\n  paired p1-p99 spans on the clamped reference:\n")
+for (p in names(PR)) { cp <- paste0(p,".c"); ok <- is.finite(R$obs)&is.finite(R[[cp]])
+  cat(sprintf("    %-16s measured %.1f | predicted %.1f cm\n", PR[[p]],
+      diff(quantile(R$obs[ok],c(.01,.99))), diff(quantile(R[[cp]][ok],c(.01,.99))))) }
+
 saveRDS(OUT, file.path(D, "data/identity_ceiling.rds"))
 cat(sprintf("\nwritten: data/identity_ceiling.rds\n"))

@@ -245,6 +245,26 @@ ROSETTA 3 **43 of 555 (41%)**; SOLUS100+R3 54 of 459 (33%); POLARIS 76 of 574
 (24%); gSSURGO 99 of 290 (18%); Schaap 108 of 229 (10%); CoGTF 237 of 554 (6%).
 Report as observed; the cause was not tested.
 
+### The saturation reference: CLAMPED is the reporting default
+
+Every quantity in Table 3 and every figure is on the **clamped** reference, with
+the measurement and each product both referenced to 3.5 cm suction. An earlier
+version reported accuracy clamped and every other column free, within the same
+row, which the contract already forbade. Free-reference values go to
+Supplementary Table S4 only.
+
+| product | trimSD free | trimSD clamped | span free | span clamped | dbNSE free | dbNSE clamped |
+|---|---|---|---|---|---|---|
+| POLARIS | 0.126 | **0.122** | 9.7 | **9.7** | −0.031 | **−0.029** |
+| gSSURGO | 0.366 | **0.269** | 82.9 | **77.5** | −1.379 | **−1.215** |
+| ROSETTA 3 | 0.073 | **0.080** | 3.7 | **4.2** | −0.001 | **−0.002** |
+| SOLUS100+R3 | 0.098 | **0.101** | 5.5 | **6.0** | −0.018 | **−0.021** |
+| Schaap | 0.507 | **0.547** | 20.4 | **21.5** | −0.267 | **−0.307** |
+| CoGTF \* | 0.720 | **0.703** | 34.4 | **33.0** | +0.509 | **+0.510** |
+
+> **Forbidden** the 3.7 cm span, which is the free-reference value; the paired
+> clamped span is **4.2 cm**. Mixing references within a row.
+
 ### The identity linking the criteria, and the ceiling
 
 - **script** `aiia_identity.R` · **object** `data/identity_ceiling.rds`
@@ -283,6 +303,32 @@ ROSETTA 3, shortfall 0.0025; CoGTF, 0.0035.
 > Spearman column is the ordering statistic. Calling ROSETTA 3 miscalibrated: it
 > is calibrated, and the ceiling is what is low. Presenting α = r as a guarantee
 > for a fitted model out of sample rather than as a diagnostic.
+
+### The target family
+
+- **script** `aiia_target_family.R` · **object** `data/target_family.rds`
+
+D1 is one level set of V(d). Evaluated on the drained volume itself, Spearman
+rises with depth: ROSETTA 3 from +0.061 at D1 to +0.508 at V(120), SOLUS from
++0.004 to +0.310, gSSURGO from −0.288 to +0.214. CoGTF is flat, 0.70 to 0.80.
+
+**The control settles the reading.** Partialling out depth-weighted measured sand
+and clay over 0 to 120 cm plus maximum measured depth collapses ROSETTA 3's
+Pearson r at V(120) from **0.498 to 0.008** and SOLUS from 0.302 to −0.010, while
+CoGTF moves only 0.739 to 0.709. The measured-texture ceiling on the target rises
+from r = 0.160 at D1 to r = 0.514 at V(120). ROSETTA 3 captures 24% of that
+ceiling at D1 and 97% at V(120).
+
+Non-overlapping increments, ROSETTA 3: +0.029 (0 to 30 cm), +0.371 (30 to 60),
++0.372 (60 to 90), +0.547 (90 to 120). No product has skill in the upper 30 cm.
+
+> **Allowed** "the products do not improve with depth; the target becomes
+> texture-resolvable with depth". / "each texture-driven product carries the
+> textural component and nothing else at every target".
+>
+> **Forbidden** "the products recover roughly half the attainable correlation at
+> drain depth" or any wording implying the products gain skill with depth: the
+> control refutes it. Stating any rank correlation without naming the target.
 
 **Paired spans** (measured and predicted on the same profiles): ROSETTA 3 42.0
 against 3.7 cm, ratio 0.089. SOLUS 42.0 against 5.5. POLARIS 41.6 against 9.7.

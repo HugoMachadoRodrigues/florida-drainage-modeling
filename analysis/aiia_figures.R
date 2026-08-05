@@ -28,6 +28,7 @@ FIG <- file.path(D, "figures/aiia"); dir.create(FIG, showWarnings = FALSE, recur
 m  <- readRDS(file.path(D, "data/final_sandy_set.rds"))
 R  <- readRDS(file.path(D, "data/d1_corrected.rds"))
 SW <- as.data.frame(readRDS(file.path(D, "data/filter_sweep.rds")))
+TF <- readRDS(file.path(D, "data/target_family.rds"))
 num <- function(v) suppressWarnings(as.numeric(v))
 for (k in c("alpha","npar","theta_r","theta_s","hzn_top","hzn_bot","sand")) m[[k]] <- num(m[[k]])
 
@@ -68,11 +69,14 @@ nse_db <- function(o,p){ p <- p-(mean(p)-mean(o)); 1-sum((p-o)^2)/sum((o-mean(o)
 bootci <- function(x,y,f,B=2000){ set.seed(20260728); n <- length(x)
   unname(quantile(replicate(B,{i<-sample.int(n,n,TRUE); f(x[i],y[i])}), c(.025,.975), na.rm=TRUE)) }
 
+## Every panel is on the CLAMPED saturation reference, so the measurement and
+## each product are both referenced to 3.5 cm suction. Mixing the two references
+## within a row was a reporting defect in an earlier version.
 MET <- t(vapply(names(PR), function(p){
-  ok <- is.finite(R$obs)&is.finite(R[[p]]); x <- R$obs[ok]; y <- R[[p]][ok]
-  cl <- R[[paste0(p,".c")]][ok]
+  cp <- paste0(p, ".c")
+  ok <- is.finite(R$obs)&is.finite(R[[cp]]); x <- R$obs[ok]; y <- R[[cp]][ok]
   ci <- bootci(x,y,function(a,b) suppressWarnings(cor(a,b,method="spearman")))
-  c(err=median(cl)-median(x), sdt=tsd(y)/tsd(x),
+  c(err=median(y)-median(x), sdt=tsd(y)/tsd(x),
     rho=suppressWarnings(cor(x,y,method="spearman")), lo=ci[1], hi=ci[2],
     nse=nse_db(x,y), n=length(x))}, numeric(7)))
 
@@ -194,7 +198,8 @@ render("fig4_discrimination", 7.0, 5.0, oma=c(2.7,3.0,1.0,0.6), draw=function(){
   par(mfrow=c(2,3), mar=c(0.7,0.7,0.7,0.7), pty="s")
   LIM <- c(4,96)
   for (i in seq_along(PR)) { p <- names(PR)[i]
-    ok <- is.finite(R$obs)&is.finite(R[[p]]); x <- R$obs[ok]; y <- R[[p]][ok]
+    cp <- paste0(p,".c")
+    ok <- is.finite(R$obs)&is.finite(R[[cp]]); x <- R$obs[ok]; y <- R[[cp]][ok]
     plot(NA, xlim=LIM, ylim=LIM, axes=FALSE, xlab="", ylab="")
     if (p=="cogtf") rect(LIM[1],LIM[1],LIM[2],LIM[2], col="#F1F8F3", border=NA)
     grid0(v=seq(20,80,20), h=seq(20,80,20)); abline(0,1, col="grey45", lwd=1.1)
@@ -245,7 +250,7 @@ render("fig5_filter_sweep", 6.9, 4.2, oma=c(0,0,2.1,0), draw=function(){
 ## ============================================ GRAPHICAL ABSTRACT
 render("graphical_abstract", 5.9, 3.4, oma=c(0,0,0,0), dpi=500, draw=function(){
   par(mar=c(3.4,0.7,5.0,0.7))
-  o <- R$obs[is.finite(R$obs)]; r3 <- R$rosetta[is.finite(R$rosetta)]
+  o <- R$obs[is.finite(R$obs)]; r3 <- R$rosetta.c[is.finite(R$rosetta.c)]
   plot(NA, xlim=c(5,63), ylim=c(0,1.30), axes=FALSE, xlab="", ylab="")
   do <- density(o); dr <- density(r3)
   polygon(do$x, do$y/max(do$y)*0.56+0.05, col="grey85", border="grey15", lwd=1.5)
@@ -254,18 +259,62 @@ render("graphical_abstract", 5.9, 3.4, oma=c(0,0,0,0), dpi=500, draw=function(){
   arrows(qo[1],0.032,qo[2],0.032, code=3, length=0.05, lwd=1.7, col="grey10")
   arrows(qr[1],0.672,qr[2],0.672, code=3, length=0.045, lwd=1.7, col="#0072B2")
   text(mean(qo), 0.115, "42.0 cm measured spread", cex=0.78, font=2, col="grey10")
-  text(qr[2]+1.6, 0.672, "3.7 cm", cex=0.8, font=2, col="#0072B2", adj=0)
+  text(qr[2]+1.6, 0.672, "4.2 cm", cex=0.8, font=2, col="#0072B2", adj=0)
   text(61.5, 1.16, "ROSETTA 3\npredicted", adj=1, cex=0.74, font=2, col="#0072B2")
   text(61.5, 0.40, "measured", adj=1, cex=0.74, font=2, col="grey20")
   axis(1, lwd=0, lwd.ticks=0.9)
   mtext(expression(italic(D)[1]*", water-table depth releasing 1 cm of water (cm)"), 1, line=2.1, cex=0.78)
   mtext("Accurate on average, blind between fields", 3, line=3.35, font=2, cex=1.02)
   mtext("579 Florida sandy profiles span 42.0 cm of water-release depth.", 3, line=2.15, cex=0.76)
-  mtext("A neural-network hydraulic product places 98% of them within 3.7 cm.", 3,
+  mtext("A neural-network hydraulic product places 98% of them within 4.2 cm.", 3,
         line=1.25, cex=0.76, col="#0072B2", font=2)
   mtext("Median error 2.5 cm, rank correlation 0.06, and no better than predicting the mean.",
         3, line=0.30, cex=0.68, col="grey30", font=3)
   box(lwd=0.9)
+})
+
+## ============================================ FIGURE 6  the target family
+## The rank correlation rises with the depth at which the drained volume is
+## taken, and the control shows why: the target becomes resolvable from measured
+## texture, and each texture-driven product tracks that and nothing else.
+render("fig6_target_family", 7.0, 4.0, oma=c(0,0,1.9,0), draw=function(){
+  par(mfrow=c(1,2), mar=c(3.8,3.9,0.8,0.8))
+  TGT <- c(30,60,90,120); xs <- TGT
+  sp <- function(oc,pc){ k <- is.finite(TF[[oc]])&is.finite(TF[[pc]])
+    suppressWarnings(cor(TF[[oc]][k], TF[[pc]][k], method="spearman")) }
+  plot(NA, xlim=c(22,128), ylim=c(-0.35,0.88), axes=FALSE,
+       xlab="", ylab="Rank correlation with the observations")
+  rect(20,-0.5,130,0.20, col="#FBEFEF", border=NA)
+  grid0(v=TGT, h=seq(-0.2,0.8,0.2)); abline(h=0, lwd=1.2)
+  for (p in names(PR)) {
+    y <- vapply(TGT, function(g) sp(paste0("obs",g), paste0(p,g)), numeric(1))
+    lines(xs, y, col=COL[p], lty=LTY[p], lwd=2)
+    points(xs, y, col=COL[p], bg="white", pch=PCH[p], cex=0.8, lwd=1.2) }
+  axis(1, at=TGT, lwd=0, lwd.ticks=0.8); axis(2, lwd=0, lwd.ticks=0.8); box(lwd=0.9)
+  mtext("Water-table depth d (cm)", 1, line=2.2, cex=0.85)
+  mtext("(a) raw", 3, adj=0.04, line=-1.3, font=2, cex=0.85)
+  legend("bottomright", bty="n", cex=0.6, legend=PR, col=COL[names(PR)],
+         lty=LTY[names(PR)], lwd=1.8, seg.len=2)
+
+  pr <- function(oc,pc){ k <- is.finite(TF[[oc]])&is.finite(TF[[pc]])&is.finite(TF$sand120)&
+      is.finite(TF$clay120)&is.finite(TF$maxdep)
+    d <- data.frame(x=TF[[oc]][k], y=TF[[pc]][k], s=TF$sand120[k], c=TF$clay120[k], z=TF$maxdep[k])
+    cor(resid(lm(x~s+c+z,d)), resid(lm(y~s+c+z,d))) }
+  plot(NA, xlim=c(22,128), ylim=c(-0.35,0.88), axes=FALSE,
+       xlab="", ylab="")
+  rect(20,-0.5,130,0.20, col="#FBEFEF", border=NA)
+  grid0(v=TGT, h=seq(-0.2,0.8,0.2)); abline(h=0, lwd=1.2)
+  for (p in names(PR)) {
+    y <- vapply(TGT, function(g) pr(paste0("obs",g), paste0(p,g)), numeric(1))
+    lines(xs, y, col=COL[p], lty=LTY[p], lwd=2)
+    points(xs, y, col=COL[p], bg="white", pch=PCH[p], cex=0.8, lwd=1.2) }
+  axis(1, at=TGT, lwd=0, lwd.ticks=0.8); axis(2, lwd=0, lwd.ticks=0.8); box(lwd=0.9)
+  mtext("Water-table depth d (cm)", 1, line=2.2, cex=0.85)
+  mtext("(b) measured texture partialled out", 3, adj=0.04, line=-1.3, font=2, cex=0.85)
+  mtext("Correlation rises with depth in (a) and vanishes in (b), except for the in-domain benchmark",
+        3, outer=TRUE, line=0.5, cex=0.8, font=2)
+  mtext("the target becomes texture-resolvable with depth; the texture-driven products carry that component and nothing else",
+        3, outer=TRUE, line=-0.4, cex=0.62, font=3, col="grey35")
 })
 
 for (f in list.files(FIG, "_hires\\.png$", full.names=TRUE)) {

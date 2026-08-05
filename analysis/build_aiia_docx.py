@@ -37,6 +37,7 @@ FIG_FILES = {
     3: "fig3_bh_horizon.png",
     4: "fig4_discrimination.png",
     5: "fig5_filter_sweep.png",
+    6: "fig6_target_family.png",
 }
 
 W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
