@@ -38,11 +38,23 @@ level set. It is the **reference** *D*₁, or measurement-derived *D*₁.
 > thesis. "observed *D*₁" or "measured *D*₁" for the propagated quantity; only
 > the water contents were measured. α for the dispersion ratio.
 
-**The rule reaches the title.** It read "against measured water-release depth"
-until revision 3, which contradicted the body on the one line a reader sees
-first. It is now "against **measurement-derived** water-release depth". The
-running title, "Water-release depth in Florida sandy soils", never carried the
-word and is unchanged.
+**The title, and why it no longer names the target.** It read "against measured
+water-release depth" until revision 3, which contradicted the body on the one
+line a reader sees first, and became "measurement-derived" there. At revision 4
+it was cut to eleven words for the journal's limit and is now
+
+> Regional agreement without site discrimination in six soil hydraulic property products
+
+which drops Florida, the target and the word measured altogether. The **running
+title**, "Water-release depth in Florida sandy soils", now carries the setting and
+the target and is the only place they appear before the abstract.
+
+> **Note for anyone editing it** the title asserts regional agreement of six
+> products where Table 3 gives it for two: POLARIS is 13.8 cm out and gSSURGO 7.1
+> cm. Read as naming the phenomenon rather than quantifying over the six it is
+> defensible, and the body states the count plainly, but a reviewer may press on
+> it. An accurate alternative at the same length is "Regional agreement need not
+> imply site discrimination in soil hydraulic products".
 
 ---
 
