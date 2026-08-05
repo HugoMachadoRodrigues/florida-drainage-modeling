@@ -25,7 +25,7 @@
 ## main text rather than only in the supplement.
 
 suppressWarnings(suppressMessages(library(stats)))
-D <- "~/Documents/florida-drainage-modeling"
+D <- Sys.getenv("FDM_ROOT", unset = ".")
 R <- readRDS(file.path(D, "data/d1_corrected.rds"))
 PR <- c(polaris = "POLARIS", ssurgo = "gSSURGO", rosetta = "ROSETTA 3",
         solus_rosetta = "SOLUS100 + R3", schaap = "Schaap et al.", cogtf = "CoGTF")

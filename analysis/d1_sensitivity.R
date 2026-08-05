@@ -1,6 +1,6 @@
 suppressWarnings(suppressMessages(library(stats)))
 set.seed(20260728)
-m <- readRDS("~/Documents/florida-drainage-modeling/data/final_sandy_set.rds")
+m <- readRDS("data/final_sandy_set.rds")
 num <- function(x) suppressWarnings(as.numeric(x))
 vg <- function(h,a,n,tr,ts) tr+(ts-tr)/(1+(a*h)^n)^(1-1/n)
 HD <- c(3.5,20,30,45,60,80,100,150,200,345); DG <- seq(1,150,1)
@@ -72,4 +72,4 @@ for (p in c(names(EXT), names(BENCH))) {
   cat(sprintf("  %-16s %5.1f cm | %+5.1f cm | %+4.0f%% of the observed depth | ratio %.2f\n",
       if (p %in% names(EXT)) EXT[[p]] else paste0(BENCH[[p]]," *"), v, v-mo, 100*(v-mo)/mo, mo/v))
 }
-saveRDS(R, "~/Documents/florida-drainage-modeling/data/d1_sensitivity.rds")
+saveRDS(R, "data/d1_sensitivity.rds")

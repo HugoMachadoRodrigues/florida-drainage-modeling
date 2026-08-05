@@ -13,7 +13,7 @@
 
 suppressWarnings(suppressMessages(library(stats)))
 set.seed(20260728)
-RAW  <- "~/Documents/florida-drainage-modeling/data/raw_curves_florida.rds"
+RAW  <- "data/raw_curves_florida.rds"
 EXT  <- c(polaris = "POLARIS", ssurgo = "gSSURGO", rosetta = "ROSETTA 3",
           solus_rosetta = "SOLUS100+R3", schaap = "Schaap et al.")
 BENCH <- c(cogtf = "CoGTF")
@@ -119,5 +119,5 @@ for (p in c(names(EXT), names(BENCH))) {
   }
   cat("\n")
 }
-saveRDS(m, "~/Documents/florida-drainage-modeling/data/final_sandy_set.rds")
+saveRDS(m, "data/final_sandy_set.rds")
 cat("\n")

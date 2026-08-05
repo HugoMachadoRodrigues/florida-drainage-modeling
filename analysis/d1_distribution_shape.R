@@ -11,7 +11,7 @@
 ##   (c) the full quantile ladder, so "collapsed toward a constant" is a number
 
 suppressWarnings(suppressMessages(library(stats)))
-R <- readRDS("~/Documents/florida-drainage-modeling/data/d1_all_eligible.rds")
+R <- readRDS("data/d1_all_eligible.rds")
 PRD <- c(polaris = "POLARIS", ssurgo = "gSSURGO", rosetta = "ROSETTA 3",
          solus_rosetta = "SOLUS100+R3", schaap = "Schaap", cogtf = "CoGTF")
 COL <- c(raw_log = "MEASURED", PRD)

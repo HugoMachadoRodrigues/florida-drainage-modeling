@@ -21,7 +21,7 @@
 ##    Classical under-dispersion is SD(pred) << SD(obs) with slope << 1.
 
 suppressWarnings(suppressMessages(library(stats)))
-ROOT <- "~/Documents/florida-drainage-modeling"
+ROOT <- Sys.getenv("FDM_ROOT", unset = ".")
 m  <- readRDS(file.path(ROOT, "data/final_sandy_set.rds"))
 D5 <- readRDS(file.path(ROOT, "data/d1_sensitivity.rds"))
 num <- function(x) suppressWarnings(as.numeric(x))

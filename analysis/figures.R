@@ -25,7 +25,7 @@
 
 suppressWarnings(suppressMessages(library(stats)))
 set.seed(20260728)
-D   <- "~/Documents/florida-drainage-modeling"
+D   <- Sys.getenv("FDM_ROOT", unset = ".")
 FIG <- file.path(D, "figures"); dir.create(FIG, showWarnings = FALSE, recursive = TRUE)
 
 m  <- readRDS(file.path(D, "data/final_sandy_set.rds"))

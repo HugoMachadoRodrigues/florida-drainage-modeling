@@ -19,7 +19,7 @@
 suppressWarnings(suppressMessages(library(stats)))
 set.seed(20260728)
 EVAL <- "~/Documents/hydroPed/inst/results/florida_evaluation_set.rds"
-TAX  <- "~/Documents/florida-drainage-modeling/data/series_taxonomy.csv"
+TAX  <- "data/series_taxonomy.csv"
 NB <- 2000
 PROD <- c(polaris = "POLARIS", ssurgo = "gSSURGO", rosetta = "ROSETTA 3",
           solus_rosetta = "SOLUS+R3", cogtf = "CoGTF", schaap = "Schaap")

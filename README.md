@@ -37,6 +37,7 @@ Rscript analysis/band_and_recalibration.R
 Rscript analysis/efficiency_ceiling.R
 Rscript analysis/dispersion_and_reference.R
 Rscript analysis/verify_bh_vs_e.R
+Rscript analysis/shape_mediation.R
 Rscript analysis/where_the_error_sits.R
 Rscript analysis/reference_reliability.R
 Rscript analysis/vzj_supplement.R
@@ -44,7 +45,12 @@ Rscript analysis/figures.R
 python3 analysis/build_vzj_docx.py
 python3 analysis/build_vzj_supplement_docx.py
 python3 analysis/assemble_submission.py
+Rscript analysis/record_environment.R
 ```
+
+Every script resolves paths from `FDM_ROOT`, defaulting to the working
+directory, so the sequence runs in any clone provided you start at its root.
+Set `FDM_ROOT` if you need to run from elsewhere.
 
 The last three build the two Word files on the ACSESS template and gather them
 with the figures into `submission/`, which is what the journal is given. That
@@ -56,8 +62,9 @@ family of targets with its texture control; the release-threshold family with th
 same control; the component-clustered simultaneous band and the cross-validated
 recalibration; the per-product efficiency ceiling; the robust-scale, trimming,
 saturation-reference and common-support checks; the Bh against E contrast;
-depth-band attribution; Text S1 and supplementary tables S1 to S8; six figures as
-EPS and TIFF; and the submission .docx built on the ACSESS template.
+the shape adjustment behind the Bh residual; depth-band attribution; Text S1 and
+supplementary tables S1 to S9; six figures as EPS and TIFF; the two submission
+documents built on the ACSESS template; and the environment of record.
 
 `target_family.R` must run before `release_threshold.R`, which reads its measured
 texture covariates, and both before `vzj_supplement.R`.

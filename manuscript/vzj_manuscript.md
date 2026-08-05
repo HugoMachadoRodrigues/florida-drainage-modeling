@@ -30,8 +30,8 @@ function; SOLUS, Soil Landscapes of the United States; VG, van Genuchten.
 Soil hydraulic property products, most now produced by machine learning, supply
 retention parameters for drainage design and irrigation scheduling where
 measurements are unavailable. They are accepted chiefly on aggregate error, a
-criterion a model minimises by predicting the conditional mean, so a collapsed
-product is rewarded rather than penalised. We tested whether products passing
+criterion a model minimizes by predicting the conditional mean, so a collapsed
+product is rewarded rather than penalized. We tested whether products passing
 that criterion retain between-site information.
 Six products were evaluated against 6,008 measured Florida water-retention curves
 and propagated under hydrostatic equilibrium to *D*~1~, the water-table depth
@@ -50,12 +50,28 @@ arms use one pedotransfer model and differ in what is supplied to it. A robust
 dispersion ratio, a rank correlation and an efficiency against a constant should
 accompany any reported error statistic.
 
+## Plain Language Summary
+
+Farmers and drainage engineers need to know how far the water table must fall
+before a field gives up its water. Where no measurements exist they use
+computer-generated soil maps. Those maps are normally judged by how close their
+average answer is to the average measurement, and by that test several of them
+look good. We asked whether they can also tell one field from another. Using
+6,008 laboratory measurements from 579 sandy Florida soil profiles, we found that
+one widely used map matched the regional average to within 2.5 cm while giving
+nearly the same answer everywhere: 98% of fields fell inside a 4.2 cm range,
+where the measurements spanned 42 cm. None of the five maps tested ranked fields
+better than chance, and correcting them afterwards did not help. What limits them
+is the information they are built from rather than the kind of model used. A map
+of this sort should not be trusted to say that one field drains sooner than the
+next.
+
 ## 1. Introduction
 
 Machine learning is now the default method for producing continuous soil property
 surfaces at national and global scale. Artificial neural networks map particle
-size fractions to water-retention parameters (Schaap et al., 2001; Zhang and
-Schaap, 2017), random forests disaggregate legacy soil surveys onto 30 m grids
+size fractions to water-retention parameters (Schaap et al., 2001;
+Zhang & Schaap, 2017), random forests disaggregate legacy soil surveys onto 30 m grids
 (Chaney et al., 2019), and tree ensembles predict soil properties from
 environmental covariates across continents (Gupta et al., 2022b; Nauman et al.,
 2024). The outputs feed irrigation scheduling, drainage design, trafficability
@@ -68,15 +84,15 @@ product is queried at those locations, and an aggregate error statistic is
 reported: root-mean-square error, mean error, or coefficient of determination.
 Functional evaluation, in which parameters are propagated through the model that
 will consume them, was proposed three decades ago (Vereecken et al., 1992) and
-applied periodically since (Nemes et al., 2003; Romano and Nasta, 2016), but it
-remains uncommon.
+applied periodically since (Nemes et al., 2003; Romano & Nasta, 2016;
+Zakizadeh Abkenar & Rasoulzadeh, 2019), but it remains uncommon.
 
 Aggregate error has a property that matters here. A learner fitted under squared
 error estimates the conditional mean of the target given its covariates. Where
 the covariates carry little information, that conditional mean approaches the
 unconditional mean and the fitted surface approaches a constant. A prediction
-that has collapsed toward the mean is not penalised by mean or root-mean-square
-error. It is rewarded by them, because the constant minimising squared error is
+that has collapsed toward the mean is not penalized by mean or root-mean-square
+error. It is rewarded by them, because the constant minimizing squared error is
 the mean itself.
 
 Smoothing is therefore not evidence of a defective learner. It is what a
@@ -105,20 +121,20 @@ while carrying no information about which field drains early and which drains
 late.
 
 Florida sandy soils provide a demanding test. Water tables in the flatwoods are
-shallow and seasonally dynamic (Bliss and Comerford, 2002; Hernandez et al.,
+shallow and seasonally dynamic (Bliss & Comerford, 2002; Hernandez et al.,
 2003), so the operationally relevant quantity is not how much water a profile
 holds but the water-table depth at which it releases water. That quantity is
 governed by the wet end of the retention curve, between saturation and roughly
-100 cm of suction, an interval that the standardised laboratory heads sample
+100 cm of suction, an interval that the standardized laboratory heads sample
 sparsely: one measured point lies between saturation and 20 cm. Many of these
 soils also carry a Bh horizon in which illuvial organic matter and aluminium
 bridge the sand grains, altering the pore-size distribution in a way that
 particle size and bulk density do not record (Bockheim, 2011; Lipiec et al.,
-2018; Rabenhorst and Hill, 1993). Particle size and bulk density are the inputs
+2018; Rabenhorst & Hill, 1993). Particle size and bulk density are the inputs
 of the three arms built on one pedotransfer model, and no product tested takes
 organic carbon, extractable aluminium or an index of spodicity. The state holds
 an unusually deep laboratory archive (Carlisle et
-al., 1988, 1989; Sodek et al., 1990), harmonised in the Global Soil Hydraulic
+al., 1988, 1989; Sodek et al., 1990), harmonized in the Global Soil Hydraulic
 Properties database (Gupta et al., 2022a).
 
 This study evaluates six published products against that archive, propagates each
@@ -134,14 +150,14 @@ accepted is sufficient to establish that they are useful.
 ### 2.1. Reference measurements and evaluated population
 
 Measured water-retention data were taken from the Florida block of the Global
-Soil Hydraulic Properties database (GSHP; Gupta et al., 2022a), which harmonises
-laboratory determinations at standardised pressure heads. The Florida records
+Soil Hydraulic Properties database (GSHP; Gupta et al., 2022a), which harmonizes
+laboratory determinations at standardized pressure heads. The Florida records
 originate in the University of Florida soil characterization programme (Carlisle
 et al., 1988, 1989; Sodek et al., 1990) and substantially predate that
 compilation. All are laboratory determinations, and the procedure behind each
 individual curve is not recoverable because the method field is unpopulated.
 
-All analyses use the measured water contents at ten standardised heads from 3.5
+All analyses use the measured water contents at ten standardized heads from 3.5
 to 345 cm, interpolated linearly in log *h*. Fitted van Genuchten parameters are
 used only where a continuous curve is required.
 
@@ -162,7 +178,7 @@ parameters or a retention curve directly. The sixth, gSSURGO, does not, and its
 curve had to be reconstructed here; it is therefore reported throughout as a
 survey-derived comparison rather than on the same footing as the others.
 
-**Artificial neural network ensembles.** ROSETTA 3 (Zhang and Schaap, 2017) is a
+**Artificial neural network ensembles.** ROSETTA 3 (Zhang & Schaap, 2017) is a
 neural network calibrated on 1,000 bootstrap replicas, applied here to measured
 sand, silt and clay. Schaap et al. (2024) apply the same network to the
 machine-learned property maps of Ramcharan et al. (2018).
@@ -222,7 +238,7 @@ $$D_{q}=\min\{d:\;V(d)\ge q\},\qquad D_{1}\equiv D_{q=1\,\mathrm{cm}}$$
 
 the water-table depth at which the profile has released *q* cm of water. We use
 *D*~1~ as a shallow-drainage diagnostic expressed directly in water-table depth,
-because it converts a retention error into a consequence in centimetres of
+because it converts a retention error into a consequence in centimeters of
 water-table position. The 1 cm threshold places the target at a reference median
 water-table depth of 31.7 cm, inside the range a flatwoods water table occupies
 through the year. It is not a universal agronomic criterion, and its influence is
@@ -254,7 +270,7 @@ Table S4, and no conclusion differs between them.
 
 Horizon-scale error is the bias in measured water content averaged over the 30,
 45 and 60 cm heads, the interval a shallow water table traverses. Horizons are
-stratified by USDA designation.
+stratified by USDA designation (Soil Survey Staff, 2022).
 
 The spodic comparison is made within profiles, against the eluvial E horizon
 immediately above, which controls for site, parent material, climate and
@@ -313,7 +329,7 @@ from which the mean offset has been removed, the Nash-Sutcliffe efficiency can b
 written as a function of the Pearson correlation *r* and the dispersion ratio γ
 alone. This follows established decompositions of model efficiency (Gupta et al.,
 2009; Kling et al., 2012; Murphy, 1988) and is used here as a diagnostic rather
-than offered as a result. Maximising over the affine rescalings available to a
+than offered as a result. Maximizing over the affine rescalings available to a
 user, which have non-negative slope and therefore γ ≥ 0, gives the largest
 efficiency any such rescaling could attain:
 
@@ -363,15 +379,16 @@ Three sensitivities are reported in the main text because each could change the
 reading of the result: the saturation reference (Table 2), the restriction to
 profiles common to all products (Section 3.5), and the choice of target and
 threshold (Section 3.6). Four further analyses are reported in full in the
-supplement and summarised in one paragraph in Section 3.7: a sweep across 19
+supplement and summarized in one paragraph in Section 3.7: a sweep across 19
 definitions of the evaluated population, the unrestricted 992-profile run,
 demeaning within textural stratum, and the sensitivity of every dispersion ratio
 to the robust scale and the trimming fraction.
 
 ### 2.7. Software and reproducibility
 
-All computation is in R (R Core Team, 2025). Every derived quantity has a
-producing script, and a record of the population, filters, sampling unit and
+All computation is in R 4.6.1 (R Core Team, 2025), using base packages only; the
+platform of record is given with the code. Every derived quantity has a producing
+script, and a record of the population, filters, sampling unit and
 interval attaching to each reported number is held with the code. The
 Supplemental Material accompanying this article comprises Supplementary Text S1
 and Tables S1 to S9; the code and the derived quantities are in the repository
@@ -382,7 +399,7 @@ named in the Data Availability Statement, not in the supplemental files.
 ### 3.1. Errors in near-saturated retention are systematic and product-specific
 
 Fig. 1 shows the median difference between each product and the measurements at
-the ten standardised heads over the 4,077 layers at 85% sand or more. The
+the ten standardized heads over the 4,077 layers at 85% sand or more. The
 measurements fall steeply between 30 and 60 cm, from a median water content of
 0.339 to 0.187 cm^3^ cm^-3^, which is the interval a shallow water table
 traverses.
@@ -483,7 +500,7 @@ profiles where the reference and that product are both defined, which is why the
 reference span differs slightly among products. ROSETTA 3 returns 44 distinct
 values of *D*~1~ across those profiles, with 41% receiving one of five values,
 whereas the reference takes 283 distinct values with 5% in the five commonest.
-We report this discretisation as observed and do not attribute it to a mechanism.
+We report this discretization as observed and do not attribute it to a mechanism.
 
 gSSURGO shows why a standard deviation alone misleads. Its untrimmed ratio of
 1.00 would suggest it reproduces the reference variability exactly. Its trimmed
@@ -539,7 +556,7 @@ One result does change. On its own 574 profiles POLARIS has a rank correlation o
 0.03 that is not distinguishable from zero; on the common set it is −0.33 (−0.50
 to −0.12), so two products, not one, carry a detectable inverse association here.
 The common set is a fifth of the size and is drawn toward profiles that every
-product can parameterise, so we report the change without treating either
+product can parameterize, so we report the change without treating either
 estimate as superseding the other. It does not affect the dispersion or
 efficiency conclusions, and it does not soften the discrimination conclusion. The
 common set is reported as a confirmation and not as the primary result, because
@@ -636,7 +653,7 @@ sand decile, and to −0.08 on partialling out profile sand, while CoGTF holds 0
 0.71, 0.73 and 0.72 under the identical operations.
 
 **The dispersion result does not depend on the robust scale, the trimming
-fraction, or the statistic used to summarise spread.** The interquartile and
+fraction, or the statistic used to summarize spread.** The interquartile and
 median absolute deviation ratios rank the six products identically to the trimmed
 ratio, with a Spearman coefficient of 1.00 in all three pairings, and the ranking
 is unchanged for any trimming fraction from 2.5 to 20% (Supplementary Table S4).
@@ -649,7 +666,7 @@ rather than replacing them.
 
 ### 4.1. A product can agree in the regional mean and fail as a map
 
-A mean or root-mean-square error criterion does not penalise a collapsed
+A mean or root-mean-square error criterion does not penalize a collapsed
 prediction; it rewards it. ROSETTA 3 is the clean demonstration: a median error of
 2.5 cm on a quantity whose measured values span 42.0 cm on the same profiles
 would be reported as a good result in any conventional validation, while its rank
@@ -668,10 +685,10 @@ decides which block to water first. A trafficability assessment ranks parcels
 after rain. Each requires knowing that this site differs from that one, and for
 the products evaluated here that information is absent at the shallow targets.
 Three of the five, POLARIS and the two ROSETTA-based arms, return a release depth
-within a few centimetres of the same value for every field in the population; the
+within a few centimeters of the same value for every field in the population; the
 other two emit a wider spread that is uncorrelated with the reference. An
 aggregate error statistic would not have separated these cases, because it is the
-statistic a collapsed prediction optimises.
+statistic a collapsed prediction optimizes.
 
 The recommendation is not to abandon these products. It is to use them for the
 statements their evaluated properties support, and to treat a site-specific
@@ -742,8 +759,8 @@ than replace them.
 
 ### 4.4. Limitations
 
-**The reference is laboratory retention, not field behaviour.** Determinations on
-small or repacked cores are known to misstate near-saturated behaviour in
+**The reference is laboratory retention, not field behavior.** Determinations on
+small or repacked cores are known to misstate near-saturated behavior in
 structured field soils (Fatichi et al., 2020; Lehmann et al., 2020), and *D*~1~
 as computed is an equilibrium quantity describing the drying branch only. No
 field validation was performed and none is claimed: the state monitoring network
@@ -759,7 +776,7 @@ eluvial horizon and a coherent illuvial one.
 correlation of the reference *D*~1~ by mapped soil series is 0.16 over 526
 profiles in 100 series, while the same labels resolve profile sand content at
 0.59. Only 10% of the within-series variance is attributable to error in
-determining the reference, so the variation is real pedon-to-pedon behaviour that
+determining the reference, so the variation is real pedon-to-pedon behavior that
 a series label does not capture. Stripping within-series variation from both
 sides still leaves a between-series dispersion ratio of 0.11 for ROSETTA 3
 (Supplementary Table S9).
@@ -851,12 +868,12 @@ than carrying any step required to follow the argument.
 
 The measured data are the Florida block of the GSHP database (Gupta et al.,
 2022a), archived by those authors at https://doi.org/10.5281/zenodo.6640246 under
-a Creative Commons Attribution 4.0 licence. The harmonised Florida extract used
+a Creative Commons Attribution 4.0 license. The harmonized Florida extract used
 here, the analysis code, and every derived quantity are held in a repository that
 will be made publicly available at
 https://github.com/HugoMachadoRodrigues/florida-drainage-modeling on acceptance,
 and are available from the corresponding author before then; the GSHP extract is
-redistributed there under that licence with attribution to its authors. Product
+redistributed there under that license with attribution to its authors. Product
 extractions rely on POLARIS, gSSURGO via Soil Data Access, the ROSETTA 3
 interface, SOLUS100, CoGTF and the maps of Schaap et al. (2024); the access route
 for each is documented in the code.
@@ -883,153 +900,157 @@ and no AI tool is listed or cited as an author.
 
 ## References
 
-Bliss, C.M., Comerford, N.B., 2002. Forest harvesting influence on water table
-dynamics in a Florida flatwoods landscape. Soil Sci. Soc. Am. J. 66, 1344–1349.
+Bliss, C. M., & Comerford, N. B. (2002). Forest harvesting influence on water
+table dynamics in a Florida flatwoods landscape. *Soil Science Society of America
+Journal*, *66*, 1344–1349.
 
-Bockheim, J.G., 2011. Distribution and genesis of ortstein and placic horizons in
-soils of the USA: a review. Soil Sci. Soc. Am. J. 75, 994–1005.
+Bockheim, J. G. (2011). Distribution and genesis of ortstein and placic horizons
+in soils of the USA: A review. *Soil Science Society of America Journal*, *75*,
+994–1005.
 
-Carlisle, V.W., Sodek, F., Collins, M.E., Hammond, L.C., Harris, W.G., 1988,
-1989. Characterization Data for Selected Florida Soils. Soil Science Research
-Report Nos. 88-1 and 89-1. University of Florida, Gainesville.
+Carlisle, V. W., Sodek, F., Collins, M. E., Hammond, L. C., & Harris, W. G.
+(1988–1989). *Characterization data for selected Florida soils* (Soil Science
+Research Report Nos. 88-1 and 89-1). University of Florida.
 
-Chaney, N.W., Minasny, B., Herman, J.D., Nauman, T.W., Brungard, C.W., Morgan,
-C.L.S., McBratney, A.B., Wood, E.F., Yimam, Y., 2019. POLARIS soil properties:
-30-m probabilistic maps of soil properties over the contiguous United States.
-Water Resour. Res. 55, 2916–2938.
+Chaney, N. W., Minasny, B., Herman, J. D., Nauman, T. W., Brungard, C. W.,
+Morgan, C. L. S., McBratney, A. B., Wood, E. F., & Yimam, Y. (2019). POLARIS soil
+properties: 30-m probabilistic maps of soil properties over the contiguous United
+States. *Water Resources Research*, *55*, 2916–2938.
 
-Duke, H.R., 1972. Capillary properties of soils: influence upon specific yield.
-Trans. ASAE 15, 688–691.
+Duke, H. R. (1972). Capillary properties of soils: Influence upon specific yield.
+*Transactions of the ASAE*, *15*, 688–691.
 
-Fatichi, S., Or, D., Walko, R., Vereecken, H., Young, M.H., Ghezzehei, T.A.,
-Hengl, T., Kollet, S., Agam, N., Avissar, R., 2020. Soil structure is an
-important omission in Earth System Models. Nat. Commun. 11, 522.
+Fatichi, S., Or, D., Walko, R., Vereecken, H., Young, M. H., Ghezzehei, T. A.,
+Hengl, T., Kollet, S., Agam, N., & Avissar, R. (2020). Soil structure is an
+important omission in Earth System Models. *Nature Communications*, *11*, 522.
 
-Goovaerts, P., 2001. Geostatistical modelling of uncertainty in soil science.
-Geoderma 103, 3–26.
+Goovaerts, P. (2001). Geostatistical modelling of uncertainty in soil science.
+*Geoderma*, *103*, 3–26.
 
-Gupta, S., Papritz, A., Lehmann, P., Hengl, T., Bonetti, S., Or, D., 2022a.
+Gupta, H. V., Kling, H., Yilmaz, K. K., & Martinez, G. F. (2009). Decomposition
+of the mean squared error and NSE performance criteria: Implications for
+improving hydrological modelling. *Journal of Hydrology*, *377*, 80–91.
+
+Gupta, S., Papritz, A., Lehmann, P., Hengl, T., Bonetti, S., & Or, D. (2022a).
 Global soil hydraulic properties dataset based on legacy site observations and
-robust parameterization. Sci. Data 9, 444.
+robust parameterization. *Scientific Data*, *9*, 444.
+https://doi.org/10.1038/s41597-022-01481-5
 
-Gupta, S., Papritz, A., Lehmann, P., Hengl, T., Bonetti, S., Or, D., 2022b.
-Global mapping of soil water characteristics parameters: fusing curated data with
-machine learning and environmental covariates. Remote Sens. 14, 1947.
+Gupta, S., Papritz, A., Lehmann, P., Hengl, T., Bonetti, S., & Or, D. (2022b).
+Global mapping of soil water characteristics parameters: Fusing curated data with
+machine learning and environmental covariates. *Remote Sensing*, *14*, 1947.
 
-Gupta, H.V., Kling, H., Yilmaz, K.K., Martinez, G.F., 2009. Decomposition of the
-mean squared error and NSE performance criteria: implications for improving
-hydrological modelling. J. Hydrol. 377, 80–91.
+Hernandez, T., Nachabe, M., Ross, M., & Obeysekera, J. (2003). Modeling runoff
+from variable source areas in humid, shallow water table environments. *Journal
+of the American Water Resources Association*, *39*, 75–85.
 
-Hernandez, T., Nachabe, M., Ross, M., Obeysekera, J., 2003. Modeling runoff from
-variable source areas in humid, shallow water table environments. J. Am. Water
-Resour. Assoc. 39, 75–85.
+Kling, H., Fuchs, M., & Paulin, M. (2012). Runoff conditions in the upper Danube
+basin under an ensemble of climate change scenarios. *Journal of Hydrology*,
+*424–425*, 264–277.
 
-Kling, H., Fuchs, M., Paulin, M., 2012. Runoff conditions in the upper Danube
-basin under an ensemble of climate change scenarios. J. Hydrol. 424–425,
-264–277.
+Lehmann, P., Bickel, S., Wei, Z., & Or, D. (2020). Physical constraints for
+improved soil hydraulic parameter estimation by pedotransfer functions. *Water
+Resources Research*, *56*, e2019WR025963.
 
-Lehmann, P., Bickel, S., Wei, Z., Or, D., 2020. Physical constraints for improved
-soil hydraulic parameter estimation by pedotransfer functions. Water Resour. Res.
-56, e2019WR025963.
-
-Lin, L.I.-K., 1989. A concordance correlation coefficient to evaluate
-reproducibility. Biometrics 45, 255–268.
-
-Lipiec, J., Świeboda, R., Chodorowski, J., Turski, M., Hajnos, M., 2018. Pore
+Lipiec, J., Świeboda, R., Chodorowski, J., Turski, M., & Hajnos, M. (2018). Pore
 size distribution and stability of ortstein and overlying horizons in podzolic
-soils under forest. Geoderma 310, 138–142.
+soils under forest. *Geoderma*, *310*, 138–142.
 
-Mualem, Y., 1976. A new model for predicting the hydraulic conductivity of
-unsaturated porous media. Water Resour. Res. 12, 513–522.
+Mualem, Y. (1976). A new model for predicting the hydraulic conductivity of
+unsaturated porous media. *Water Resources Research*, *12*, 513–522.
 
-Murphy, A.H., 1988. Skill scores based on the mean square error and their
-relationships to the correlation coefficient. Mon. Weather Rev. 116, 2417–2424.
+Murphy, A. H. (1988). Skill scores based on the mean square error and their
+relationships to the correlation coefficient. *Monthly Weather Review*, *116*,
+2417–2424.
 
-Nachabe, M.H., 2002. Analytical expressions for transient specific yield and
-shallow water table drainage. Water Resour. Res. 38, 1193.
+Nachabe, M. H. (2002). Analytical expressions for transient specific yield and
+shallow water table drainage. *Water Resources Research*, *38*, 1193.
 
-Nauman, T.W., Kienast-Brown, S., Roecker, S.M., Brungard, C., White, D.,
-Philippe, J., Thompson, J.A., 2024. Soil landscapes of the United States (SOLUS):
-developing predictive soil property maps of the conterminous United States using
-hybrid training sets. Soil Sci. Soc. Am. J. 88, 2046–2065.
+Nauman, T. W., Kienast-Brown, S., Roecker, S. M., Brungard, C., White, D.,
+Philippe, J., & Thompson, J. A. (2024). Soil landscapes of the United States
+(SOLUS): Developing predictive soil property maps of the conterminous United
+States using hybrid training sets. *Soil Science Society of America Journal*,
+*88*, 2046–2065.
 
-Nemes, A., Schaap, M.G., Wösten, J.H.M., 2003. Functional evaluation of
-pedotransfer functions derived from different scales of data collection. Soil
-Sci. Soc. Am. J. 67, 1093–1102.
+Nemes, A., Schaap, M. G., & Wösten, J. H. M. (2003). Functional evaluation of
+pedotransfer functions derived from different scales of data collection. *Soil
+Science Society of America Journal*, *67*, 1093–1102.
 
-R Core Team, 2025. R: A Language and Environment for Statistical Computing. R
-Foundation for Statistical Computing, Vienna.
+R Core Team. (2025). *R: A language and environment for statistical computing*. R
+Foundation for Statistical Computing.
 
-Rabenhorst, M.C., Hill, R.L., 1993. Strength characteristics of spodic horizons
-in soils of the Atlantic Coastal Plain, U.S.A. In: Ringrose-Voase, A.J.,
-Humphreys, G.S. (Eds.), Soil Micromorphology: Studies in Management and Genesis.
-Developments in Soil Science 22. Elsevier, pp. 855–863.
+Rabenhorst, M. C., & Hill, R. L. (1993). Strength characteristics of spodic
+horizons in soils of the Atlantic Coastal Plain, U.S.A. In A. J. Ringrose-Voase &
+G. S. Humphreys (Eds.), *Soil micromorphology: Studies in management and genesis*
+(Developments in Soil Science 22, pp. 855–863). Elsevier.
 
-Ramcharan, A., Hengl, T., Nauman, T., Brungard, C., Waltman, S., Wills, S.,
-Thompson, J., 2018. Soil property and class maps of the conterminous United
-States at 100-meter spatial resolution. Soil Sci. Soc. Am. J. 82, 186–201.
+Ramcharan, A., Hengl, T., Nauman, T., Brungard, C., Waltman, S., Wills, S., &
+Thompson, J. (2018). Soil property and class maps of the conterminous United
+States at 100-meter spatial resolution. *Soil Science Society of America
+Journal*, *82*, 186–201.
 
-Romano, N., Nasta, P., 2016. How effective is bimodal soil hydraulic
+Romano, N., & Nasta, P. (2016). How effective is bimodal soil hydraulic
 characterization? Functional evaluations for predictions of soil water balance.
-Eur. J. Soil Sci. 67, 523–535.
+*European Journal of Soil Science*, *67*, 523–535.
 
-Schaap, M.G., Leij, F.J., van Genuchten, M.T., 2001. ROSETTA: a computer program
-for estimating soil hydraulic parameters with hierarchical pedotransfer
-functions. J. Hydrol. 251, 163–176.
+Schaap, M. G., Leij, F. J., & van Genuchten, M. T. (2001). ROSETTA: A computer
+program for estimating soil hydraulic parameters with hierarchical pedotransfer
+functions. *Journal of Hydrology*, *251*, 163–176.
 
-Schaap, M.G., Zhang, Y., Rasmussen, C., 2024. Soil hydraulic property maps for
-the contiguous United States at 100-m resolution and seven depths: code design
-and preliminary results. Vadose Zone J. 23, e20377.
+Schaap, M. G., Zhang, Y., & Rasmussen, C. (2024). Soil hydraulic property maps
+for the contiguous United States at 100-m resolution and seven depths: Code
+design and preliminary results. *Vadose Zone Journal*, *23*, e20377.
 
-Skaggs, R.W., 1980. A Water Management Model for Artificially Drained Soils.
-Technical Bulletin No. 267. North Carolina Agricultural Research Service,
-Raleigh.
+Skaggs, R. W. (1980). *A water management model for artificially drained soils*
+(Technical Bulletin No. 267). North Carolina Agricultural Research Service.
 
-Sodek, F., Carlisle, V.W., Collins, M.E., Hammond, L.C., Harris, W.G., 1990.
-Characterization Data for Selected Florida Soils. Soil Science Research Report
-No. 90-1. University of Florida, Gainesville.
+Sodek, F., Carlisle, V. W., Collins, M. E., Hammond, L. C., & Harris, W. G.
+(1990). *Characterization data for selected Florida soils* (Soil Science Research
+Report No. 90-1). University of Florida.
 
-Soil Survey Staff, 2022. Keys to Soil Taxonomy, 13th ed. USDA Natural Resources
-Conservation Service, Washington, DC.
+Soil Survey Staff. (2022). *Keys to soil taxonomy* (13th ed.). USDA Natural
+Resources Conservation Service.
 
-Soil Survey Staff, n.d. Gridded Soil Survey Geographic (gSSURGO) Database for the
-Conterminous United States. USDA Natural Resources Conservation Service.
+Soil Survey Staff. (n.d.). *Gridded Soil Survey Geographic (gSSURGO) database for
+the conterminous United States*. USDA Natural Resources Conservation Service.
 
-van Genuchten, M.T., 1980. A closed-form equation for predicting the hydraulic
-conductivity of unsaturated soils. Soil Sci. Soc. Am. J. 44, 892–898.
+van Genuchten, M. T. (1980). A closed-form equation for predicting the hydraulic
+conductivity of unsaturated soils. *Soil Science Society of America Journal*,
+*44*, 892–898.
 
 Van Looy, K., Bouma, J., Herbst, M., Koestel, J., Minasny, B., Mishra, U.,
-Montzka, C., Nemes, A., Pachepsky, Y.A., Padarian, J., Schaap, M.G., Tóth, B.,
-Verhoef, A., Vanderborght, J., van der Ploeg, M.J., Weihermüller, L., Zacharias,
-S., Zhang, Y., Vereecken, H., 2017. Pedotransfer functions in Earth system
-science: challenges and perspectives. Rev. Geophys. 55, 1199–1256.
+Montzka, C., Nemes, A., Pachepsky, Y. A., Padarian, J., Schaap, M. G., Tóth, B.,
+Verhoef, A., Vanderborght, J., van der Ploeg, M. J., Weihermüller, L., Zacharias,
+S., Zhang, Y., & Vereecken, H. (2017). Pedotransfer functions in Earth system
+science: Challenges and perspectives. *Reviews of Geophysics*, *55*, 1199–1256.
 
-Vereecken, H., Diels, J., van Orshoven, J., Feyen, J., Bouma, J., 1992.
+Vereecken, H., Diels, J., van Orshoven, J., Feyen, J., & Bouma, J. (1992).
 Functional evaluation of pedotransfer functions for the estimation of soil
-hydraulic properties. Soil Sci. Soc. Am. J. 56, 1371–1378.
+hydraulic properties. *Soil Science Society of America Journal*, *56*, 1371–1378.
 
-Vereecken, H., Weynants, M., Javaux, M., Pachepsky, Y., Schaap, M.G., van
-Genuchten, M.T., 2010. Using pedotransfer functions to estimate the van
-Genuchten-Mualem soil hydraulic properties: a review. Vadose Zone J. 9, 795–820.
+Vereecken, H., Weynants, M., Javaux, M., Pachepsky, Y., Schaap, M. G., & van
+Genuchten, M. T. (2010). Using pedotransfer functions to estimate the van
+Genuchten-Mualem soil hydraulic properties: A review. *Vadose Zone Journal*, *9*,
+795–820.
 
-Weber, T.K.D., Weihermüller, L., Nemes, A., Bechtold, M., Degré, A.,
-Diamantopoulos, E., Fatichi, S., Filipović, V., Gupta, S., Hohenbrink, T.L.,
-Hirmas, D.R., Jackisch, C., de Jong van Lier, Q., Koestel, J., Lehmann, P.,
-Marthews, T.R., Minasny, B., Pagel, H., van der Ploeg, M., Vereecken, H., 2024.
-Hydro-pedotransfer functions: a roadmap for future development. Hydrol. Earth
-Syst. Sci. 28, 3391–3433.
+Weber, T. K. D., Weihermüller, L., Nemes, A., Bechtold, M., Degré, A.,
+Diamantopoulos, E., Fatichi, S., Filipović, V., Gupta, S., Hohenbrink, T. L.,
+Hirmas, D. R., Jackisch, C., de Jong van Lier, Q., Koestel, J., Lehmann, P.,
+Marthews, T. R., Minasny, B., Pagel, H., van der Ploeg, M., & Vereecken, H.
+(2024). Hydro-pedotransfer functions: A roadmap for future development.
+*Hydrology and Earth System Sciences*, *28*, 3391–3433.
 
-Xiao, X., Xu, X., Huang, G., 2022. Analytical expressions of drainable and
-fillable porosity for layered soils under shallow groundwater environments. Water
-Resour. Res. 58, e2021WR030682.
+Xiao, X., Xu, X., & Huang, G. (2022). Analytical expressions of drainable and
+fillable porosity for layered soils under shallow groundwater environments.
+*Water Resources Research*, *58*, e2021WR030682.
 
-Zakizadeh Abkenar, F., Rasoulzadeh, A., 2019. Functional evaluation of
-pedotransfer functions for simulation of soil profile drainage. Irrig. Drain. 68,
-573–587.
+Zakizadeh Abkenar, F., & Rasoulzadeh, A. (2019). Functional evaluation of
+pedotransfer functions for simulation of soil profile drainage. *Irrigation and
+Drainage*, *68*, 573–587.
 
-Zhang, Y., Schaap, M.G., 2017. Weighted recalibration of the Rosetta pedotransfer
-model with improved estimates of hydraulic parameter distributions and summary
-statistics (Rosetta3). J. Hydrol. 547, 39–53.
+Zhang, Y., & Schaap, M. G. (2017). Weighted recalibration of the Rosetta
+pedotransfer model with improved estimates of hydraulic parameter distributions
+and summary statistics (Rosetta3). *Journal of Hydrology*, *547*, 39–53.
 
 ---
 
@@ -1042,7 +1063,7 @@ statistics (Rosetta3). J. Hydrol. 547, 39–53.
 containing at least 85% sand. (a) Median measured water content against matric
 suction on a logarithmic abscissa, heavy black with open symbols, with the median
 prediction of each product. (b) Median difference, prediction minus measurement,
-at each of the ten standardised heads. The shaded band marks 3.5 to 60 cm, the
+at each of the ten standardized heads. The shaded band marks 3.5 to 60 cm, the
 interval traversed by a shallow water table. Positive values indicate the
 prediction is too wet.
 
@@ -1070,7 +1091,7 @@ eligible profiles for which that product supplies complete parameters after
 screening. Axes are equal, the solid line is 1:1 and the dashed line is the
 ordinary least squares fit. Marginal densities show the reference distribution
 along the abscissa in grey and the predicted distribution along the ordinate in
-the product colour; the asymmetry between them is the compression of predicted
+the product color; the asymmetry between them is the compression of predicted
 variance. CoGTF is framed separately as an in-domain benchmark and gSSURGO as a
 survey-derived comparison whose curve was reconstructed from three anchors.
 

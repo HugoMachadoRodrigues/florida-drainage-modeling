@@ -42,7 +42,7 @@
 
 suppressWarnings(suppressMessages(library(stats)))
 set.seed(20260728)
-D <- "~/Documents/florida-drainage-modeling"
+D <- Sys.getenv("FDM_ROOT", unset = ".")
 R <- readRDS(file.path(D, "data/d1_corrected.rds"))
 PR <- c(polaris = "POLARIS", ssurgo = "gSSURGO", rosetta = "ROSETTA 3",
         solus_rosetta = "SOLUS100 + R3", schaap = "Schaap et al.", cogtf = "CoGTF")

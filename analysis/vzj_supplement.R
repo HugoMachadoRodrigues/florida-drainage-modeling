@@ -22,7 +22,7 @@
 
 suppressWarnings(suppressMessages(library(stats)))
 set.seed(20260728)
-D <- "~/Documents/florida-drainage-modeling"
+D <- Sys.getenv("FDM_ROOT", unset = ".")
 OUT <- file.path(D, "manuscript/vzj_supplement.md")
 m  <- readRDS(file.path(D, "data/final_sandy_set.rds"))
 RC <- readRDS(file.path(D, "data/d1_corrected.rds"))
@@ -77,7 +77,7 @@ wr("Write *o* for the reference values, *p* for a prediction from which the mean
 wr("")
 wr("    NSE_db = 2 gamma r - gamma^2")
 wr("")
-wr("This is the Nash-Sutcliffe decomposition of Gupta et al. (2009), specialised ",
+wr("This is the Nash-Sutcliffe decomposition of Gupta et al. (2009), specialized ",
    "to a mean-debiased prediction so that the bias term vanishes; the ",
    "corresponding mean-square-error skill decomposition is Murphy (1988), and the ",
    "efficiency built directly from the three components is Kling et al. (2012). ",
@@ -154,7 +154,7 @@ wr("")
 wr("## Supplementary Table S2. Retention bias under five population definitions")
 wr("")
 wr("Median difference in volumetric water content, prediction minus measurement ",
-   "(cm3 cm-3), at ten standardised pressure heads. Positive values indicate the ",
+   "(cm3 cm-3), at ten standardized pressure heads. Positive values indicate the ",
    "prediction is too wet. All rows are computed after the S1 screen. The sign of ",
    "every product, the ordering among products, and the head at which each ",
    "product's bias peaks are unchanged across all five definitions.")
@@ -644,7 +644,7 @@ wr("| Profile sand | ", sprintf("%.3f | %.0f | %.0f |", RR$icc_sand["icc"], RR$i
 wr("")
 wr("Within-series variance of the reference D1 is ", sprintf("%.1f cm2", RR$icc_d1["within"]),
    ", of which ", sprintf("%.0f%%", 100*RR$var_error/RR$icc_d1["within"]),
-   " is error in determining the reference. The rest is pedon-to-pedon behaviour ",
+   " is error in determining the reference. The rest is pedon-to-pedon behavior ",
    "that a series label does not capture.")
 wr("")
 wr("**(c) Between-series dispersion ratio.** Within-series variation stripped from ",

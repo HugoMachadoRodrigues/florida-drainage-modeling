@@ -17,7 +17,7 @@
 
 suppressWarnings(suppressMessages(library(stats)))
 set.seed(20260728)
-D <- "~/Documents/florida-drainage-modeling"
+D <- Sys.getenv("FDM_ROOT", unset = ".")
 m <- readRDS(file.path(D, "data/final_sandy_set.rds"))
 num <- function(x) suppressWarnings(as.numeric(x))
 for (k in c("alpha","npar","theta_r","theta_s","hzn_top","hzn_bot","sand"))

@@ -84,6 +84,6 @@ for (p in names(PR)) {
   cat(sprintf("%12.3f %7.0f%%  (n=%d)\n", tot, 100*mu[1]/tot, sum(ok)))
 }
 saveRDS(do.call(rbind, BAND_OUT),
-        "~/Documents/florida-drainage-modeling/data/band_contributions.rds")
+        "data/band_contributions.rds")
 cat("\nCheck: the band means sum to the total by construction. The 'share 0-10'\n")
 cat("column is the top band as a fraction of the total excess.\n")

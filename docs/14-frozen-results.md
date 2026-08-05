@@ -710,6 +710,7 @@ All paths are relative to the repository root and every script is run from there
 | `analysis/build_vzj_docx.py` | the manuscript .docx on the ACSESS template |
 | `analysis/build_vzj_supplement_docx.py` | the supplement .docx on the same template |
 | `analysis/assemble_submission.py` | gathers both, the six figures and a manifest into `submission/` |
+| `analysis/record_environment.R` | `docs/environment.md`, the R version and platform of record |
 | `analysis/checks/*` | comparability controls, horizon effect, cross-scale coupling, vertical compensation |
 
 Superseded scripts are in `archive/vzj/` and `archive/field-design/`. Nothing

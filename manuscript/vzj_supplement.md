@@ -16,7 +16,7 @@ Write *o* for the reference values, *p* for a prediction from which the mean off
 
     NSE_db = 2 gamma r - gamma^2
 
-This is the Nash-Sutcliffe decomposition of Gupta et al. (2009), specialised to a mean-debiased prediction so that the bias term vanishes; the corresponding mean-square-error skill decomposition is Murphy (1988), and the efficiency built directly from the three components is Kling et al. (2012). It is an algebraic identity and not an approximation: evaluated against the efficiencies computed directly from the residuals, the largest absolute difference over the six products is 1.6e-15.
+This is the Nash-Sutcliffe decomposition of Gupta et al. (2009), specialized to a mean-debiased prediction so that the bias term vanishes; the corresponding mean-square-error skill decomposition is Murphy (1988), and the efficiency built directly from the three components is Kling et al. (2012). It is an algebraic identity and not an approximation: evaluated against the efficiencies computed directly from the residuals, the largest absolute difference over the six products is 1.6e-15.
 
 A user who cannot retrain a product can still rescale it. Differentiating with respect to gamma gives a maximum at gamma = *r* of value *r*^2. The recalibrations available in practice are affine with non-negative slope, so gamma cannot be negative, and where *r* < 0 the maximum over admissible gamma is instead at gamma = 0 with value 0, attained by predicting the population mean everywhere. The attainable ceiling is therefore *r*^2 where *r* is non-negative and 0 where it is negative. Quoting *r*^2 for a product whose Pearson correlation is negative would overstate what rescaling can reach.
 
@@ -50,7 +50,7 @@ gSSURGO additionally returns no satiated water content for 3,071 of the 6,008 la
 
 ## Supplementary Table S2. Retention bias under five population definitions
 
-Median difference in volumetric water content, prediction minus measurement (cm3 cm-3), at ten standardised pressure heads. Positive values indicate the prediction is too wet. All rows are computed after the S1 screen. The sign of every product, the ordering among products, and the head at which each product's bias peaks are unchanged across all five definitions.
+Median difference in volumetric water content, prediction minus measurement (cm3 cm-3), at ten standardized pressure heads. Positive values indicate the prediction is too wet. All rows are computed after the S1 screen. The sign of every product, the ordering among products, and the head at which each product's bias peaks are unchanged across all five definitions.
 
 *(a) sand at least 85%, the population used in the main text*
 
@@ -483,7 +483,7 @@ The four correlations that are not distinguishable from zero move by at most 0.0
 | Reference D1 | 0.156 | 526 | 100 |
 | Profile sand | 0.586 | 526 | 100 |
 
-Within-series variance of the reference D1 is 73.3 cm2, of which 10% is error in determining the reference. The rest is pedon-to-pedon behaviour that a series label does not capture.
+Within-series variance of the reference D1 is 73.3 cm2, of which 10% is error in determining the reference. The rest is pedon-to-pedon behavior that a series label does not capture.
 
 **(c) Between-series dispersion ratio.** Within-series variation stripped from both sides: the ratio of the standard deviation of series mean predictions to that of series mean reference values. The compression survives.
 
