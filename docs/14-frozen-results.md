@@ -229,6 +229,22 @@ Free-reference values in parentheses.
 | Schaap | 229 | +4.4 (+3.8) | 0.53 | 0.51 | 0.53 | −0.02 (−0.16, +0.11) | 0.01 | −0.27 | 20.4 |
 | CoGTF \* | 554 | +0.7 (+0.5) | 0.78 | 0.72 | 0.68 | **+0.72 (+0.67, +0.77)** | 0.54 | **+0.51** | 34.4 |
 
+**Screen counts.** The physical screen removes **70** gSSURGO layers (α above
+0.5 cm⁻¹, maximum 4.09e10) and 1,154 Schaap nodata sentinels. An earlier audit
+quoted 33 for gSSURGO; that counted α above 1 cm⁻¹, not the screen's 0.5 bound.
+Profiles common to all six products **after** the screen: 78; before it, 84.
+Table 1 reports pre-screen coverage, Table 5 post-screen, and the text says so.
+
+**ROSETTA member.** `model_code` is 2, the texture-only member, in 5,883 of 5,951
+layers; 3 in 29 and −1 in 39. Measured bulk density is finite in **0 of 6,008**
+records, which is why. SOLUS supplies its own on 5,952 layers, so that arm ran R3H3.
+
+**Discreteness**, on `data/d1_corrected.rds`. Distinct values of D1 rounded to
+0.1 cm, and the share of profiles in the five commonest: measured 283 of 579 (5%);
+ROSETTA 3 **43 of 555 (41%)**; SOLUS100+R3 54 of 459 (33%); POLARIS 76 of 574
+(24%); gSSURGO 99 of 290 (18%); Schaap 108 of 229 (10%); CoGTF 237 of 554 (6%).
+Report as observed; the cause was not tested.
+
 **Paired spans** (measured and predicted on the same profiles): ROSETTA 3 42.0
 against 3.7 cm, ratio 0.089. SOLUS 42.0 against 5.5. POLARIS 41.6 against 9.7.
 Schaap 37.3 against 20.4. CoGTF 41.8 against 34.4. gSSURGO 41.0 against 82.9.
