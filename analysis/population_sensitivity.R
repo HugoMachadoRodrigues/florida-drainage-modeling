@@ -49,13 +49,21 @@ one <- function(q) {
     approx(log10(HD[ok]), y[ok], xout=log10(pmax(HG,HD[1])), rule=2)$y }, numeric(length(HG))))
   r <- data.frame(profile_id=q, obs=d1(Vd(W[rows,1], th)), stringsAsFactors=FALSE)
   for (p in names(PR)) {
-    if (!all(ADM[[p]][ix])) { r[[p]] <- NA_real_; next }
+    if (!all(ADM[[p]][ix])) { r[[p]] <- NA_real_; r[[paste0(p,".c")]] <- NA_real_; next }
     A <- gp(p,"alpha")[rows]; N <- gp(p,"npar")[rows]
     TR <- gp(p,"theta_r")[rows]; TS <- gp(p,"theta_s")[rows]
-    r[[p]] <- d1(Vd(TS, TR+(TS-TR)/(1+outer(A,HG)^N)^(1-1/N)))
+    r[[p]] <- d1(Vd(TS, TR+(TS-TR)/(1+outer(A,HG)^N)^(1-1/N)))     # native saturation
+    TS35 <- TR+(TS-TR)/(1+(A*HD[1])^N)^(1-1/N)                     # clamped at 3.5 cm
+    r[[paste0(p,".c")]] <- d1(Vd(TS35, TR+(TS-TR)/(1+outer(A,pmax(HG,HD[1]))^N)^(1-1/N)))
   }
   r
 }
+## Everything below reports the CLAMPED reference, which is the reporting default
+## of the manuscript. An earlier version of this script reported the native one
+## while the rest of the paper reported clamped, so the supplement quoted a
+## trimmed ratio of 0.07 for ROSETTA 3 against Table 3's 0.08 for the same
+## profiles. Both are computed; only the clamped is reported.
+cc <- function(p) paste0(p, ".c")
 
 ## ---------------------------------------------------------------- A: no filter
 tb <- table(m$profile_id)
@@ -85,7 +93,7 @@ cat(sprintf("%-16s %26s %26s\n","", "eligible 579", "all profiles"))
 cat(sprintf("%-16s %7s %7s %7s %7s  %7s %7s %7s %7s\n","product",
             "n","trimSD","rho","dbNSE","n","trimSD","rho","dbNSE"))
 E <- RA[RA$elig, ]
-for (p in names(PR)) { a <- stat(E,p); b <- stat(RA,p)
+for (p in names(PR)) { a <- stat(E,cc(p)); b <- stat(RA,cc(p))
   cat(sprintf("%-16s %7.0f %7.3f %+7.3f %7.2f  %7.0f %7.3f %+7.3f %7.2f\n", PR[[p]],
       a[1],a[2],a[3],a[5], b[1],b[2],b[3],b[5])) }
 cat(sprintf("\n  measured D1: SD %.2f cm on the eligible 579, %.2f cm on all %d\n",
@@ -107,8 +115,10 @@ for (i in seq_len(nrow(GR))) {
   keep <- if (t == 0) RA$profile_id else RA$profile_id[unname(fr[as.character(RA$profile_id)]) >= f]
   d <- RA[RA$profile_id %in% keep, ]
   if (sum(is.finite(d$obs)) < 60) next
-  row <- vapply(names(PR), function(p) stat(d,p)[2], numeric(1))
-  SWEEP <- rbind(SWEEP, c(t=t, f=f, n=sum(is.finite(d$obs)), row))
+  row <- vapply(names(PR), function(p) stat(d,cc(p))[2], numeric(1))
+  rho <- vapply(names(PR), function(p) stat(d,cc(p))[3], numeric(1))
+  names(rho) <- paste0("rho_", names(PR))
+  SWEEP <- rbind(SWEEP, c(t=t, f=f, n=sum(is.finite(d$obs)), row, rho))
   cat(sprintf("%-22s %6d", if (t==0) "none" else sprintf("sand>=%d%% in >=%.0f%%", t, 100*f),
               sum(is.finite(d$obs))))
   for (p in names(PR)) cat(sprintf("%9.3f", row[p])); cat("\n")
@@ -116,12 +126,25 @@ for (i in seq_len(nrow(GR))) {
 cat("\n  trimmed SD ratio in every cell. CoGTF is the control: it uses environmental\n")
 cat("  covariates, not texture, so if the restriction acted mechanically on any\n")
 cat("  predictor its row would fall with the others.\n")
+
+cat("\n\n=== B2: the same sweep on the RANK CORRELATION, which was asserted before ===\n")
+cat("An earlier version claimed the benchmark held a rank correlation of 0.72 at\n")
+cat("every setting. Only the dispersion ratio had been computed. Here it is.\n\n")
+cat(sprintf("%-22s %6s","filter","n")); for (p in names(PR)) cat(sprintf("%9s", PR[[p]])); cat("\n")
+for (i in seq_len(nrow(SWEEP))) { r <- SWEEP[i,]
+  cat(sprintf("%-22s %6d", if (r[["t"]]==0) "none" else
+      sprintf("sand>=%d%% in >=%.0f%%", r[["t"]], 100*r[["f"]]), as.integer(r[["n"]])))
+  for (p in names(PR)) cat(sprintf("%+9.3f", r[[paste0("rho_",p)]])); cat("\n") }
+for (p in names(PR)) cat(sprintf("\n  %-16s rank correlation spans %+.3f to %+.3f across the 19 settings",
+    PR[[p]], min(SWEEP[,paste0("rho_",p)]), max(SWEEP[,paste0("rho_",p)])))
+cat("\n\n  The n changes with the setting by construction, so these are not the same\n")
+cat("  profiles at every row and must not be described as such.\n")
 saveRDS(SWEEP, file.path(D, "data/filter_sweep.rds"))
 
 ## ---------------------------------------------- C and D: is the widening skill?
 cat("\n\n=== C: does de-restriction buy accuracy, or only spread? ===\n\n")
 cat(sprintf("%-16s %10s %10s %10s %10s\n","product","RMSE elig","RMSE all","dbNSE elig","dbNSE all"))
-for (p in names(PR)) { a <- stat(E,p); b <- stat(RA,p)
+for (p in names(PR)) { a <- stat(E,cc(p)); b <- stat(RA,cc(p))
   cat(sprintf("%-16s %10.2f %10.2f %10.2f %10.2f\n", PR[[p]], a[4],b[4],a[5],b[5])) }
 
 cat("\n\n=== D: is the pooled rank correlation a between-stratum artefact? ===\n\n")
@@ -134,7 +157,7 @@ for (p in names(PR)) {
   pooled <- cor(d$obs, d[[p]], method="spearman")
   strat  <- cor(dm(d$obs, d$elig), dm(d[[p]], d$elig), method="spearman")
   decl   <- cor(dm(d$obs, d$dec),  dm(d[[p]], d$dec),  method="spearman")
-  rx <- resid(lm(d$obs ~ d$sand)); ry <- resid(lm(d[[p]] ~ d$sand))
+  rx <- resid(lm(d$obs ~ d$sand)); ry <- resid(lm(d[[cc(p)]] ~ d$sand))
   part <- cor(rx, ry, method="spearman")
   cat(sprintf("%-16s %+10.3f %+12.3f %+14.3f %+14.3f\n", PR[[p]], pooled, strat, decl, part))
 }

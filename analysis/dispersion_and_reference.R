@@ -184,7 +184,86 @@ cat(sprintf("    the benchmark keeps its rank correlation above 0.6: %s (%.3f)\n
 cat(sprintf("    gSSURGO keeps its inverse association: %s (%.3f)\n",
     COMMON["ssurgo", "rho"] < 0, COMMON["ssurgo", "rho"]))
 
+## --------------------------------------------------------- 5. is the span the least stable?
+## The manuscript asserts that the percentile span is the least stable of the
+## quantities reported, and should accompany rather than replace the ratios.
+## Nothing had been computed. Four scale ratios are on one footing here, so their
+## bootstrap standard errors are directly comparable.
+cat("\n\n=== 5. BOOTSTRAP STABILITY OF THE FOUR SCALE RATIOS ===\n")
+cat("Bootstrap standard error over 2,000 resamples of profiles, and the same\n")
+cat("expressed relative to the point estimate. The span ratio is the 1st to 99th\n")
+cat("percentile span of the prediction over that of the reference, on the same\n")
+cat("profiles, which puts it on the same footing as the other three.\n\n")
+Bn <- 2000
+boot_scales <- function(x, y) {
+  set.seed(20260728); n <- length(x)
+  t(replicate(Bn, { i <- sample.int(n, n, TRUE); a <- x[i]; b <- y[i]
+    c(trim = tsd(b)/tsd(a), iqr = IQR(b)/IQR(a), mad = mad(b)/mad(a),
+      span = unname(diff(quantile(b, c(.01,.99)))/diff(quantile(a, c(.01,.99))))) }))
+}
+cat(sprintf("%-16s %26s %26s\n", "", "bootstrap SE", "SE / point estimate"))
+cat(sprintf("%-16s %6s %6s %6s %6s %7s %6s %6s %6s\n", "product",
+            "trim", "IQR", "MAD", "span", "trim", "IQR", "MAD", "span"))
+STAB <- NULL
+for (p in names(PR)) {
+  col <- paste0(p, ".c"); okp <- is.finite(R$obs) & is.finite(R[[col]])
+  x <- R$obs[okp]; y <- R[[col]][okp]
+  Bm <- boot_scales(x, y)
+  se <- apply(Bm, 2, sd, na.rm = TRUE)
+  pt <- c(trim = tsd(y)/tsd(x), iqr = IQR(y)/IQR(x), mad = mad(y)/mad(x),
+          span = diff(unname(quantile(y, c(.01,.99))))/diff(unname(quantile(x, c(.01,.99)))))
+  STAB <- rbind(STAB, c(se = se, rel = se/pt))
+  cat(sprintf("%-16s %6.3f %6.3f %6.3f %6.3f %7.2f %6.2f %6.2f %6.2f\n", PR[[p]],
+              se["trim"], se["iqr"], se["mad"], se["span"],
+              se["trim"]/pt["trim"], se["iqr"]/pt["iqr"], se["mad"]/pt["mad"], se["span"]/pt["span"]))
+}
+rownames(STAB) <- names(PR)
+rk <- t(apply(STAB[, paste0("rel.", c("trim","iqr","mad","span"))], 1, rank))
+cat(sprintf("\n  span is the least stable of the four in %d of the %d products\n",
+            sum(rk[, "rel.span"] == 4), nrow(rk)))
+cat(sprintf("  median relative SE: trimmed %.2f, IQR %.2f, MAD %.2f, span %.2f\n",
+            median(STAB[,"rel.trim"]), median(STAB[,"rel.iqr"]),
+            median(STAB[,"rel.mad"]), median(STAB[,"rel.span"])))
+
+## --------------------------------------------------------- 6. common-set intervals
+cat("\n\n=== 6. BOOTSTRAP INTERVALS ON THE COMMON SET ===\n")
+cat("Table 4 reports point estimates on 78 profiles. POLARIS moves from +0.03 on\n")
+cat("its own 574 profiles to -0.33 here, which cannot be read without an interval.\n\n")
+cat(sprintf("%-16s %10s %22s\n", "product", "Spearman", "95% CI"))
+CI78 <- NULL
+x78 <- R$obs[ok]
+for (p in names(PR)) {
+  y <- R[[paste0(p, ".c")]][ok]
+  set.seed(20260728); n <- length(x78)
+  b <- replicate(2000, { i <- sample.int(n, n, TRUE)
+    suppressWarnings(cor(x78[i], y[i], method = "spearman")) })
+  q <- unname(quantile(b, c(.025, .975), na.rm = TRUE))
+  CI78 <- rbind(CI78, c(rho = suppressWarnings(cor(x78, y, method = "spearman")),
+                        lo = q[1], hi = q[2]))
+  cat(sprintf("%-16s %+10.3f %10.3f to %+.3f\n", PR[[p]],
+              suppressWarnings(cor(x78, y, method = "spearman")), q[1], q[2]))
+}
+rownames(CI78) <- names(PR)
+cat("\n  intervals excluding zero: ",
+    paste(names(PR)[CI78[,"lo"] > 0 | CI78[,"hi"] < 0], collapse = ", "), "\n")
+
+## --------------------------------------------------------- 7. discreteness, clamped
+cat("\n\n=== 7. DISCRETENESS OF THE PREDICTED DISTRIBUTION, CLAMPED ===\n")
+cat("Distinct values of D1 rounded to 0.1 cm, and the share of profiles receiving\n")
+cat("one of the five commonest. An earlier version reported these on the native\n")
+cat("reference while every other quantity was clamped.\n\n")
+cat(sprintf("%-16s %10s %12s %14s\n", "series", "n", "distinct", "top-five share"))
+disc <- function(v) { v <- round(v[is.finite(v)], 1)
+  c(n = length(v), k = length(unique(v)),
+    share = sum(sort(table(v), decreasing = TRUE)[1:5])/length(v)) }
+DISC <- rbind(MEASURED = disc(R$obs),
+              t(vapply(names(PR), function(p) disc(R[[paste0(p, ".c")]]), numeric(3))))
+for (i in seq_len(nrow(DISC)))
+  cat(sprintf("%-16s %10.0f %12.0f %13.0f%%\n",
+      c("MEASURED", unname(PR))[i], DISC[i,"n"], DISC[i,"k"], 100*DISC[i,"share"]))
+
 saveRDS(list(scale = SCALE, trimsweep = TRIMSWEEP, reference = REF, shift = SHIFT,
-             span = SPAN, common = COMMON, n_common = sum(ok)),
+             span = SPAN, common = COMMON, n_common = sum(ok), stability = STAB,
+             common_ci = CI78, discreteness = DISC),
         file.path(D, "data/dispersion_and_reference.rds"))
 cat(sprintf("\nwritten: data/dispersion_and_reference.rds\n"))

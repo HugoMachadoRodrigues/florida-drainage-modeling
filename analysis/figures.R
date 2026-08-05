@@ -245,7 +245,7 @@ render("fig5_target_family", 7.0, 4.0, oma=c(0,0,1.9,0), draw=function(){
   sp <- function(oc,pc){ k <- is.finite(TF[[oc]])&is.finite(TF[[pc]])
     suppressWarnings(cor(TF[[oc]][k], TF[[pc]][k], method="spearman")) }
   plot(NA, xlim=c(22,128), ylim=c(-0.35,0.88), axes=FALSE,
-       xlab="", ylab="Rank correlation with the reference")
+       xlab="", ylab="Correlation with the reference")
   rect(20,-0.5,130,0.20, col="#FBEFEF", border=NA)
   grid0(v=TGT, h=seq(-0.2,0.8,0.2)); abline(h=0, lwd=1.2)
   for (p in names(PR)) {
@@ -254,7 +254,7 @@ render("fig5_target_family", 7.0, 4.0, oma=c(0,0,1.9,0), draw=function(){
     points(xs, y, col=COL[p], bg="white", pch=PCH[p], cex=0.8, lwd=1.2) }
   axis(1, at=TGT, lwd=0, lwd.ticks=0.8); axis(2, lwd=0, lwd.ticks=0.8); box(lwd=0.9)
   mtext("Water-table depth d (cm)", 1, line=2.2, cex=0.85)
-  mtext("(a) raw", 3, adj=0.04, line=-1.3, font=2, cex=0.85)
+  mtext("(a) Spearman, as computed", 3, adj=0.04, line=-1.3, font=2, cex=0.85)
   legend("bottomright", bty="n", cex=0.6, legend=PR[ORD], col=COL[ORD],
          lty=LTY[ORD], lwd=1.8, seg.len=2)
 
@@ -272,10 +272,10 @@ render("fig5_target_family", 7.0, 4.0, oma=c(0,0,1.9,0), draw=function(){
     points(xs, y, col=COL[p], bg="white", pch=PCH[p], cex=0.8, lwd=1.2) }
   axis(1, at=TGT, lwd=0, lwd.ticks=0.8); axis(2, lwd=0, lwd.ticks=0.8); box(lwd=0.9)
   mtext("Water-table depth d (cm)", 1, line=2.2, cex=0.85)
-  mtext("(b) measured texture partialled out", 3, adj=0.04, line=-1.3, font=2, cex=0.85)
+  mtext("(b) Pearson, measured texture partialled out", 3, adj=0.04, line=-1.3, font=2, cex=0.85)
   mtext("Correlation rises with depth in (a) and vanishes in (b), except for the in-domain benchmark",
         3, outer=TRUE, line=0.5, cex=0.8, font=2)
-  mtext("the target becomes texture-resolvable with depth; the texture-driven products carry that component and nothing else",
+  mtext("the control is linear, so (b) is a Pearson partial and the two panels are not the same statistic",
         3, outer=TRUE, line=-0.4, cex=0.62, font=3, col="grey35")
 })
 
