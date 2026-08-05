@@ -130,6 +130,12 @@ were not redistributed, which was false of this repository.
 
 ## Status
 
+**The repository stays private until the paper is accepted.** That is a settled
+decision, not an open question. The Data Availability Statement says the code and
+the derived quantities are available from the corresponding author until then,
+and public at this URL on acceptance. A reviewer suggested depositing with a DOI
+instead; that was declined. Do not raise either again.
+
 Target journal is **Vadose Zone Journal**, formatted to the ACSESS template. The
 paper moved there from Artificial Intelligence in Agriculture after two audit
 rounds and a five-reviewer panel left it substantially a soil physics paper: the
