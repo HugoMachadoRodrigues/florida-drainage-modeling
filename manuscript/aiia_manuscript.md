@@ -1,4 +1,4 @@
-# Accurate but not discriminating: machine-learning soil hydraulic products can reproduce the regional mean of water-release depth without preserving differences among fields
+# Evaluation of six soil hydraulic property products against measured water-release depth in Florida sandy soils
 
 H. R. Machado<sup>a</sup>, G. Golmohammadi<sup>a,\*</sup>
 
@@ -31,7 +31,10 @@ percentile span was 3.7 cm against 42.0 cm measured, its trimmed
 standard-deviation ratio 0.07 and its rank correlation 0.06 (95% CI −0.02 to
 0.14). No external product's rank correlation exceeded 0.06, the non-learned
 survey product was weakly inverse at −0.29, and none beat a constant prediction
-of the population mean (debiased Nash-Sutcliffe efficiency −1.38 to −0.00).
+of the population mean (debiased Nash-Sutcliffe efficiency −1.38 to −0.00). That
+efficiency is exactly 2α*r* − α² in the dispersion ratio and the correlation, so
+the largest value any rescaling could attain is 0 to 0.0013 for the five products
+under test, and two already sit at that ceiling.
 Across 19 population definitions the compression tracked the covariate set and
 not the sampling. A product returning nearly the same depth for every field
 cannot indicate where to place drains. Accuracy, dispersion and discrimination
@@ -273,6 +276,36 @@ site? Zero means it does not.
 
 Intervals are 2,000 bootstrap resamples of profiles.
 
+**The three criteria are linked, and the link sets a ceiling.** Writing the
+debiased efficiency of a prediction *p* against an observation *o* and expanding
+the numerator gives an algebraic identity,
+
+$$\mathrm{NSE}_{\mathrm{db}} = 2\alpha r - \alpha^{2},
+\qquad \alpha = s_{p}/s_{o},$$
+
+where *r* is the Pearson correlation. Dispersion and discrimination therefore
+determine utility jointly, and neither is free to vary once the other is fixed.
+Differentiating gives a maximum at α = *r* of value *r*². Because α is a ratio of
+standard deviations it cannot be negative, so for *r* < 0 the maximum over
+admissible α is instead at α = 0, with value 0. The attainable ceiling is
+
+$$\mathrm{NSE}_{\mathrm{db}}^{\max} = r^{2}\ \text{if } r \ge 0,
+\qquad 0\ \text{if } r < 0 .$$
+
+No choice of dispersion rescues a product whose correlation with the observations
+is zero or negative: where *r* < 0 the best available prediction is the
+population mean itself, emitting no variation at all.
+
+The same algebra supplies a calibration reference. For the population-optimal
+squared-error predictor *f*\*(*X*) = E[*Y*|*X*], the tower property gives
+Cov(*f*\*, *Y*) = Var(*f*\*), so *r* = *s*<sub>*f*\*</sub>/*s*<sub>*Y*</sub> = α.
+A conditional-mean predictor satisfies α = *r*. That is a calibration condition
+rather than a guarantee for a fitted model evaluated out of sample, so α − *r* is
+reported as a diagnostic: a positive value means the product emits dispersion its
+covariates do not justify. Here *r* and α are Pearson-scale quantities; the
+Spearman coefficient reported under discrimination is the ordering statistic and
+the two are never substituted for one another.
+
 **The role of the in-domain benchmark.** A near-zero correlation would follow
 trivially if observed *D*<sub>1</sub> were dominated by measurement noise, since
 that would attenuate every association. Two lines of evidence exclude this. The
@@ -406,6 +439,29 @@ worth exactly as much as predicting the population mean at every site. ROSETTA 3
 sits at zero to two decimal places. This is the most direct statement the data
 support and it depends on no dispersion ratio.
 
+The identity of Section 2.5 reproduces every efficiency in Table 3 to within
+1.6 × 10<sup>-15</sup>, so the three criteria can be read jointly rather than
+separately. Its consequence is the sharpest result in the paper. The attainable
+ceiling is 0.0013 for ROSETTA 3, 0.0003 for POLARIS and for Schaap et al., and
+zero for SOLUS100 with ROSETTA 3 and for gSSURGO, whose correlations are
+negative. Recalibrating the spread of any of these products, by any factor, could
+not raise its efficiency above those values.
+
+Two products already sit at their ceiling. ROSETTA 3 achieves −0.0011 against a
+ceiling of 0.0013, and the benchmark achieves 0.5090 against 0.5125. Their
+dispersion ratios are close to their correlations, at 0.086 against 0.037 and
+0.775 against 0.716, which is the calibration condition a conditional-mean
+predictor satisfies. ROSETTA 3 is therefore not miscalibrated: its narrow output
+is the correct response to covariates that carry almost no information about the
+target, and the problem is the ceiling, not the calibration.
+
+The remaining products fall below their own ceilings because they emit dispersion
+their correlations do not justify. The excess α − *r* is 0.52 for Schaap et al.,
+1.05 for gSSURGO, 0.18 for POLARIS and 0.13 for SOLUS100 with ROSETTA 3, and
+their efficiencies are correspondingly worse, from −0.02 to −1.38. Wider output
+is not better output when the additional variation is uncorrelated with the
+target.
+
 The in-domain benchmark reaches a rank correlation of 0.72 (0.67 to 0.77) with a
 trimmed dispersion ratio of 0.72 and an efficiency of +0.51 on the same
 observations. The target admits an ordered, well-dispersed prediction.
@@ -468,6 +524,14 @@ including the benchmark, misplaces the Bh horizon in the same direction, which i
 what a covariate set blind to illuvial organic matter and aluminium would
 produce. A prediction cannot carry more between-site information than its inputs
 contain.
+
+The identity also disposes of a natural objection, that the products are merely
+poorly calibrated and could be repaired by rescaling. They could not. The ceiling
+*r*² for the five products under test lies between 0 and 0.0013, and two of them
+already sit at it. A product whose covariates carry no information about the
+target cannot be rescaled into one that does, and the two products emitting the
+widest output are the furthest below their own ceilings precisely because that
+output is uncorrelated with the target.
 
 The consequence for evaluation practice is the point of the paper. A mean or
 root-mean-square error criterion does not penalise a collapsed prediction; it
@@ -578,7 +642,10 @@ median release depth to within 3.4 cm. None preserved the observed dispersion,
 with trimmed standard-deviation ratios from 0.07 to 0.51; none preserved the
 ordering among profiles, with rank correlations from −0.29 to 0.06; and none beat
 a constant prediction of the population mean, with efficiencies from −1.38 to
-−0.00.
+−0.00. Because the debiased efficiency is exactly 2α*r* − α² in the dispersion
+ratio α and the correlation *r*, the largest efficiency any rescaling of these
+products could attain lies between 0 and 0.0013, and two of them already sit at
+that ceiling.
 
 The failure is a property of the covariate set and not of the learner. Three arms
 share one neural network and differ only in what is fed to it, and their
@@ -880,18 +947,23 @@ Intervals are 95% bootstrap over profiles, 2,000 replicates. dbNSE, debiased
 Nash-Sutcliffe efficiency against a constant prediction of the population mean;
 zero means the product is worth exactly as much as that constant.
 
-| Product | *n* | Accuracy: median error (cm) | Dispersion: trimmed SD ratio | Discrimination: Spearman ρ (95% CI) | dbNSE |
-|---|---|---|---|---|---|
-| POLARIS | 574 | −13.8 (−16.6) | 0.13 | 0.03 (−0.06, 0.11) | −0.03 |
-| gSSURGO | 290 | −7.1 (−9.0) | 0.37 | **−0.29 (−0.40, −0.17)** | **−1.38** |
-| ROSETTA 3 | 555 | **−2.5** (−2.5) | **0.07** | 0.06 (−0.02, 0.14) | **−0.00** |
-| SOLUS100 + ROSETTA 3 | 459 | −3.4 (−3.4) | 0.10 | 0.00 (−0.09, 0.10) | −0.02 |
-| Schaap et al. | 229 | +4.4 (+3.8) | 0.51 | −0.02 (−0.16, 0.11) | −0.27 |
-| CoGTF <sup>a</sup> | 554 | +0.7 (+0.5) | 0.72 | **0.72 (0.67, 0.77)** | **+0.51** |
+| Product | *n* | Accuracy: median error (cm) | Dispersion: trimmed SD ratio | Discrimination: Spearman ρ (95% CI) | dbNSE | Ceiling |
+|---|---|---|---|---|---|---|
+| POLARIS | 574 | −13.8 (−16.6) | 0.13 | 0.03 (−0.06, 0.11) | −0.03 | 0.0003 |
+| gSSURGO | 290 | −7.1 (−9.0) | 0.37 | **−0.29 (−0.40, −0.17)** | **−1.38** | 0 |
+| ROSETTA 3 | 555 | **−2.5** (−2.5) | **0.07** | 0.06 (−0.02, 0.14) | **−0.00** | **0.0013** |
+| SOLUS100 + ROSETTA 3 | 459 | −3.4 (−3.4) | 0.10 | 0.00 (−0.09, 0.10) | −0.02 | 0 |
+| Schaap et al. | 229 | +4.4 (+3.8) | 0.51 | −0.02 (−0.16, 0.11) | −0.27 | 0.0003 |
+| CoGTF <sup>a</sup> | 554 | +0.7 (+0.5) | 0.72 | **0.72 (0.67, 0.77)** | **+0.51** | **0.5125** |
 
 Measured *D*<sub>1</sub> has a median of 31.7 cm and a 1st to 99th percentile
 span of 41.6 cm over the 579 eligible profiles. Bold marks the two rank
 correlations distinguishable from zero, the ROSETTA 3 combination of
-best-but-one accuracy with worst dispersion, and the efficiencies. Untrimmed
+best-but-one accuracy with worst dispersion, and the efficiencies. The ceiling is the largest debiased efficiency attainable by any rescaling of the
+product's dispersion, equal to *r*² where the Pearson correlation *r* is
+non-negative and to zero where it is negative, in which case it is attained by
+predicting the population mean everywhere. ROSETTA 3 and CoGTF already sit at
+their ceilings, within 0.0025 and 0.0035; the other four fall below theirs
+because they emit dispersion their correlations do not justify. Untrimmed
 standard-deviation and interquartile ratios are in Supplementary Table S4.
 <sup>a</sup> In-domain benchmark, not a product under test.

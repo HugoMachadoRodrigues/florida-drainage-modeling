@@ -245,6 +245,45 @@ ROSETTA 3 **43 of 555 (41%)**; SOLUS100+R3 54 of 459 (33%); POLARIS 76 of 574
 (24%); gSSURGO 99 of 290 (18%); Schaap 108 of 229 (10%); CoGTF 237 of 554 (6%).
 Report as observed; the cause was not tested.
 
+### The identity linking the criteria, and the ceiling
+
+- **script** `aiia_identity.R` · **object** `data/identity_ceiling.rds`
+
+The debiased Nash-Sutcliffe efficiency is exactly **NSE_db = 2αr − α²**, with
+α = SD(pred)/SD(obs) and r the **Pearson** correlation. Verified against the
+computed efficiencies on all six products: largest |difference| **1.6e-15**. It
+is an algebraic identity, not an approximation.
+
+Maximising over admissible α gives the **ceiling**: r² if r ≥ 0, attained at
+α = r; and **0 if r < 0**, attained at α = 0, that is by predicting the
+population mean everywhere. The r² form alone would be wrong for a negative
+correlation, because α cannot be negative.
+
+| product | α | r (Pearson) | achieved | **ceiling** | 95% CI | α − r |
+|---|---|---|---|---|---|---|
+| POLARIS | 0.194 | +0.017 | −0.0314 | 0.0003 | 0–0.0078 | 0.178 |
+| gSSURGO | 1.047 | −0.135 | −1.3795 | **0** | 0–0 | 1.047 |
+| ROSETTA 3 | 0.086 | +0.037 | −0.0011 | **0.0013** | 0–0.0132 | 0.050 |
+| SOLUS100+R3 | 0.127 | −0.007 | −0.0179 | **0** | 0–0.0058 | 0.127 |
+| Schaap | 0.533 | +0.016 | −0.2668 | 0.0003 | 0–0.0213 | 0.517 |
+| CoGTF \* | 0.775 | +0.716 | +0.5090 | 0.5125 | 0.443–0.585 | 0.059 |
+
+**Calibration.** For the population conditional-mean optimum, Cov(f\*,Y) = Var(f\*)
+gives α = r. ROSETTA 3 (α − r = 0.050) and CoGTF (0.059) satisfy it; the other
+four emit dispersion their correlation does not justify. **At their ceiling:**
+ROSETTA 3, shortfall 0.0025; CoGTF, 0.0035.
+
+> **Allowed** "ROSETTA 3 sits at its ceiling, and its ceiling is 0.0013." /
+> "No rescaling of dispersion raises the efficiency above r²." / "α = r is the
+> calibration condition a conditional-mean predictor satisfies."
+>
+> **Forbidden** quoting the ceiling as r² for gSSURGO or SOLUS100+R3, whose
+> Pearson r is negative: their ceiling is 0. Substituting the Spearman
+> coefficient for r in the identity; the identity is Pearson-scale and the
+> Spearman column is the ordering statistic. Calling ROSETTA 3 miscalibrated: it
+> is calibrated, and the ceiling is what is low. Presenting α = r as a guarantee
+> for a fitted model out of sample rather than as a diagnostic.
+
 **Paired spans** (measured and predicted on the same profiles): ROSETTA 3 42.0
 against 3.7 cm, ratio 0.089. SOLUS 42.0 against 5.5. POLARIS 41.6 against 9.7.
 Schaap 37.3 against 20.4. CoGTF 41.8 against 34.4. gSSURGO 41.0 against 82.9.
