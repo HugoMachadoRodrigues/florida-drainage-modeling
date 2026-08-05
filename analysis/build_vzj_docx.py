@@ -29,6 +29,10 @@ SRC = ROOT / "manuscript" / "vzj_manuscript.md"
 TPL = ROOT / "manuscript" / "Journal Template-Non-Standard NSE-VZJ-TPPJ-CFTM_en_US.docx"
 FIGDIR = ROOT / "figures"
 BUILD = ROOT / "manuscript" / "build_vzj"
+HEADER_XML = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+              '<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+              '<w:p/></w:hdr>')
+
 OUT = ROOT / "manuscript" / "Machado_Golmohammadi_VZJ_submission.docx"
 
 FIG_FILES = {
@@ -104,8 +108,14 @@ def main():
     zin = zipfile.ZipFile(OUT)
     zout = zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED)
     n_bm = 0
+    n_hdr = 0
     for item in zin.infolist():
         data = zin.read(item.filename)
+        if item.filename.startswith("word/header") and item.filename.endswith(".xml"):
+            # the ACSESS template ships a running head reading "Journal:
+            # AGROJNL:Agronomy Journal ... Manuscript: aj-2017-08-0123-a",
+            # which pandoc copies onto every page of the output
+            data = HEADER_XML.encode("utf8"); n_hdr += 1
         if item.filename == "word/document.xml":
             xml = data.decode("utf8")
             n_bm = len(re.findall(r"<w:bookmark(?:Start|End)", xml))
@@ -123,6 +133,7 @@ def main():
     x = zipfile.ZipFile(OUT).read("word/document.xml").decode()
     assert "<w:bookmark" not in x, "bookmarks survived"
     assert "—" not in x, "em dash in the document"
+    print(f"  template headers blanked: {n_hdr}")
     print(f"  bookmarks stripped: {n_bm}, remaining 0")
     print(f"  line numbering: {'w:lnNumType' in x}   em dashes: {x.count(chr(8212))}")
     print(f"  written: {OUT.name}  ({OUT.stat().st_size/1e6:.2f} MB)")

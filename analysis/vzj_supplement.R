@@ -194,11 +194,17 @@ wr("Excess water released (cm) by each product at each profile's own reference "
    "cm. The 320 profiles are by construction those with later reference release, ",
    "so the attribution describes them and does not transfer to the 259 excluded.")
 wr("")
-wr("| Product | 0 to 10 cm | 10 to 20 cm | 20 to 30 cm | Total | Profiles |")
-wr("|---|---|---|---|---|---|")
+wr("Both sides are on the clamped saturation reference. An earlier version ",
+   "integrated the product from its own theta_s at h = 0 while starting the ",
+   "measured side at 3.5 cm, so every cell mixed the two references. The native ",
+   "column is kept beside the total to show what that cost: it inflated POLARIS ",
+   "by 0.72 cm and gSSURGO by 0.49 cm and left the ROSETTA-based arms unmoved.")
+wr("")
+wr("| Product | 0 to 10 cm | 10 to 20 cm | 20 to 30 cm | Total, clamped | Total, native | Profiles |")
+wr("|---|---|---|---|---|---|---|")
 for (p in ORD) { z <- BC[p, ]
-  wr("| ", PR[[p]], " | ", sprintf("%.3f | %.3f | %.3f | %.3f | %.0f |",
-     z[1], z[2], z[3], z[4], z[5])) }
+  wr("| ", PR[[p]], " | ", sprintf("%.3f | %.3f | %.3f | %.3f | %.3f | %.0f |",
+     z[1], z[2], z[3], z[4], z[6], z[5])) }
 wr("")
 
 ## ------------------------------------------------------------------- S4
@@ -372,17 +378,25 @@ wr("Table S5 held the released volume implicit and moved the depth. This table "
    "evaluating D_q = min{d : V(d) >= q} at q = 0.5, 1, 2 and 5 cm. Between them ",
    "the two tables vary both arguments of the relation.")
 wr("")
-wr("Two censoring rules are enforced so that the four thresholds are mutually ",
-   "comparable: D_q must fall inside the 1 to 200 cm integration grid, and inside ",
-   "the profile's own maximum measured depth, so that no value rests on ",
-   "extrapolating the deepest horizon downward. A profile enters a threshold only ",
-   "if both hold for the measurement and for the product. The rules bind hardest ",
-   "on the product with the deepest tail, so the q = 1 column here is not ",
-   "numerically identical to main-text Table 3, which applies no depth censoring: ",
-   "the differences are third-decimal for POLARIS, ROSETTA 3 and SOLUS100 with ",
-   "ROSETTA 3, second-decimal for CoGTF, whose efficiency moves from +0.510 to ",
-   "+0.524 and its rank correlation from +0.722 to +0.731, and largest for ",
-   "gSSURGO, where four removed profiles move the efficiency from -1.22 to -0.96.")
+wr("Two censoring rules apply: D_q must fall inside the 1 to 200 cm integration ",
+   "grid, and inside the profile's own maximum measured depth, so that no value ",
+   "rests on extrapolating the deepest horizon downward. Both bind harder as q ",
+   "rises, so enforcing them per threshold would give four different samples per ",
+   "product and the columns could not be read against one another. Each product ",
+   "is therefore followed on ONE FIXED SET of profiles, those for which its D_q ",
+   "is defined at all four thresholds:")
+wr("")
+wr("| Product | Fixed sample | Defined at q = 1 alone | Cost |")
+wr("|---|---|---|---|")
+for (p in ORD) { nf <- RT$threshold[["1"]][p,"n"]
+  n1 <- sum(is.finite(RT$Dq[["1"]]$obs) & is.finite(RT$Dq[["1"]][[p]]))
+  wr("| ", PR[[p]], " | ", sprintf("%.0f | %d | %d |", nf, n1, n1 - nf)) }
+wr("")
+wr("Because that sample also excludes the deepest-releasing profiles, the q = 1 ",
+   "column here is not numerically identical to main-text Table 3, which applies ",
+   "no depth censoring at all. The differences are third-decimal for POLARIS, ",
+   "ROSETTA 3 and SOLUS100 with ROSETTA 3, second-decimal for CoGTF, and largest ",
+   "for gSSURGO.")
 wr("")
 for (qq in as.character(QS)) {
   M <- RES[[qq]]
@@ -398,7 +412,9 @@ for (qq in as.character(QS)) {
        z["n"], z["err"], z["sdt"], z["rho"], z["lo"], z["hi"], z["nse"])) }
   wr("")
 }
-wr("The conclusions stated for D1 hold unchanged at 0.5 and 2 cm. At 5 cm ROSETTA ",
+wr("The conclusions stated for D1 hold unchanged at 0.5 cm. At 2 cm they hold ",
+   "except that ROSETTA 3 reaches a rank correlation of 0.18, with an interval ",
+   "excluding zero, and a debiased efficiency of +0.03. At 5 cm ROSETTA ",
    "3 reaches a rank correlation of ", sprintf("%.2f", RES[["5"]]["rosetta","rho"]),
    " and a debiased efficiency of ", sprintf("%+.2f", RES[["5"]]["rosetta","nse"]),
    ", which is the rise Table S5 shows with depth arriving by the same route: a 5 ",

@@ -369,11 +369,12 @@ rather than against *r* because a negative correlation makes the calibrated
 dispersion zero.
 
 **Table 3.** The four evaluation criteria for *D*~1~ across eligible profiles,
-after parameter screening, on the clamped saturation reference of Table 2. All
-quantities are defined in Section 2.5. Intervals are 95% bootstrap over profiles,
-2,000 replicates.
+after parameter screening, on the clamped saturation reference of Table 2. The
+columns are the four criteria of Section 2.5 in order: regional agreement,
+dispersion, discrimination, and utility against a constant, with the ceiling on
+the last. Intervals are 95% bootstrap over profiles, 2,000 replicates.
 
-| Product | Profiles | Regional agreement: median error (cm) | Dispersion: trimmed γ | Discrimination: Spearman ρ (95% CI) | dbNSE | Ceiling |
+| Product | Profiles | Median error (cm) | Trimmed γ | Spearman ρ (95% CI) | dbNSE | Ceiling |
 |---|---|---|---|---|---|---|
 | POLARIS | 574 | −13.8 | 0.12 | 0.03 (−0.05, 0.11) | −0.03 | 0.0004 |
 | ROSETTA 3 | 555 | **−2.5** | **0.08** | 0.06 (−0.02, 0.14) | **−0.00** | **0.0015** |
@@ -536,11 +537,12 @@ predictor of the absolute *D*~1~ error, at 0.07 to 0.33.
 
 Attributing each product's excess release to depth bands at each profile's own
 reference *D*~1~ locates the discrepancy (Supplementary Table S3). At the depth
-where the measurements have released 1.0 cm, POLARIS has already released 3.9 cm
-more, gSSURGO 2.4, SOLUS100 with ROSETTA 3 1.9 and ROSETTA 3 1.4, while Schaap et
-al. and CoGTF are close to the measurements. The 320 profiles used are by
-construction those with later reference release, so the attribution describes them
-and is not transferred to the 259 excluded. A whole-profile mean absolute error
+where the measurements have released 1.0 cm, POLARIS has already released 3.2 cm
+more, SOLUS100 with ROSETTA 3 1.9, gSSURGO 1.7 and ROSETTA 3 1.4, while Schaap et
+al. and CoGTF are close to the measurements. The profiles used are those whose
+reference *D*~1~ reaches 30 cm, 320 of 579, and by construction they are the
+later-releasing ones, so the attribution describes them and is not transferred to
+the 259 excluded. A whole-profile mean absolute error
 over a fixed depth therefore misrepresents the size of the problem, because it
 averages over intervals that had not yet contributed anything before the
 operational threshold was reached.
@@ -643,9 +645,9 @@ profiles no better than chance.
 **Table 4.** The same criteria on the 78 profiles for which every product supplies
 a complete parameter set after screening, so that all six are evaluated on one
 sample. The reference *D*~1~ on this subset has a median of 28.7 cm and a 1st to
-99th percentile span of 34.7 cm.
+99th percentile span of 34.7 cm. Columns are as in Table 3.
 
-| Product | Regional agreement: median error (cm) | Dispersion: trimmed γ | Spearman ρ (95% CI) | dbNSE |
+| Product | Median error (cm) | Trimmed γ | Spearman ρ (95% CI) | dbNSE |
 |---|---|---|---|---|
 | POLARIS | −10.4 | 0.14 | **−0.33 (−0.50, −0.12)** | −0.13 |
 | ROSETTA 3 | +1.0 | 0.09 | 0.02 (−0.21, 0.24) | −0.00 |
@@ -703,15 +705,17 @@ texture-driven products rise with depth in (a) and return to the band in (b),
 while the in-domain benchmark is unaffected.
 
 **Holding the depth and moving the volume.** Repeating the evaluation at release
-thresholds of 0.5, 2 and 5 cm moves the reference median from 23.2 cm to 41.3 and
-58.0 cm and reproduces the same pattern (Supplementary Table S6). At 0.5 cm every
+thresholds of 0.5, 2 and 5 cm moves the reference median from 23.3 cm to 41.4 and
+57.8 cm and reproduces the same pattern (Supplementary Table S6). At 0.5 cm every
 conclusion stated for *D*~1~ holds, and at 2 cm all but one: no product under test
 reaches a positive rank correlation of 0.2, but ROSETTA 3 reaches 0.18 and an
-efficiency of 0.02. At 5 cm it reaches ρ = 0.32 and 0.08. That is the same rise
+efficiency of 0.03. At 5 cm it reaches ρ = 0.32 and 0.08. That is the same rise
 the depth family shows, arriving by the same route, because a 5 cm release
 requires a median water-table depth of 58 cm and the deeper target is the one
-being scored. The four thresholds are computed on a subset from which the
-deepest-releasing profiles are censored so that they remain mutually comparable.
+being scored. So that the four thresholds can be read against one another, each
+product is followed on one fixed set of profiles, those for which its *D*~q~ is
+defined inside the measured column at all four; that costs 5 to 12 profiles per
+product against the sample at *D*~1~ alone.
 
 **A texture-adjusted control identifies what rises.** Partialling out
 depth-weighted measured sand and clay over 0 to 120 cm, together with maximum

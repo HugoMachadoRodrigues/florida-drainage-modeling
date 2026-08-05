@@ -29,6 +29,10 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "manuscript" / "vzj_supplement.md"
 TPL = ROOT / "manuscript" / "Journal Template-Non-Standard NSE-VZJ-TPPJ-CFTM_en_US.docx"
 BUILD = ROOT / "manuscript" / "build_vzj"
+HEADER_XML = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+              '<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+              '<w:p/></w:hdr>')
+
 OUT = ROOT / "manuscript" / "Machado_Golmohammadi_VZJ_supplement.docx"
 
 
@@ -53,13 +57,23 @@ def main():
     zin = zipfile.ZipFile(OUT)
     zout = zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED)
     n_bm = 0
+    n_hdr = 0
     for item in zin.infolist():
         data = zin.read(item.filename)
+        if item.filename.startswith("word/header") and item.filename.endswith(".xml"):
+            # the ACSESS template ships a running head reading "Journal:
+            # AGROJNL:Agronomy Journal ... Manuscript: aj-2017-08-0123-a",
+            # which pandoc copies onto every page of the output
+            data = HEADER_XML.encode("utf8"); n_hdr += 1
         if item.filename == "word/document.xml":
             xml = data.decode("utf8")
             n_bm = len(re.findall(r"<w:bookmark(?:Start|End)", xml))
             xml = re.sub(r"<w:bookmarkStart[^>]*/>", "", xml)
             xml = re.sub(r"<w:bookmarkEnd[^>]*/>", "", xml)
+            # Landscape. Supplementary Table S2 is twelve columns wide and S4 ten;
+            # on a portrait page those wrap to one character per line.
+            xml = re.sub(r'<w:pgSz[^/>]*/>',
+                         '<w:pgSz w:w="15840" w:h="12240" w:orient="landscape"/>', xml)
             data = xml.encode("utf8")
         zout.writestr(item, data)
     zout.close()
@@ -70,6 +84,7 @@ def main():
     assert "<w:bookmark" not in x, "bookmarks survived"
     assert "—" not in x, "em dash in the document"
     print(f"  Text sections: {n_text}   Tables: {n_tables}")
+    print(f"  template headers blanked: {n_hdr}")
     print(f"  bookmarks stripped: {n_bm}, remaining 0   em dashes: {x.count(chr(8212))}")
     print(f"  written: {OUT.name}  ({OUT.stat().st_size/1e6:.2f} MB)")
 

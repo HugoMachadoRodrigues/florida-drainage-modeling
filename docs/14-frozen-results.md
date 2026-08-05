@@ -234,14 +234,21 @@ Excess volume already released at each profile's **observed** D1, by the band it
 came from — means, so the bands add to the total exactly; **320 profiles**
 (per product 158–320 by coverage); all bands lie inside 0–D1_obs:
 
-| product | 0–10 cm | 10–20 | 20–30 | total | share 0–10 | n |
-|---|---|---|---|---|---|---|
-| POLARIS | 1.487 | 1.479 | 0.983 | 3.949 | 38% | 320 |
-| gSSURGO | 0.867 | 0.920 | 0.625 | 2.413 | 36% | 175 |
-| ROSETTA 3 | 0.761 | 0.476 | 0.130 | 1.367 | 56% | 314 |
-| SOLUS100+R3 | 1.100 | 0.633 | 0.160 | 1.892 | 58% | 255 |
-| Schaap | 0.057 | 0.136 | 0.041 | 0.234 | 25% | 158 |
-| CoGTF \* | 0.197 | 0.108 | −0.009 | 0.295 | 67% | 312 |
+**CLAMPED, and screened, from revision 4.** The product side had been integrating
+its own θs from h = 0 while the measured side began at 3.5 cm, mixing references
+inside every cell; and only α > 0, n > 1 were tested rather than the full screen.
+
+| product | 0–10 cm | 10–20 | 20–30 | **total** | share 0–10 | n | total, native |
+|---|---|---|---|---|---|---|---|
+| POLARIS | 1.246 | 1.238 | 0.749 | **3.234** | 39% | 319 | 3.957 |
+| ROSETTA 3 | 0.758 | 0.474 | 0.128 | **1.359** | 56% | 314 | 1.367 |
+| SOLUS100+R3 | 1.098 | 0.631 | 0.159 | **1.888** | 58% | 255 | 1.892 |
+| Schaap | 0.045 | 0.124 | 0.029 | **0.198** | 23% | 158 | 0.234 |
+| gSSURGO | 0.613 | 0.686 | 0.397 | **1.696** | 36% | 167 | 2.185 |
+| CoGTF \* | 0.190 | 0.103 | −0.013 | **0.281** | 68% | 312 | 0.295 |
+
+> **Forbidden** the native-reference totals 3.949, 2.413, 1.892, 1.367, 0.234,
+> 0.295 and the unscreened n of 320 and 175.
 
 Identity check: V_obs = 0.999 cm at the observed D1 by construction; POLARIS
 V_prod = 5.354; median excess 4.09 cm (IQR 3.24–5.03).

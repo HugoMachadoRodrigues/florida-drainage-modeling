@@ -14,8 +14,14 @@
 ##   1. D_q must fall inside the integration grid, 1 to 200 cm
 ##   2. D_q must fall inside the profile's own maximum measured depth, so that no
 ##      value rests on extrapolating the deepest horizon downward
-## A profile enters a threshold only if both hold for the measurement and for the
-## product, which keeps every comparison paired.
+##
+## Those rules bind harder at larger q, so applying them per threshold gives four
+## different samples per product and the four columns are then not comparable
+## with one another, only each with itself. Corrected at revision 4: for each
+## product the reported sample is the INTERSECTION over all four thresholds, so
+## one fixed set of profiles is followed as q rises. The per-threshold samples
+## are computed too and printed beside it, because the intersection costs
+## profiles and a reader should see how many.
 
 suppressWarnings(suppressMessages(library(stats)))
 set.seed(20260728)
@@ -116,7 +122,16 @@ metrics <- function(x, y) {
     pspan = diff(unname(quantile(y, c(.01,.99)))))
 }
 
-RES <- list()
+## the fixed sample: profiles defined at EVERY threshold, per product
+COMMON <- lapply(setNames(names(PR), names(PR)), function(p)
+  Reduce(`&`, lapply(as.character(QS), function(qq)
+    is.finite(Dq[[qq]]$obs) & is.finite(Dq[[qq]][[p]]))))
+cat("\n=== fixed sample per product, defined at all four thresholds ===\n\n")
+for (p in names(PR))
+  cat(sprintf("  %-16s %4d of the %d profiles defined at q = 1 alone\n", PR[[p]],
+      sum(COMMON[[p]]), sum(is.finite(Dq[["1"]]$obs) & is.finite(Dq[["1"]][[p]]))))
+
+RES <- list(); RES_PT <- list()
 for (qq in as.character(QS)) {
   d <- Dq[[qq]]
   o <- d$obs[is.finite(d$obs)]
@@ -124,17 +139,20 @@ for (qq in as.character(QS)) {
               qq, length(o), median(o), diff(quantile(o, c(.01,.99)))))
   cat(sprintf("%-16s %5s %9s %9s %22s %8s %9s %9s\n", "product", "n", "median",
               "trimSD", "Spearman (95% CI)", "dbNSE", "obs span", "pred span"))
-  M <- NULL
+  M <- NULL; MP <- NULL
   for (p in names(PR)) {
-    ok <- is.finite(d$obs) & is.finite(d[[p]])
+    ok <- COMMON[[p]]
+    okp <- is.finite(d$obs) & is.finite(d[[p]])
     if (sum(ok) < 30) next
+    if (sum(okp) >= 30) MP <- rbind(MP, metrics(d$obs[okp], d[[p]][okp]))
     v <- metrics(d$obs[ok], d[[p]][ok]); M <- rbind(M, v)
     cat(sprintf("%-16s %5.0f %9.1f %9.3f  %+.3f (%+.2f, %+.2f) %8.3f %9.1f %9.1f\n",
         PR[[p]], v["n"], v["err"], v["sdt"], v["rho"], v["lo"], v["hi"],
         v["nse"], v["ospan"], v["pspan"]))
   }
   rownames(M) <- names(PR)[seq_len(nrow(M))]
-  RES[[qq]] <- M
+  if (!is.null(MP)) rownames(MP) <- names(PR)[seq_len(nrow(MP))]
+  RES[[qq]] <- M; RES_PT[[qq]] <- MP
 }
 
 ## ---------------------------------------------------------------- the summary the manuscript quotes
@@ -205,7 +223,8 @@ for (qq in as.character(QS)) {
   cat(sprintf("    q = %-5s n = %3d   r = %.3f\n", qq, sum(k), sqrt(summary(f)$r.squared)))
 }
 
-saveRDS(list(threshold = RES, control = PART, Dq = Dq, ids = ids,
+saveRDS(list(threshold = RES, per_threshold = RES_PT, common = COMMON,
+             control = PART, Dq = Dq, ids = ids,
              maxdepth = mx, grid = DG),
         file.path(D, "data/release_threshold.rds"))
 cat(sprintf("\nwritten: data/release_threshold.rds\n"))

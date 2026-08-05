@@ -116,14 +116,16 @@ Median difference in volumetric water content, prediction minus measurement (cm3
 
 Excess water released (cm) by each product at each profile's own reference D1, attributed to the depth band it came from. Means over the eligible profiles whose reference D1 reaches 30 cm, so the bands sum to the total exactly. This is the contribution of the 0 to 30 cm interval and not a decomposition of the whole profile: a residual remains wherever D1 exceeds 30 cm. The 320 profiles are by construction those with later reference release, so the attribution describes them and does not transfer to the 259 excluded.
 
-| Product | 0 to 10 cm | 10 to 20 cm | 20 to 30 cm | Total | Profiles |
-|---|---|---|---|---|---|
-| POLARIS | 1.487 | 1.479 | 0.983 | 3.949 | 320 |
-| ROSETTA 3 | 0.761 | 0.476 | 0.130 | 1.367 | 314 |
-| SOLUS100 + ROSETTA 3 | 1.100 | 0.633 | 0.160 | 1.892 | 255 |
-| Schaap et al. | 0.057 | 0.136 | 0.041 | 0.234 | 158 |
-| gSSURGO | 0.867 | 0.920 | 0.625 | 2.413 | 175 |
-| CoGTF | 0.197 | 0.108 | -0.009 | 0.295 | 312 |
+Both sides are on the clamped saturation reference. An earlier version integrated the product from its own theta_s at h = 0 while starting the measured side at 3.5 cm, so every cell mixed the two references. The native column is kept beside the total to show what that cost: it inflated POLARIS by 0.72 cm and gSSURGO by 0.49 cm and left the ROSETTA-based arms unmoved.
+
+| Product | 0 to 10 cm | 10 to 20 cm | 20 to 30 cm | Total, clamped | Total, native | Profiles |
+|---|---|---|---|---|---|---|
+| POLARIS | 1.246 | 1.238 | 0.749 | 3.234 | 3.957 | 319 |
+| ROSETTA 3 | 0.758 | 0.474 | 0.128 | 1.359 | 1.367 | 314 |
+| SOLUS100 + ROSETTA 3 | 1.098 | 0.631 | 0.159 | 1.888 | 1.892 | 255 |
+| Schaap et al. | 0.045 | 0.124 | 0.029 | 0.198 | 0.234 | 158 |
+| gSSURGO | 0.613 | 0.686 | 0.397 | 1.696 | 2.185 | 167 |
+| CoGTF | 0.190 | 0.103 | -0.013 | 0.281 | 0.295 | 312 |
 
 ## Supplementary Table S4. Saturation reference, robust scale, and trimming
 
@@ -230,40 +232,51 @@ Non-overlapping depth increments, Spearman: cumulative targets inherit their ski
 
 Table S5 held the released volume implicit and moved the depth. This table does the reverse: it holds the construction fixed and moves the threshold, evaluating D_q = min{d : V(d) >= q} at q = 0.5, 1, 2 and 5 cm. Between them the two tables vary both arguments of the relation.
 
-Two censoring rules are enforced so that the four thresholds are mutually comparable: D_q must fall inside the 1 to 200 cm integration grid, and inside the profile's own maximum measured depth, so that no value rests on extrapolating the deepest horizon downward. A profile enters a threshold only if both hold for the measurement and for the product. The rules bind hardest on the product with the deepest tail, so the q = 1 column here is not numerically identical to main-text Table 3, which applies no depth censoring: the differences are third-decimal for POLARIS, ROSETTA 3 and SOLUS100 with ROSETTA 3, second-decimal for CoGTF, whose efficiency moves from +0.510 to +0.524 and its rank correlation from +0.722 to +0.731, and largest for gSSURGO, where four removed profiles move the efficiency from -1.22 to -0.96.
+Two censoring rules apply: D_q must fall inside the 1 to 200 cm integration grid, and inside the profile's own maximum measured depth, so that no value rests on extrapolating the deepest horizon downward. Both bind harder as q rises, so enforcing them per threshold would give four different samples per product and the columns could not be read against one another. Each product is therefore followed on ONE FIXED SET of profiles, those for which its D_q is defined at all four thresholds:
+
+| Product | Fixed sample | Defined at q = 1 alone | Cost |
+|---|---|---|---|
+| POLARIS | 557 | 569 | 12 |
+| ROSETTA 3 | 538 | 549 | 11 |
+| SOLUS100 + ROSETTA 3 | 445 | 455 | 10 |
+| Schaap et al. | 222 | 227 | 5 |
+| gSSURGO | 278 | 286 | 8 |
+| CoGTF | 537 | 547 | 10 |
+
+Because that sample also excludes the deepest-releasing profiles, the q = 1 column here is not numerically identical to main-text Table 3, which applies no depth censoring at all. The differences are third-decimal for POLARIS, ROSETTA 3 and SOLUS100 with ROSETTA 3, second-decimal for CoGTF, and largest for gSSURGO.
 
 *q = 0.5 cm released. Reference D_q: n = 576, median 23.2 cm, 1st to 99th percentile span 35.8 cm.*
 
 | Product | Profiles | Median error (cm) | Trimmed gamma | Spearman (95% CI) | dbNSE |
 |---|---|---|---|---|---|
-| POLARIS | 571 | -9.8 | 0.096 | +0.031 (-0.05, +0.11) | -0.024 |
-| ROSETTA 3 | 552 | 1.0 | 0.030 | -0.033 (-0.12, +0.05) | -0.005 |
-| SOLUS100 + ROSETTA 3 | 457 | 0.6 | 0.045 | +0.004 (-0.09, +0.10) | -0.009 |
-| Schaap et al. | 228 | 5.0 | 0.373 | -0.033 (-0.16, +0.10) | -0.155 |
-| gSSURGO | 288 | -4.7 | 0.224 | -0.239 (-0.35, -0.12) | -0.952 |
-| CoGTF | 551 | 2.5 | 0.659 | +0.657 (+0.60, +0.71) | +0.402 |
+| POLARIS | 557 | -9.8 | 0.092 | +0.023 (-0.06, +0.11) | -0.021 |
+| ROSETTA 3 | 538 | 1.0 | 0.029 | -0.032 (-0.11, +0.05) | -0.005 |
+| SOLUS100 + ROSETTA 3 | 445 | 0.6 | 0.044 | +0.013 (-0.08, +0.11) | -0.007 |
+| Schaap et al. | 222 | 4.7 | 0.363 | -0.035 (-0.17, +0.09) | -0.146 |
+| gSSURGO | 278 | -4.7 | 0.230 | -0.235 (-0.35, -0.12) | -0.983 |
+| CoGTF | 537 | 2.5 | 0.650 | +0.657 (+0.60, +0.71) | +0.404 |
 
 *q = 1 cm released. Reference D_q: n = 574, median 31.6 cm, 1st to 99th percentile span 41.6 cm.*
 
 | Product | Profiles | Median error (cm) | Trimmed gamma | Spearman (95% CI) | dbNSE |
 |---|---|---|---|---|---|
-| POLARIS | 569 | -13.7 | 0.119 | +0.026 (-0.06, +0.11) | -0.029 |
-| ROSETTA 3 | 549 | -2.4 | 0.078 | +0.064 (-0.02, +0.15) | -0.002 |
-| SOLUS100 + ROSETTA 3 | 455 | -3.4 | 0.101 | +0.002 (-0.09, +0.10) | -0.021 |
-| Schaap et al. | 227 | 4.4 | 0.548 | -0.030 (-0.17, +0.10) | -0.312 |
-| gSSURGO | 286 | -7.2 | 0.268 | -0.287 (-0.40, -0.17) | -0.955 |
-| CoGTF | 547 | 0.8 | 0.697 | +0.731 (+0.68, +0.78) | +0.524 |
+| POLARIS | 557 | -13.7 | 0.116 | +0.013 (-0.07, +0.10) | -0.029 |
+| ROSETTA 3 | 538 | -2.4 | 0.078 | +0.065 (-0.02, +0.15) | -0.001 |
+| SOLUS100 + ROSETTA 3 | 445 | -3.4 | 0.098 | +0.002 (-0.09, +0.09) | -0.020 |
+| Schaap et al. | 222 | 4.1 | 0.540 | -0.044 (-0.18, +0.08) | -0.315 |
+| gSSURGO | 278 | -7.2 | 0.276 | -0.278 (-0.39, -0.17) | -0.985 |
+| CoGTF | 537 | 0.8 | 0.697 | +0.728 (+0.67, +0.78) | +0.520 |
 
 *q = 2 cm released. Reference D_q: n = 568, median 41.3 cm, 1st to 99th percentile span 50.1 cm.*
 
 | Product | Profiles | Median error (cm) | Trimmed gamma | Spearman (95% CI) | dbNSE |
 |---|---|---|---|---|---|
-| POLARIS | 563 | -16.6 | 0.152 | +0.008 (-0.07, +0.09) | -0.042 |
-| ROSETTA 3 | 544 | -5.1 | 0.154 | +0.181 (+0.10, +0.26) | +0.024 |
-| SOLUS100 + ROSETTA 3 | 451 | -7.2 | 0.161 | +0.053 (-0.04, +0.14) | -0.027 |
-| Schaap et al. | 226 | 5.5 | 0.794 | -0.031 (-0.16, +0.10) | -0.568 |
-| gSSURGO | 282 | -7.0 | 0.339 | -0.242 (-0.36, -0.12) | -0.880 |
-| CoGTF | 542 | 0.3 | 0.764 | +0.787 (+0.74, +0.83) | +0.611 |
+| POLARIS | 557 | -16.6 | 0.149 | -0.001 (-0.09, +0.08) | -0.038 |
+| ROSETTA 3 | 538 | -5.0 | 0.153 | +0.181 (+0.10, +0.26) | +0.025 |
+| SOLUS100 + ROSETTA 3 | 445 | -7.1 | 0.156 | +0.056 (-0.04, +0.15) | -0.023 |
+| Schaap et al. | 222 | 5.5 | 0.797 | -0.040 (-0.17, +0.09) | -0.588 |
+| gSSURGO | 278 | -6.9 | 0.339 | -0.239 (-0.36, -0.12) | -0.905 |
+| CoGTF | 537 | 0.4 | 0.760 | +0.784 (+0.74, +0.82) | +0.603 |
 
 *q = 5 cm released. Reference D_q: n = 561, median 58.0 cm, 1st to 99th percentile span 58.1 cm.*
 
@@ -276,7 +289,7 @@ Two censoring rules are enforced so that the four thresholds are mutually compar
 | gSSURGO | 278 | -2.7 | 0.424 | -0.071 (-0.19, +0.04) | -0.624 |
 | CoGTF | 537 | 1.9 | 0.793 | +0.803 (+0.75, +0.84) | +0.602 |
 
-The conclusions stated for D1 hold unchanged at 0.5 and 2 cm. At 5 cm ROSETTA 3 reaches a rank correlation of 0.32 and a debiased efficiency of +0.08, which is the rise Table S5 shows with depth arriving by the same route: a 5 cm release requires a median water-table depth of 58 cm, so the deeper target is the one being scored.
+The conclusions stated for D1 hold unchanged at 0.5 cm. At 2 cm they hold except that ROSETTA 3 reaches a rank correlation of 0.18, with an interval excluding zero, and a debiased efficiency of +0.03. At 5 cm ROSETTA 3 reaches a rank correlation of 0.32 and a debiased efficiency of +0.08, which is the rise Table S5 shows with depth arriving by the same route: a 5 cm release requires a median water-table depth of 58 cm, so the deeper target is the one being scored.
 
 The same control settles it. Pearson correlation before and after partialling out depth-weighted measured sand and clay over 0 to 120 cm together with maximum measured depth:
 
