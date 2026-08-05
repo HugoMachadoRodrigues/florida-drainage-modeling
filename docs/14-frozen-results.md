@@ -11,6 +11,35 @@ Read the fields as: **script** → **object** → **population and filters** →
 
 ---
 
+## Terminology and notation, fixed at revision 1
+
+The first criterion is **regional agreement**: the difference between the median
+predicted and the median reference value. It is a location bias over a region and
+says nothing about the error at one site.
+
+| symbol | means | never means |
+|---|---|---|
+| α, n, θr, θs | van Genuchten parameters | anything statistical |
+| γ | SD(pred)/SD(ref), the dispersion ratio | a van Genuchten parameter |
+| r | Pearson correlation | Spearman |
+| ρ | Spearman rank correlation | Pearson; never substituted into the identity |
+| *D*q | water-table depth releasing q cm; *D*₁ is q = 1 | a measured depth |
+| V(d) | drained volume at water-table depth d | a level set |
+
+The measured side is **derived, not observed**: measured water contents at ten
+heads → interpolation in log h → column assembly → hydrostatic integration →
+level set. It is the **reference** *D*₁, or measurement-derived *D*₁.
+
+> **Allowed** "regional agreement", "median agreement", "location bias".
+> "reference *D*₁", "measurement-derived *D*₁".
+>
+> **Forbidden** calling the median difference **accuracy**: a product can match
+> the median and be arbitrarily wrong at every site, which is the paper's own
+> thesis. "observed *D*₁" or "measured *D*₁" for the propagated quantity; only
+> the water contents were measured. α for the dispersion ratio.
+
+---
+
 ## 0. Population and sample flow
 
     6,008 layers with a full measured retention curve
@@ -32,7 +61,7 @@ Subsets, each used only where required:
 |---|---|---|
 | eligible | 579 | headline D1 analysis, all products |
 | reaching 30 cm | 320 | the 0–30 cm fixed-depth band decomposition needs D1_obs ≥ 30 |
-| common to all six | 84 | cross-product sensitivity only, never the headline |
+| common to all six | 78 after the screen, 84 before | main-text Table 4, a confirmation and never the headline |
 | per product | 229–578 | coverage differs; comparisons paired within product |
 
 Product coverage: POLARIS 578, ROSETTA 3 555, CoGTF 554, SOLUS100+R3 459,
@@ -210,13 +239,17 @@ V_prod = 5.354; median excess 4.09 cm (IQR 3.24–5.03).
 
 **Parameters are screened before integration.** α in [1e-4, 0.5] cm⁻¹, n > 1,
 θs > θr, θs in a possible porosity. The old guard tested only α > 0 and n > 1.
-The screen removes 33 divergent gSSURGO fits (α up to 4.09e10 cm⁻¹) and 1,154
-Schaap nodata sentinels, which carry n exactly 1 and `schaap_status == "ok"`.
+The screen removes **70** divergent gSSURGO fits (α up to 4.09e10 cm⁻¹) and 1,154
+Schaap nodata sentinels, which carry n exactly 1 and `schaap_status == "ok"`. See
+the screen-count note below: 33 counts only α above 1 cm⁻¹ and is not the screen.
 
 **Accuracy is reported on the clamped, like-for-like saturation reference.** The
 measurement begins at 3.5 cm suction; each product was integrating its own θs from
-h = 0. Clamping products to their own θ(3.5) moves median D1 by +2.77 cm (POLARIS),
-+2.20 (gSSURGO), +0.64 (Schaap), +0.16 (CoGTF), +0.04 (ROSETTA 3), +0.01 (SOLUS).
+h = 0. Clamping products to their own θ(3.5) moves D1 by a **paired median** of +2.77 cm
+(POLARIS), +2.14 (gSSURGO), +0.64 (Schaap), +0.16 (CoGTF), +0.04 (ROSETTA 3),
++0.01 (SOLUS). Paired median of the per-profile difference, not the difference of
+two medians, which for gSSURGO is +1.89; an earlier entry recorded +2.20 for
+gSSURGO and did not say which.
 Free-reference values in parentheses.
 
 **All values below are on the CLAMPED reference**, which is what Table 3 of the
@@ -269,6 +302,98 @@ Supplementary Table S4 only.
 > **Forbidden** the 3.7 cm span, which is the free-reference value; the paired
 > clamped span is **4.2 cm**. Mixing references within a row.
 
+### Robust scale, and the trimming fraction
+
+- **script** `dispersion_and_reference.R` · **object** `data/dispersion_and_reference.rds`
+
+Four scale ratios on the clamped reference, and the trimmed ratio at six trimming
+fractions. The three robust scales rank the six products **identically**, Spearman
+1.000 in all three pairings; the untrimmed SD ranks them differently at 0.829, and
+the single product responsible is gSSURGO.
+
+| product | SD | trimmed 5% | IQR | MAD | 0% | 1% | 2.5% | 5% | 10% | 20% |
+|---|---|---|---|---|---|---|---|---|---|---|
+| POLARIS | 0.192 | 0.122 | 0.111 | 0.104 | 0.192 | 0.145 | 0.130 | 0.122 | 0.119 | 0.112 |
+| gSSURGO | 0.998 | 0.269 | 0.186 | 0.185 | 0.998 | 0.674 | 0.317 | 0.269 | 0.214 | 0.179 |
+| ROSETTA 3 | 0.096 | 0.080 | 0.067 | 0.061 | 0.096 | 0.087 | 0.084 | 0.080 | 0.075 | 0.067 |
+| SOLUS100+R3 | 0.136 | 0.101 | 0.101 | 0.089 | 0.136 | 0.115 | 0.109 | 0.101 | 0.097 | 0.101 |
+| Schaap | 0.567 | 0.547 | 0.586 | 0.544 | 0.567 | 0.553 | 0.547 | 0.547 | 0.560 | 0.594 |
+| CoGTF \* | 0.759 | 0.703 | 0.665 | 0.675 | 0.759 | 0.719 | 0.712 | 0.703 | 0.694 | 0.657 |
+
+The product ordering is identical at every fraction from **2.5%** upward. Only
+gSSURGO changes rank, and only when the trimming is switched off or nearly so.
+
+> **Allowed** "the interquartile and median absolute deviation ratios rank the six
+> products identically to the trimmed ratio". / "the ranking is unchanged for any
+> trimming fraction from 2.5 to 20%".
+>
+> **Forbidden** "the ordering is identical at every fraction" — at 0% and 1%
+> gSSURGO sits elsewhere, which is the whole point of trimming. Presenting the
+> trimmed ratio as a preference; on this population it is a requirement.
+
+### Profiles common to all six products, CLAMPED
+
+- **script** `dispersion_and_reference.R` · **n = 78** after the screen, 84 before
+
+Reference on the common set: median 28.7 cm, SD 8.47, p1–p99 span 34.7 cm.
+
+| product | agreement (cm) | trimmed γ | MAD γ | Spearman | dbNSE |
+|---|---|---|---|---|---|
+| POLARIS | −10.4 | 0.139 | 0.139 | −0.327 | −0.132 |
+| gSSURGO | −3.5 | 0.495 | 0.409 | −0.381 | −0.772 |
+| ROSETTA 3 | +1.0 | 0.090 | 0.074 | +0.018 | −0.004 |
+| SOLUS100+R3 | −0.2 | 0.126 | 0.135 | −0.030 | −0.023 |
+| Schaap | +7.0 | 0.532 | 0.427 | +0.026 | −0.221 |
+| CoGTF \* | +2.1 | 0.727 | 0.725 | +0.724 | +0.470 |
+
+> **Allowed** "no external product exceeds a trimmed dispersion ratio of 0.53,
+> none reaches a positive efficiency, and the benchmark keeps ρ = 0.72". /
+> "regional agreement improves for ROSETTA 3 and SOLUS on this subset, to 1.0 and
+> 0.2 cm, and they still order the profiles no better than chance."
+>
+> **Forbidden** presenting n = 78 as the headline population; it discards 86% of
+> the data. The free-reference common-set values (POLARIS 0.144, gSSURGO 0.593)
+> alongside clamped ones.
+
+### The release-threshold family
+
+- **script** `release_threshold.R` · **object** `data/release_threshold.rds`
+
+D_q at q = 0.5, 1, 2, 5 cm. **Two censoring rules** make the four columns
+comparable: D_q inside the 1–200 cm grid, and inside the profile's own maximum
+measured depth. A profile enters a threshold only if both hold on both sides.
+Reference median D_q: 23.2, 31.6, 41.3, 58.0 cm.
+
+Spearman ρ / dbNSE:
+
+| product | q = 0.5 | q = 1 | q = 2 | q = 5 |
+|---|---|---|---|---|
+| POLARIS | +0.03 / −0.02 | +0.03 / −0.03 | +0.01 / −0.04 | −0.01 / −0.06 |
+| gSSURGO | −0.24 / −0.95 | −0.29 / −0.96 | −0.24 / −0.88 | −0.07 / −0.62 |
+| ROSETTA 3 | −0.03 / −0.01 | +0.06 / −0.00 | **+0.18 / +0.02** | **+0.32 / +0.08** |
+| SOLUS100+R3 | +0.00 / −0.01 | +0.00 / −0.02 | +0.05 / −0.03 | +0.14 / −0.02 |
+| Schaap | −0.03 / −0.16 | −0.03 / −0.31 | −0.03 / −0.57 | +0.03 / −1.10 |
+| CoGTF \* | +0.66 / +0.40 | +0.73 / +0.52 | +0.79 / +0.61 | +0.80 / +0.60 |
+
+Trimmed γ: POLARIS 0.096/0.119/0.152/0.198; gSSURGO 0.224/0.268/0.339/0.424;
+ROSETTA 3 0.030/0.078/0.154/0.246; SOLUS 0.045/0.101/0.161/0.202; Schaap
+0.373/0.548/0.794/1.177; CoGTF 0.659/0.697/0.764/0.793.
+
+**The same texture control applies.** ROSETTA 3's Pearson r goes 0.289 → 0.089 at
+q = 5 on partialling out depth-weighted sand, clay and column depth; SOLUS 0.124 →
+0.000; CoGTF 0.783 → 0.784. The measured-texture ceiling on the reference D_q
+rises 0.090 → 0.158 → 0.233 → 0.326.
+
+> **Allowed** "every conclusion stated for D1 holds at 0.5 and 2 cm". / "at 5 cm
+> ROSETTA 3 reaches ρ = 0.32 and dbNSE +0.08, which is the depth rise arriving by
+> another route: a 5 cm release needs a median water table at 58 cm."
+>
+> **Forbidden** quoting the q = 1 column as identical to Table 3: the depth
+> censoring removes 4 gSSURGO profiles and moves its efficiency from −1.22 to
+> −0.96. "The result holds at every threshold" without naming 5 cm. Reading the
+> q = 5 rise as the products improving; the control refutes it exactly as it does
+> for V(120).
+
 ### The identity linking the criteria, and the ceiling
 
 - **script** `efficiency_ceiling.R` · **object** `data/identity_ceiling.rds`
@@ -283,19 +408,29 @@ Maximising over admissible α gives the **ceiling**: r² if r ≥ 0, attained at
 population mean everywhere. The r² form alone would be wrong for a negative
 correlation, because α cannot be negative.
 
-| product | α | r (Pearson) | achieved | **ceiling** | 95% CI | α − r |
+**Notation.** The dispersion ratio SD(pred)/SD(obs) is written **γ** in the
+manuscript and the supplement, never α, because α is the van Genuchten parameter.
+The stored object `data/identity_ceiling.rds` still names that column `alpha`, and
+its `unearned` column is γ − max(r, 0), not γ − r; for a negative r the calibrated
+value is γ = 0, so gSSURGO's excess is 0.998, not 1.108.
+
+**These values are on the CLAMPED reference**, matching the table above. An
+earlier version of this block carried free-reference values (achieved −1.3795 for
+gSSURGO, ceiling 0.0013 for ROSETTA 3) inside a section already declared clamped.
+
+| product | γ | r (Pearson) | achieved | **ceiling** | 95% CI | γ − max(r,0) |
 |---|---|---|---|---|---|---|
-| POLARIS | 0.194 | +0.017 | −0.0314 | 0.0003 | 0–0.0078 | 0.178 |
-| gSSURGO | 1.047 | −0.135 | −1.3795 | **0** | 0–0 | 1.047 |
-| ROSETTA 3 | 0.086 | +0.037 | −0.0011 | **0.0013** | 0–0.0132 | 0.050 |
-| SOLUS100+R3 | 0.127 | −0.007 | −0.0179 | **0** | 0–0.0058 | 0.127 |
-| Schaap | 0.533 | +0.016 | −0.2668 | 0.0003 | 0–0.0213 | 0.517 |
-| CoGTF \* | 0.775 | +0.716 | +0.5090 | 0.5125 | 0.443–0.585 | 0.059 |
+| POLARIS | 0.192 | +0.020 | −0.0291 | 0.0004 | 0–0.0084 | 0.172 |
+| gSSURGO | 0.998 | −0.110 | −1.2145 | **0** | 0–0 | 0.998 |
+| ROSETTA 3 | 0.096 | +0.038 | −0.0019 | **0.0015** | 0–0.0134 | 0.058 |
+| SOLUS100+R3 | 0.136 | −0.008 | −0.0206 | **0** | 0–0.0055 | 0.136 |
+| Schaap | 0.567 | +0.013 | −0.3068 | 0.0002 | 0–0.0204 | 0.554 |
+| CoGTF \* | 0.759 | +0.716 | +0.5104 | 0.5123 | 0.442–0.587 | 0.044 |
 
 **Calibration.** For the population conditional-mean optimum, Cov(f\*,Y) = Var(f\*)
-gives α = r. ROSETTA 3 (α − r = 0.050) and CoGTF (0.059) satisfy it; the other
+gives γ = r. ROSETTA 3 (γ − r = 0.058) and CoGTF (0.044) satisfy it; the other
 four emit dispersion their correlation does not justify. **At their ceiling:**
-ROSETTA 3, shortfall 0.0025; CoGTF, 0.0035.
+ROSETTA 3, shortfall 0.0033; CoGTF, 0.0019.
 
 > **Allowed** "ROSETTA 3 sits at its ceiling, and its ceiling is 0.0013." /
 > "No rescaling of dispersion raises the efficiency above r²." / "α = r is the
@@ -456,7 +591,12 @@ All paths are relative to the repository root and every script is run from there
 | `analysis/d1_distribution_shape.R` | tail and discreteness diagnosis |
 | `analysis/d1_sensitivity.R` | threshold and interpolation sensitivity |
 | `analysis/d1_full_and_dispersion.R` | the sample audit and the pre-correction baseline |
-| `analysis/vzj_supplement.R` | supplementary tables S1 to S6 |
+| `analysis/release_threshold.R` | D_q at q = 0.5, 1, 2, 5 cm, with its texture control |
+| `analysis/dispersion_and_reference.R` | robust scales, trimming sweep, both saturation references, common support |
+| `analysis/efficiency_ceiling.R` | the identity, the per-product ceiling and the calibration diagnostic |
+| `analysis/target_family.R` | V(30/60/90/120) with the texture control |
+| `analysis/band_and_recalibration.R` | component-clustered sup-t band, cross-validated recalibration |
+| `analysis/vzj_supplement.R` | Text S1 and supplementary tables S1 to S8 |
 | `analysis/figures.R` | the six figures |
 | `analysis/build_vzj_docx.py` | the submission .docx |
 | `analysis/checks/*` | comparability controls, horizon effect, cross-scale coupling, vertical compensation |

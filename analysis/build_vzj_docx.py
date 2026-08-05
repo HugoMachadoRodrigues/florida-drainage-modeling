@@ -32,12 +32,12 @@ BUILD = ROOT / "manuscript" / "build_vzj"
 OUT = ROOT / "manuscript" / "Machado_Golmohammadi_VZJ_submission.docx"
 
 FIG_FILES = {
-    1: "fig1_accuracy_vs_discrimination.png",
-    2: "fig2_retention_bias.png",
-    3: "fig3_bh_horizon.png",
+    1: "fig1_retention_bias.png",
+    2: "fig2_bh_horizon.png",
+    3: "fig3_agreement_vs_discrimination.png",
     4: "fig4_discrimination.png",
-    5: "fig5_filter_sweep.png",
-    6: "fig6_target_family.png",
+    5: "fig5_target_family.png",
+    6: "fig6_filter_sweep.png",
 }
 
 

@@ -4,12 +4,12 @@ Six published soil hydraulic property products, five of them machine-learning
 models, evaluated against 6,008 measured Florida water-retention curves and
 propagated to the water-table depth that releases 1 cm of water.
 
-The finding is that accuracy, dispersion and discrimination are separable
-properties of a learned spatial product, and that the products tested here have
-the first without the other two. One neural network reproduces the regional
-median release depth to 2.5 cm while placing 98% of profiles inside a 4.2 cm
-window, where the same profiles span 42.0 cm measured, and while carrying no more
-information than predicting the population mean at every site.
+The finding is that regional agreement, dispersion and discrimination are
+separable properties of a learned spatial product, and that the products tested
+here have the first without the other two. One neural network reproduces the
+regional median release depth to 2.5 cm while placing 98% of profiles inside a
+4.2 cm window, where the same profiles span 42.0 cm measured, and while carrying
+no more information than predicting the population mean at every site.
 
 ## Start here
 
@@ -30,8 +30,10 @@ Rscript analysis/final_sandy_analysis.R
 Rscript analysis/screen_and_d1.R
 Rscript analysis/population_sensitivity.R
 Rscript analysis/target_family.R
+Rscript analysis/release_threshold.R
 Rscript analysis/band_and_recalibration.R
 Rscript analysis/efficiency_ceiling.R
+Rscript analysis/dispersion_and_reference.R
 Rscript analysis/verify_bh_vs_e.R
 Rscript analysis/where_the_error_sits.R
 Rscript analysis/vzj_supplement.R
@@ -40,11 +42,16 @@ python3 analysis/build_vzj_docx.py
 ```
 
 In order: population and retention bias; parameter screen, *D*₁ and both
-saturation references; the filter sweep and unrestricted population; the target
-family with its texture control; the component-clustered simultaneous band and
-the cross-validated recalibration; the per-product efficiency ceiling; the Bh
-against E contrast; depth-band attribution; supplementary tables S1 to S8; six
-figures as EPS and TIFF; and the submission .docx built on the ACSESS template.
+saturation references; the filter sweep and unrestricted population; the depth
+family of targets with its texture control; the release-threshold family with the
+same control; the component-clustered simultaneous band and the cross-validated
+recalibration; the per-product efficiency ceiling; the robust-scale, trimming,
+saturation-reference and common-support checks; the Bh against E contrast;
+depth-band attribution; Text S1 and supplementary tables S1 to S8; six figures as
+EPS and TIFF; and the submission .docx built on the ACSESS template.
+
+`target_family.R` must run before `release_threshold.R`, which reads its measured
+texture covariates, and both before `vzj_supplement.R`.
 
 
 `analysis/checks/` holds the supporting verification cited in `docs/14`:

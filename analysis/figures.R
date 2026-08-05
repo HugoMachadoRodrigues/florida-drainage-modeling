@@ -1,24 +1,27 @@
-## Figures for the AIIA submission.
+## Figures for the Vadose Zone Journal submission.
 ##
-## Journal requirements (KeAi guide for authors): EPS or TIFF; line art >= 1000
-## dpi, halftone >= 300, combination >= 500; fonts limited to Arial, Courier,
-## Times, Symbol. So Helvetica throughout, EPS for vector, LZW TIFF at 500 dpi,
-## PNG at 300 for inspection. No transparency anywhere: EPS has no alpha channel.
+## Format requirements: EPS or TIFF; line art >= 1000 dpi, halftone >= 300,
+## combination >= 500; fonts limited to Arial, Courier, Times, Symbol. So
+## Helvetica throughout, EPS for vector, LZW TIFF at 500 dpi, PNG at 300 for
+## inspection. No transparency anywhere: EPS has no alpha channel.
 ##
-## DESIGN RULE, after the workflow diagram and two duplicate tables were cut:
-## every figure must show a RESULT and carry its own conclusion on the plot. A
-## figure that plots numbers the reader could read from a table has not earned
-## its place.
+## DESIGN RULE: every figure must show a RESULT and carry its own conclusion on
+## the plot. A figure that plots numbers the reader could read from a table has
+## not earned its place.
 ##
-##   Fig 1  the paper in one panel: accuracy against discrimination
-##   Fig 2  where on the curve each product goes wrong
-##   Fig 3  the Bh horizon, paired within profile
-##   Fig 4  predicted against observed, with the compression made visible
-##   Fig 5  the filter sweep that answers the population objection
+## Figures are numbered in order of first mention in the manuscript:
 ##
-## Tables 2 (bias by head) and 3 (bias by horizon) were deleted from the
-## manuscript because Figures 2 and 3 carry the same numbers. They live in the
-## supplement now.
+##   Fig 1  where on the curve each product goes wrong          (Section 3.1)
+##   Fig 2  the Bh horizon, paired within profile               (Section 3.2)
+##   Fig 3  regional agreement against discrimination           (Section 3.4)
+##   Fig 4  predicted against reference, compression visible    (Section 3.4)
+##   Fig 5  the target family and its texture control           (Section 3.6)
+##   Fig 6  the filter sweep answering the population objection (Section 3.7)
+##
+## Two products are framed apart wherever panels allow it: CoGTF because it is an
+## in-domain benchmark rather than a product under test, and gSSURGO because it
+## supplies no retention parameters and its curve was reconstructed here from
+## three anchors, none of them in the interval that determines D1.
 
 suppressWarnings(suppressMessages(library(stats)))
 set.seed(20260728)
@@ -35,6 +38,9 @@ for (k in c("alpha","npar","theta_r","theta_s","hzn_top","hzn_bot","sand")) m[[k
 HD <- c(3.5, 20, 30, 45, 60, 80, 100, 150, 200, 345)
 PR <- c(polaris = "POLARIS", ssurgo = "gSSURGO", rosetta = "ROSETTA 3",
         solus_rosetta = "SOLUS100 + R3", schaap = "Schaap et al.", cogtf = "CoGTF")
+## panels and rows run: the four parameterised products under test, then the
+## reconstructed survey comparison, then the in-domain benchmark
+ORD <- c("polaris", "rosetta", "solus_rosetta", "schaap", "ssurgo", "cogtf")
 COL <- c(polaris = "#E69F00", ssurgo = "#7F7F7F", rosetta = "#0072B2",
          solus_rosetta = "#56B4E9", schaap = "#3A5FCD", cogtf = "#009E73")
 LTY <- c(polaris = 1, ssurgo = 3, rosetta = 1, solus_rosetta = 2, schaap = 4, cogtf = 5)
@@ -80,41 +86,8 @@ MET <- t(vapply(names(PR), function(p){
     rho=suppressWarnings(cor(x,y,method="spearman")), lo=ci[1], hi=ci[2],
     nse=nse_db(x,y), n=length(x))}, numeric(7)))
 
-## ============================================ FIGURE 1  the paper in one panel
-## Accuracy on the abscissa, discrimination on the ordinate. A product must be
-## in the upper region to support a decision about a particular field. Only the
-## in-domain benchmark is. Accuracy varies over 14 cm; discrimination does not
-## vary at all, because none of the external products has any.
-render("fig1_accuracy_vs_discrimination", 6.6, 4.6, oma=c(0,0,0,0), draw=function(){
-  par(mar=c(4.3,4.3,2.6,1.2))
-  plot(NA, xlim=c(-16.5,9.5), ylim=c(-0.42,0.88), axes=FALSE, xlab="", ylab="")
-  ## one shaded band, not two: below 0.2 a rank correlation cannot order sites
-  rect(-17,-0.5,10,0.20, col="#FBEFEF", border=NA)
-  grid0(v=seq(-15,5,5), h=seq(-0.4,0.8,0.2))
-  abline(h=0, lwd=1.2); abline(v=0, lwd=1.2, col="grey45", lty=2)
-  text(9.2, 0.83, "useful for a site-specific decision", adj=1, cex=0.68, font=3, col="#1B6B37")
-  text(9.2, -0.37, "returns effectively the same answer for every field",
-       adj=1, cex=0.68, font=3, col="#9B2C2C")
-  text(0, 0.86, "perfect\naccuracy", adj=0.5, cex=0.6, font=3, col="grey45")
-  for (p in names(PR)) {
-    segments(MET[p,"err"], MET[p,"lo"], MET[p,"err"], MET[p,"hi"], col=COL[p], lwd=1.6)
-    points(MET[p,"err"], MET[p,"rho"], pch=PCH[p], col=COL[p], bg="white", cex=1.5, lwd=1.6)
-  }
-  lp <- list(polaris=c(0.9,0.075,4), ssurgo=c(0.9,-0.075,4), rosetta=c(0.9,0.075,4),
-             solus_rosetta=c(-0.9,-0.085,2), schaap=c(-0.9,0.075,2), cogtf=c(-0.9,0,2))
-  for (p in names(PR)) text(MET[p,"err"]+lp[[p]][1], MET[p,"rho"]+lp[[p]][2], PR[[p]],
-                            adj=if(lp[[p]][3]==4) 0 else 1, cex=0.72, font=2, col=COL[p])
-  axis(1, at=seq(-15,5,5), lwd=0, lwd.ticks=0.9)
-  axis(2, at=seq(-0.4,0.8,0.2), lwd=0, lwd.ticks=0.9); box(lwd=0.9)
-  mtext(expression("Accuracy: median error in "*italic(D)[1]*" (cm)"), 1, line=2.3, cex=0.95)
-  mtext("Discrimination: rank correlation with the observations", 2, line=2.8, las=0, cex=0.95)
-  mtext("Accuracy and discrimination are unrelated", 3, line=1.25, font=2, cex=1.05)
-  mtext("bars are 95% bootstrap intervals over profiles; only the in-domain benchmark carries site-level information",
-        3, line=0.3, cex=0.62, font=3, col="grey35")
-})
-
-## ============================================ FIGURE 2  where on the curve
-render("fig2_retention_bias", 6.9, 3.6, oma=c(0,0,1.9,0), draw=function(){
+## ============================================ FIGURE 1  where on the curve
+render("fig1_retention_bias", 6.9, 3.6, oma=c(0,0,1.9,0), draw=function(){
   par(mfrow=c(1,2), mar=c(3.4,3.6,0.6,0.8))
   hs <- exp(seq(log(3.5), log(345), length.out=300))
   plot(NA, xlim=c(3.3,360), ylim=c(0,0.46), log="x", axes=FALSE,
@@ -149,12 +122,12 @@ render("fig2_retention_bias", 6.9, 3.6, oma=c(0,0,1.9,0), draw=function(){
 
   op <- par(fig=c(0,1,0,1), oma=c(0,0,0,0), mar=c(0,0,0,0), new=TRUE)
   plot(0,0,type="n",axes=FALSE); legend("top", ncol=4, bty="n", cex=0.66, seg.len=2.4,
-    xpd=TRUE, legend=c("Measured", PR), col=c("black", COL[names(PR)]),
-    lty=c(1,LTY[names(PR)]), lwd=c(2.4,rep(1.7,6)), pch=c(21,PCH[names(PR)]),
+    xpd=TRUE, legend=c("Measured", PR[ORD]), col=c("black", COL[ORD]),
+    lty=c(1,LTY[ORD]), lwd=c(2.4,rep(1.7,6)), pch=c(21,PCH[ORD]),
     pt.bg="white", pt.cex=0.7); par(op)
 })
 
-## ============================================ FIGURE 3  the Bh horizon
+## ============================================ FIGURE 2  the Bh horizon
 h <- m$hzn_desgn
 m$hz <- ifelse(m$is_spodic, "Bh", ifelse(grepl("^E",h), "E", "other"))
 S$hz <- m$hz[which(m$sand >= 85)]
@@ -169,12 +142,12 @@ PAIR <- lapply(names(PR), function(p){
   ok <- is.finite(a)&is.finite(e); list(bh=a[ok], e=e[ok]) })
 names(PAIR) <- names(PR)
 
-render("fig3_bh_horizon", 6.9, 4.0, oma=c(0,0,0.3,0), draw=function(){
+render("fig2_bh_horizon", 6.9, 4.0, oma=c(0,0,0.3,0), draw=function(){
   par(mar=c(4.4,4.4,2.6,7.4))
-  plot(NA, xlim=c(0.4, length(PR)+0.6), ylim=c(-0.20,0.12), axes=FALSE, xlab="", ylab="")
+  plot(NA, xlim=c(0.4, length(ORD)+0.6), ylim=c(-0.20,0.12), axes=FALSE, xlab="", ylab="")
   rect(0,-0.5,9,0, col="#FBF3E8", border=NA); grid0(h=seq(-0.15,0.10,0.05))
   abline(h=0, lwd=1.2)
-  for (i in seq_along(PR)) { p <- names(PR)[i]
+  for (i in seq_along(ORD)) { p <- ORD[i]
     e <- PAIR[[p]]$e; b <- PAIR[[p]]$bh
     segments(i-0.16, median(e), i+0.16, median(e), col=COL[p], lwd=2.4)
     segments(i-0.16, median(b), i+0.16, median(b), col=COL[p], lwd=2.4)
@@ -182,26 +155,60 @@ render("fig3_bh_horizon", 6.9, 4.0, oma=c(0,0,0.3,0), draw=function(){
     text(i, median(e)+0.010, "E", cex=0.7, col=COL[p], font=2)
     text(i, median(b)-0.012, "Bh", cex=0.7, col=COL[p], font=2)
     text(i, 0.105, sprintf("%.0f%%", 100*mean(b < e)), cex=0.72, font=2, col=COL[p]) }
-  axis(1, at=seq_along(PR), labels=PR, lwd=0, cex.axis=0.68)
+  axis(1, at=seq_along(ORD), labels=PR[ORD], lwd=0, cex.axis=0.68)
   axis(2, lwd=0, lwd.ticks=0.9); box(lwd=0.9)
   mtext(expression("Prediction bias at 30 to 60 cm suction ("*cm^3~cm^-3*")"), 2, line=3.0, las=0, cex=0.95)
   mtext("Every product places the spodic horizon drier than the horizon above it",
         3, line=1.25, font=2, cex=1.0)
   mtext("arrows run from the eluvial E horizon to the Bh of the same profile; the percentage is how often the arrow points down",
         3, line=0.3, cex=0.6, font=3, col="grey35")
-  text(length(PR)+0.75, -0.06, "too dry", adj=0, cex=0.66, font=3, col="grey35", xpd=NA)
-  text(length(PR)+0.75, 0.06, "too wet", adj=0, cex=0.66, font=3, col="grey35", xpd=NA)
+  text(length(ORD)+0.75, -0.06, "too dry", adj=0, cex=0.66, font=3, col="grey35", xpd=NA)
+  text(length(ORD)+0.75, 0.06, "too wet", adj=0, cex=0.66, font=3, col="grey35", xpd=NA)
 })
 
-## ============================================ FIGURE 4  predicted vs observed
+## ================================== FIGURE 3  the paper in one panel
+## Regional agreement on the abscissa, discrimination on the ordinate. A product
+## must be in the upper region to support a decision about a particular field.
+## Only the in-domain benchmark is. Agreement varies over 14 cm; discrimination
+## does not vary at all, because none of the external products has any.
+render("fig3_agreement_vs_discrimination", 6.6, 4.6, oma=c(0,0,0,0), draw=function(){
+  par(mar=c(4.3,4.3,2.6,1.2))
+  plot(NA, xlim=c(-16.5,9.5), ylim=c(-0.42,0.88), axes=FALSE, xlab="", ylab="")
+  ## one shaded band, not two: below 0.2 a rank correlation cannot order sites
+  rect(-17,-0.5,10,0.20, col="#FBEFEF", border=NA)
+  grid0(v=seq(-15,5,5), h=seq(-0.4,0.8,0.2))
+  abline(h=0, lwd=1.2); abline(v=0, lwd=1.2, col="grey45", lty=2)
+  text(9.2, 0.83, "useful for a site-specific decision", adj=1, cex=0.68, font=3, col="#1B6B37")
+  text(9.2, -0.37, "returns effectively the same answer for every field",
+       adj=1, cex=0.68, font=3, col="#9B2C2C")
+  text(0.6, 0.44, "exact regional\nagreement", adj=0, cex=0.6, font=3, col="grey45")
+  for (p in names(PR)) {
+    segments(MET[p,"err"], MET[p,"lo"], MET[p,"err"], MET[p,"hi"], col=COL[p], lwd=1.6)
+    points(MET[p,"err"], MET[p,"rho"], pch=PCH[p], col=COL[p], bg="white", cex=1.5, lwd=1.6)
+  }
+  lp <- list(polaris=c(0.9,0.075,4), ssurgo=c(0.9,-0.075,4), rosetta=c(0.9,0.075,4),
+             solus_rosetta=c(-0.9,-0.085,2), schaap=c(-0.9,0.075,2), cogtf=c(-0.9,0,2))
+  for (p in names(PR)) text(MET[p,"err"]+lp[[p]][1], MET[p,"rho"]+lp[[p]][2], PR[[p]],
+                            adj=if(lp[[p]][3]==4) 0 else 1, cex=0.72, font=2, col=COL[p])
+  axis(1, at=seq(-15,5,5), lwd=0, lwd.ticks=0.9)
+  axis(2, at=seq(-0.4,0.8,0.2), lwd=0, lwd.ticks=0.9); box(lwd=0.9)
+  mtext(expression("Regional agreement: median error in "*italic(D)[1]*" (cm)"), 1, line=2.3, cex=0.95)
+  mtext("Discrimination: rank correlation with the reference", 2, line=2.8, las=0, cex=0.95)
+  mtext("Regional agreement and discrimination are unrelated", 3, line=1.25, font=2, cex=1.05)
+  mtext("bars are 95% bootstrap intervals over profiles; only the in-domain benchmark carries site-level information",
+        3, line=0.3, cex=0.62, font=3, col="grey35")
+})
+
+## ============================================ FIGURE 4  predicted vs reference
 render("fig4_discrimination", 7.0, 5.0, oma=c(2.7,3.0,1.0,0.6), draw=function(){
   par(mfrow=c(2,3), mar=c(0.7,0.7,0.7,0.7), pty="s")
   LIM <- c(4,96)
-  for (i in seq_along(PR)) { p <- names(PR)[i]
+  for (i in seq_along(ORD)) { p <- ORD[i]
     cp <- paste0(p,".c")
     ok <- is.finite(R$obs)&is.finite(R[[cp]]); x <- R$obs[ok]; y <- R[[cp]][ok]
     plot(NA, xlim=LIM, ylim=LIM, axes=FALSE, xlab="", ylab="")
     if (p=="cogtf") rect(LIM[1],LIM[1],LIM[2],LIM[2], col="#F1F8F3", border=NA)
+    if (p=="ssurgo") rect(LIM[1],LIM[1],LIM[2],LIM[2], col="#F2F2F2", border=NA)
     grid0(v=seq(20,80,20), h=seq(20,80,20)); abline(0,1, col="grey45", lwd=1.1)
     dx <- density(x); dy <- density(y)
     polygon(dx$x, LIM[1]+9*dx$y/max(dx$y), col="grey88", border=NA)
@@ -210,28 +217,76 @@ render("fig4_discrimination", 7.0, 5.0, oma=c(2.7,3.0,1.0,0.6), draw=function(){
     cf <- coef(lm(y~x)); abline(cf, col=COL[p], lty=2, lwd=1.8)
     axis(1, labels=i>3, lwd=0, lwd.ticks=0.8, cex.axis=0.9)
     axis(2, labels=i%in%c(1,4), lwd=0, lwd.ticks=0.8, cex.axis=0.9)
-    box(lwd=if(p=="cogtf") 1.9 else 0.9)
+    box(lwd=if(p=="cogtf") 1.9 else if(p=="ssurgo") 1.4 else 0.9,
+        lty=if(p=="ssurgo") 2 else 1,
+        col=if(p=="ssurgo") "grey40" else "black")
     mtext(PR[[p]], 3, line=-1.2, adj=0.055, font=2, cex=0.78)
     legend("topleft", bty="n", cex=0.62, adj=0, y.intersp=1.14, inset=c(0.015,0.13),
       legend=c(sprintf("rho = %+.2f", MET[p,"rho"]),
-               sprintf("SD ratio = %.2f", MET[p,"sdt"]),
+               sprintf("trimmed ratio = %.2f", MET[p,"sdt"]),
                sprintf("efficiency = %+.2f", MET[p,"nse"])))
     if (p=="cogtf") text(LIM[2]-2, LIM[1]+3.5, "in-domain benchmark", adj=1,
-                         cex=0.6, font=3, col="#009E73") }
-  mtext(expression("Observed "*italic(D)[1]*" (cm)"), 1, outer=TRUE, line=1.3, cex=0.95)
+                         cex=0.6, font=3, col="#009E73")
+    if (p=="ssurgo") text(LIM[2]-2, LIM[1]+3.5, "curve reconstructed from three anchors",
+                          adj=1, cex=0.6, font=3, col="grey35") }
+  mtext(expression("Reference "*italic(D)[1]*" (cm)"), 1, outer=TRUE, line=1.3, cex=0.95)
   mtext(expression("Predicted "*italic(D)[1]*" (cm)"), 2, outer=TRUE, line=1.2, las=0, cex=0.95)
-  mtext("Grey density on the abscissa is the observed spread; the coloured density on the ordinate is what the product returns",
+  mtext("Grey density on the abscissa is the reference spread; the coloured density on the ordinate is what the product returns",
         1, outer=TRUE, line=2.3, cex=0.6, font=3, col="grey35")
 })
 
-## ============================================ FIGURE 5  the filter sweep
-render("fig5_filter_sweep", 6.9, 4.2, oma=c(0,0,2.1,0), draw=function(){
+## ============================================ FIGURE 5  the target family
+## The rank correlation rises with the depth at which the drained volume is
+## taken, and the control shows why: the target becomes resolvable from measured
+## texture, and each texture-driven product tracks that and nothing else.
+render("fig5_target_family", 7.0, 4.0, oma=c(0,0,1.9,0), draw=function(){
+  par(mfrow=c(1,2), mar=c(3.8,3.9,0.8,0.8))
+  TGT <- c(30,60,90,120); xs <- TGT
+  sp <- function(oc,pc){ k <- is.finite(TF[[oc]])&is.finite(TF[[pc]])
+    suppressWarnings(cor(TF[[oc]][k], TF[[pc]][k], method="spearman")) }
+  plot(NA, xlim=c(22,128), ylim=c(-0.35,0.88), axes=FALSE,
+       xlab="", ylab="Rank correlation with the reference")
+  rect(20,-0.5,130,0.20, col="#FBEFEF", border=NA)
+  grid0(v=TGT, h=seq(-0.2,0.8,0.2)); abline(h=0, lwd=1.2)
+  for (p in names(PR)) {
+    y <- vapply(TGT, function(g) sp(paste0("obs",g), paste0(p,g)), numeric(1))
+    lines(xs, y, col=COL[p], lty=LTY[p], lwd=2)
+    points(xs, y, col=COL[p], bg="white", pch=PCH[p], cex=0.8, lwd=1.2) }
+  axis(1, at=TGT, lwd=0, lwd.ticks=0.8); axis(2, lwd=0, lwd.ticks=0.8); box(lwd=0.9)
+  mtext("Water-table depth d (cm)", 1, line=2.2, cex=0.85)
+  mtext("(a) raw", 3, adj=0.04, line=-1.3, font=2, cex=0.85)
+  legend("bottomright", bty="n", cex=0.6, legend=PR[ORD], col=COL[ORD],
+         lty=LTY[ORD], lwd=1.8, seg.len=2)
+
+  pr <- function(oc,pc){ k <- is.finite(TF[[oc]])&is.finite(TF[[pc]])&is.finite(TF$sand120)&
+      is.finite(TF$clay120)&is.finite(TF$maxdep)
+    d <- data.frame(x=TF[[oc]][k], y=TF[[pc]][k], s=TF$sand120[k], c=TF$clay120[k], z=TF$maxdep[k])
+    cor(resid(lm(x~s+c+z,d)), resid(lm(y~s+c+z,d))) }
+  plot(NA, xlim=c(22,128), ylim=c(-0.35,0.88), axes=FALSE,
+       xlab="", ylab="")
+  rect(20,-0.5,130,0.20, col="#FBEFEF", border=NA)
+  grid0(v=TGT, h=seq(-0.2,0.8,0.2)); abline(h=0, lwd=1.2)
+  for (p in names(PR)) {
+    y <- vapply(TGT, function(g) pr(paste0("obs",g), paste0(p,g)), numeric(1))
+    lines(xs, y, col=COL[p], lty=LTY[p], lwd=2)
+    points(xs, y, col=COL[p], bg="white", pch=PCH[p], cex=0.8, lwd=1.2) }
+  axis(1, at=TGT, lwd=0, lwd.ticks=0.8); axis(2, lwd=0, lwd.ticks=0.8); box(lwd=0.9)
+  mtext("Water-table depth d (cm)", 1, line=2.2, cex=0.85)
+  mtext("(b) measured texture partialled out", 3, adj=0.04, line=-1.3, font=2, cex=0.85)
+  mtext("Correlation rises with depth in (a) and vanishes in (b), except for the in-domain benchmark",
+        3, outer=TRUE, line=0.5, cex=0.8, font=2)
+  mtext("the target becomes texture-resolvable with depth; the texture-driven products carry that component and nothing else",
+        3, outer=TRUE, line=-0.4, cex=0.62, font=3, col="grey35")
+})
+
+## ============================================ FIGURE 6  the filter sweep
+render("fig6_filter_sweep", 6.9, 4.2, oma=c(0,0,2.1,0), draw=function(){
   par(mar=c(3.6,4.0,0.8,8.8))
   sw <- SW[SW$f==0.7 | SW$t==0, ]; sw <- sw[order(sw$t), ]
   xs <- ifelse(sw$t==0, 50, sw$t)
   plot(NA, xlim=c(48,92), ylim=c(0,0.80), axes=FALSE,
        xlab="Sand threshold defining the evaluated population (%)",
-       ylab="Trimmed dispersion ratio, predicted / observed")
+       ylab="Trimmed dispersion ratio, predicted / reference")
   grid0(v=seq(50,90,10), h=seq(0.1,0.7,0.1))
   for (p in names(PR)) {
     lines(xs, sw[[p]], col=COL[p], lty=LTY[p], lwd=2)
@@ -264,57 +319,13 @@ render("graphical_abstract", 5.9, 3.4, oma=c(0,0,0,0), dpi=500, draw=function(){
   text(61.5, 0.40, "measured", adj=1, cex=0.74, font=2, col="grey20")
   axis(1, lwd=0, lwd.ticks=0.9)
   mtext(expression(italic(D)[1]*", water-table depth releasing 1 cm of water (cm)"), 1, line=2.1, cex=0.78)
-  mtext("Accurate on average, blind between fields", 3, line=3.35, font=2, cex=1.02)
+  mtext("Agrees on average, blind between fields", 3, line=3.35, font=2, cex=1.02)
   mtext("579 Florida sandy profiles span 42.0 cm of water-release depth.", 3, line=2.15, cex=0.76)
   mtext("A neural-network hydraulic product places 98% of them within 4.2 cm.", 3,
         line=1.25, cex=0.76, col="#0072B2", font=2)
   mtext("Median error 2.5 cm, rank correlation 0.06, and no better than predicting the mean.",
         3, line=0.30, cex=0.68, col="grey30", font=3)
   box(lwd=0.9)
-})
-
-## ============================================ FIGURE 6  the target family
-## The rank correlation rises with the depth at which the drained volume is
-## taken, and the control shows why: the target becomes resolvable from measured
-## texture, and each texture-driven product tracks that and nothing else.
-render("fig6_target_family", 7.0, 4.0, oma=c(0,0,1.9,0), draw=function(){
-  par(mfrow=c(1,2), mar=c(3.8,3.9,0.8,0.8))
-  TGT <- c(30,60,90,120); xs <- TGT
-  sp <- function(oc,pc){ k <- is.finite(TF[[oc]])&is.finite(TF[[pc]])
-    suppressWarnings(cor(TF[[oc]][k], TF[[pc]][k], method="spearman")) }
-  plot(NA, xlim=c(22,128), ylim=c(-0.35,0.88), axes=FALSE,
-       xlab="", ylab="Rank correlation with the observations")
-  rect(20,-0.5,130,0.20, col="#FBEFEF", border=NA)
-  grid0(v=TGT, h=seq(-0.2,0.8,0.2)); abline(h=0, lwd=1.2)
-  for (p in names(PR)) {
-    y <- vapply(TGT, function(g) sp(paste0("obs",g), paste0(p,g)), numeric(1))
-    lines(xs, y, col=COL[p], lty=LTY[p], lwd=2)
-    points(xs, y, col=COL[p], bg="white", pch=PCH[p], cex=0.8, lwd=1.2) }
-  axis(1, at=TGT, lwd=0, lwd.ticks=0.8); axis(2, lwd=0, lwd.ticks=0.8); box(lwd=0.9)
-  mtext("Water-table depth d (cm)", 1, line=2.2, cex=0.85)
-  mtext("(a) raw", 3, adj=0.04, line=-1.3, font=2, cex=0.85)
-  legend("bottomright", bty="n", cex=0.6, legend=PR, col=COL[names(PR)],
-         lty=LTY[names(PR)], lwd=1.8, seg.len=2)
-
-  pr <- function(oc,pc){ k <- is.finite(TF[[oc]])&is.finite(TF[[pc]])&is.finite(TF$sand120)&
-      is.finite(TF$clay120)&is.finite(TF$maxdep)
-    d <- data.frame(x=TF[[oc]][k], y=TF[[pc]][k], s=TF$sand120[k], c=TF$clay120[k], z=TF$maxdep[k])
-    cor(resid(lm(x~s+c+z,d)), resid(lm(y~s+c+z,d))) }
-  plot(NA, xlim=c(22,128), ylim=c(-0.35,0.88), axes=FALSE,
-       xlab="", ylab="")
-  rect(20,-0.5,130,0.20, col="#FBEFEF", border=NA)
-  grid0(v=TGT, h=seq(-0.2,0.8,0.2)); abline(h=0, lwd=1.2)
-  for (p in names(PR)) {
-    y <- vapply(TGT, function(g) pr(paste0("obs",g), paste0(p,g)), numeric(1))
-    lines(xs, y, col=COL[p], lty=LTY[p], lwd=2)
-    points(xs, y, col=COL[p], bg="white", pch=PCH[p], cex=0.8, lwd=1.2) }
-  axis(1, at=TGT, lwd=0, lwd.ticks=0.8); axis(2, lwd=0, lwd.ticks=0.8); box(lwd=0.9)
-  mtext("Water-table depth d (cm)", 1, line=2.2, cex=0.85)
-  mtext("(b) measured texture partialled out", 3, adj=0.04, line=-1.3, font=2, cex=0.85)
-  mtext("Correlation rises with depth in (a) and vanishes in (b), except for the in-domain benchmark",
-        3, outer=TRUE, line=0.5, cex=0.8, font=2)
-  mtext("the target becomes texture-resolvable with depth; the texture-driven products carry that component and nothing else",
-        3, outer=TRUE, line=-0.4, cex=0.62, font=3, col="grey35")
 })
 
 for (f in list.files(FIG, "_hires\\.png$", full.names=TRUE)) {
@@ -324,9 +335,10 @@ for (f in list.files(FIG, "_hires\\.png$", full.names=TRUE)) {
     shQuote(f, type="cmd"), shQuote(out, type="cmd")))))
   unlink(f)
 }
-unlink(file.path(FIG, c("fig1_workflow.eps","fig1_workflow.png","fig1_workflow.tif",
-                        "fig5_four_axes.eps","fig5_four_axes.png","fig5_four_axes.tif",
-                        "fig5_three_axes.eps","fig5_three_axes.png","fig5_three_axes.tif",
-                        "fig6_filter_sweep.eps","fig6_filter_sweep.png","fig6_filter_sweep.tif",
-                        "fig3_horizon.eps","fig3_horizon.png","fig3_horizon.tif")))
-cat("figures written to", FIG, "\n"); print(round(MET, 3))
+## names retired when the figures were renumbered to match first mention, and
+## earlier abandoned panels
+RETIRED <- c("fig1_accuracy_vs_discrimination", "fig1_workflow", "fig2_retention_bias",
+             "fig3_bh_horizon", "fig3_horizon", "fig5_filter_sweep", "fig5_four_axes",
+             "fig5_three_axes", "fig6_target_family")
+unlink(file.path(FIG, outer(RETIRED, c(".eps",".png",".tif"), paste0)))
+cat("figures written to", FIG, "\n"); print(round(MET[ORD, ], 3))
