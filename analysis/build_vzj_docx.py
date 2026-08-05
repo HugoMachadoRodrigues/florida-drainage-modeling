@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Build the Vadose Zone Journal submission .docx from the ACSESS template.
+
+The template supplies the styles; pandoc's --reference-doc takes them and applies
+them to our headings, body text and tables, so the output carries the journal's
+own formatting rather than pandoc's defaults.
+
+Beyond a format conversion this script:
+
+  1. lifts the Figure-captions and Tables blocks out of the back matter and
+     re-inserts each one immediately after the paragraph that first mentions it,
+     which is what the ACSESS style guide asks for at submission
+  2. rewrites the pandoc sub/superscript markup so Word gets real formatting
+  3. patches the package for continuous line numbers and removes every bookmark
+     pandoc emits
+
+Usage: python3 analysis/build_vzj_docx.py
+"""
+
+import re
+import shutil
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "manuscript" / "vzj_manuscript.md"
+TPL = ROOT / "manuscript" / "Journal Template-Non-Standard NSE-VZJ-TPPJ-CFTM_en_US.docx"
+FIGDIR = ROOT / "figures" / "aiia"
+BUILD = ROOT / "manuscript" / "build_vzj"
+OUT = ROOT / "manuscript" / "Machado_Golmohammadi_VZJ_submission.docx"
+
+FIG_FILES = {
+    1: "fig1_accuracy_vs_discrimination.png",
+    2: "fig2_retention_bias.png",
+    3: "fig3_bh_horizon.png",
+    4: "fig4_discrimination.png",
+    5: "fig5_filter_sweep.png",
+    6: "fig6_target_family.png",
+}
+
+
+def split_blocks(text, header, pattern):
+    if header not in text:
+        return text, {}
+    head, tail = text.split(header, 1)
+    rest = ""
+    if "\n---\n" in tail:
+        tail, rest = tail.split("\n---\n", 1)
+    blocks = {}
+    for para in re.split(r"\n(?=\*\*(?:Fig\.|Table))", tail):
+        m = re.match(pattern, para.strip())
+        if m:
+            blocks[int(m.group(1))] = para.strip()
+    return head + ("\n---\n" + rest if rest else ""), blocks
+
+
+def insert_at_first_mention(text, blocks, cite, label):
+    placed, out = set(), []
+    for para in text.split("\n\n"):
+        out.append(para)
+        for n in sorted(blocks):
+            if n in placed:
+                continue
+            if re.match(r"\*\*(Fig\.|Table)", para.strip()):
+                continue
+            if re.search(cite % n, para):
+                out.append(blocks[n])
+                placed.add(n)
+    for n in sorted(blocks):
+        if n not in placed:
+            print(f"  WARNING: no in-text mention of {label} {n}; appending")
+            out.append(blocks[n])
+    return "\n\n".join(out)
+
+
+def main():
+    for f in (SRC, TPL):
+        if not f.exists():
+            sys.exit(f"missing {f}")
+    if shutil.which("pandoc") is None:
+        sys.exit("pandoc not found")
+    BUILD.mkdir(parents=True, exist_ok=True)
+    text = SRC.read_text()
+
+    text, figs = split_blocks(text, "## Figure captions", r"\*\*Fig\. (\d+)\.\*\*")
+    text, tabs = split_blocks(text, "## Tables", r"\*\*Table (\d+)\.\*\*")
+    for n, cap in list(figs.items()):
+        f = FIGDIR / FIG_FILES[n]
+        if f.exists():
+            figs[n] = f"![]({f.as_posix()}){{width=100%}}\n\n{cap}"
+    text = insert_at_first_mention(text, figs, r"Fig\.\s*%d(?!\d)", "Figure")
+    text = insert_at_first_mention(text, tabs, r"Table\s*%d(?!\d)", "Table")
+    print(f"  figures placed: {sorted(figs)}   tables placed: {sorted(tabs)}")
+
+    md = BUILD / "vzj_body.md"
+    md.write_text(text)
+    subprocess.run(["pandoc", str(md), "-o", str(OUT), "--from=markdown",
+                    "--reference-doc", str(TPL),
+                    "--resource-path", str(FIGDIR)], check=True)
+
+    tmp = BUILD / "patched.docx"
+    zin = zipfile.ZipFile(OUT)
+    zout = zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED)
+    n_bm = 0
+    for item in zin.infolist():
+        data = zin.read(item.filename)
+        if item.filename == "word/document.xml":
+            xml = data.decode("utf8")
+            n_bm = len(re.findall(r"<w:bookmark(?:Start|End)", xml))
+            xml = re.sub(r"<w:bookmarkStart[^>]*/>", "", xml)
+            xml = re.sub(r"<w:bookmarkEnd[^>]*/>", "", xml)
+            xml = xml.replace(
+                "<w:sectPr>",
+                '<w:sectPr><w:lnNumType w:countBy="1" w:restart="continuous"/>', 1)
+            data = xml.encode("utf8")
+        zout.writestr(item, data)
+    zout.close()
+    zin.close()
+    shutil.move(tmp, OUT)
+
+    x = zipfile.ZipFile(OUT).read("word/document.xml").decode()
+    assert "<w:bookmark" not in x, "bookmarks survived"
+    assert "—" not in x, "em dash in the document"
+    print(f"  bookmarks stripped: {n_bm}, remaining 0")
+    print(f"  line numbering: {'w:lnNumType' in x}   em dashes: {x.count(chr(8212))}")
+    print(f"  written: {OUT.name}  ({OUT.stat().st_size/1e6:.2f} MB)")
+
+
+if __name__ == "__main__":
+    main()

@@ -7,7 +7,7 @@ propagated to the water-table depth that releases 1 cm of water.
 The finding is that accuracy, dispersion and discrimination are separable
 properties of a learned spatial product, and that the products tested here have
 the first without the other two. One neural network reproduces the regional
-median release depth to 2.5 cm while placing 98% of profiles inside a 3.7 cm
+median release depth to 2.5 cm while placing 98% of profiles inside a 4.2 cm
 window, where the same profiles span 42.0 cm measured, and while carrying no more
 information than predicting the population mean at every site.
 
@@ -15,8 +15,8 @@ information than predicting the population mean at every site.
 
 | file | what it is |
 |---|---|
-| [`manuscript/aiia_manuscript.md`](manuscript/aiia_manuscript.md) | the manuscript. Edit this, never the .docx |
-| `manuscript/Machado_Golmohammadi_AIIA_submission.docx` | the submission file, generated |
+| [`manuscript/vzj_manuscript.md`](manuscript/vzj_manuscript.md) | the manuscript. Edit this, never the .docx |
+| `manuscript/Machado_Golmohammadi_VZJ_submission.docx` | the submission file, generated from the ACSESS template |
 | [`docs/14-frozen-results.md`](docs/14-frozen-results.md) | **the contract.** Every number the manuscript may assert, with its script, population, sampling unit and interval, the sentence it licenses and the sentence it forbids |
 
 If a number in the manuscript disagrees with `docs/14`, the manuscript is wrong.
@@ -29,17 +29,26 @@ Run from the repository root, in this order:
 Rscript analysis/final_sandy_analysis.R
 Rscript analysis/aiia_corrections.R
 Rscript analysis/aiia_disclosure.R
+Rscript analysis/aiia_target_family.R
+Rscript analysis/aiia_bootstrap_recal.R
+Rscript analysis/aiia_identity.R
 Rscript analysis/verify_bh_vs_e.R
 Rscript analysis/where_the_error_sits.R
-Rscript analysis/aiia_supplement.R
+Rscript analysis/vzj_supplement.R
 Rscript analysis/aiia_figures.R
-python3 analysis/build_aiia_docx.py
+python3 analysis/build_vzj_docx.py
 ```
 
 In order: population and retention bias; parameter screen, *D*₁ and both
-saturation references; the filter sweep and unrestricted population; the Bh
-against E contrast; depth-band attribution; supplementary tables S1 to S6; six
-figures as EPS and TIFF; and the submission .docx.
+saturation references; the filter sweep and unrestricted population; the target
+family with its texture control; the component-clustered simultaneous band and
+the cross-validated recalibration; the per-product efficiency ceiling; the Bh
+against E contrast; depth-band attribution; supplementary tables S1 to S8; six
+figures as EPS and TIFF; and the submission .docx built on the ACSESS template.
+
+The `aiia_` prefix on several scripts is historical: the analysis was first
+written for a different journal and the names were left alone rather than
+churning every path in `docs/14`.
 
 `analysis/checks/` holds the supporting verification cited in `docs/14`:
 comparability controls for the spodic stratum, the horizon-effect test, the
@@ -59,9 +68,10 @@ the path above because no number in the manuscript depends on rerunning them.
 | `drainmod/` | the simulation arm, see its own [README](drainmod/README.md) | probes only |
 | `literature/` | publisher PDFs, cited in `REFERENCES.md` | no |
 
-`archive/` holds the Vadose Zone Journal version this paper replaced, the 68-well
-field design that the geometry screen in [`docs/10`](docs/10-geometry-screen.md)
-invalidated, and the earlier proposals. Nothing there is current.
+`archive/` holds the version written for Artificial Intelligence in Agriculture,
+an earlier Vadose Zone Journal draft it had replaced, the 68-well field design
+that the geometry screen in [`docs/10`](docs/10-geometry-screen.md) invalidated,
+and the earlier proposals. Nothing there is current.
 
 ## How the results were audited
 
@@ -99,7 +109,11 @@ Publisher PDFs are not redistributed either; they are cited in `REFERENCES.md`.
 
 ## Status
 
-Manuscript drafted, audited and corrected. Outstanding before submission: the
-USD 1,000 article processing charge, and the scope question, since soil science
-is not named in the journal's stated scope and the paper is framed as an
-evaluation of machine-learning predictions.
+Target journal is **Vadose Zone Journal**, formatted to the ACSESS template. The
+paper moved there from Artificial Intelligence in Agriculture after two audit
+rounds and a five-reviewer panel left it substantially a soil physics paper: the
+efficiency decomposition is Murphy (1988) and Gupta et al. (2009), the target
+family and texture control are soil physics, and one of the six products
+evaluated was itself published in VZJ. Soil science is absent from the AIIA
+stated scope, which was a standing desk-rejection risk. The superseded version is
+in `archive/aiia/`.
