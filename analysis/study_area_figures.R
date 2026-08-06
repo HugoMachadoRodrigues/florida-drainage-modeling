@@ -5,15 +5,13 @@
 ##  nothing else. Run inside RStudio and each figure is drawn to the Plots pane
 ##  first, so you see it before it is written to disk.
 ##
-##  On the route to that TIFF: R's own tiff(type = "cairo") is the obvious way to
-##  get LZW compression, and on this machine it FAILS SILENTLY. Cairo needs
-##  X11's libXrender, which is not installed, so the device falls back to the
-##  null device, nothing is drawn, and any previous file is left untouched while
-##  the script still exits zero. tiff(type = "quartz") works but cannot compress,
-##  and an eleven-inch figure at 500 dpi then runs past a hundred megabytes. So
-##  each figure is rendered to a temporary PNG at 500 dpi and converted to an
-##  LZW TIFF with Pillow, which is what analysis/figures.R already does. The PNG
-##  is deleted; the only file left behind is the .tif.
+##  Each figure block runs twice. The first pass draws into whatever device is
+##  already open, which in RStudio is the Plots pane, so you can look at the
+##  figure. The second pass draws the same thing into the file. Nothing else
+##  differs between the two, and there is no other reason for the loop.
+##
+##  How the file is written is decided once, in the block marked HOW THE TIFF IS
+##  WRITTEN below, and never again.
 ##
 ##  The code is deliberately linear. Everything is base R plus the `maps`
 ##  package, the plotting is written out in full for each panel rather than
@@ -63,6 +61,43 @@ PCH <- c(polaris = 21, rosetta = 24, solus_rosetta = 25,
 
 ## the physical parameter screen, identical to analysis/screen_and_d1.R
 ALPHA_LO <- 1e-4; ALPHA_HI <- 0.5; TS_LO <- 0.15; TS_HI <- 0.80
+
+## ------------------------------------------------- HOW THE TIFF IS WRITTEN
+## capabilities("cairo") cannot be trusted: on a Mac without XQuartz it still
+## reports TRUE, tiff(type = "cairo") then falls back to the null device, and the
+## script writes nothing while exiting zero. So open a one-pixel cairo TIFF and
+## see whether a file actually appears.
+probe <- tempfile(fileext = ".tif")
+CAIRO <- tryCatch({ tiff(probe, 1, 1, units = "in", res = 72, type = "cairo")
+                    plot.new(); dev.off(); file.exists(probe) },
+                  error = function(e) FALSE, warning = function(w) FALSE)
+unlink(probe)
+
+if (CAIRO) {
+  ## the direct route: R writes the compressed TIFF itself
+  open_tif  <- function(f, w, h) tiff(f, width = w, height = h, units = "in",
+                                      res = DPI, pointsize = PS, bg = "white",
+                                      compression = "lzw", type = "cairo")
+  close_tif <- function(f) dev.off()
+} else {
+  ## without XQuartz, tiff() cannot compress, so render a PNG and convert it
+  message("XQuartz is not installed, so tiff() cannot compress. Install it with\n",
+          "    brew install --cask xquartz\n",
+          "and restart R; the file is identical either way. Using PNG plus Pillow.")
+  open_tif  <- function(f, w, h) png(TMP_PNG, width = w, height = h, units = "in",
+                                     res = DPI, pointsize = PS, bg = "white")
+  close_tif <- function(f) {
+    dev.off()
+    system2("python3", c("-c", shQuote(sprintf(
+      "from PIL import Image; im=Image.open(%s).convert('RGB'); im.save(%s, compression='tiff_lzw', dpi=(%d,%d))",
+      shQuote(TMP_PNG, type = "cmd"), shQuote(f, type = "cmd"), DPI, DPI))))
+    unlink(TMP_PNG)
+  }
+}
+
+## With Rscript there is no Plots pane, so a throwaway PDF stands in for it and
+## the first pass of each figure has somewhere to draw. Closed at the end.
+if (!interactive()) pdf(file.path(tempdir(), "screen.pdf"), width = 11, height = 11)
 
 ## map extent, and the aspect that gives a degree of longitude its right width
 XL  <- c(-88.0, -79.6)
@@ -135,10 +170,8 @@ usa <- map("state", plot = FALSE, fill = TRUE)
 ## Each figure is drawn twice: pass 1 to whatever device is already open, which
 ## in RStudio is the Plots pane, and pass 2 into the TIFF.
 
-for (pass in 1:2) {
-  if (pass == 1 && !interactive()) next
-  if (pass == 2) png(TMP_PNG, width = 11, height = 11.4, units = "in",
-                     res = DPI, pointsize = PS, bg = "white")
+for (target in c("screen", "file")) {
+  if (target == "file") open_tif(file.path(FIG, "studyarea_map.tif"), 11, 11.4)
 
   par(mfrow = c(2, 2), mar = c(4.0, 4.6, 3.0, 1.0), oma = c(0, 0, 2.4, 0),
       mgp = c(2.7, 0.7, 0), tcl = -0.3, las = 1, xaxs = "i", yaxs = "i")
@@ -285,14 +318,8 @@ for (pass in 1:2) {
   mtext("Florida soil-hydraulic profiles: location, spodic occurrence, Bh depth and texture",
         3, outer = TRUE, line = 0.3, font = 2, cex = 1.35)
 
-  if (pass == 2) dev.off()
+  if (target == "file") close_tif(file.path(FIG, "studyarea_map.tif"))
 }
-## PNG at 500 dpi -> LZW TIFF at 500 dpi, then drop the PNG
-system2("python3", c("-c", shQuote(sprintf(
-  "from PIL import Image; im=Image.open(%s).convert('RGB'); im.save(%s, compression='tiff_lzw', dpi=(%d,%d))",
-  shQuote(TMP_PNG, type = "cmd"),
-  shQuote(file.path(FIG, "studyarea_map.tif"), type = "cmd"), DPI, DPI))))
-unlink(TMP_PNG)
 stopifnot(file.exists(file.path(FIG, "studyarea_map.tif")))
 cat("written: figures/studyarea_map.tif\n")
 
@@ -309,10 +336,8 @@ patt <- apply(COV, 1, function(z) paste(as.integer(z), collapse = ""))
 tp   <- sort(table(patt), decreasing = TRUE)
 tp   <- tp[seq_len(min(10, length(tp)))]
 
-for (pass in 1:2) {
-  if (pass == 1 && !interactive()) next
-  if (pass == 2) png(TMP_PNG, width = 11.5, height = 12, units = "in",
-                     res = DPI, pointsize = PS, bg = "white")
+for (target in c("screen", "file")) {
+  if (target == "file") open_tif(file.path(FIG, "studyarea_inventory.tif"), 11.5, 12)
 
   par(mfrow = c(2, 2), oma = c(0, 0, 2.4, 0), mgp = c(2.7, 0.7, 0),
       tcl = -0.3, las = 1)
@@ -400,14 +425,8 @@ for (pass in 1:2) {
   mtext("Which profiles each product covers, and which they share",
         3, outer = TRUE, line = 0.3, font = 2, cex = 1.35)
 
-  if (pass == 2) dev.off()
+  if (target == "file") close_tif(file.path(FIG, "studyarea_inventory.tif"))
 }
-## PNG at 500 dpi -> LZW TIFF at 500 dpi, then drop the PNG
-system2("python3", c("-c", shQuote(sprintf(
-  "from PIL import Image; im=Image.open(%s).convert('RGB'); im.save(%s, compression='tiff_lzw', dpi=(%d,%d))",
-  shQuote(TMP_PNG, type = "cmd"),
-  shQuote(file.path(FIG, "studyarea_inventory.tif"), type = "cmd"), DPI, DPI))))
-unlink(TMP_PNG)
 stopifnot(file.exists(file.path(FIG, "studyarea_inventory.tif")))
 cat("written: figures/studyarea_inventory.tif\n")
 
@@ -423,10 +442,8 @@ steps <- c("measured layers"         = nrow(m),
            "common to all six"       = sum(E$common))
 unit  <- c("layers", "profiles", "profiles", "profiles", "profiles")
 
-for (pass in 1:2) {
-  if (pass == 1 && !interactive()) next
-  if (pass == 2) png(TMP_PNG, width = 11.5, height = 6, units = "in",
-                     res = DPI, pointsize = PS, bg = "white")
+for (target in c("screen", "file")) {
+  if (target == "file") open_tif(file.path(FIG, "studyarea_flow.tif"), 11.5, 6)
 
   par(mfrow = c(1, 1), mar = c(0.8, 1.2, 2.6, 1.2), oma = c(0, 0, 0, 0),
       xaxs = "i", yaxs = "i")
@@ -467,14 +484,8 @@ for (pass in 1:2) {
   mtext("From measured layers to the evaluated population", 3, line = 0.6,
         font = 2, cex = 1.35)
 
-  if (pass == 2) dev.off()
+  if (target == "file") close_tif(file.path(FIG, "studyarea_flow.tif"))
 }
-## PNG at 500 dpi -> LZW TIFF at 500 dpi, then drop the PNG
-system2("python3", c("-c", shQuote(sprintf(
-  "from PIL import Image; im=Image.open(%s).convert('RGB'); im.save(%s, compression='tiff_lzw', dpi=(%d,%d))",
-  shQuote(TMP_PNG, type = "cmd"),
-  shQuote(file.path(FIG, "studyarea_flow.tif"), type = "cmd"), DPI, DPI))))
-unlink(TMP_PNG)
 stopifnot(file.exists(file.path(FIG, "studyarea_flow.tif")))
 cat("written: figures/studyarea_flow.tif\n")
 
@@ -507,3 +518,5 @@ saveRDS(list(profiles = P, eligible = E, coverage = COV, pre = PRE,
              pairs = pairs_shared, patterns = tp),
         file.path(D, "data/study_area.rds"))
 cat("\nwritten: data/study_area.rds\n")
+
+if (!interactive()) invisible(dev.off())   # the stand-in for the Plots pane
