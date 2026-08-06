@@ -48,6 +48,11 @@ python3 analysis/assemble_submission.py
 Rscript analysis/record_environment.R
 ```
 
+`analysis/study_area_figures.R` is separate from that sequence. It draws the
+study area, the sample inventory and the sample cascade into
+`figures/studyarea_*`, reads only stored objects, and writes nothing the
+manuscript depends on, so it can be run at any time.
+
 Every script resolves paths from `FDM_ROOT`, defaulting to the working
 directory, so the sequence runs in any clone provided you start at its root.
 Set `FDM_ROOT` if you need to run from elsewhere.
