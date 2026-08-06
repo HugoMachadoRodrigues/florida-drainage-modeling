@@ -443,7 +443,7 @@ sill is *c*~0~ + *c*~1~ + *c*~2~, and the practical range of a component, at
 which it reaches about 95% of its contribution, is √3 *a*. The nested form is
 adopted only where the corrected Akaike criterion prefers it by more than two
 units. Lag classes are uneven, narrow near the origin because 1,039 pairs lie
-closer than 10 km and uniform classes would discard that resolution, and
+closer than 10 km and uniform classes would discard that resolution;
 distances are great-circle. Fitting weights are *N*(*h*)/γ(*h*)², which is
 necessary rather than conventional here: weighting by pair count alone gives the
 168 pairs closer than 2 km no influence against the thirty thousand beyond
@@ -812,7 +812,7 @@ separate the fields either side of it, whatever its mean error.
 
 A product used as a map is asked to reproduce spatial structure, not only
 marginal values, and a semi-variogram tests that directly (Nasta et al., 2021).
-Fitted with the model of Section 2.5 over lags to 240 km (Supplementary Figure
+Fitted with the model of Section 2.5 over lags to 400 km (Supplementary Figure
 S2), the reference *D*~1~ resolves two
 scales: a component of practical range 17 km and a second near 369 km, over a
 nugget of 35.96 cm^2^ in a sill of 94.99. The nested form is selected for exactly

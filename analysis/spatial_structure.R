@@ -77,9 +77,16 @@ PR  <- c(polaris = "POLARIS", rosetta = "ROSETTA 3", solus_rosetta = "SOLUS100 +
 ORD <- names(PR)
 SER <- c("reference", ORD)
 NM  <- c(reference = "reference", PR)
+## colour, line type and symbol per product are the conventions of
+## analysis/figures.R, unchanged, so that a reader moving between a main-text
+## figure and this one meets one visual language rather than two
 COL <- c(reference = "black", polaris = "#E69F00", rosetta = "#0072B2",
          solus_rosetta = "#56B4E9", schaap = "#3A5FCD", ssurgo = "#7F7F7F",
          cogtf = "#009E73")
+LTY <- c(reference = 1, polaris = 1, rosetta = 1, solus_rosetta = 2,
+         schaap = 4, ssurgo = 3, cogtf = 5)
+PCH <- c(reference = 21, polaris = 21, rosetta = 24, solus_rosetta = 25,
+         schaap = 23, ssurgo = 22, cogtf = 8)
 
 ## ------------------------------------------------------------------- DATA
 m <- readRDS(file.path(D, "data/final_sandy_set.rds"))
@@ -330,7 +337,7 @@ hh <- seq(0.5, max(LAG), length.out = 500)
 for (target in c("screen", "file")) {
   if (target == "file")
     png(file.path(FIG, "variograms.png"), width = 12, height = 7.1, units = "in",
-        res = DPI, pointsize = PS, bg = "white")
+        res = DPI, pointsize = PS, family = "Helvetica", bg = "white")
   par(mfrow = c(2, 4), mar = c(3.8, 4.3, 3.9, 1.0), oma = c(3.2, 1.4, 3.4, 0.6),
       mgp = c(2.5, 0.6, 0), tcl = -0.3, las = 1)
 
@@ -339,12 +346,11 @@ for (target in c("screen", "file")) {
        ylab = expression(gamma(h)*","~cm^2), cex.axis = 1.0, cex.lab = 1.05)
   grid(col = "grey92", lty = 1)
   for (s in SER)
-    lines(hh, gmod(hh, VE[[s]]$fit$p), col = COL[[s]],
-          lwd = if (s == "reference") 3.2 else 1.9,
-          lty = if (s == "reference") 1 else 2)
+    lines(hh, gmod(hh, VE[[s]]$fit$p), col = COL[[s]], lty = LTY[[s]],
+          lwd = if (s == "reference") 3.2 else 1.9)
   mtext("(a) fitted models, shared axis", 3, line = 1.85, adj = 0, font = 2, cex = 0.95)
   legend("right", bty = "n", cex = 0.76, lwd = c(3.2, rep(1.9, 6)),
-         lty = c(1, rep(2, 6)), col = COL[SER], legend = unname(NM[SER]))
+         lty = LTY[SER], col = COL[SER], legend = unname(NM[SER]))
 
   for (s in SER) {
     i <- which(SER == s)
@@ -357,8 +363,9 @@ for (target in c("screen", "file")) {
     abline(h = sl,   col = COL[[s]], lty = 3, lwd = 1.1)
     abline(h = p[1], col = COL[[s]], lty = 2, lwd = 1.0)
     for (rr in rg) abline(v = rr, col = "grey55", lty = 4, lwd = 1.0)
-    lines(hh, gmod(hh, p), col = COL[[s]], lwd = 2.4)
-    points(v$h, v$gamma, pch = 21, bg = "white", col = COL[[s]], cex = 1.0, lwd = 1.3)
+    lines(hh, gmod(hh, p), col = COL[[s]], lwd = 2.4, lty = LTY[[s]])
+    points(v$h, v$gamma, pch = PCH[[s]], bg = "white", col = COL[[s]],
+           cex = 1.05, lwd = 1.3)
     mtext(sprintf("(%s) %s", letters[i + 1], NM[[s]]), 3, line = 1.85,
           adj = 0, font = 2, cex = 0.95)
     mtext(sprintf("%s model, nugget %.2f of sill %.2f", VG$model[i], p[1], sl),
@@ -385,7 +392,7 @@ KEY <- colorRampPalette(c("#08306B", "#4292C6", "#F7F7F7", "#EF8A62", "#67001F")
 for (target in c("screen", "file")) {
   if (target == "file")
     png(file.path(FIG, "kriged_maps.png"), width = 12.5, height = 7.6, units = "in",
-        res = DPI, pointsize = PS, bg = "white")
+        res = DPI, pointsize = PS, family = "Helvetica", bg = "white")
   par(mfrow = c(2, 4), mar = c(0.5, 0.5, 3.4, 0.5), oma = c(6.5, 0.8, 4.0, 0.8),
       xaxs = "i", yaxs = "i")
 

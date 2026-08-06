@@ -64,7 +64,8 @@ BRK    <- seq(0, 1, by = 0.2)
 ## Identical to study_area_figures.R: PNG at 500 dpi, and png() needs neither
 ## cairo nor XQuartz, so there is nothing to probe and nothing to fall back to.
 open_png  <- function(f, w, h) png(f, width = w, height = h, units = "in",
-                                   res = DPI, pointsize = PS, bg = "white")
+                                   res = DPI, pointsize = PS,
+                                   family = "Helvetica", bg = "white")
 close_png <- function(f) dev.off()
 
 unlink(file.path(FIG, paste0("studyarea_cellsweep", c(".eps", ".tif"))))

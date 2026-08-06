@@ -67,7 +67,8 @@ ALPHA_LO <- 1e-4; ALPHA_HI <- 0.5; TS_LO <- 0.15; TS_HI <- 0.80
 ## conversion that used to sit here existed only to get a compressed TIFF out of
 ## a machine that could not write one.
 open_png  <- function(f, w, h) png(f, width = w, height = h, units = "in",
-                                   res = DPI, pointsize = PS, bg = "white")
+                                   res = DPI, pointsize = PS,
+                                   family = "Helvetica", bg = "white")
 close_png <- function(f) dev.off()
 
 ## the EPS and TIFF these figures used to be written as, removed on every run so
