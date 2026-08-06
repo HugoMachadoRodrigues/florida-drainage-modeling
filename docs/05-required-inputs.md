@@ -19,7 +19,7 @@ in hand, code not yet written · **missing** not obtained, route identified ·
 | layer boundaries | cm | same | **have** |
 | drained volume against water-table depth | cm against cm | derived from the retention curve | **have**, validated to 6 × 10⁻⁵ cm |
 | upward flux against water-table depth | cm d⁻¹ against cm | derived, Millington-Quirk or equivalent | **derivable** |
-| Green-Ampt parameters against water-table depth | — | derived | **derivable** |
+| Green-Ampt parameters against water-table depth |: | derived | **derivable** |
 | **depth to the impermeable layer** | cm | see note below | **open** |
 
 **The impermeable layer is a modelling decision, not a lookup.** In Florida

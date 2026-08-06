@@ -26,9 +26,9 @@ served is `A = S × L_total`, so `S = A / L_total`. On a synthetic field of seve
 parallel lines at a true 200 m spacing, the formula returns 246 m. It is not a
 category error.
 
-**The inventory is wrong.** The window is ~32 km² — a box roughly 5.7 km on a
+**The inventory is wrong.** The window is ~32 km², a box roughly 5.7 km on a
 side, not the "3 km box" recorded in
-[`08-field-scale-design.md`](08-field-scale-design.md) — and it contains
+[`08-field-scale-design.md`](08-field-scale-design.md), and it contains
 regional canals and natural streams as well as field ditches, while the smallest
 laterals are unmapped. Feeding the correct identity an inventory that is not the
 drains gives a number that is not the spacing.
@@ -66,8 +66,8 @@ flowline, the fraction of ditch length sharing the dominant direction
 | 200 m | 30° | **200.0** | 7 | 1.00 |
 | 400 m | 137° | **400.0** | 5 | 1.00 |
 | 800 m | 0° | **800.0** | 3 | 1.00 |
-| perpendicular grid, 300 m | — | NA | — | 0.00 |
-| twelve random orientations | — | NA | — | 0.42 |
+| perpendicular grid, 300 m |, | NA |, | 0.00 |
+| twelve random orientations |, | NA |, | 0.42 |
 
 Exact recovery where parallel drains exist, and a refusal to report a spacing
 where they do not. `Rbar` is reported but **not used as a gate**: any sinuous
@@ -123,8 +123,8 @@ Sensitivity to the two thresholds I chose, which is doing real work here:
 | 0.7 | 3 | 4 | 5 | 7 | 8 |
 
 Under any physically defensible combination the answer is **between 3 and 15
-wells**. Only the most permissive corner — a minority-parallel network and no
-distance requirement at all — returns anything near 68.
+wells**. Only the most permissive corner, a minority-parallel network and no
+distance requirement at all: returns anything near 68.
 
 The seven-well set at the `frac_parallel ≥ 0.5`, `d ≤ S/2` rule: spacings 86 to
 552 m, median distance to a ditch 54 m, median record 35.5 years, 294 well-years
@@ -144,7 +144,7 @@ q = (8 Ke de m + 4 Ke m²) / S²
 ```
 
 with Hooghoudt's equivalent depth by Moody's approximation, at drain depth
-100 cm, impermeable layer 200 cm, and the water table **at the surface** — the
+100 cm, impermeable layer 200 cm, and the water table **at the surface**: the
 maximum, so every number is an upper bound.
 
 `Ke` is the effective **lateral** conductivity, so it is the thickness-weighted
@@ -178,7 +178,7 @@ drained field.
 ### The measured conductivity is not credible as a lateral Ke
 
 The measured A and E horizons are **93% and 97% sand** with θs 0.44 and 0.38,
-and their median laboratory Ksat is **23 cm/day — 0.96 cm/hour**. A fine sand of
+and their median laboratory Ksat is **23 cm/day: 0.96 cm/hour**. A fine sand of
 that texture does not conduct at 1 cm/hour. For the same layers gSSURGO gives a
 median 793 cm/day and POLARIS 454 cm/day, thirty and twenty times higher.
 
@@ -198,13 +198,13 @@ system.
 
 It is also the most interesting thing found. If the choice of soil data source
 determines whether the model represents a drained field or a swamp, that is a
-larger result than a variance decomposition — but it has to be posed as a
+larger result than a variance decomposition, but it has to be posed as a
 question about **what kind of measurement a drainage model needs**, not as a
 ranking of products.
 
 ## 6. The wells are not in fields
 
-USDA CDL 2024 at each well, on a 3 × 3 grid at 150 m — a single pixel is
+USDA CDL 2024 at each well, on a 3 × 3 grid at 150 m, a single pixel is
 unreliable because the well pad and its access track are themselves mapped.
 
 Dominant class across the window, all 68 wells:
@@ -222,8 +222,8 @@ open water somewhere in the window.
 
 This is not a road-verge artifact. CDL's "developed" includes Open Space, which
 is lawn and verge, so the class was checked at the well itself: **31 of the 68
-centre pixels are Developed Low, Medium or High Intensity** — genuinely built-up
-land — and among the 42 developed-window wells the median agricultural fraction
+centre pixels are Developed Low, Medium or High Intensity**: genuinely built-up
+land, and among the 42 developed-window wells the median agricultural fraction
 is **zero**.
 
 The explanation is mundane and should have been anticipated. A USGS
@@ -248,7 +248,7 @@ about does not survive the intersection: all three admissible Spodosol and
 Alfisol candidates sit in developed or wetland windows.
 
 Widening the land-cover rule to "any agricultural pixel in the window" does not
-help — the answer is still 2. The geometry filter and the land-cover filter are
+help, the answer is still 2. The geometry filter and the land-cover filter are
 not independent; they are two views of the same fact, which is that these wells
 are not in farmed, drained ground.
 
@@ -276,5 +276,5 @@ are not in farmed, drained ground.
 
 Everything that does not depend on the wells. The soil hydraulic data, the
 seven-product benchmark, the drained-volume relation, the DRAINMOD file
-specification, and the finding in §5 — which needs no well at all, because it is
+specification, and the finding in §5, which needs no well at all, because it is
 a statement about two measurements of the same soil, not about a simulation.

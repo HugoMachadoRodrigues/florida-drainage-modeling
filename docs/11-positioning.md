@@ -42,7 +42,7 @@ set very large to stop it generating its own runoff.
 ### It does read a retention curve
 
 This corrects an assumption made earlier in this project. SWAT's `.sol` is a
-capacity model — `SOL_AWC`, `SOL_K`, `SOL_BD`, `SOL_Z` — with no retention
+capacity model: `SOL_AWC`, `SOL_K`, `SOL_BD`, `SOL_Z`, with no retention
 curve, so the natural guess is that a curve cannot reach SWATDRAIN's drainage
 term. **That guess is wrong.** Thesis §4.3.1.1, verbatim:
 
@@ -53,7 +53,7 @@ term. **That guess is wrong.** Thesis §4.3.1.1, verbatim:
 
 And §4.3.1.2.5: the water table depth is converted through **van Genuchten** to
 a moisture content per layer, and that overwrites `SOL_ST`, SWAT's stored-water
-state variable. The curve is not decorative — it sets the state variable.
+state variable. The curve is not decorative: it sets the state variable.
 §4.4: "the soil water content follows the soil retention curve, unlike the
 standard SWAT, which usually underestimates the soil water content."
 
@@ -63,7 +63,7 @@ field capacity. **That contrast is itself a usable experimental factor.**
 
 ### What it never asks
 
-Where the curve comes from. The sole documented path is **Rosetta** — a
+Where the curve comes from. The sole documented path is **Rosetta**: a
 texture-driven pedotransfer function with no term capable of expressing
 cementation. And the developers treat the resulting relation as adjustable.
 Thesis Ch. 5, verbatim:
@@ -88,7 +88,7 @@ the study and the sharpest attack on it. See §5.
   reaching streamflow.
 - Two averaging steps stand between a profile and the output: soil map unit →
   representative profile → HRU → area-weighted watershed. Noa-Yarasca et al.
-  (2025) measured what that does — SSURGO-versus-POLARIS agreement was "very
+  (2025) measured what that does: SSURGO-versus-POLARIS agreement was "very
   good" in 88.9% of sub-basin comparisons and **collapsed to 42.9% and 33.3% at
   field scale**.
 
@@ -148,7 +148,7 @@ porosity, saturated and wilting-point water contents.
   one site.
 - **The code is not distributed.** NCSU's model roster lists FLD&STRM, DRAINLOB,
   DRAINMOD-S, DRAINWAT, DRAINMOD-N, DRAINMOD-NII, DRAINMOD-DUFLOW, WATGIS,
-  DRAINMOD-GIS and DRAINMOD-W — and neither GRASS nor FOREST nor DSSAT.
+  DRAINMOD-GIS and DRAINMOD-W, and neither GRASS nor FOREST nor DSSAT.
 - The input burden is the full DRAINMOD-N II carbon and nitrogen set plus soil
   temperature plus roughly a dozen grass physiology parameters.
 
@@ -178,7 +178,7 @@ Two variants reach the core and neither is a counterexample:
   balance equation changed. The new parameters are geometric, not hydraulic.
 - **Luo, Skaggs & Chescheir (2000)**, cold conditions, *Trans. ASAE*
   43(6):1569–1582. This one genuinely does modify hydraulic conductivity and
-  infiltration — but as a **state-dependent multiplier on an already-supplied
+  infiltration, but as a **state-dependent multiplier on an already-supplied
   Ksat**, driven by ice content. It does not change how properties are
   represented, parameterised or obtained, and has no more ability to express
   cementation than the 1978 core.
@@ -193,7 +193,7 @@ NSF grant 1553475. *Full text read.*
 
 This was flagged as the one variant that plausibly *had* to revisit the soil
 hydraulic representation. **It did not.** DM-Urban (Lisenbee et al., 2020) uses
-the soil water characteristic curve exactly as DRAINMOD does — to derive
+the soil water characteristic curve exactly as DRAINMOD does: to derive
 Green-Ampt infiltration parameters and to compute the volume drained at each
 water table level. Underdrain flow is still Hooghoudt and Kirkham. **The
 frozen-core claim in this section survives.**
@@ -220,7 +220,7 @@ Suitability Group G156BC141FL puts the seasonal high water table at 0–30 cm be
 surface in wet periods. That is the regime, not an edge case.
 
 **And SWATDRAIN's middle branch uses precisely that shortcut.** At `IWTDN = 1`
-the water-table factor is porosity minus field-capacity water content — the
+the water-table factor is porosity minus field-capacity water content, the
 approach Brown et al. (2013) measured as wrong by up to three orders of magnitude
 at a shallow water table. So the `IWTDN` = 0 / 1 / 2 contrast is not a
 bookkeeping detail; it is the difference between the shortcut and the curve, and
@@ -256,7 +256,7 @@ Askar 2024. It must be cited and answered, not omitted.
 **1. The perturbation cannot test what this project claims.** Scaling θ by ±30%
 at every pressure head is a *multiplicative* change: it scales the drained-volume
 relation but **preserves its shape**. Paper 1's finding is not that drainable
-porosity is 30% off — it is a concordance of ≤ 0.06, near-zero correlation, and
+porosity is 30% off: it is a concordance of ≤ 0.06, near-zero correlation, and
 it is localised to the narrow depth band where the Bh sits. A uniform scaling
 cannot produce that, so this analysis has not tested it. **Any Paper 3 design
 must perturb curve shape in a depth band, not curve magnitude everywhere, and
@@ -264,7 +264,7 @@ must say why.**
 
 **2. The system is engineered to make storage irrelevant.** Sixty centimetres of
 bioretention media (Ksat 4.5–5.5 cm/hr) over sand (15) over gravel (200), with an
-underdrain, and a **drainage coefficient calibrated to 500 cm/day — deliberately
+underdrain, and a **drainage coefficient calibrated to 500 cm/day, deliberately
 set large "to avoid restricting the drainage rate"**. When the outlet is
 unrestricted, storage properties cannot control the output; water leaves as fast
 as it arrives. What dominated instead was seepage geometry (thickness of the
@@ -274,7 +274,7 @@ media: the perched water table on the Bh *is* the hydrology, and the restrictive
 layer is the thing being parameterised rather than a calibration nuisance.
 
 **3. The regime is different, by the paper's own citation.** See the −6017%
-figure above — it is largest exactly where this project works and smallest where
+figure above: it is largest exactly where this project works and smallest where
 that cell works.
 
 **What this does not excuse.** These are answers, not a dismissal. A reviewer can
@@ -284,9 +284,9 @@ where the drainage outlet is restrictive. That demonstration is the paper.
 
 ## 4. The gap
 
-> Both models elaborate what sits *on top of* the soil hydraulic core — a
+> Both models elaborate what sits *on top of* the soil hydraulic core, a
 > watershed and a routing scheme in one case, a plant and a carbon-nitrogen
-> cycle in the other — while neither interrogates where the soil hydraulic
+> cycle in the other, while neither interrogates where the soil hydraulic
 > numbers come from, and neither has been run on a soil where the pedotransfer
 > route is structurally wrong rather than merely imprecise.
 
@@ -315,7 +315,7 @@ Supporting evidence, by weight:
   behaviour. That is established, by others, at the property level. The
   drainage-model consequence is unclaimed.
 
-## 5. The prior art, read in full — and it does not say what it looked like
+## 5. The prior art, read in full: it does not say what it looked like
 
 **This section previously claimed the project was "attempting to falsify three
 papers, two of them with Skaggs as coauthor". That was wrong, and reading the two
@@ -330,9 +330,9 @@ to approaches for determining soil hydraulic properties. *Transactions of the
 ASAE* **37**(1), 95–102. *Full text read.*
 
 Measured versus estimated θ(h) and K(h) driven through DRAINMOD and PREFLO. Six
-input data sets — measured θ(h) or θ(h) predicted from texture (Baumer), crossed
+input data sets: measured θ(h) or θ(h) predicted from texture (Baumer), crossed
 with measured K(h), K(h) from Millington-Quirk on measured θ(h), and K(h) from
-texture — on three soils: Aycock clay loam (30% clay, 45% sand), Coxville sandy
+texture, on three soils: Aycock clay loam (30% clay, 45% sand), Coxville sandy
 clay loam (32% clay, 63% sand), and Upland sand (3.4% clay, 88.8% sand). Three
 years of Aurora NC weather, 1,180 mm mean rainfall. Drain depth 1,000 mm,
 spacing 15/25/35 m, 500 mm from drain to restrictive layer, Ksat 7.2/16.3/77.5
@@ -364,12 +364,12 @@ tensions between 0 and 1.5 m."
 
 That closes a thirty-one-year arc. **Workman & Skaggs warned in 1994 that a
 magnitude-only perturbation does not test shape sensitivity, and Diab et al.
-(2025) then perturbed the SWCC by ±30% at all heads — a magnitude-only
-perturbation — and reported it insensitive.** The criticism of the 2025 result in
+(2025) then perturbed the SWCC by ±30% at all heads, a magnitude-only
+perturbation, and reported it insensitive.** The criticism of the 2025 result in
 §3 is not this project's invention; it is Skaggs's, from 1994.
 
 **The adverse half, and its boundary.** Deviations in annual ET and drainage
-reached roughly ±100 mm on baselines of 457 mm (Aycock) and 437 mm (Coxville) —
+reached roughly ±100 mm on baselines of 457 mm (Aycock) and 437 mm (Coxville):
 over 20%. But for the Upland **sand**, "the estimation procedures seemed to
 provide data in close agreement to the measured values... with the one exception
 being saturated water content", and deviations were small. The stated reason:
@@ -384,7 +384,7 @@ estimation worked was a free-draining sand at 186 cm/day.**
 
 DRAINMOD 5.0, Padova, a **fulvi-calcaric Cambisol**, loamy in the upper 80 cm,
 silt rising to 68–75% at 2–2.4 m. Lateral Ksat 4.2 cm/hr **by the auger-hole
-method** — a field measurement, not a core. Drains at **8 m spacing**, 0.85 m
+method**: a field measurement, not a core. Drains at **8 m spacing**, 0.85 m
 depth. **No calibration attempted.** Three hypotheses: H1, texture and porosity
 of the top 30 cm only; H2, the same estimation applied to five layers to 200 cm;
 H3, measured retention curves and Ksat.
@@ -425,12 +425,12 @@ table. Paper 1 found that in the spodic horizon it does not: Lin's concordance
 **Two more things worth taking from it.**
 
 Their H3 derived drainable porosity from the **rain-to-rise ratio**,
-μ = P/ΔH, citing Kabat (1988) — the same quantity `hydroPed`'s `syrecover()`
+μ = P/ΔH, citing Kabat (1988), the same quantity `hydroPed`'s `syrecover()`
 computes. That is a published precedent for using the water-table-fluctuation
 estimate as a DRAINMOD input, and it should be cited as such.
 
 And the paper's own numbers are weaker than its abstract. Water table depth:
-R² 0.68/0.69/0.68, efficiency index 0.55/0.51/**0.64** — measured data (H3)
+R² 0.68/0.69/0.68, efficiency index 0.55/0.51/**0.64**: measured data (H3)
 clearly *did* improve the water table, which is this project's response variable.
 Drainage volume: monthly R² only 0.43/0.46/**0.32**, efficiency index
 0.39/0.42/**0.10**. "Even very limited input data gave good predictions" is
@@ -464,7 +464,7 @@ unoccupied.
    Workman & Skaggs (1994) said had to be done.
 3. **Report between-source spread as a ratio to model-versus-observation error**
    against measured water table depth. No paper in this set does it. If the ratio
-   does not exceed 1, there is no paper — and that has to be known before
+   does not exceed 1, there is no paper, and that has to be known before
    writing.
 4. **Use a management threshold as the response variable.** Qasemipour et al.
    (2026, *SERRA*) found identical NSE and PBIAS across four soil databases while
@@ -491,7 +491,7 @@ gSSURGO (793) and POLARIS (454). Two corrections to how that is stated.
 
 The lab-to-field gap is a structure and biopore effect, so it is **largest in
 clay and smallest in sand**. The textbook value for this textural class is under
-2×. A 30× discrepancy in sand is therefore not that artifact — which is a real
+2×. A 30× discrepancy in sand is therefore not that artifact, which is a real
 defence, and it can be given in one table.
 
 **It is measured versus MAPPED, not laboratory versus field.** gSSURGO's Ksat is
@@ -501,8 +501,8 @@ anything; POLARIS is ROSETTA output.
 **And both ends are anomalous.** The measured 23 cm/day sits about **7× below**
 the global laboratory geometric mean for sand; gSSURGO's 793 sits about **5×
 above** it and **2.9× above** the global *field* mean. A reviewer will attack the
-low side first, and the cheap explanations — core compaction, entrapped air,
-fines migration during the test, sample orientation, method or unit error — are
+low side first, and the cheap explanations: core compaction, entrapped air,
+fines migration during the test, sample orientation, method or unit error: are
 all cheaper than four products being simultaneously wrong by 30×.
 
 **Decide in writing which half of the 30× is being claimed, and defend the halves
@@ -516,7 +516,7 @@ The fallback that survives even if the core value is biased is **inverse
 validation**: whatever conductivity and drainable porosity reproduce the observed
 water-table dynamics *is* the effective field value at model support scale. That
 defends the **sign** of the model error rather than the point value of a core,
-and it has a precedent — Mallants et al. (1998), where every core-derived
+and it has a precedent: Mallants et al. (1998), where every core-derived
 description underestimated outflow and only scaled properties matched.
 
 **Lead with drainable porosity, not Ksat.** The Ksat leg is one contested number
@@ -550,7 +550,7 @@ The active programme is three lines:
    model and ranked by multi-criteria decision analysis. The named model inputs
    are about five fields, **one of which is horizontal hydraulic conductivity**.
    *The source of those conductivity values is not stated on any document
-   reached — this is the single most load-bearing unknown for positioning.*
+   reached: this is the single most load-bearing unknown for positioning.*
 2. **Groundwater vulnerability**, improving the DRASTIC index with land use,
    nitrate and interpretable AI, targeted at the surficial aquifer system.
    DRASTIC takes the same property twice: **A** (aquifer media) and **C**
@@ -573,7 +573,7 @@ statement anyone has made about what they want.**
 Experiment, Ona" plotting **cumulative drainage alongside soil moisture at 15,
 30, 45 and 60 cm**. That is the drainage-plus-profile-water signal drainable
 porosity and Ksat control, at the depth band where the Bh horizon sits in
-flatwoods Spodosols, measured in house — and it would sidestep the well problem
+flatwoods Spodosols, measured in house, and it would sidestep the well problem
 in [`10-geometry-screen.md`](10-geometry-screen.md) entirely. **No publication or
 data release from it was found, and the slide does not mention horizons or
 Spodosols. This is a question to ask, not a fact to build on.**
@@ -588,9 +588,9 @@ variant in the family ever revisited how soil hydraulic properties are
 represented or obtained.
 
 And the prior art, read in full rather than from abstracts, is **not adverse**.
-Skaggs wrote the premise in 1994 — "the ability to simulate soil-water storage and
+Skaggs wrote the premise in 1994: "the ability to simulate soil-water storage and
 movement with PREFLO or DRAINMOD was more a function of input data accuracy than
-the model" — and warned in the same paper that perturbing magnitude while holding
+the model": and warned in the same paper that perturbing magnitude while holding
 shape does not test shape. Borin et al. (2000), with Skaggs, then bounded their
 own null to "soils where the profile is homogeneous" and recommended better soil
 description for heterogeneous profiles. Salazar et al. (2008) bounded theirs to
@@ -598,8 +598,8 @@ coarse-textured soils. Diab et al. (2025) perturbed the retention curve's
 magnitude, not its shape, in a cell with a deliberately unrestricted underdrain.
 
 **Every published null was obtained where the profile drains freely.** A Florida
-flatwoods Spodosol is coarse-textured — where the nulls say pedotransfer
-functions work — and vertically heterogeneous with a low-conductivity cemented
+flatwoods Spodosol is coarse-textured, where the nulls say pedotransfer
+functions work, and vertically heterogeneous with a low-conductivity cemented
 layer inside it, where the same authors say they do not. That cell is unoccupied,
 and the authors of the nulls point at it.
 

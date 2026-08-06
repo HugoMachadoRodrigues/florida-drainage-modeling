@@ -176,7 +176,7 @@ Dominant soil order at those 68: **Spodosols 24, Alfisols 22, Entisols 19,
 Mollisols 1, no data 2.**
 
 **Filter trap:** selecting on `aqfr_type_cd == "U"` (unconfined) returns 117
-Florida wells of which **82 tap the Biscayne aquifer** — unconfined, yes, and
+Florida wells of which **82 tap the Biscayne aquifer**: unconfined, yes, and
 highly transmissive karst limestone in Miami-Dade, not flatwoods sand. The
 national aquifer code is the correct filter.
 

@@ -5,9 +5,9 @@ with the source, the numbers, and the verification status. Two claims that a
 literature search produced were **refuted on checking** and are recorded here as
 warnings rather than deleted.
 
-Verification key: **verified** — an independent agent retrieved the primary
-source and confirmed the wording and numbers · **partly** — source and numbers
-correct, some detail of location or framing wrong · **refuted** — do not use.
+Verification key: **verified**: an independent agent retrieved the primary
+source and confirmed the wording and numbers · **partly**: source and numbers
+correct, some detail of location or framing wrong · **refuted**: do not use.
 
 ---
 
@@ -16,7 +16,7 @@ correct, some detail of location or framing wrong · **refuted** — do not use.
 **Amatya, D.M., Sun, G., Skaggs, R.W., & Trettin, C.C. (2003).** Testing of
 DRAINMOD for forested watersheds with non-pattern drainage. ASAE Paper No.
 032046. DOI [10.13031/2013.13761](https://doi.org/10.13031/2013.13761).
-*verified — the full PDF was retrieved and Table 1 checked value by value.*
+*verified, the full PDF was retrieved and Table 1 checked value by value.*
 
 DRAINMOD applied to pine flatwoods at Bradford Forest, 9 km west of Starke,
 Bradford County. And on page 7, verbatim:
@@ -35,7 +35,7 @@ One caveat to state whenever it is cited: the page-1 header reads *"This is not 
 peer-reviewed article."* There is no refereed DRAINMOD application anywhere in
 Florida.
 
-### What we have that they did not use — and the claim not to make
+### What we have that they did not use, and the claim not to make
 
 **Do not claim the data did not exist.** It did. The Florida measured set is the
 University of Florida's own soil characterization data, collected over decades.
@@ -101,7 +101,7 @@ Table 1, Bradford column, verbatim and verified:
 Two things to carry forward carefully. The **30 cm ditch depth is a forested
 non-pattern system**, not an agricultural one; use Circular 1412 for pasture and
 cropland. And the **2.0 m restrictive layer** is stated in the narrative as
-*"estimated as 2 m based on data from Mansell et al. (2000)"* — an estimate, not
+*"estimated as 2 m based on data from Mansell et al. (2000)"*, an estimate, not
 a measurement, which is worth saying when it is adopted.
 
 Not reported anywhere in that paper: effective drain radius, Kirkham depth, weir
@@ -140,12 +140,12 @@ simulation is configured.
   closed dairy in the Lake Okeechobee watershed converted to Pangola hayfield,
   using 1990–1994 observed data and projecting 35 years against a 0.35 mg L⁻¹
   phosphorus limit. **That is a DRAINMOD-lineage model, calibrated on Florida
-  flatwoods grazing land, for a phosphorus objective** — which is the same
+  flatwoods grazing land, for a phosphorus objective**: which is the same
   landscape, the same soils and the same policy driver as the present study.
 
 ---
 
-## Gap 1 — drain depth and ditch geometry: **closed**
+## Gap 1, drain depth and ditch geometry: **closed**
 
 **Boman, B.J., & Tucker, D.P.H. (2002, reviewed 2018).** Drainage systems for
 flatwoods citrus in Florida. UF/IFAS Extension Circular 1412, EDIS document
@@ -169,14 +169,14 @@ Ford, H.W., Beville, C.B., & Carlisle, V.W. (1985), whose reference resolves
 correctly.
 
 **Regulatory ceiling, for context:** SWFWMD's agricultural exemption caps *new*
-field ditches at 24 in, V-shaped, slope ≤ 0.5%. *partly verified — document real
+field ditches at 24 in, V-shaped, slope ≤ 0.5%. *partly verified: document real
 and quotes exact; treat as a permitting limit on new construction, not a
 description of existing systems.*
 
 **What the national standards do not give.** NRCS conservation practice
 standards 607 and 608 contain **no numeric depth criteria** and explicitly defer
 depth, spacing, side slopes and cross-section to the state drainage guide.
-*partly verified — quote exact.* The Florida state supplement could not be
+*partly verified: quote exact.* The Florida state supplement could not be
 retrieved; eFOTG rejects programmatic access.
 
 **One physical constraint worth carrying into the geometry:** NEH Part 650
@@ -206,8 +206,8 @@ is 2 points/m²; Florida has five times that.
 Coverage at our sites, queried directly: **1 m DEM at 62 of 68 wells (91%),
 lidar point cloud at 66 of 68 (97%)**.
 
-Detection is reliable. In the Delmarva Peninsula — a low-relief agricultural
-landscape closely analogous to the flatwoods — a U-Net on lidar-derived
+Detection is reliable. In the Delmarva Peninsula, a low-relief agricultural
+landscape closely analogous to the flatwoods, a U-Net on lidar-derived
 topography gave precision 0.88 and recall 0.89.
 
 **Depth is not reliable, and this must be stated.** Two independent problems:
@@ -226,10 +226,10 @@ as though it were surveyed.
 
 ---
 
-## Gap 2 — a crop file for Florida pasture: **closed by construction**
+## Gap 2, a crop file for Florida pasture: **closed by construction**
 
 **No published DRAINMOD crop file exists for bahiagrass, or for any Florida
-pasture, or for grazed pasture anywhere.** *verified — the negative result held
+pasture, or for grazed pasture anywhere.** *verified, the negative result held
 up under independent checking of the NCSU DRAINMOD publication list and the
 DRAINMOD, DRAINMOD-NII, DRAINMOD-DSSAT, DRAINMOD-FOREST and DRAINMOD-GRASS
 literatures.*
@@ -245,18 +245,18 @@ running the model on perennial grass.
   field scale model for perennial bioenergy grass ecosystems in lowland areas.
   *Environmental Modelling & Software* **84**, 226–239.
   DOI [10.1016/j.envsoft.2016.06.029](https://doi.org/10.1016/j.envsoft.2016.06.029)
-  — *verified against Crossref, OpenAlex, OSTI 1396566 and DOE final report
+. *verified against Crossref, OpenAlex, OSTI 1396566 and DOE final report
   OSTI 1437923.*
   This is DRAINMOD-GRASS: DRAINMOD-FOREST with the tree growth module replaced
   by a process-based perennial grass module. **The name appears only inside the
   paper, never in the title**, which is why a title search returns nothing and
   why one verification pass wrongly reported the model as non-existent. An
   earlier version of this document cited it as "Tian, S., Youssef, M.A.,
-  Sun, G., et al." — Sun is not an author.
+  Sun, G., et al.": Sun is not an author.
   Validated at **one site only**: three 0.8 ha switchgrass plots, Lenoir County
   NC, 2009–2013, on Pantego and Rains fine-loamy Ultisols. Daily water-table
   NSE 0.86. **Never Florida, never bahiagrass, never grazed pasture**, and the
-  code is not distributed — it is absent from NCSU's model roster, which does
+  code is not distributed: it is absent from NCSU's model roster, which does
   not list FOREST or DSSAT either. See [`11-positioning.md`](11-positioning.md).
 - **Bechtold, I., Köhne, S., Youssef, M.A., Lennartz, B., & Skaggs, R.W. (2007).**
   DRAINMOD-N II on a subsurface-drained grassland in northern Germany. Paywalled;
@@ -272,14 +272,14 @@ running the model on perennial grass.
 ### Parameters to build from
 
 **Rooting depth.** Boeri, P.A. (2018/2019), UF PhD dissertation, Table 4-2(a).
-*partly verified — the six root-length-density values were confirmed verbatim
+*partly verified, the six root-length-density values were confirmed verbatim
 against the PDF.* Argentine bahiagrass in 120 cm columns, root length density in
 cm cm⁻³ for 1–30 / 30–60 / 60–90 cm: well-watered **5.00 / 1.81 / 0.03**;
 dry-down **1.37 / 0.48 / 0.10**. Root depth development approximately
 0.6–1.4 cm day⁻¹.
 
 Pensacola bahiagrass reached 60 cm after 90–120 days, with RLD ≥ 1.5 cm cm⁻³ at
-30–35 cm (Miller & McCarty 2001, as reported in Boeri's literature review — cite
+30–35 cm (Miller & McCarty 2001, as reported in Boeri's literature review, cite
 it that way, not directly).
 
 **Excess water stress.** UF/IFAS Extension Okeechobee County (2024): established
@@ -294,7 +294,7 @@ less than 14 days with minimum to no negative impacts."*
 
 **Growing season shape.** The same NRCS document gives monthly dry-matter
 production fractions for Pensacola bahiagrass, February through October:
-0.01, 0.03, 0.14, 0.14, 0.17, 0.19, 0.17, 0.14, 0.03 — zero November to January,
+0.01, 0.03, 0.14, 0.14, 0.17, 0.19, 0.17, 0.14, 0.03, zero November to January,
 about 87% between April and September. That is the rooting-depth schedule's
 shape, directly.
 
@@ -312,16 +312,16 @@ is a judgement this study will have to make and document.
 ### Two claims refuted on checking
 
 **Do not cite Sigua et al. (2012) for a flooding yield penalty.** The citation
-is correct — Sigua, G.C., Williams, M.M., Chase Jr., C.C., Albano, J., &
+is correct: Sigua, G.C., Williams, M.M., Chase Jr., C.C., Albano, J., &
 Kongchum, M. (2012), *Agricultural Sciences* **3**(4), 491–500, doi
-10.4236/as.2012.34058 — but the paper concludes close to the opposite of what
+10.4236/as.2012.34058, but the paper concludes close to the opposite of what
 was claimed. Bahiagrass dry matter yield was **not** significantly affected by
 flooding (F = 2.04, not significant), and the flooding × nitrogen interaction was
 also not significant. Only nitrogen mattered. A search summary read a descriptive
 trend as a result.
 
 **Runion, not Prior.** The 10-year bahiagrass pasture root study is
-**Runion, G.B., Prior, S.A., & Torbert, H.A.** — first authorship was inverted in
+**Runion, G.B., Prior, S.A., & Torbert, H.A.**: first authorship was inverted in
 the search, and no journal was given.
 
 Both were caught by an independent verification pass. Neither would have survived
@@ -329,7 +329,7 @@ review, and the first would have been a substantive misrepresentation.
 
 ---
 
-## Gap 3 — depth to the impermeable layer: **decided, with the data that forced the decision**
+## Gap 3, depth to the impermeable layer: **decided, with the data that forced the decision**
 
 Statewide surfaces exist. They do not agree with each other, and that
 disagreement settles the question.
@@ -344,7 +344,7 @@ disagreement settles the question.
 
 **And they disagree completely.** Over 165,313 overlapping cells in the SFWMD
 Lower West Coast, USGS DS926 surficial thickness has a median of 96 ft against
-SFWMD's water-table unit at 25 ft — a bias of +72 ft and a **correlation of
+SFWMD's water-table unit at 25 ft, a bias of +72 ft and a **correlation of
 r = 0.00**. Only when SFWMD's water-table, Tamiami confining and lower Tamiami
 units are summed does the agreement become reasonable (median 93 vs 96 ft,
 r = 0.62).

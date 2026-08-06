@@ -1,7 +1,7 @@
 # Paper 2, in one page
 
 The paper that is already sitting on the disk. It needs no drainage model, no
-monitoring well, no site population, and no answer to the Ke question — which is
+monitoring well, no site population, and no answer to the Ke question, which is
 why it comes before everything else in this repository.
 
 ---
@@ -16,8 +16,8 @@ horizon begins to release water**
 The first version of this document claimed the product error was a **shape**
 error. **That was wrong, and a reviewer would have caught it immediately.**
 
-In soil physics, "scale" means scaling of the **pressure-head axis** — that is
-α — while n, m and λ are the shape parameters, and θs and θr are the scale
+In soil physics, "scale" means scaling of the **pressure-head axis**: that is
+α, while n, m and λ are the shape parameters, and θs and θr are the scale
 parameters on the water-content axis (Haverkamp et al. 2005, *SSSAJ* 69;
 Lassabatère et al. 2006, *SSSAJ* 70). An α wrong by four times is a **horizontal
 relocation** of the drainable porosity profile, and a projection that fits only a
@@ -75,7 +75,7 @@ gSSURGO says 14 cm.** In Florida flatwoods the seasonal high water table sits at
 is a first-order misplacement inside precisely the depth band that governs
 grazing, trafficability and drainage design.
 
-**On V(d) the error is almost pure amplitude** — 0.81 to 0.99 of the squared
+**On V(d) the error is almost pure amplitude**: 0.81 to 0.99 of the squared
 error, with irreducible shape at 0.00–0.01. Integrating over depth destroys the
 displacement signal. That is why the paper must report Sy(d), and it is also the
 reason the sensitivity literature has not seen this.
@@ -92,8 +92,8 @@ half of the table.
 
 **The closest published relative, which must be cited in the Introduction.**
 Lehmann, Bickel, Wei & Or (2020), *WRR* 56, e2019WR025963: ROSETTA3 parameters
-pass conventional fit statistics while a derived integral quantity — the stage-1
-evaporation length, which is essentially 1/α — is unphysical over roughly 30% of
+pass conventional fit statistics while a derived integral quantity, the stage-1
+evaporation length, which is essentially 1/α: is unphysical over roughly 30% of
 global land, and they respond by constraining α during fitting. **This paper is
 that argument with drainage in place of evaporation and a cemented taxonomic
 subset in place of the globe.** Say so explicitly or a reviewer will.
@@ -135,8 +135,8 @@ Data: `data/shape_vs_magnitude.csv`, `data/shape_three_way.csv`.
    [`02-data-inventory.md`](02-data-inventory.md) and has to appear in the paper.
 5. **One boundary check.** Fatichi et al. (2020, *Nat. Commun.*) concluded that
    soil structure's effect on retention is "relatively minor". These horizons are
-   opposite-sign structure — loss of coarse pores by cementation, not macropore
-   gain — and that has to be said, or the paper reads as accidentally
+   opposite-sign structure: loss of coarse pores by cementation, not macropore
+   gain, and that has to be said, or the paper reads as accidentally
    contradicting a *Nature Communications* result.
 
 ## What it explicitly does not need
@@ -150,7 +150,7 @@ drainage paper.
 ## Where it goes
 
 **Vadose Zone Journal.** It runs a standing Soil Hydraulic Properties focus topic
-and published Schaap et al. (2024) — one of the six products evaluated here —
+and published Schaap et al. (2024), one of the six products evaluated here,
 with property-level validation and no simulation. So a benchmark without a model
 is unambiguously in scope, which is the question that decided whether this paper
 can be written before the drainage work.
@@ -159,9 +159,9 @@ can be written before the drainage work.
 
 The drainage paper becomes Paper 3, and its question narrows to something that
 follows directly from this one: **does a depth
-displacement of the drainable porosity profile — invisible in the integral, and
-placing the onset of drainage at 12 cm instead of 45 cm — move a simulated water
+displacement of the drainable porosity profile, invisible in the integral, and
+placing the onset of drainage at 12 cm instead of 45 cm: move a simulated water
 table?** That is
 already pre-registered in [`12-preregistration.md`](12-preregistration.md),
-including the outcome — a flat response — that would close the question with a
+including the outcome, a flat response, that would close the question with a
 negative. It can wait for the sites and the auger without blocking anything.

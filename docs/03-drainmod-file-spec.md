@@ -50,7 +50,7 @@ to 50 cm. The `_Ctrl` variants of the shipped crop files differ from their
 conventional twins **in these two lines and nothing else**.
 
 Editing the `.GEN` weir line while the `.CIN` supplies one changes nothing at
-all — verified across seven runs in both versions, to six decimal places.
+all: verified across seven runs in both versions, to six decimal places.
 Editing the `.CIN` schedule changes a great deal:
 
 | weir 150 cm all year vs 30 cm May–August | |
@@ -87,8 +87,8 @@ subirrigation against 0 in mode 1.
 
 ## The soil chain, and why this package exists
 
-DRAINMOD needs six soil inputs. Two are measured — the retention curve and the
-wilting point — and three are derived from them: Green-Ampt parameters, upward
+DRAINMOD needs six soil inputs. Two are measured, the retention curve and the
+wilting point, and three are derived from them: Green-Ampt parameters, upward
 flux, and the drained volume against water-table depth. The reference report is
 explicit that *the slope of the drainage volume-water table depth relationship
 is the drainable porosity*.
@@ -97,8 +97,8 @@ The companion package reproduces that relation from a measured retention curve b
 integrating the hydrostatic-equilibrium profile, and agrees with DRAINMOD's own
 `.WDV` to a maximum of **6 × 10⁻⁵ cm** over 603 points across three layers.
 
-In DRAINMOD 7 the derivation runs on van Genuchten parameters — the failing
-routine is `HYDK_GENUCHTEN` — and the installation ships a ROSETTA file for the
+In DRAINMOD 7 the derivation runs on van Genuchten parameters, the failing
+routine is `HYDK_GENUCHTEN`, and the installation ships a ROSETTA file for the
 texture route. That is the route `hydroPed` measured at a concordance of 0.06 or
 below for drainable porosity in Florida spodic horizons, and the reason for
 supplying measured curves instead.

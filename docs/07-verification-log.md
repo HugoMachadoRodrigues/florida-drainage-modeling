@@ -24,8 +24,8 @@ holding the per-layer retention curves, and `Example_voldrained.wdv`, holding th
 drained volume against water-table depth derived from them. Together they close a
 validation loop.
 
-The relation was reimplemented in R from published physics — drainage to
-equilibrium, integrating the deficit over the hydrostatic profile — and compared
+The relation was reimplemented in R from published physics: drainage to
+equilibrium, integrating the deficit over the hydrostatic profile, and compared
 against DRAINMOD's own output at every point:
 
 | layer | depth | points | maximum absolute difference |
@@ -88,7 +88,7 @@ the authority.**
 ## Drainage mode
 
 The integer immediately after the drainage section header. Established by three
-shipped projects — `CDP`, `SIP`, `DHP` — that carry **byte-identical drainage
+shipped projects, `CDP`, `SIP`, `DHP`, that carry **byte-identical drainage
 geometry** and differ only in that integer, and by the `.PRJ` key `DrainMode`
 matching it.
 
@@ -161,6 +161,6 @@ as invalid rather than reported as a negative result.
 
 **Running a test before establishing a baseline.** The version 6 weir test was
 run on edited files without first confirming that the unedited project ran at
-all. It did not, for an unrelated reason — the stale paths above — and the null
+all. It did not, for an unrelated reason, the stale paths above, and the null
 result would have been meaningless. Caught only because the console output was
 read carefully.

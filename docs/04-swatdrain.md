@@ -46,8 +46,8 @@ SWAT configuration:
 - channel geometry and routing parameters
 
 The soil hydraulic inputs enter per HRU rather than per field, which means the
-question this study asks — does the source of soil hydraulic data change the
-prediction — becomes a question about **how soil variability aggregates within
+question this study asks: does the source of soil hydraulic data change the
+prediction: becomes a question about **how soil variability aggregates within
 an HRU**, not only about the point value. That is a genuine complication and it
 should be stated in the paper rather than glossed.
 

@@ -42,7 +42,7 @@ obtain one from an existing Florida DRAINMOD application. Ask at RCREC first.
 
 **Blocks:** site-specific realism. Spacing alone is not a drainage system.
 
-Not in NHD, not in AHED, not in WMS — all three were checked. AHED carries
+Not in NHD, not in AHED, not in WMS: all three were checked. AHED carries
 ownership, which names the water control districts that would hold as-built
 drawings: SFWMD, Lake Worth Drainage District, North St. Lucie River WCD, Central
 Broward WCD, Acme Improvement District, Fort Pierce Farms WCD, South Indian River

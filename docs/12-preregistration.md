@@ -16,8 +16,8 @@ Two things had to be decided before writing code or text: **what to perturb**, a
 evidence that forced each choice, and with the result that would kill the study
 written down in advance.
 
-The third open item — whether the measured 23 cm/day laboratory Ksat or the mapped
-793 cm/day is the anomaly ([`11-positioning.md`](11-positioning.md) §6) — is a
+The third open item: whether the measured 23 cm/day laboratory Ksat or the mapped
+793 cm/day is the anomaly ([`11-positioning.md`](11-positioning.md) §6): is a
 field measurement, not a design decision, and is not settled here.
 
 Script: [`../scripts/shape_vs_magnitude.R`](../scripts/shape_vs_magnitude.R).
@@ -25,7 +25,7 @@ Output: `data/shape_vs_magnitude.csv`.
 
 ---
 
-## Decision 1 — perturb curve SHAPE, and the evidence that says shape is the
+## Decision 1: perturb curve SHAPE, and the evidence that says shape is the
 ## right target
 
 ### Why the question exists
@@ -46,7 +46,7 @@ exactly that design, about the two sensitivity studies preceding theirs:
 > relationship was not studied.**
 
 They then studied shape and found it mattered, most strongly at tensions between
-0 and 1.5 m — the wet end.
+0 and 1.5 m, the wet end.
 
 So the design question is empirical: **is the real product-versus-measured error
 in DRAINMOD's soil input a magnitude error or a shape error?** If magnitude,
@@ -54,8 +54,8 @@ Diab's null applies and there is no paper.
 
 ### The measurement
 
-For each of the stratified spodic profiles — a spodic layer plus at least one
-other measured layer, with complete van Genuchten curves — the layered
+For each of the stratified spodic profiles, a spodic layer plus at least one
+other measured layer, with complete van Genuchten curves, the layered
 drained-volume relation was computed under hydrostatic equilibrium,
 
 ```
@@ -75,8 +75,8 @@ A ±30% multiplicative perturbation is, on this decomposition, exactly
 magnitude = 0.30 and shape = 0.
 
 The same decomposition was applied to **Sy(d) = dV/dd**, the drainable porosity
-profile — the quantity Paper 1 measured, and the quantity DRAINMOD is most
-sensitive to for drain flow — and separately to Sy restricted to the depth band
+profile, the quantity Paper 1 measured, and the quantity DRAINMOD is most
+sensitive to for drain flow, and separately to Sy restricted to the depth band
 of the spodic horizon.
 
 ### The result
@@ -110,7 +110,7 @@ Fraction of the error that rescaling cannot remove, on Sy(d):
 of six products.** Between 54% and 64% of what the products get wrong about Sy(d)
 survives the best possible rescaling. A magnitude-only perturbation cannot reach
 it. Schaap et al. is the exception at 0.28, and its error is dominated by a scale
-factor of 0.623 — it underestimates the whole relation by 38%.
+factor of 0.623: it underestimates the whole relation by 38%.
 
 The parameter comparison shows why. On the 589 measured spodic layers, medians:
 
@@ -121,7 +121,7 @@ The parameter comparison shows why. On the 589 measured spodic layers, medians:
 | n | **1.800** | 1.560 | 1.479 | 2.691 | 3.780 | 2.415 | 1.603 |
 | θs | **0.400** | 0.428 | 0.390 | 0.366 | 0.407 | 0.395 | 0.407 |
 
-**θs — the magnitude anchor — is close to right in every product.** What is wrong
+**θs, the magnitude anchor, is close to right in every product.** What is wrong
 is α, by up to a factor of four, and n, by up to a factor of two. Those are the
 two parameters that set *where the curve drops and how steeply*. The products get
 the amount of water right and the shape of its release wrong.
@@ -149,7 +149,7 @@ signal, and it determines the perturbation design below.
 ### The design that follows
 
 **Real arms.** Six products against measured, on the stratified spodic profiles.
-These are not synthetic perturbations — they are the shape errors the products
+These are not synthetic perturbations: they are the shape errors the products
 actually make, and their sizes are tabulated above.
 
 **Synthetic ladder, to locate the detection floor.** Perturb **only the spodic
@@ -160,7 +160,7 @@ bracketing the observed product range (0.141 to 0.361). Reported as simulated
 response against `Sy_shape`, so the product arms can be read off the same axis.
 
 **Negative control, and it is a real gate.** A uniform ±30% multiplicative
-perturbation of θ at all heads in all layers — Diab's perturbation exactly. **This
+perturbation of θ at all heads in all layers: Diab's perturbation exactly. **This
 must reproduce a null.** If it produces a response comparable to the shape ladder,
 then DRAINMOD does not distinguish shape from magnitude, the entire framing
 collapses, and that must be reported rather than worked around.
@@ -172,11 +172,11 @@ retention curve genuinely does not matter.
 
 ---
 
-## Decision 2 — the number that decides whether there is a paper
+## Decision 2: the number that decides whether there is a paper
 
 Between-source spread means nothing on its own. It is reported **as a ratio to
 the model's own error against observation**, which no paper in
-[`REFERENCES.md`](../REFERENCES.md) does — Silwimba et al. (2025) explicitly
+[`REFERENCES.md`](../REFERENCES.md) does: Silwimba et al. (2025) explicitly
 declines to, and Baroni et al. (2017) does not either.
 
 ### Definition
@@ -215,7 +215,7 @@ this on its own.
 | outcome | what is written |
 |---|---|
 | R ≥ 1 **or** R_days ≥ 1 | the soil data source dominates model error in the spodic horizon; the primary result |
-| both < 1, shape ladder responds | the source choice is real but below the model's error floor — reported as a bounded negative, with the ladder showing what shape error *would* be needed |
+| both < 1, shape ladder responds | the source choice is real but below the model's error floor: reported as a bounded negative, with the ladder showing what shape error *would* be needed |
 | both < 1, shape ladder flat, Ksat control responds | **DRAINMOD is insensitive to retention-curve shape in this system.** Diab's null extends to Spodosols. Published as a negative, and it closes the question rather than leaving it open |
 
 The third row is a real possible outcome and it is not a failure. It would mean
@@ -236,7 +236,7 @@ the observed water table and report **the drainable porosity that calibration
 assigns to the spodic horizon, against the measured distribution over the
 stratified spodic profiles.** If recovering the observed water table from a
 product's inputs requires a spodic drainable porosity outside the measured range,
-that indicts standing practice using the field's own workflow — and it is a
+that indicts standing practice using the field's own workflow, and it is a
 stronger result than a spread statistic.
 
 ---
