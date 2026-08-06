@@ -20,10 +20,9 @@
 ##           Positive means the product is systematically too dry.
 ##      MRE  mean relative error, their Eq. 9, in percent, same sign convention.
 ##      AIC  their Eq. 11, which penalises a PTF by its number of predictors.
-##      variogram  their functional evaluation #1 asks whether a product
-##           reproduces the observed SPATIAL structure, not just the observed
-##           values. It does not, and that is the spatial statement of what this
-##           paper calls dispersion.
+##      Their functional evaluation #1 asks whether a product reproduces the
+##      observed SPATIAL structure. That half is large enough to have its own
+##      script: see analysis/spatial_structure.R.
 ##      Their own words on ROSETTA, which is this paper's thesis found in
 ##      European data and left as an aside: "ROSETTA is the most precise PTF in
 ##      terms of water storage ... partly because this indirect method is
@@ -42,6 +41,10 @@
 ##      fixed classes of the target, which shows a distribution collapsing
 ##      without asking the reader to interpret a ratio;
 ##      two aggregation scales reported side by side.
+##
+##  The spatial half of their functional evaluation is large enough to have its
+##  own script and lives in analysis/spatial_structure.R: variograms, the nested
+##  model, and ordinary kriging.
 ##
 ##  Reads only:   data/final_sandy_set.rds, data/d1_corrected.rds
 ##  Writes only:  data/functional_evaluation_metrics.rds
@@ -239,137 +242,6 @@ cat("  sample piles into one class cannot separate the classes either side of it
 
 
 ## ===========================================================================
-##  DOES THE PRODUCT REPRODUCE THE OBSERVED SPATIAL STRUCTURE?
-## ===========================================================================
-## Nasta et al. compare the semi-variogram of the observed target with the
-## semi-variogram of the PTF-predicted target, and fit the model of
-## their Eq. 14. If a product's variogram has a lower sill, the product carries
-## less spatial variance than the landscape does. It is the same claim as the
-## dispersion ratio, made in space.
-
-loc <- unique(m[, c("profile_id", "lon", "lat")])
-G <- merge(R, loc, by = "profile_id")
-G$lon <- num(G$lon); G$lat <- num(G$lat)
-G <- G[is.finite(G$lon) & is.finite(G$lat), ]
-
-## great-circle distance in km, adequate at this extent
-d_km <- function(lo, la) {
-  n <- length(lo); r <- 6371
-  la1 <- outer(la, la, function(a, b) (a + b) / 2) * pi / 180
-  dla <- outer(la, la, "-") * pi / 180
-  dlo <- outer(lo, lo, "-") * pi / 180
-  r * sqrt(dla^2 + (cos(la1) * dlo)^2)
-}
-DM <- d_km(G$lon, G$lat)
-LAG <- seq(0, 240, by = 20)          # 12 lags to 240 km
-
-## ---- is a transformation needed, and which one? ---------------------------
-## Variogram practice usually asks for a target that is at least symmetric,
-## because the classical estimator squares the differences and a heavy tail then
-## dominates every lag class. So test it rather than assume it.
-
-DIST <- NULL
-skew <- function(x) { x <- x[is.finite(x)]
-  mean((x - mean(x))^3) / mean((x - mean(x))^2)^1.5 }
-kurt <- function(x) { x <- x[is.finite(x)]
-  mean((x - mean(x))^4) / mean((x - mean(x))^2)^2 - 3 }
-for (nm in c("reference", ORD)) {
-  z <- if (nm == "reference") G$obs else G[[CL[nm]]]
-  z <- z[is.finite(z) & z > 0]
-  DIST <- rbind(DIST, data.frame(
-    series = if (nm == "reference") "reference" else PR[[nm]], n = length(z),
-    skew = skew(z), kurt = kurt(z), sw_p = shapiro.test(z)$p.value,
-    skew_log = skew(log(z)), kurt_log = kurt(log(z)),
-    sw_log_p = shapiro.test(log(z))$p.value))
-}
-
-cat("\n", strrep("-", 78), "\n", sep = "")
-cat("IS A TRANSFORMATION NEEDED?  D1 on the original and the logarithmic scale\n")
-cat(strrep("-", 78), "\n\n", sep = "")
-cat(sprintf("  %-15s %5s %8s %8s %11s %9s %9s %11s\n", "series", "n",
-            "skew", "kurtosis", "Shapiro p", "skew log", "kurt log", "Shapiro p"))
-for (i in seq_len(nrow(DIST))) { z <- DIST[i, ]
-  cat(sprintf("  %-15s %5d %8.2f %8.2f %11.1e %9.2f %9.2f %11.1e\n", z$series,
-              z$n, z$skew, z$kurt, z$sw_p, z$skew_log, z$kurt_log, z$sw_log_p)) }
-cat("\n  The reference is already near-symmetric, at skew 0.28 and excess kurtosis\n")
-cat("  -0.02, and a log transform makes it WORSE, at skew -0.51. Every product is\n")
-cat("  strongly right-skewed with a heavy tail, and the log does not repair that\n")
-cat("  either: gSSURGO keeps skew 3.20 and excess kurtosis 18.9 after it. Logging\n")
-cat("  would therefore damage the one well-behaved series, fail to fix the six\n")
-cat("  others, and put the sills on a scale on which they are no longer variances\n")
-cat("  of the quantity the paper is about. The heavy tails are handled by a robust\n")
-cat("  ESTIMATOR instead, which is what such an estimator exists for.\n")
-
-## ---- the two estimators ---------------------------------------------------
-## Matheron squares the differences and is the definition; Cressie and Hawkins
-## (1980) replace the square with a fourth power of a mean square root, which
-## bounds the influence of an outlying pair.
-vario <- function(z, robust = FALSE) {
-  ok <- is.finite(z)
-  dd <- DM[ok, ok]; zz <- z[ok]
-  ut <- upper.tri(dd)
-  dif <- outer(zz, zz, "-")[ut]
-  b   <- cut(dd[ut], LAG)
-  g <- if (robust)
-    tapply(dif, b, function(v) { n <- length(v)
-      (mean(abs(v)^0.5)^4) / (0.457 + 0.494/n + 0.045/n^2) / 2 })
-  else
-    tapply(dif, b, function(v) mean(v^2) / 2)
-  n <- tapply(dif, b, length)
-  data.frame(h = (LAG[-length(LAG)] + LAG[-1]) / 2, gamma = as.numeric(g),
-             pairs = as.numeric(n))
-}
-
-## the model of Nasta et al. Eq. 14, gamma(h) = c[1 - exp(-h^1.5 / r^1.5)],
-## fitted by least squares weighted by the number of pairs in each lag class
-fit_model <- function(v) {
-  v <- v[is.finite(v$gamma) & v$pairs >= 30, ]
-  if (nrow(v) < 4) return(c(sill = NA, range = NA, r2 = NA))
-  ss <- function(par) {
-    p <- par[1]^2; rr <- par[2]^2
-    sum(v$pairs * (v$gamma - p * (1 - exp(-(v$h^1.5) / (rr^1.5))))^2)
-  }
-  o <- optim(c(sqrt(max(v$gamma)), sqrt(80)), ss, method = "Nelder-Mead")
-  sill <- o$par[1]^2; rng <- o$par[2]^2
-  pred <- sill * (1 - exp(-(v$h^1.5) / (rng^1.5)))
-  c(sill = sill, range = sqrt(3) * rng,
-    r2 = 1 - sum((v$gamma - pred)^2) / sum((v$gamma - mean(v$gamma))^2))
-}
-
-VG <- NULL
-VEMP <- list()
-for (nm in c("reference", ORD)) {
-  z  <- if (nm == "reference") G$obs else G[[CL[nm]]]
-  vm <- vario(z, FALSE); vr <- vario(z, TRUE)
-  fm <- fit_model(vm);   fr <- fit_model(vr)
-  VEMP[[nm]] <- list(matheron = vm, robust = vr)
-  VG <- rbind(VG, data.frame(
-    product = if (nm == "reference") "reference" else PR[[nm]],
-    sill = fr["sill"], range_km = fr["range"], r2 = fr["r2"],
-    sill_matheron = fm["sill"], r2_matheron = fm["r2"]))
-}
-rownames(VG) <- NULL
-VG$sill_ratio <- VG$sill / VG$sill[1]
-VG$sill_ratio_matheron <- VG$sill_matheron / VG$sill_matheron[1]
-
-cat("\n", strrep("-", 78), "\n", sep = "")
-cat("SPATIAL STRUCTURE  semi-variogram of D1, model of Nasta et al. Eq. 14\n")
-cat(strrep("-", 78), "\n\n", sep = "")
-cat(sprintf("  %-15s %10s %8s %8s %6s %12s %8s %6s\n", "series",
-            "sill rob", "range", "R2", "ratio", "sill Matheron", "R2", "ratio"))
-for (i in seq_len(nrow(VG))) { z <- VG[i, ]
-  cat(sprintf("  %-15s %10.1f %8.0f %8.2f %6.3f %12.1f %8.2f %6.3f\n", z$product,
-              z$sill, z$range_km, z$r2, z$sill_ratio,
-              z$sill_matheron, z$r2_matheron, z$sill_ratio_matheron)) }
-cat("\n  The robust estimator is the reporting default. The two agree closely on\n")
-cat("  every series except gSSURGO, whose Matheron sill of 131.3 exceeds the\n")
-cat("  reference and is produced entirely by a small number of outlying pairs:\n")
-cat("  robustly estimated it is 11.5, or 14% of the reference, which places\n")
-cat("  gSSURGO with the other collapsed products rather than apart from them. The\n")
-cat("  robust estimator also fits better on five of the seven series.\n")
-
-
-## ===========================================================================
 ##  DOES THE PARAMETRIC ERROR PREDICT THE FUNCTIONAL ERROR?
 ## ===========================================================================
 ## Nasta et al. Fig. 8 relates the relative error at the parametric stage to the
@@ -411,95 +283,7 @@ cat("  water storage in a European transect. A comparable coupling here means th
 cat("  functional error is inherited from the retention error and is not an\n")
 cat("  artefact of the propagation.\n\n")
 
-saveRDS(list(parametric = P1, functional = P2, bins = BINS, variogram = VG,
-             variogram_empirical = VEMP, distribution = DIST, link = LINK,
-             heads = HD, wet = WET, lags = LAG, bin_breaks = brk, bin_labels = lab),
+saveRDS(list(parametric = P1, functional = P2, bins = BINS, link = LINK,
+             heads = HD, wet = WET, bin_breaks = brk, bin_labels = lab),
         file.path(D, "data/functional_evaluation_metrics.rds"))
 cat("written: data/functional_evaluation_metrics.rds\n")
-
-
-## ===========================================================================
-##  SUPPLEMENTARY FIGURE S2   the variograms, so the sills can be seen
-## ===========================================================================
-## A sill reported as a number is a claim; a variogram drawn on shared axes is
-## the evidence for it. Panel (a) overlays the seven fitted models so the
-## collapse is visible at once, and the rest give each series its own empirical
-## points against its fit.
-
-FIG <- file.path(D, "figures"); dir.create(FIG, showWarnings = FALSE, recursive = TRUE)
-DPI <- 500; PS <- 12
-COL <- c(reference = "black", polaris = "#E69F00", rosetta = "#0072B2",
-         solus_rosetta = "#56B4E9", schaap = "#3A5FCD", ssurgo = "#7F7F7F",
-         cogtf = "#009E73")
-SER <- c("reference", ORD)
-NM  <- c(reference = "reference", PR)
-
-model <- function(h, sill, rng) sill * (1 - exp(-(h^1.5) / ((rng / sqrt(3))^1.5)))
-## the axis holds both estimators on every panel, so nothing is clipped and the
-## gap between them on gSSURGO is visible rather than hidden
-YMAX <- max(vapply(VEMP, function(v)
-  max(c(v$matheron$gamma[v$matheron$pairs >= 30],
-        v$robust$gamma[v$robust$pairs >= 30]), na.rm = TRUE), 0)) * 1.05
-
-if (!interactive()) pdf(file.path(tempdir(), "screen.pdf"), width = 12, height = 6)
-
-for (target in c("screen", "file")) {
-  if (target == "file")
-    png(file.path(FIG, "variograms.png"), width = 12, height = 6.4, units = "in",
-        res = DPI, pointsize = PS, bg = "white")
-
-  par(mfrow = c(2, 4), mar = c(3.6, 4.0, 2.6, 0.8), oma = c(2.2, 1.6, 3.2, 0.6),
-      mgp = c(2.3, 0.6, 0), tcl = -0.3, las = 1)
-
-  ## (a) every fitted model on one axis
-  plot(NA, xlim = c(0, max(LAG)), ylim = c(0, YMAX), xlab = "lag distance, km",
-       ylab = expression(gamma(h)*","~cm^2), cex.axis = 1.0, cex.lab = 1.05)
-  grid(col = "grey92", lty = 1)
-  hh <- seq(1, max(LAG), by = 2)
-  for (s in SER) {
-    z <- VG[VG$product == NM[[s]], ]
-    if (!is.finite(z$sill)) next
-    lines(hh, model(hh, z$sill, z$range_km), col = COL[[s]],
-          lwd = if (s == "reference") 3.2 else 1.8,
-          lty = if (s == "reference") 1 else 2)
-  }
-  mtext("(a) fitted models, all series", 3, line = 0.6, adj = 0, font = 2, cex = 0.95)
-  legend("topleft", bty = "n", cex = 0.78, lwd = c(3.2, rep(1.8, 6)),
-         lty = c(1, rep(2, 6)), col = COL[SER], legend = unname(NM[SER]))
-
-  ## the individual series, both estimators on the same panel
-  for (s in SER) {
-    vm <- VEMP[[s]]$matheron; vm <- vm[vm$pairs >= 30, ]
-    vr <- VEMP[[s]]$robust;   vr <- vr[vr$pairs >= 30, ]
-    z  <- VG[VG$product == NM[[s]], ]
-    plot(NA, xlim = c(0, max(LAG)), ylim = c(0, YMAX), xlab = "lag distance, km",
-         ylab = expression(gamma(h)*","~cm^2), cex.axis = 1.0, cex.lab = 1.05)
-    grid(col = "grey92", lty = 1)
-    if (is.finite(z$sill)) {
-      abline(h = z$sill, col = COL[[s]], lty = 3, lwd = 1.1)
-      lines(hh, model(hh, z$sill, z$range_km), col = COL[[s]], lwd = 2.2)
-    }
-    points(vm$h, vm$gamma, pch = 4,  col = "grey55", cex = 0.85, lwd = 1.1)
-    points(vr$h, vr$gamma, pch = 21, bg = "white", col = COL[[s]], cex = 0.95, lwd = 1.3)
-    if (s == "reference")
-      legend("bottomright", bty = "n", cex = 0.8, pch = c(21, 4),
-             col = c("black", "grey55"), pt.bg = "white",
-             legend = c("robust", "Matheron"))
-    mtext(sprintf("(%s) %s", letters[which(SER == s) + 1], NM[[s]]), 3, line = 0.6,
-          adj = 0, font = 2, cex = 0.95)
-    mtext(sprintf("sill %.1f, %.0f%% of reference", z$sill, 100 * z$sill_ratio),
-          3, line = -1.2, adj = 0.97, cex = 0.8, col = "grey25")
-  }
-
-  mtext("Semi-variograms of the water-release depth", 3, outer = TRUE,
-        line = 1.1, font = 2, cex = 1.25)
-  mtext(paste("Circles are the robust empirical variogram and crosses the Matheron one;",
-              "the solid line fits the robust points and the dotted line is its sill.",
-              "Every panel shares the same axes."),
-        1, outer = TRUE, line = 0.6, cex = 0.88, col = "grey25")
-
-  if (target == "file") dev.off()
-}
-if (!interactive()) invisible(dev.off())
-unlink(file.path(FIG, paste0("variograms", c(".eps", ".tif"))))
-cat("written: figures/variograms.png\n\n")

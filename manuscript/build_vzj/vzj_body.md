@@ -6,7 +6,7 @@ Running title: Water-release depth in Florida sandy soils
 - Two products reproduced the regional median release depth to within 3.4 cm.
 - One placed 98% of profiles within 4.2 cm, against a 42.0 cm reference span.
 - Of the five under test none beat a constant here: efficiency -1.22 to -0.00.
-- Three products carried under 2% of the reference spatial variance in a semi-variogram.
+- Every product's kriged map of release depth correlates negatively with the reference map.
 
 # Evaluation of six soil hydraulic products against water-release depth in Florida sands
 
@@ -431,16 +431,35 @@ $$\gamma(h)=\frac{1}{2N(h)}\sum_{i=1}^{N(h)}
 \left[z(x_{i})-z(x_{i}+h)\right]^{2}$$
 
 Each empirical variogram is summarized by the model used in the study this
-comparison is drawn from,
+comparison is drawn from, with a nugget restored and fitted both with one
+structure and with two:
 
-$$\gamma(h)=c\left[1-\exp\!\left(-h^{1.5}/r^{1.5}\right)\right]$$
+$$\gamma(h)=c_{0}+c_{1}\left[1-\exp\!\left(-(h/a_{1})^{1.5}\right)\right]
++c_{2}\left[1-\exp\!\left(-(h/a_{2})^{1.5}\right)\right],\qquad \gamma(0)=0$$
 
-fitted by least squares weighted by the number of pairs in each lag class. The
-sill *c* is the spatial variance the series carries, *r* is a distance parameter,
-and the practical range, at which the model reaches about 95% of the sill, is
-√3 *r*. Lags run to 240 km in 20 km classes and distances are great-circle.
-Comparing each product's sill with the reference sill asks whether the prediction
-carries as much spatial variance as the landscape does.
+with *c*~2~ = 0 in the single-structure form and *a*~2~ > *a*~1~ otherwise. The
+nugget *c*~0~ is the variance left unresolved at the shortest lag sampled, the
+sill is *c*~0~ + *c*~1~ + *c*~2~, and the practical range of a component, at
+which it reaches about 95% of its contribution, is √3 *a*. The nested form is
+adopted only where the corrected Akaike criterion prefers it by more than two
+units. Lag classes are uneven, narrow near the origin because 1,039 pairs lie
+closer than 10 km and uniform classes would discard that resolution, and
+distances are great-circle. Fitting weights are *N*(*h*)/γ(*h*)², which is
+necessary rather than conventional here: weighting by pair count alone gives the
+168 pairs closer than 2 km no influence against the thirty thousand beyond
+200 km, and the fit then passes over the short lags and absorbs them into the
+nugget. Comparing each product's sill with the reference sill asks whether the
+prediction carries as much spatial variance as the landscape does.
+
+**From variogram to map.** Each series is then interpolated over Florida by
+ordinary kriging on its own fitted model, from the same profile locations and on
+one colour scale, which is the comparison the source study makes. Kriging shrinks
+toward the local mean in proportion to the nugget, so the spread of a kriged map
+is not on its own a merit: a series with a small nugget retains more of its
+variation whatever that variation is worth. What separates a useful map from a
+merely varying one is whether it varies in the same places, so the correlation
+between each kriged map and the kriged reference map is reported beside it and is
+the quantity to read first.
 
 **Why the target is not transformed, and what is done instead.** The estimator
 above squares differences, so one outlying pair can dominate a lag class, and it
@@ -572,7 +591,7 @@ platform of record is given with the code. Every derived quantity has a producin
 script, and a record of the population, filters, sampling unit and
 interval attaching to each reported number is held with the code. The
 Supplemental Material accompanying this article comprises Supplementary Text S1
-and Tables S1 to S12; the code and the derived quantities are in the repository
+and Tables S1 to S13; the code and the derived quantities are in the repository
 named in the Data Availability Statement, not in the supplemental files.
 
 ## 3. Results
@@ -794,24 +813,38 @@ separate the fields either side of it, whatever its mean error.
 A product used as a map is asked to reproduce spatial structure, not only
 marginal values, and a semi-variogram tests that directly (Nasta et al., 2021).
 Fitted with the model of Section 2.5 over lags to 240 km (Supplementary Figure
-S2), the reference *D*~1~ has a
-sill of 84.4 cm^2^ and a practical range of 14 km. No product under test
-approaches it. The sill is 0.6% of the reference sill for ROSETTA 3, 1.0% for
-SOLUS100 with ROSETTA 3, 1.6% for POLARIS, 13.6% for gSSURGO and 25.3% for
-Schaap et al.; the in-domain benchmark reaches 47.3%. The spatial statement and
-the marginal statement agree: a prediction that does not vary cannot vary in the
-right places.
+S2), the reference *D*~1~ resolves two
+scales: a component of practical range 17 km and a second near 369 km, over a
+nugget of 35.96 cm^2^ in a sill of 94.99. The nested form is selected for exactly
+two of the seven series, and they are the reference and the in-domain benchmark,
+which resolves the same two scales, 17 km and 371 km, over a nugget of only 7% of
+its sill. The five products under test are each fitted by a single structure:
+they have nothing to nest.
 
-gSSURGO is the one series for which the choice of estimator matters. Its
-classical sill is 131.3 cm^2^, half again the reference, which would place it
-alone among the products as carrying more spatial variance than the landscape.
-That value is produced entirely by a small number of outlying pairs: its
-reconstructed curves place *D*~1~ beyond 100 cm on a few profiles, past the
-deepest reference value of 67 cm, and squared differences involving those pairs
-dominate every lag class they enter. Robustly estimated the sill is 11.5 cm^2^,
-and the model fit improves from *R*^2^ = 0.20 to 0.46. The apparent excess was an
-artefact of the estimator rather than a property of the product, and gSSURGO
-belongs with the others rather than apart from them.
+No product under test approaches the reference sill. It is 0.5% of it for
+ROSETTA 3, 0.9% for SOLUS100 with ROSETTA 3, 1.6% for POLARIS, 12.4% for gSSURGO
+and 20.3% for Schaap et al., against 54.8% for the benchmark. The spatial
+statement and the marginal statement agree: a prediction that does not vary
+cannot vary in the right places.
+
+**The maps make the distinction that the sills cannot.** Interpolated over the
+state by ordinary kriging on their own variograms (Supplementary Figure S3), the
+five products divide into two failures rather than one. POLARIS, ROSETTA 3 and
+SOLUS100 with ROSETTA 3 return maps whose standard deviation is 9 to 17% of the
+reference map's: they are close to uniform across Florida. gSSURGO returns a map
+carrying 96% of the reference variation and Schaap et al. 65%, and neither is an
+improvement, because both correlate negatively with the kriged reference map, at
+-0.25 and -0.23. Every product under test correlates negatively, from -0.16 to
+-0.31. The benchmark reaches +0.82. A map that varies in the wrong places is
+worse than a flat one for a user choosing between two fields, because it
+substitutes confident misdirection for an honest absence of information.
+
+Two cautions belong with these maps. The reference itself carries 38% of its
+variance in the nugget, so part of the structure in the release depth lies below
+the shortest lag this sampling resolves and even the reference map is smooth.
+And fitted with a single structure rather than two, the reference would read as
+74% nugget, because half of what one structure calls nugget is the 17 km
+component; the nested form is reported for that reason.
 
 ### 3.6. The result holds on the profiles common to all products
 
@@ -1181,7 +1214,8 @@ be reported alongside any error statistic.
 Supplemental material accompanies this manuscript. Supplementary Text S1 gives
 the derivation of the efficiency identity, the calibration condition and the
 per-product diagnostic. Supplementary Figure S1 draws the spodic occurrence of
-Figure 1b on nine grids and Supplementary Figure S2 the semi-variograms. Supplementary Tables S1 to S12 give the parameter screen
+Figure 1b on nine grids, Supplementary Figure S2 the semi-variograms and
+Supplementary Figure S3 the kriged maps. Supplementary Tables S1 to S12 give the parameter screen
 counts per product; the retention bias under five population definitions; the
 depth-band attribution of excess release; the two saturation references with the
 robust-scale, trimming and discreteness sensitivity in full; the depth family of

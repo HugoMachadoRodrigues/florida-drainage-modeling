@@ -49,7 +49,9 @@ SUPP_FIGS = {
     "S1": ("studyarea_cellsweep", "Spodic occurrence redrawn on nine grids",
            "analysis/study_area_sensitivity.R"),
     "S2": ("variograms", "Semi-variograms of the water-release depth",
-           "analysis/functional_evaluation_metrics.R"),
+           "analysis/spatial_structure.R"),
+    "S3": ("kriged_maps", "Ordinary kriging of the water-release depth over Florida",
+           "analysis/spatial_structure.R"),
 }
 
 DOCS = [

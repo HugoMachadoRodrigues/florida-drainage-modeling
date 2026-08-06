@@ -19,8 +19,9 @@
 ##  S10  what every constant defining the population rests on, and the sweep of
 ##       the two that decide only how Figure 1b is drawn
 ##  S11  the parametric stage in the metrics of Nasta et al. (2021)
-##  S12  the functional stage in the format of Dhungel et al. (2025), with the
-##       semi-variogram comparison and the link between the two stages
+##  S12  the functional stage in the format of Dhungel et al. (2025), and the
+##       link between the two stages
+##  S13  spatial structure: variograms, the nested model, and ordinary kriging
 ##
 ## The profiles common to all six products moved the other way, from the
 ## supplement into main-text Table 4, because coverage differs by a factor of 2.5
@@ -42,6 +43,7 @@ RR  <- readRDS(file.path(D, "data/reference_reliability.rds"))
 BC  <- readRDS(file.path(D, "data/band_contributions.rds"))
 SA  <- readRDS(file.path(D, "data/study_area_sensitivity.rds"))
 FE  <- readRDS(file.path(D, "data/functional_evaluation_metrics.rds"))
+SP  <- readRDS(file.path(D, "data/spatial_structure.rds"))
 num <- function(x) suppressWarnings(as.numeric(x))
 vg <- function(h,a,n,tr,ts) tr + (ts-tr)/(1+(a*h)^n)^(1-1/n)
 for (k in c("alpha","npar","theta_r","theta_s","sand","silt","clay")) m[[k]] <- num(m[[k]])
@@ -811,52 +813,7 @@ wr("|---|", paste(rep("---", length(FE$bin_labels)), collapse = "|"), "|")
 for (i in seq_len(nrow(FE$bins))) { z <- FE$bins[i, ]
   wr("| ", z[[1]], " | ", paste(sprintf("%.1f", unlist(z[-1])), collapse = " | "), " |") }
 wr("")
-wr("**(c) Is a transformation needed?** Variogram practice usually asks for a ",
-   "target that is at least symmetric, because the classical estimator squares ",
-   "differences and a heavy tail then dominates every lag class. Tested rather ",
-   "than assumed. Shapiro-Wilk p-values are reported for completeness; at these ",
-   "sample sizes the test rejects on departures too small to matter, so the ",
-   "moments are what the decision rests on.")
-wr("")
-wr("| Series | n | Skewness | Excess kurtosis | Shapiro-Wilk p | Skewness, log | Excess kurtosis, log | Shapiro-Wilk p, log |")
-wr("|---|---|---|---|---|---|---|---|")
-for (i in seq_len(nrow(FE$distribution))) { z <- FE$distribution[i, ]
-  wr("| ", z$series, " | ", sprintf("%d | %+.2f | %+.2f | %.1e | %+.2f | %+.2f | %.1e |",
-     z$n, z$skew, z$kurt, z$sw_p, z$skew_log, z$kurt_log, z$sw_log_p)) }
-wr("")
-wr("The reference is already near-symmetric and a logarithm makes it worse, ",
-   "moving its skewness from +0.28 to -0.51. Every product is strongly ",
-   "right-skewed and the logarithm does not repair that either: gSSURGO retains ",
-   "a skewness of 3.20 and an excess kurtosis of 18.9 after it. Transforming ",
-   "would damage the only well-behaved series, fail on the six others, and put ",
-   "the sills on a scale on which they are no longer variances of the quantity ",
-   "under study. The heavy tails are handled by the robust estimator of Cressie ",
-   "and Hawkins (1980) instead, which is what such an estimator exists for.")
-wr("")
-wr("**(d) Spatial structure.** Semi-variogram of D1 over lags to 240 km, fitted ",
-   "with the model given in Section 2.5 of the manuscript. The robust estimate is ",
-   "the reporting default and the classical estimate of Matheron accompanies it. ",
-   "The sill is the spatial variance the series carries and the ratio divides it ",
-   "by the reference sill on the same estimator.")
-wr("")
-wr("| Series | Sill, robust | Range, km | R2 | Ratio | Sill, Matheron | R2 | Ratio |")
-wr("|---|---|---|---|---|---|---|---|")
-for (i in seq_len(nrow(FE$variogram))) { z <- FE$variogram[i, ]
-  wr("| ", z$product, " | ", sprintf("%.1f | %.0f | %.2f | %.3f | %.1f | %.2f | %.3f |",
-     z$sill, z$range_km, z$r2, z$sill_ratio, z$sill_matheron, z$r2_matheron,
-     z$sill_ratio_matheron)) }
-wr("")
-wr("The two estimators agree on every series but gSSURGO, where the classical ",
-   "sill of 131.3 cm2 exceeds the reference and the robust sill is 11.5. The ",
-   "difference is diagnostic rather than a matter of taste: gSSURGO's ",
-   "reconstructed curves place D1 beyond 100 cm on a few profiles, past the ",
-   "deepest reference value of 67 cm, and squared differences involving those ",
-   "pairs dominate every lag class they enter. The robust fit is also better, at ",
-   "R2 0.46 against 0.20. Reported classically, gSSURGO would appear to be the ",
-   "one product carrying more spatial variance than the landscape; that ",
-   "appearance is an artefact of the estimator.")
-wr("")
-wr("**(e) Does the parametric error predict the functional error?** Nasta et al. ",
+wr("**(c) Does the parametric error predict the functional error?** Nasta et al. ",
    "relate the relative error at each stage per position and report Pearson ",
    "coefficients from 0.63 to 0.74 for water storage. The equivalent here is the ",
    "profile-mean relative retention error over the wet end against the relative ",
@@ -867,26 +824,6 @@ wr("|---|---|---|---|")
 for (i in seq_len(nrow(FE$link))) { z <- FE$link[i, ]
   wr("| ", z$product, " | ", sprintf("%d | %+.3f | %+.3f |", z$n, z$r, z$rho)) }
 wr("")
-wr("## Supplementary Figure S2")
-wr("")
-wr("FIGURES2IMAGE")
-wr("")
-wr("**Fig. S2.** Semi-variograms of the water-release depth D1 over lags to 240 ",
-   "km in 20 km classes, on great-circle distances. (a) The fitted models of all ",
-   "seven series on one axis. (b) to (h) Each series separately: circles are the ",
-   "robust empirical variogram of Cressie and Hawkins (1980), crosses the ",
-   "classical estimator of Matheron, the solid line the model fitted to the ",
-   "robust points and the dotted line its sill. Every panel shares the same axes, ",
-   "so the height a curve reaches is the spatial variance that series carries, ",
-   "and the gap between circles and crosses is the influence of outlying pairs. ",
-   "The reference rises to a sill of 84.4 cm2 and the two estimators sit on top ",
-   "of one another there. POLARIS, ROSETTA 3 and SOLUS100 with ROSETTA 3 are flat ",
-   "lines near zero, at 2, 1 and 1% of it. gSSURGO is the one series where the ",
-   "two estimators separate: its crosses climb past the reference sill while its ",
-   "circles stay near 11.5 cm2, which is what a handful of profiles with D1 ",
-   "beyond 100 cm does to a squared difference. The model is given in Section 2.5 ",
-   "of the manuscript. Produced by `analysis/functional_evaluation_metrics.R`.")
-wr("")
 wr("The coefficients are negative here and positive in Nasta et al. because the ",
    "two functional targets respond in opposite directions to the same error. A ",
    "product that is too dry stores less water, which lowers their target, and ",
@@ -896,10 +833,71 @@ wr("The coefficients are negative here and positive in Nasta et al. because the 
    "produced by the propagation.")
 wr("")
 
-## ------------------------------------------------------------- FIGURE S1
-## The image is placed by build_vzj_supplement_docx.py, which looks for the
-## caption marker below. Written as a path relative to the repository root so
-## the markdown is readable on its own.
+## ------------------------------------------------------------------ S13
+wr("## Supplementary Table S13. Spatial structure and ordinary kriging")
+wr("")
+wr("The second half of the functional evaluation of Nasta et al. asks whether a ",
+   "product reproduces the observed spatial structure, not only the observed ",
+   "values. Produced by `analysis/spatial_structure.R`.")
+wr("")
+wr("**(a) Is a transformation needed?** Variogram practice usually asks for a ",
+   "symmetric target, because the classical estimator squares differences and a ",
+   "heavy tail then dominates every lag class. Tested rather than assumed.")
+wr("")
+wr("| Series | n | Skewness | Excess kurtosis | Skewness, log | Excess kurtosis, log |")
+wr("|---|---|---|---|---|---|")
+for (i in seq_len(nrow(SP$distribution))) { z <- SP$distribution[i, ]
+  wr("| ", z$series, " | ", sprintf("%d | %+.2f | %+.2f | %+.2f | %+.2f |",
+     z$n, z$skew, z$kurt, z$skew_log, z$kurt_log)) }
+wr("")
+wr("The reference is the one series already near-symmetric, and the logarithm ",
+   "makes it worse. The products stay strongly right-skewed after it. ",
+   "Transforming would damage the only well-behaved series, fail on the six ",
+   "others, and put the sills on a scale on which they are no longer variances ",
+   "of the quantity under study. The heavy tails are handled by the robust ",
+   "estimator of Cressie and Hawkins (1980) instead.")
+wr("")
+wr("**(b) Fitted variograms.** One structure against two, the nested form taken ",
+   "only where AICc prefers it by more than two units. Lag classes are uneven, ",
+   "narrow near the origin, because 1,039 pairs lie closer than 10 km and uniform ",
+   "classes would discard that resolution. Weights are N(h)/gamma(h)^2.")
+wr("")
+wr("| Series | Model | Nugget | Sill | Nugget/sill | Range 1, km | Range 2, km | R2 | Sill/reference |")
+wr("|---|---|---|---|---|---|---|---|---|")
+for (i in seq_len(nrow(SP$variogram))) { z <- SP$variogram[i, ]
+  wr("| ", z$series, " | ", sprintf("%s | %.2f | %.2f | %.2f | %.0f | %s | %.2f | %.3f |",
+     z$model, z$nugget, z$sill, z$nugget_ratio, z$range1,
+     ifelse(is.na(z$range2), "-", sprintf("%.0f", z$range2)), z$r2, z$sill_ratio)) }
+wr("")
+wr("The nested form is selected for exactly two series, and they are the two that ",
+   "carry structure: the reference and the in-domain benchmark, both resolving a ",
+   "short component near 17 km and a long one near 370 km. The five products ",
+   "under test have nothing to nest. Fitted with a single structure the reference ",
+   "reads as 74% nugget; fitted with two it is 38%, because half of what the ",
+   "single structure called nugget is the 17 km component. A single-structure fit ",
+   "overstates how unstructured the reference is, which is why the nested form is ",
+   "reported.")
+wr("")
+wr("**(c) Ordinary kriging.** Each series interpolated over Florida on its own ",
+   "fitted model, from the same 579 profile locations, with ", SP$neighbours,
+   " neighbours per system on a ", sprintf("%.2f", SP$cell), " degree grid.")
+wr("")
+wr("| Series | Map min | Map max | Map SD | Kriging SD | Map SD / reference | r with reference map | rho |")
+wr("|---|---|---|---|---|---|---|---|")
+for (i in seq_len(nrow(SP$maps))) { z <- SP$maps[i, ]
+  wr("| ", z$series, " | ", sprintf("%.1f | %.1f | %.2f | %.2f | %.3f | %+.3f | %+.3f |",
+     z$map_min, z$map_max, z$map_sd, z$krige_sd, z$map_sd_ratio, z$map_r, z$map_rho)) }
+wr("")
+wr("Read the correlation before the spread. Kriging shrinks toward the local mean ",
+   "in proportion to the nugget, so spread on its own rewards a small nugget ",
+   "rather than a useful map. Every product under test produces a map that ",
+   "disagrees with the reference map, and gSSURGO does so while carrying 96% of ",
+   "its variation: it varies, but in the wrong places, which is worse than a flat ",
+   "map for anyone choosing between two fields. Only the in-domain benchmark ",
+   "agrees, at +0.82.")
+wr("")
+
+## ----------------------------------------------------------- FIGURES S2, S3
 wr("## Supplementary Figure S1")
 wr("")
 wr("FIGURES1IMAGE")
@@ -918,5 +916,37 @@ wr("**Fig. S1.** Spodic occurrence redrawn on nine grids, three cell sizes by ",
    "the map is shaded, not what the shading says. Produced by ",
    "`analysis/study_area_sensitivity.R`.")
 wr("")
+wr("## Supplementary Figure S2")
+wr("")
+wr("FIGURES2IMAGE")
+wr("")
+wr("**Fig. S2.** Semi-variograms of the water-release depth. (a) All seven fitted ",
+   "models on one axis, which is how the sills are compared. (b) to (h) Each ",
+   "series on its own axis, which is how the nugget and the ranges are read; a ",
+   "series with a sill of 0.5 cm2 drawn on an axis reaching 95 is a flat line ",
+   "whatever its structure. Circles are the robust empirical variogram, the solid ",
+   "line the fitted model, the dashed line the nugget, the dotted line the sill ",
+   "and the vertical lines the practical ranges. The reference and the in-domain ",
+   "benchmark are the only two series fitted with a nested model, and both ",
+   "resolve the same two scales. Produced by `analysis/spatial_structure.R`.")
+wr("")
+wr("## Supplementary Figure S3")
+wr("")
+wr("FIGURES3IMAGE")
+wr("")
+wr("**Fig. S3.** Ordinary kriging of the water-release depth over Florida, each ",
+   "series on its own fitted variogram, from the same 579 profile locations and ",
+   "on one colour scale. Beneath each panel are the standard deviation of the map ",
+   "and its correlation with the kriged reference map, in red where that ",
+   "correlation is negative. The reference map is smooth because the reference ",
+   "itself carries 38% of its variance in the nugget: the structure in the release ",
+   "depth lies partly below the shortest lag this sampling resolves. Read the ",
+   "correlation before the spread. Produced by `analysis/spatial_structure.R`.")
+wr("")
+
+## ------------------------------------------------------------- FIGURE S1
+## The image is placed by build_vzj_supplement_docx.py, which looks for the
+## caption marker below. Written as a path relative to the repository root so
+## the markdown is readable on its own.
 close(con)
 cat("written:", OUT, "\n")

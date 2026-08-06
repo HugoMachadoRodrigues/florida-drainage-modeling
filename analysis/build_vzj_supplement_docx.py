@@ -40,7 +40,8 @@ FIGDIR = ROOT / "figures"
 
 # marker written by analysis/vzj_supplement.R -> the figure that replaces it
 SUPP_FIGS = {"FIGURES1IMAGE": "studyarea_cellsweep.png",
-             "FIGURES2IMAGE": "variograms.png"}
+             "FIGURES2IMAGE": "variograms.png",
+             "FIGURES3IMAGE": "kriged_maps.png"}
 
 # figures/ holds PNG at 500 dpi. The nine-panel sweep is 6,000 px across, which
 # is a 3 MB embed on its own, so Word gets a downsampled copy and the archival

@@ -727,9 +727,11 @@ descriptive block and the percentage-bin analysis.
 | IMD, full span 3.5 to 345 cm | +0.050, +0.042, +0.017, +0.016, −0.057, −0.018. Halves for POLARIS and gSSURGO because their bias reverses beyond 60 cm |
 | Class shares, reference | 11.6 / 33.2 / 37.5 / 14.7 / 3.1% across <20, 20–30, 30–40, 40–50, ≥50 cm |
 | Class shares, worst collapse | POLARIS 90.9% under 20 cm; SOLUS+R3 91.7% and gSSURGO 86.6% in 20–30; ROSETTA 3 76.2% in 20–30 with **zero** profiles below 20 or above 40 against 29.4% of reference profiles outside that band |
-| Distribution of *D*₁ | Reference skew +0.28, excess kurtosis −0.02, already symmetric; log makes it **worse** (−0.51). Products skew +0.79 to +6.22, kurtosis to 43.0; log does not repair them (gSSURGO stays at +3.20 and 18.9). **No transform.** |
-| Variogram sill ratio, **robust** | ROSETTA 3 0.006, SOLUS+R3 0.010, POLARIS 0.016, gSSURGO 0.136, Schaap 0.253, CoGTF 0.473. Reference sill 84.4 cm², practical range 14 km, model R² 0.65 |
-| Variogram sill ratio, Matheron | ROSETTA 3 0.010, SOLUS+R3 0.017, POLARIS 0.039, Schaap 0.263, CoGTF 0.505, **gSSURGO 1.548**. The last is an outlier artefact and is not reportable as a result |
+| Distribution of *D*₁ | Reference skew +0.28, excess kurtosis −0.02, already symmetric; log makes it **worse** (−0.51). Products skew +0.79 to +6.22. **No transform**; heavy tails take a robust estimator |
+| Variogram, nested where AICc prefers it | Reference c₀ 35.96, sill 94.99, nugget 38%, ranges **17 km and 369 km**, R² 0.95. CoGTF nested too: c₀ 3.69, sill 52.08, nugget **7%**, ranges 17 km and 371 km, R² 0.99. The five under test are single-structure |
+| Sill ratio | ROSETTA 3 0.005, SOLUS+R3 0.009, POLARIS 0.016, gSSURGO 0.124, Schaap 0.203, CoGTF 0.548 |
+| Kriged map SD, share of reference | POLARIS 0.13, ROSETTA 3 0.09, SOLUS+R3 0.17, Schaap 0.65, gSSURGO 0.96, CoGTF 1.10 |
+| Kriged map correlation with the reference map | POLARIS −0.31, ROSETTA 3 −0.16, SOLUS+R3 −0.30, Schaap −0.23, gSSURGO −0.25, **CoGTF +0.82**. All five under test are negative |
 | Stage coupling, Pearson | −0.32 to −0.56, against +0.63 to +0.74 in Nasta et al. |
 
 > **Allowed** "ROSETTA 3 returns no profile below 20 cm or above 40 cm".
@@ -743,6 +745,17 @@ descriptive block and the percentage-bin analysis.
 > releases sooner, lowering ours. Quoting an AIC for POLARIS, gSSURGO or CoGTF:
 > their predictor counts are not published, which is why the parsimony criterion
 > does not transfer to covariate-stack products.
+>
+> **Forbidden** reporting a variogram fitted without a nugget. Forced through the
+> origin the reference reads as a 14 km range; with a nugget and a nested model
+> it is 38% nugget over components at 17 km and 369 km, and half of what the
+> single structure called nugget is the short component. Both earlier numbers
+> were artefacts of the model form.
+>
+> **Forbidden** reading the spread of a kriged map as a merit on its own. Kriging
+> shrinks toward the local mean in proportion to the nugget, so spread rewards a
+> small nugget. gSSURGO carries 96% of the reference map's variation at a
+> correlation of −0.25: it varies in the wrong places.
 >
 > **Forbidden** reporting gSSURGO's Matheron sill ratio of 1.548 as a result of
 > any kind. It is produced entirely by a few pairs involving profiles whose
