@@ -143,6 +143,18 @@ def main():
         print(f"  placed {stem} for {marker}")
     n_figs = len(re.findall(r"^\*\*Fig\. (S\d+)\.\*\*", text, re.M))
 
+    # The front page states what the supplement contains, and those counts are
+    # filled from what is actually in it. They were written by hand until
+    # revision 7, by which point the line claimed nine tables and no figures
+    # against a document holding ten and one.
+    def plural(n, word):
+        return f"{n} {word}" if n == 1 else f"{n} {word}s"
+    counts = {"TEXTCOUNTPLACEHOLDER": plural(n_text, "text section"),
+              "TABLECOUNTPLACEHOLDER": plural(n_tables, "table"),
+              "FIGURECOUNTPLACEHOLDER": plural(n_figs, "figure")}
+    for ph, val in counts.items():
+        text = text.replace(ph, val)
+
     md = BUILD / "vzj_supplement_body.md"
     md.write_text(text)
     subprocess.run(["pandoc", str(md), "-o", str(OUT), "--from=markdown",
@@ -186,9 +198,15 @@ def main():
     pages = count_pages(OUT)
     if pages:
         rewrite_placeholder(OUT, pages)
-        # keep the markdown source in step, so a reader of either sees the same
-        # number; vzj_supplement.R restores the placeholder on its next run
-        SRC.write_text(SRC.read_text().replace(PLACEHOLDER, str(pages)))
+        # Keep the markdown source in step, so someone reading it in the
+        # repository sees the same front page as someone reading the .docx. All
+        # four placeholders are resolved or none is: filling only the page count
+        # left the tracked markdown saying PAGECOUNTPLACEHOLDER was gone while
+        # the three count placeholders were still there in plain sight.
+        src = SRC.read_text().replace(PLACEHOLDER, str(pages))
+        for ph, val in counts.items():
+            src = src.replace(ph, val)
+        SRC.write_text(src)
 
     x = zipfile.ZipFile(OUT).read("word/document.xml").decode()
     assert "<w:bookmark" not in x, "bookmarks survived"
