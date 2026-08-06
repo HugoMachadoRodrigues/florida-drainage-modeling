@@ -1,6 +1,0 @@
-﻿ 
-USAGE: DMHYDRO <PROJECT FILE>
-where PROJECT FILE is the input *.PRJ file
- 
-Stop - Program terminated.
-

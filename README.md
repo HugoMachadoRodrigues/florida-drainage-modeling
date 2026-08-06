@@ -25,7 +25,21 @@ If a number in the manuscript disagrees with `docs/14`, the manuscript is wrong.
 
 ## Reproducing the manuscript
 
-Run from the repository root, in this order:
+**Open `florida-drainage-modeling.Rproj`.** That sets the working directory,
+points `FDM_ROOT` at the repository, and reports on startup whether anything is
+missing. Then:
+
+```r
+source("run_all.R")
+run_all(dry = TRUE)   # see the plan, touch nothing
+run_all()             # about twenty minutes end to end
+```
+
+`run_all()` takes `to =` to stop after a named step, `only =` to run one, and
+`docs = FALSE` to skip the two Word builds. It reports which step failed and how
+to rerun it alone.
+
+To drive it by hand instead, run from the repository root, in this order:
 
 ```bash
 Rscript analysis/final_sandy_analysis.R

@@ -1,0 +1,122 @@
+## Reproduce the whole paper, in the order the steps depend on one another.
+##
+##   source("run_all.R")            defines run_all() and prints how to use it
+##   run_all()                      runs everything
+##   run_all(dry = TRUE)            prints the plan and touches nothing
+##   run_all(to = "figures")        stops after the named step
+##   run_all(only = "supplement")   runs one step
+##   run_all(docs = FALSE)          skips the two Word builds and the assembly
+##
+## The order matters in three places and nowhere else:
+##   final_sandy_analysis  ->  everything, it defines the population
+##   screen_and_d1         ->  everything propagated, it writes d1_corrected.rds
+##   target_family         ->  release_threshold, which reads its texture covariates
+## and vzj_supplement must come after every script that writes an object it reads.
+##
+## Timings on a 2026 laptop: the whole chain is about twenty minutes, of which
+## population_sensitivity is roughly half, because it integrates all 992 profiles
+## on both saturation references.
+
+STEPS <- list(
+  list(id = "population",   cmd = "analysis/final_sandy_analysis.R",
+       what = "the population and the retention bias at each measured head"),
+  list(id = "d1",           cmd = "analysis/screen_and_d1.R",
+       what = "parameter screen, D1 on both saturation references, dbNSE"),
+  list(id = "sensitivity",  cmd = "analysis/population_sensitivity.R",
+       what = "filter sweep, unrestricted population, stratum demeaning"),
+  list(id = "targets",      cmd = "analysis/target_family.R",
+       what = "V(30/60/90/120) with the measured-texture control"),
+  list(id = "thresholds",   cmd = "analysis/release_threshold.R",
+       what = "D_q at 0.5, 1, 2 and 5 cm, on one fixed sample per product"),
+  list(id = "band",         cmd = "analysis/band_and_recalibration.R",
+       what = "component-clustered sup-t band, cross-validated recalibration"),
+  list(id = "ceiling",      cmd = "analysis/efficiency_ceiling.R",
+       what = "the identity, the per-product ceiling, the calibration diagnostic"),
+  list(id = "dispersion",   cmd = "analysis/dispersion_and_reference.R",
+       what = "robust scales, trimming, both references, common support"),
+  list(id = "reliability",  cmd = "analysis/reference_reliability.R",
+       what = "reliability of the reference, ICC by soil series"),
+  list(id = "bh",           cmd = "analysis/verify_bh_vs_e.R",
+       what = "the Bh against E contrast, all three quantities"),
+  list(id = "shape",        cmd = "analysis/shape_mediation.R",
+       what = "the P60 shape adjustment behind the Bh residual"),
+  list(id = "bands",        cmd = "analysis/where_the_error_sits.R",
+       what = "the 0 to 30 cm depth-band attribution"),
+  list(id = "supplement",   cmd = "analysis/vzj_supplement.R",
+       what = "Text S1 and Supplementary Tables S1 to S9"),
+  list(id = "figures",      cmd = "analysis/figures.R",
+       what = "the six manuscript figures, EPS, TIFF and PNG"),
+  list(id = "studyarea",    cmd = "analysis/study_area_figures.R",
+       what = "the study area, the inventory and the sample cascade"),
+  list(id = "environment",  cmd = "analysis/record_environment.R",
+       what = "docs/environment.md, the R version and platform of record"),
+  list(id = "docx",         cmd = "analysis/build_vzj_docx.py",     doc = TRUE,
+       what = "the manuscript .docx on the ACSESS template"),
+  list(id = "docx_supp",    cmd = "analysis/build_vzj_supplement_docx.py", doc = TRUE,
+       what = "the supplement .docx, landscape, with its page count"),
+  list(id = "submission",   cmd = "analysis/assemble_submission.py", doc = TRUE,
+       what = "submission/, the two documents, the figures and a manifest")
+)
+
+run_all <- function(dry = FALSE, to = NULL, only = NULL, docs = TRUE, quiet = FALSE) {
+  root <- Sys.getenv("FDM_ROOT", unset = normalizePath("."))
+  sel <- STEPS
+  if (!is.null(only)) sel <- Filter(function(s) s$id %in% only, sel)
+  if (!is.null(to)) {
+    ids <- vapply(sel, `[[`, "", "id")
+    if (!to %in% ids) stop("no step called ", to, ". steps: ", paste(ids, collapse = ", "))
+    sel <- sel[seq_len(which(ids == to))]
+  }
+  if (!docs) sel <- Filter(function(s) is.null(s$doc), sel)
+  if (!length(sel)) stop("nothing selected")
+
+  cat(sprintf("\n%-13s  %-62s %s\n", "step", "produces", "script"))
+  cat(strrep("-", 118), "\n")
+  for (s in sel) cat(sprintf("%-13s  %-62s %s\n", s$id, s$what, s$cmd))
+  if (dry) { cat("\ndry run, nothing was executed\n"); return(invisible(sel)) }
+
+  cat("\n")
+  t0 <- proc.time()[3]; failed <- character(0)
+  for (s in sel) {
+    miss <- if (!is.null(s$doc) && !nzchar(Sys.which("pandoc")))
+              "pandoc is not installed" else NULL
+    if (!is.null(miss)) {
+      cat(sprintf("  SKIP  %-13s %s\n", s$id, miss)); next
+    }
+    t1 <- proc.time()[3]
+    cmd <- if (grepl("[.]py$", s$cmd)) "python3" else "Rscript"
+    out <- suppressWarnings(system2(cmd, file.path(root, s$cmd),
+                                    stdout = TRUE, stderr = TRUE))
+    st  <- attr(out, "status")
+    ok  <- is.null(st) || identical(st, 0L)
+    cat(sprintf("  %s  %-13s %6.1f s   %s\n", if (ok) "ok  " else "FAIL",
+                s$id, proc.time()[3] - t1, s$cmd))
+    if (!ok) {
+      failed <- c(failed, s$id)
+      cat(paste0("        ", utils::tail(out, 12), collapse = "\n"), "\n")
+    } else if (!quiet && length(out)) {
+      keep <- grep("^written:|^  written:", out, value = TRUE)
+      if (length(keep)) cat(paste0("        ", keep, collapse = "\n"), "\n")
+    }
+  }
+  cat(sprintf("\n%d of %d steps ran, %.1f min total\n",
+              length(sel) - length(failed), length(sel), (proc.time()[3]-t0)/60))
+  if (length(failed)) {
+    cat("FAILED: ", paste(failed, collapse = ", "), "\n")
+    cat("rerun one with run_all(only = \"", failed[1], "\")\n", sep = "")
+  } else {
+    cat("every number in the manuscript is now reproduced from the stored data.\n")
+    cat("check it against docs/14-frozen-results.md, which has authority over the text.\n")
+  }
+  invisible(failed)
+}
+
+if (!interactive()) {
+  a <- commandArgs(trailingOnly = TRUE)
+  if (length(a)) run_all(dry = "--dry" %in% a || "--list" %in% a)
+} else {
+  cat("run_all() is defined.",
+      "\n  run_all(dry = TRUE)   see the plan",
+      "\n  run_all()             run everything, about twenty minutes",
+      "\n  run_all(only = \"figures\")\n")
+}
