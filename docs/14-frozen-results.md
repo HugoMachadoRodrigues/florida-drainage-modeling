@@ -1,4 +1,4 @@
-# Frozen results — the contract
+# Frozen results: the contract
 
 Every number the manuscript may assert, with its provenance and the sentence it
 licenses. Nothing goes into the abstract, a table, a figure caption or the
@@ -94,9 +94,9 @@ gSSURGO 310, Schaap 229.
 > ≥85% sand." / "Coverage differed among products, so every comparison was
 > paired within product against the same measured horizons."
 >
-> **Forbidden** "589 spodic horizons in 294 profiles" — that was the abandoned
-> population. "1,003 profiles with at least two layers" — 992. "44,231 sandy
-> Florida records" — those were long-format rows, not layers.
+> **Forbidden** "589 spodic horizons in 294 profiles": that was the abandoned
+> population. "1,003 profiles with at least two layers": 992. "44,231 sandy
+> Florida records": those were long-format rows, not layers.
 
 ### The 500-profile cap, retired
 
@@ -104,8 +104,8 @@ A simple random, unstratified draw, `set.seed(7)`, reproducible and matching the
 stored result row for row; the 500 and the 79 left out were indistinguishable on
 sand, depth, layer count, layer thickness, θ at 3.5 cm and Bh frequency (all
 p ≥ 0.49). It bounded the runtime of the per-centimetre raw-point integration,
-not a λ grid. The integrator is now vectorised — the required heads take only
-150 distinct values, so a profile is one 150×150 matrix — and reproduces the
+not a λ grid. The integrator is now vectorised, the required heads take only
+150 distinct values, so a profile is one 150×150 matrix, and reproduces the
 stored result at **exactly zero difference**. All 579 are used; the median moved
 31.8 → 31.7 cm.
 
@@ -117,8 +117,8 @@ stored result at **exactly zero difference**. All 579 are used; the median moved
 
 ### The 320-profile band subset
 
-Compositionally similar to the 259 excluded — sand 95.4 vs 95.5% (p = 0.19),
-depth 203 cm (p = 0.08), six layers (p = 0.51), Bh in 42 vs 46% (p = 0.32) — and
+Compositionally similar to the 259 excluded, sand 95.4 vs 95.5% (p = 0.19),
+depth 203 cm (p = 0.08), six layers (p = 0.51), Bh in 42 vs 46% (p = 0.32), and
 **intentionally later-releasing**, because D1_obs ≥ 30 cm is the criterion.
 
 > **Allowed** "compositionally similar to the remaining profiles but
@@ -129,7 +129,7 @@ depth 203 cm (p = 0.08), six layers (p = 0.51), Bh in 42 vs 46% (p = 0.32) — a
 
 ---
 
-## 1. Transferability — near-saturated retention bias
+## 1. Transferability: near-saturated retention bias
 
 Product minus measured θ, cm³ cm⁻³, at ten standardised heads.
 
@@ -137,7 +137,7 @@ Product minus measured θ, cm³ cm⁻³, at ten standardised heads.
 - **unit** layer · **n** at sand ≥ 85% after the physical screen: POLARIS 4,072,
   ROSETTA 3 4,062, CoGTF 3,943, SOLUS100+R3 3,935, Schaap 3,120, gSSURGO 2,035
 - **statistic** median over layers, no fit on the measured side
-- **interval** none reported; sensitivity instead — thresholds 85/90/92%, USDA
+- **interval** none reported; sensitivity instead: thresholds 85/90/92%, USDA
   sand, compound designations excluded (n = 3,861): the pattern holds in all
   three. It does **not** hold in the USDA loamy sand class, a flatter-curved
   texture class in which gSSURGO stops reversing sign, CoGTF turns dry beyond
@@ -158,20 +158,20 @@ Product minus measured θ, cm³ cm⁻³, at ten standardised heads.
 > reversed with pressure head for two of the six." / "the patterns are properties
 > of the sandy population and not of every texture class in the archive."
 >
-> **Forbidden** "no product is uniformly biased" — four of six carry one sign at
+> **Forbidden** "no product is uniformly biased": four of six carry one sign at
 > every head. "restricting to loamy sand leaves the sign, the ordering and the
-> peak location unchanged" — all three move.
+> peak location unchanged": all three move.
 >
-> **Forbidden** "four independent products agree, so the reference is wrong" —
+> **Forbidden** "four independent products agree, so the reference is wrong":
 > three of six are ROSETTA 3 underneath. Any claim framed on α as a ratio;
 > the analysis is on water contents. The pre-screen Schaap row
-> (+0.013, +0.016, +0.018, ...) — 899 of 4,077 sandy layers entered it through
+> (+0.013, +0.016, +0.018, ...): 899 of 4,077 sandy layers entered it through
 > vg() at n = 1, where the exponent is 0 and vg returns theta_s, which is 0 for
 > the full sentinels.
 
 ---
 
-## 2. Pedological specificity — Bh against its own E
+## 2. Pedological specificity: Bh against its own E
 
 - **script** `verify_bh_vs_e.R` (the counts), `shape_mediation.R` (the
   adjustment), `verify_horizon_effect.R`, `spodic_controls.R`
@@ -208,7 +208,7 @@ for ROSETTA 3 and +0.005 to +0.011 for the rest.
 
 In Table 3 the same distinction appears at stratum level: the **signed** bias is
 most negative in the Bh stratum for all six products, but the **absolute** bias
-is largest in Bh for only four — for Schaap it is the smallest in its row
+is largest in Bh for only four; for Schaap it is the smallest in its row
 (+0.013 against +0.065 at E) and for CoGTF the third largest.
 
 **Shape adjustment.** The outcome is the **signed** bias, which is what
@@ -230,15 +230,15 @@ of six; only ROSETTA 3 reaches −0.004 (−0.009, +0.001).
 > but generally did not eliminate, the Bh-associated difference."
 >
 > **Forbidden** "every product places the Bh horizon drier than its own E in
-> 68–89% of profiles" — that count is `bias_Bh < bias_E`, a shortfall against a
+> 68–89% of profiles": that count is `bias_Bh < bias_E`, a shortfall against a
 > **rising** measured contrast; inversion is 7–31%. The claim stood in the
 > heading, the text and the Fig. 2 caption for four revisions. The unscreened
 > pair counts 275 (Schaap) and 150 (gSSURGO); screened they are 176 and 145.
-> "the error was larger in Bh in 67–89% of profiles" — that mixes
+> "the error was larger in Bh in 67–89% of profiles": that mixes
 > the directional count with a magnitude claim, and is false for Schaap (36%) and
-> CoGTF (45%). "Bh has the largest absolute bias in every product" — four of six.
+> CoGTF (45%). "Bh has the largest absolute bias in every product": four of six.
 > The word *mediation* in its formal sense. "Bh is worse because its curves are
-> flat" — the residual excludes zero in five of six. Any use of log₁₀α as the
+> flat": the residual excludes zero in five of six. Any use of log₁₀α as the
 > outcome.
 
 ---
@@ -253,8 +253,9 @@ external products (all p < 10⁻⁴), 0.18 for CoGTF. Mean absolute horizon erro
 against |ΔD1|: ρ = 0.07–0.33, much weaker.
 
 Excess volume already released at each profile's **observed** D1, by the band it
-came from — means, so the bands add to the total exactly; **320 profiles**
-(per product 158–320 by coverage); all bands lie inside 0–D1_obs:
+came from. The statistic is the band mean, so the bands add to the total exactly;
+**320 profiles** (per product 158–320 by coverage); all bands lie inside
+0–D1_obs:
 
 **CLAMPED, and screened, from revision 4.** The product side had been integrating
 its own θs from h = 0 while the measured side began at 3.5 cm, mixing references
@@ -278,10 +279,10 @@ V_prod = 5.354; median excess 4.09 cm (IQR 3.24–5.03).
 > **Allowed** "the contribution of the 0–30 cm interval"; "intervals that had
 > not yet contributed before the observed release threshold".
 >
-> **Forbidden** calling this a decomposition of the whole profile — it covers
-> 0–30 cm only. "POLARIS concentrates its error in the top 20 cm" — its 0–10 cm
+> **Forbidden** calling this a decomposition of the whole profile: it covers
+> 0–30 cm only. "POLARIS concentrates its error in the top 20 cm": its 0–10 cm
 > share is 38%, lower than ROSETTA's 56%. "ROSETTA errs uniformly over
-> 0–150 cm" — nothing was measured below 30 cm. Any table where band medians are
+> 0–150 cm": nothing was measured below 30 cm. Any table where band medians are
 > compared with a median of sums.
 
 ---
@@ -390,7 +391,7 @@ gSSURGO changes rank, and only when the trimming is switched off or nearly so.
 > products identically to the trimmed ratio". / "the ranking is unchanged for any
 > trimming fraction from 2.5 to 20%".
 >
-> **Forbidden** "the ordering is identical at every fraction" — at 0% and 1%
+> **Forbidden** "the ordering is identical at every fraction": at 0% and 1%
 > gSSURGO sits elsewhere, which is the whole point of trimming. Presenting the
 > trimmed ratio as a preference; on this population it is a requirement.
 
@@ -421,8 +422,8 @@ association on this subset.
 >
 > **Forbidden** presenting n = 78 as the headline population; it discards 86% of
 > the data. The free-reference common-set values (POLARIS 0.144, gSSURGO 0.593)
-> alongside clamped ones. "Every conclusion of Section 3.4 holds on this subset"
-> — POLARIS's rank correlation does not; it moves from +0.03 to −0.33.
+> alongside clamped ones. "Every conclusion of Section 3.4 holds on this subset":
+> POLARIS's rank correlation does not; it moves from +0.03 to −0.33.
 
 ### The release-threshold family
 
@@ -606,7 +607,7 @@ stratum and 37.5 outside (Wilcoxon p = 1.1e-15).
 > **Forbidden** the native-reference sweep values (CoGTF 0.710–0.742, ROSETTA
 > 0.353 → 0.053, RMSE 9.63 → 12.82, dbNSE −0.08, partial −0.073). "Relaxing the
 > filter buys spread but not skill" without naming the POLARIS exception. "the
-> identical profiles at every one of the 19 settings" — n runs 992 to 312.
+> identical profiles at every one of the 19 settings": n runs 992 to 312.
 > Asserting a rank correlation across the sweep from the dispersion table.
 
 **Context for the reference.**
@@ -631,7 +632,7 @@ distinguishable from zero by at most **0.003** and gSSURGO's by **0.013**.
 > correlations; its reliability is 0.92."
 >
 > **Forbidden** "disattenuation moves the external correlations by less than
-> 0.01" — true of the four, not of gSSURGO at 0.013. Using CoGTF to argue that
+> 0.01": true of the four, not of gSSURGO at 0.013. Using CoGTF to argue that
 > measurement noise is excluded; the reliability is the argument that works.
 
 > **Allowed** "no detectable association" for the four; "weak inverse association"
@@ -673,38 +674,99 @@ to 0.01": 0.51 is Spearman and 0.01 is Pearson. The matched Pearson pair is
 
 Claims tested and abandoned, with what killed each:
 
-- "cemented spodic horizons" — zero of 589 carry an `m` suffix
-- "a factor of four in α" — inflated; the non-parametric test gave less
-- "four independent products agree" — three of six are ROSETTA 3 underneath
-- "the error is a shape error" — α is a head-axis scale parameter; refitting with
+- "cemented spodic horizons": zero of 589 carry an `m` suffix
+- "a factor of four in α": inflated; the non-parametric test gave less
+- "four independent products agree": three of six are ROSETTA 3 underneath
+- "the error is a shape error": α is a head-axis scale parameter; refitting with
   a horizontal factor leaves 14–17% irreducible shape
-- "the U-shape is the training centroid" — died against a non-parametric metric
-- "Bh is worse because its curves are flat" — residual excludes zero in five of six
-- "the error was larger in Bh in 67-89% of profiles" — that was the DIRECTIONAL
+- "the U-shape is the training centroid": died against a non-parametric metric
+- "Bh is worse because its curves are flat": residual excludes zero in five of six
+- "the error was larger in Bh in 67-89% of profiles": that was the DIRECTIONAL
   count (Bh drier than E) presented as a magnitude claim; on absolute error it is
   65-80% for the four dry-biased products but 41% (Schaap) and 47% (CoGTF)
-- "Bh has the largest absolute bias in every stratum table row" — four of six
-- "CoGTF gets D1 right by vertical compensation" — compensation index median 0.21
-- "horizon error does not predict profile error" — signed net error ρ 0.50–0.68
-- "POLARIS concentrates its error in the top 20 cm" — 38%, below ROSETTA's 56%
-- "ROSETTA errs uniformly over 0–150 cm" — nothing measured below 30 cm
-- "the products compress observed variability" — as first written it was false for
+- "Bh has the largest absolute bias in every stratum table row": four of six
+- "CoGTF gets D1 right by vertical compensation": compensation index median 0.21
+- "horizon error does not predict profile error": signed net error ρ 0.50–0.68
+- "POLARIS concentrates its error in the top 20 cm": 38%, below ROSETTA's 56%
+- "ROSETTA errs uniformly over 0–150 cm": nothing measured below 30 cm
+- "the products compress observed variability": as first written it was false for
   gSSURGO; compression is recovered only with robust statistics
-- "attenuation cannot account for the external results" — CoGTF is in-sample
+- "attenuation cannot account for the external results": CoGTF is in-sample
 - "the products compress because squared-error training and ensembling shrink
-  variance" — CoGTF is a squared-error tree ensemble and does not compress
-- "gSSURGO reproduces the observed dispersion" (untrimmed SD 1.07) — its trimmed
+  variance": CoGTF is a squared-error tree ensemble and does not compress
+- "gSSURGO reproduces the observed dispersion" (untrimmed SD 1.07): its trimmed
   ratio is 0.37 and its IQR ratio 0.24 once divergent fits are screened
-- "POLARIS median error −16.6 cm" as a like-for-like figure — that is the free
+- "POLARIS median error −16.6 cm" as a like-for-like figure: that is the free
   saturation reference; clamped it is −13.8
-- the Schaap retention bias row as published — 899 of 4,077 sandy layers entered
+- the Schaap retention bias row as published: 899 of 4,077 sandy layers entered
   it through vg() at n = 1, where the exponent is 0 and vg returns theta_s = 0
-- "the analysis is broken" — an independently written integrator reproduced
+- "the analysis is broken": an independently written integrator reproduced
   data/d1_all_eligible.rds at exactly 0.000e+00 on all 579 profiles, is exact
   against analytic solutions, and is grid-converged
-- "measuring α in the field would test this" — inverse-estimated α is a different
+- "measuring α in the field would test this": inverse-estimated α is a different
   quantity, and there is no field campaign
-- the 68-well design — 2 of 68 wells qualify, none on a Spodosol
+- the 68-well design: 2 of 68 wells qualify, none on a Spodosol
+
+## Chosen constants, and what each one rests on
+
+Five constants decide what the study-area figures show. They do not all have the
+same standing, and the difference matters when the choices are questioned.
+
+| constant | value | basis |
+|---|---|---|
+| `SAND_LAYER` | 85 % sand | external. The USDA sand class boundary, `sand >= 85 & silt + 1.5 clay < 15`, coded in `analysis/vzj_supplement.R`. Our filter uses only the first half of the rule, so it admits some loamy sands, and Table S2 therefore also reports the strict USDA class |
+| `SAND_FRAC` | 0.70 of layers | convention, but swept. `analysis/population_sensitivity.R` crosses seven sand thresholds with three fractions, 19 population definitions. CoGTF holds trimmed gamma 0.695 to 0.726 and rho 0.718 to 0.747 at every one; ROSETTA 3 falls 0.394 to 0.056 and 0.209 to 0.036 |
+| `MIN_LAYERS` | 2 | structural. A one-layer profile has no vertical structure for a layered hydrostatic integral. Costs 11 of 1,003 profiles |
+| `CELL` | 0.50 degrees | display only, swept below |
+| `MIN_IN_CELL` | 5 profiles | display only, swept below |
+
+### CELL and MIN_IN_CELL do not decide what the occurrence panel says
+
+`analysis/study_area_sensitivity.R`. The panel is **Fig. 1b of the manuscript**
+from revision 6 onward, so the grid is now something a reader sees and a reviewer
+may question. It claims that spodic horizons are concentrated in the peninsular
+flatwoods and are uncommon in the panhandle. Four checks, from no grid at all to
+nine of them.
+
+| check | result |
+|---|---|
+| no grid, no floor, raw profile counts | panhandle 0.150 (n = 247), north peninsula 0.348 (n = 365), central and south peninsula 0.332 (n = 391). Peninsula minus panhandle 0.190, 95 % CI 0.134 to 0.246, p = 1.2e-08 |
+| nine grids, cell 0.25 / 0.50 / 1.00 crossed with floor 3 / 5 / 10 | difference 0.191 to 0.240, positive in 9 of 9. Published setting gives 0.197 |
+| panhandle boundary moved from 85.0 W to 82.5 W in 0.25 steps | difference 0.183 to 0.197, positive in 11 of 11, p never above 7.6e-06 |
+| agreement between resolutions, floor removed | Spearman 0.791 for 0.25 against 0.50, 0.691 for 0.50 against 1.00, 0.546 for 0.25 against 1.00 |
+
+What the two constants actually control is coverage, not conclusion: the share of
+profiles falling inside a shaded cell runs from 85 % at 0.25 degrees with a floor
+of 3 down to 37 % at 0.25 degrees with a floor of 10. The published setting shades
+42 cells holding 80 % of profiles.
+
+The fourth check is the weakest of the four and is reported as it stands. A
+sixteenfold change in cell area does blur the local ranking, which is what
+coarsening a grid does. It does not move the pattern, and that is what the second
+and third checks establish. No number in the manuscript depends on either
+constant; they are legibility choices for one panel and are defended as such.
+
+> **Allowed** "the share with a described Bh is 0.15 in the panhandle against
+> 0.34 in the peninsula". "the contrast is present before any cell is drawn".
+>
+> **Forbidden** reporting the shaded-cell shares of Fig. 1b as if they were the
+> profile shares: the cell means are 0.12 and 0.32 at the published setting,
+> because a cell mean weights every cell equally and a profile share does not.
+> Calling the fourth check strong: 0.546 across a sixteenfold change in cell area
+> is moderate, and it is reported as moderate.
+
+### Figure numbering, changed at revision 6
+
+The study-area map became **Fig. 1** and the six previous figures became **Fig. 2
+to Fig. 7**. The mapping is retention bias 1 → 2, Bh against E 2 → 3, agreement
+against discrimination 3 → 4, predicted against reference 4 → 5, target family
+5 → 6, filter sweep 6 → 7. `analysis/figures.R` still writes them under their
+original stems, `fig1_` to `fig6_`; the renumbering lives in the `FIG_FILES` map
+of `build_vzj_docx.py` and the `FIGS` map of `assemble_submission.py`.
+
+> **Forbidden** citing a figure by its file stem, and changing the stems: the
+> stems are what the two builders key on, and renaming them silently breaks the
+> placement without failing the build.
 
 ## Scripts
 
@@ -729,6 +791,9 @@ All paths are relative to the repository root and every script is run from there
 | `analysis/band_and_recalibration.R` | component-clustered sup-t band, cross-validated recalibration |
 | `analysis/vzj_supplement.R` | Text S1 and supplementary tables S1 to S8 |
 | `analysis/figures.R` | the six figures |
+| `analysis/study_area_figures.R` | the study area map, the sample inventory and the cascade |
+| `analysis/study_area_sensitivity.R` | whether the occurrence panel depends on CELL and MIN_IN_CELL |
+| `analysis/checks/*` | comparability controls, horizon effect, cross-scale coupling, vertical compensation |
 | `analysis/build_vzj_docx.py` | the manuscript .docx on the ACSESS template |
 | `analysis/build_vzj_supplement_docx.py` | the supplement .docx on the same template |
 | `analysis/assemble_submission.py` | gathers both, the six figures and a manifest into `submission/` |
@@ -747,7 +812,6 @@ Both builders remap, and both assert that no style is left undefined.
 > **Forbidden** shipping a `.docx` in which `used - defined` styles is non-empty,
 > or in which `w:tblLayout` is `fixed`: fixed layout takes column widths from the
 > markdown source and breaks words one per line.
-| `analysis/checks/*` | comparability controls, horizon effect, cross-scale coupling, vertical compensation |
 
 Superseded scripts are in `archive/vzj/` and `archive/field-design/`. Nothing
 there produces a number in the current manuscript.

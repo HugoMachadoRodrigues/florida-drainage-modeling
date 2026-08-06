@@ -10,7 +10,7 @@ manuscript rather than citing R by year alone.
 | Platform | aarch64-apple-darwin23 |
 | Running under | macOS Tahoe 26.6 |
 | BLAS | libRblas.0.dylib |
-| Recorded | 2026-08-05 |
+| Recorded | 2026-08-06 |
 
 Base and recommended packages only; the analysis loads no contributed package
 beyond those shipped with R. Attached and loaded namespaces at the time of

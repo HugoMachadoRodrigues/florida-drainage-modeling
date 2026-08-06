@@ -15,6 +15,9 @@
 ##       demeaning, which together answer the population objection
 ##   S8  the component-clustered simultaneous band and the cross-validated
 ##       recalibration
+##   S9  reliability of the reference and its structure by mapped soil series
+##  S10  what every constant defining the population rests on, and the sweep of
+##       the two that decide only how Figure 1b is drawn
 ##
 ## The profiles common to all six products moved the other way, from the
 ## supplement into main-text Table 4, because coverage differs by a factor of 2.5
@@ -34,6 +37,7 @@ DR  <- readRDS(file.path(D, "data/dispersion_and_reference.rds"))
 RT  <- readRDS(file.path(D, "data/release_threshold.rds"))
 RR  <- readRDS(file.path(D, "data/reference_reliability.rds"))
 BC  <- readRDS(file.path(D, "data/band_contributions.rds"))
+SA  <- readRDS(file.path(D, "data/study_area_sensitivity.rds"))
 num <- function(x) suppressWarnings(as.numeric(x))
 vg <- function(h,a,n,tr,ts) tr + (ts-tr)/(1+(a*h)^n)^(1-1/n)
 for (k in c("alpha","npar","theta_r","theta_s","sand","silt","clay")) m[[k]] <- num(m[[k]])
@@ -655,6 +659,77 @@ wr("|---|---|---|---|---|")
 for (p in ORD) { z <- RR$between_series[p, ]
   wr("| ", PR[[p]], " | ", sprintf("%.0f | %.2f | %.2f | %.3f |",
      z["groups"], z["sd_obs"], z["sd_pred"], z["ratio"])) }
+wr("")
+
+## ------------------------------------------------------------------ S10
+wr("## Supplementary Table S10. The constants defining the evaluated population, and what each rests on")
+wr("")
+wr("Five constants decide which profiles are evaluated and how Figure 1b is ",
+   "drawn. They do not have the same standing, and the difference is stated here ",
+   "rather than left to be inferred. Produced by `analysis/population_sensitivity.R` ",
+   "and `analysis/study_area_sensitivity.R`.")
+wr("")
+wr("**(a) Standing of each constant.**")
+wr("")
+wr("| Constant | Value | What it rests on |")
+wr("|---|---|---|")
+wr("| Layer sand content | 85% | External. The sand content at which the USDA sand class begins (Soil Survey Staff, 2022). The full class definition adds a condition on silt and clay, so this criterion also admits some loamy sands; Table S2 reports the strict class separately |")
+wr("| Fraction of layers meeting it | 0.70 | A convention with no external basis, and swept for that reason. Table S7 crosses seven sand thresholds with three fractions, 19 population definitions in all |")
+wr("| Minimum measured layers | 2 | Structural. The target integrates over a layered column, and one layer carries no vertical structure. Costs 11 of 1,003 profiles |")
+wr("| Grid cell of Figure 1b | 0.50 degrees | Display only. Swept in (b) below |")
+wr("| Profiles required per cell | 5 | Display only. Swept in (b) below |")
+wr("")
+wr("**(b) The two display constants.** Figure 1b states that spodic horizons are ",
+   "concentrated in the peninsular flatwoods and are uncommon in the panhandle. ",
+   "Four checks, beginning with one that uses no grid at all.")
+wr("")
+wr("| Check | Result |")
+wr("|---|---|")
+for (i in seq_len(nrow(SA$no_grid))) { z <- SA$no_grid[i, ]
+  wr("| Share with a described Bh, ", z$region, ", no grid | ",
+     sprintf("%.3f of %d profiles, 95%% CI %.3f to %.3f", z$share, z$n, z$lo, z$hi), " |") }
+wr("| Peninsula minus panhandle, no grid | ",
+   sprintf("%.3f, 95%% CI %.3f to %.3f, p = %s", SA$no_grid_contrast$diff,
+           SA$no_grid_contrast$ci[1], SA$no_grid_contrast$ci[2],
+           format.pval(SA$no_grid_contrast$p, digits = 2, eps = 1e-16)), " |")
+wr("| Nine grids, cell 0.25/0.50/1.00 by floor 3/5/10 | ",
+   sprintf("difference %.3f to %.3f, positive in %d of %d", min(SA$sweep$diff),
+           max(SA$sweep$diff), sum(SA$sweep$diff > 0), nrow(SA$sweep)), " |")
+wr("| Panhandle boundary moved from 85.0 to 82.5 W | ",
+   sprintf("difference %.3f to %.3f, positive in %d of %d", min(SA$boundary$diff, na.rm = TRUE),
+           max(SA$boundary$diff, na.rm = TRUE), sum(SA$boundary$diff > 0, na.rm = TRUE),
+           sum(is.finite(SA$boundary$diff))), " |")
+wr("| Agreement between resolutions, floor removed | ",
+   sprintf("Spearman %.3f for adjacent cell sizes, %.3f across the widest span",
+           max(SA$resolution$rho), min(SA$resolution$rho)), " |")
+wr("")
+wr("**(c) The nine grids in full.** The difference column is the mean shaded-cell ",
+   "share in the peninsula minus the mean in the panhandle.")
+wr("")
+wr("| Cell, degrees | Profiles per cell required | Cells shaded | Profiles in a shaded cell | Panhandle | Peninsula | Difference |")
+wr("|---|---|---|---|---|---|---|")
+for (i in seq_len(nrow(SA$sweep))) { z <- SA$sweep[i, ]
+  wr("| ", sprintf("%.2f | %d | %d | %.0f%% | %.3f | %.3f | %+.3f |", z$cell, z$floor,
+     z$cells_shaded, z$pct_profiles, z$pan_share, z$pen_share, z$diff)) }
+wr("")
+wr("What the two constants control is coverage rather than conclusion: the share ",
+   "of profiles falling inside a shaded cell runs from ",
+   sprintf("%.0f%%", max(SA$sweep$pct_profiles)), " to ",
+   sprintf("%.0f%%", min(SA$sweep$pct_profiles)),
+   " across the nine settings, while the peninsula-to-panhandle contrast stays ",
+   "within ", sprintf("%.3f", max(SA$sweep$diff) - min(SA$sweep$diff)),
+   " of itself. The published setting shades ",
+   SA$sweep$cells_shaded[SA$sweep$cell == SA$settings$cell & SA$sweep$floor == SA$settings$floor],
+   " cells holding ",
+   sprintf("%.0f%%", SA$sweep$pct_profiles[SA$sweep$cell == SA$settings$cell &
+                                           SA$sweep$floor == SA$settings$floor]),
+   " of profiles.")
+wr("")
+wr("The fourth check in (b) is the weakest of the four and is reported as it ",
+   "stands. A sixteenfold change in cell area does blur the local ranking, which ",
+   "is what coarsening a grid does; it does not move the pattern, which is what ",
+   "the second and third checks establish. No quantity in the main text depends ",
+   "on either constant.")
 wr("")
 close(con)
 cat("written:", OUT, "\n")

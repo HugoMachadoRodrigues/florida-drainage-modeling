@@ -162,13 +162,25 @@ to 345 cm, interpolated linearly in log *h*. Fitted van Genuchten parameters are
 used only where a continuous curve is required.
 
 The Florida block contains 6,008 layers with a complete measured curve in 1,003
-profiles, of which 992 have at least two measured layers. Sand content has a
-median of 92.2% (interquartile range 80.2 to 96.2). Layer-scale results are
-reported for the 4,077 layers containing at least 85% sand. Profile-scale results
-are reported for the 579 profiles in which at least 70% of measured layers meet
-that threshold, referred to below as the eligible population. A profile criterion
-is required because the propagated quantity integrates over the whole profile, so
-a single loamy layer within the drained column would govern the result.
+profiles, of which 992 have at least two measured layers. Profiles described by a
+single layer are excluded because the propagated quantity integrates over a
+layered column and one layer carries no vertical structure; the exclusion costs
+11 profiles. Sand content has a median of 92.2% (interquartile range 80.2 to
+96.2). Layer-scale results are reported for the 4,077 layers containing at least
+85% sand, which is the sand content at which the USDA sand class begins (Soil
+Science Division Staff, 2017) rather than a value chosen here. The full class
+definition
+adds a condition on silt and clay, so this criterion also admits some loamy
+sands; applying the complete definition leaves the layer-scale result unchanged
+(Section 3.1, Supplementary Table S2). Profile-scale results are reported for the
+579 profiles in which at least 70% of measured layers meet the sand criterion,
+referred to below as the eligible population. A profile criterion is required
+because the propagated quantity integrates over the whole profile, so a single
+loamy layer within the drained column would govern the result. Unlike the sand
+content, the 70% fraction has no external basis; it is therefore swept rather
+than defended, and Section 3.7 reports the result across 19 definitions of the
+evaluated population. Fig. 1 shows the profiles, the spodic horizons within them,
+and the textural range of the archive.
 
 ### 2.2. Products evaluated and their learners
 
@@ -384,6 +396,11 @@ definitions of the evaluated population, the unrestricted 992-profile run,
 demeaning within textural stratum, and the sensitivity of every dispersion ratio
 to the robust scale and the trimming fraction.
 
+The grid on which Fig. 1b is drawn is a display choice rather than a result. Its
+cell size and the minimum number of profiles required before a cell is shaded are
+swept in Supplementary Table S10, which also records what each constant defining
+the evaluated population rests on.
+
 ### 2.7. Software and reproducibility
 
 All computation is in R 4.6.1 (R Core Team, 2025), using base packages only; the
@@ -391,14 +408,14 @@ platform of record is given with the code. Every derived quantity has a producin
 script, and a record of the population, filters, sampling unit and
 interval attaching to each reported number is held with the code. The
 Supplemental Material accompanying this article comprises Supplementary Text S1
-and Tables S1 to S9; the code and the derived quantities are in the repository
+and Tables S1 to S10; the code and the derived quantities are in the repository
 named in the Data Availability Statement, not in the supplemental files.
 
 ## 3. Results
 
 ### 3.1. Errors in near-saturated retention are systematic and product-specific
 
-Fig. 1 shows the median difference between each product and the measurements at
+Fig. 2 shows the median difference between each product and the measurements at
 the ten standardized heads over the 4,077 layers at 85% sand or more. The
 measurements fall steeply between 30 and 60 cm, from a median water content of
 0.339 to 0.187 cm^3^ cm^-3^, which is the interval a shallow water table
@@ -429,7 +446,7 @@ of every texture class in the archive.
 
 Within profiles containing both, the measurements rise from E to Bh by a median
 of 0.072 cm^3^ cm^-3^ and every product reproduces only part of that rise (Fig.
-2). The predicted rise is 0.047 cm^3^ cm^-3^ for ROSETTA 3, which is 64% of the
+3). The predicted rise is 0.047 cm^3^ cm^-3^ for ROSETTA 3, which is 64% of the
 measured one, and 0.005 to 0.011 for the other five, which is 9 to 15%. Counted
 per profile, each product under-predicts the rise in 67 to 89% of profiles: 86%
 of 279 for POLARIS, 83% of 145 for gSSURGO, 67% of 279 for ROSETTA 3, 81% of 278
@@ -482,7 +499,7 @@ operational threshold was reached.
 
 ### 3.4. Regional agreement is achieved; dispersion and discrimination are not
 
-Fig. 3 places regional agreement against discrimination, and the two are
+Fig. 4 places regional agreement against discrimination, and the two are
 unrelated. The median error spans 18 cm across the six products, while among the
 five under test only gSSURGO has a rank correlation distinguishable from zero,
 and that one is negative. Table 3 gives the four criteria in full.
@@ -512,7 +529,7 @@ profiles. It has a compressed body and heavy tails, not a reproduced
 distribution.
 
 **On discrimination**, no product under test orders the profiles usefully at this
-target (Fig. 4). Spearman rank correlations are 0.03 for POLARIS (95% CI −0.05 to
+target (Fig. 5). Spearman rank correlations are 0.03 for POLARIS (95% CI −0.05 to
 0.11), 0.06 for ROSETTA 3 (−0.02 to 0.14), 0.00 for SOLUS100 with ROSETTA 3
 (−0.09 to 0.10) and −0.02 for Schaap et al. (−0.16 to 0.11), none of them
 distinguishable from zero. gSSURGO is −0.29 (−0.40 to −0.18), a weak but
@@ -572,7 +589,7 @@ level set that inverts it. Both were varied.
 **Holding the volume and moving the depth.** Evaluating the drained volume itself
 at water-table depths of 30, 60, 90 and 120 cm, which spans the range over which
 drains are set, raises the rank correlations with depth for five of the six
-products (Fig. 5, Supplementary Table S5). The Spearman coefficient of ROSETTA 3
+products (Fig. 6, Supplementary Table S5). The Spearman coefficient of ROSETTA 3
 rises from 0.06 at *D*~1~ to 0.51 at *V*(120), that of SOLUS100 with ROSETTA 3
 from 0.00 to 0.31, and that of gSSURGO from −0.29 to 0.21. Under a
 component-clustered simultaneous band the rise separates *D*~1~ from *V*(120) for
@@ -632,7 +649,7 @@ sweep across 19 definitions of the evaluated population holds the benchmark's
 trimmed dispersion ratio between 0.70 and 0.73 and its rank correlation between
 0.72 and 0.75 at every setting, including no filter at all, while ROSETTA 3 falls
 from 0.39 to 0.06 in dispersion and from 0.21 to 0.04 in rank correlation over the
-same range (Fig. 6, Supplementary Table S7). A texture-only prediction does narrow
+same range (Fig. 7, Supplementary Table S7). A texture-only prediction does narrow
 as the textural range narrows; what the sweep establishes is that this is a
 property of the covariate set, since a product not driven by texture is unaffected
 by the same restriction. The number of profiles changes with the setting by
@@ -854,15 +871,16 @@ be reported alongside any error statistic.
 
 Supplemental material accompanies this manuscript. Supplementary Text S1 gives
 the derivation of the efficiency identity, the calibration condition and the
-per-product diagnostic. Supplementary Tables S1 to S9 give the parameter screen
+per-product diagnostic. Supplementary Tables S1 to S10 give the parameter screen
 counts per product; the retention bias under five population definitions; the
 depth-band attribution of excess release; the two saturation references with the
 robust-scale, trimming and discreteness sensitivity in full; the depth family of
 targets with its texture control; the release-threshold family with its texture
 control; the sweep across 19 population definitions with the unrestricted run and
 the stratum demeaning; the component-clustered simultaneous band with the
-cross-validated recalibration; and the reliability of the reference with its
-structure by mapped soil series. The Materials and Methods section is
+cross-validated recalibration; the reliability of the reference with its
+structure by mapped soil series; and what each constant defining the evaluated
+population rests on, with the grid of Fig. 1b swept across nine settings. The Materials and Methods section is
 self-contained; the supplemental material extends the sensitivity analyses rather
 than carrying any step required to follow the argument.
 
@@ -1010,6 +1028,10 @@ Sodek, F., Carlisle, V. W., Collins, M. E., Hammond, L. C., & Harris, W. G.
 (1990). *Characterization data for selected Florida soils* (Soil Science Research
 Report No. 90-1). University of Florida.
 
+Soil Science Division Staff. (2017). *Soil survey manual* (C. Ditzler, K.
+Scheffe, & H. C. Monger, Eds.; USDA Handbook No. 18). U.S. Department of
+Agriculture.
+
 Soil Survey Staff. (2022). *Keys to soil taxonomy* (13th ed.). USDA Natural
 Resources Conservation Service.
 
@@ -1061,7 +1083,20 @@ and summary statistics (Rosetta3). *Journal of Hydrology*, *547*, 39–53.
 
 ## Figure captions
 
-**Fig. 1.** Water retention and prediction bias over the 4,077 measured layers
+**Fig. 1.** The evaluated population. (a) The 1,003 Florida profiles carrying a
+complete measured retention curve, with the 579 eligible profiles marked; the
+inset locates the state. (b) Share of profiles in which a spodic Bh horizon was
+described in the field, counted in 0.5° cells and shown only where at least five
+profiles fall in a cell; filled symbols are profiles with a described Bh and
+crosses are profiles without one. Occurrence is concentrated in the peninsular
+flatwoods: the share is 0.15 in the panhandle against 0.34 in the peninsula, a
+difference that is present in the profile counts before any cell is drawn and
+that survives every cell size and count threshold tested (Supplementary Table
+S10). (c) Depth to the top of the shallowest Bh in the 294 profiles that have
+one, median 64 cm with a 10th to 90th percentile range of 33 to 142 cm. (d)
+Profile median sand content, in six classes.
+
+**Fig. 2.** Water retention and prediction bias over the 4,077 measured layers
 containing at least 85% sand. (a) Median measured water content against matric
 suction on a logarithmic abscissa, heavy black with open symbols, with the median
 prediction of each product. (b) Median difference, prediction minus measurement,
@@ -1069,7 +1104,7 @@ at each of the ten standardized heads. The shaded band marks 3.5 to 60 cm, the
 interval traversed by a shallow water table. Positive values indicate the
 prediction is too wet.
 
-**Fig. 2.** Within-profile comparison of the spodic Bh horizon against the
+**Fig. 3.** Within-profile comparison of the spodic Bh horizon against the
 eluvial E horizon directly above it. Each arrow runs from the median bias at E to
 the median bias at Bh for the same product, and the percentage is the share of
 paired profiles in which the product under-predicts the measured rise in
@@ -1080,7 +1115,7 @@ products biased dry the shortfall compounds into a larger absolute error; for th
 two biased wet it moves the estimate toward the measurement, which is why
 direction and magnitude are reported separately.
 
-**Fig. 3.** Regional agreement against discrimination for *D*~1~, the water-table
+**Fig. 4.** Regional agreement against discrimination for *D*~1~, the water-table
 depth releasing 1 cm of water, over the eligible profiles. Symbols are the median
 error on the like-for-like saturation reference and the Spearman rank correlation
 with the reference values; bars are 95% bootstrap intervals over profiles.
@@ -1088,7 +1123,7 @@ Agreement spans 18 cm across the six products, while among the five under test
 only gSSURGO has a rank correlation distinguishable from zero and that one is
 negative. In the shaded region a product cannot order sites.
 
-**Fig. 4.** Predicted against reference *D*~1~, one panel per product, over all
+**Fig. 5.** Predicted against reference *D*~1~, one panel per product, over all
 eligible profiles for which that product supplies complete parameters after
 screening. Axes are equal, the solid line is 1:1 and the dashed line is the
 ordinary least squares fit. Marginal densities show the reference distribution
@@ -1097,7 +1132,7 @@ the product color; the asymmetry between them is the compression of predicted
 variance. CoGTF is framed separately as an in-domain benchmark and gSSURGO as a
 survey-derived comparison whose curve was reconstructed from three anchors.
 
-**Fig. 5.** Correlation with the reference values for the drained volume taken at
+**Fig. 6.** Correlation with the reference values for the drained volume taken at
 four water-table depths. (a) Spearman rank correlation as computed. (b) Pearson
 correlation after partialling out depth-weighted measured sand and clay over 0 to
 120 cm together with maximum measured depth; the control is linear, so the
@@ -1106,7 +1141,7 @@ statistic. The shaded band is where a correlation cannot order sites. The
 texture-driven products rise with depth in (a) and return to the band in (b),
 while the in-domain benchmark is unaffected.
 
-**Fig. 6.** Trimmed dispersion ratio against the sand threshold defining the
+**Fig. 7.** Trimmed dispersion ratio against the sand threshold defining the
 evaluated population, across the sweep of 19 settings. A texture-driven
 prediction narrows as the textural range narrows; the benchmark, predicting from
 environmental covariates, is unaffected by the same restriction and holds 0.71 to

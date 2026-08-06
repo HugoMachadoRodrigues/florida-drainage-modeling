@@ -13,9 +13,9 @@
 ##   target_family         ->  release_threshold, which reads its texture covariates
 ## and vzj_supplement must come after every script that writes an object it reads.
 ##
-## Timings on a 2026 laptop: the whole chain is about twenty minutes, of which
-## population_sensitivity is roughly half, because it integrates all 992 profiles
-## on both saturation references.
+## Timings on a 2026 laptop: the whole chain is about four minutes, of which
+## reference_reliability is roughly half, because it refits the reference forty
+## times. No other step takes longer than half a minute.
 
 STEPS <- list(
   list(id = "population",   cmd = "analysis/final_sandy_analysis.R",
@@ -43,11 +43,13 @@ STEPS <- list(
   list(id = "bands",        cmd = "analysis/where_the_error_sits.R",
        what = "the 0 to 30 cm depth-band attribution"),
   list(id = "supplement",   cmd = "analysis/vzj_supplement.R",
-       what = "Text S1 and Supplementary Tables S1 to S9"),
+       what = "Text S1 and Supplementary Tables S1 to S10"),
   list(id = "figures",      cmd = "analysis/figures.R",
-       what = "the six manuscript figures, EPS, TIFF and PNG"),
+       what = "figures 2 to 7, as EPS, TIFF and PNG"),
   list(id = "studyarea",    cmd = "analysis/study_area_figures.R",
-       what = "the study area, the inventory and the sample cascade"),
+       what = "Figure 1, plus the inventory and the sample cascade"),
+  list(id = "cellsweep",    cmd = "analysis/study_area_sensitivity.R",
+       what = "whether the occurrence panel depends on CELL and MIN_IN_CELL"),
   list(id = "environment",  cmd = "analysis/record_environment.R",
        what = "docs/environment.md, the R version and platform of record"),
   list(id = "docx",         cmd = "analysis/build_vzj_docx.py",     doc = TRUE,
@@ -117,6 +119,6 @@ if (!interactive()) {
 } else {
   cat("run_all() is defined.",
       "\n  run_all(dry = TRUE)   see the plan",
-      "\n  run_all()             run everything, about twenty minutes",
+      "\n  run_all()             run everything, about four minutes",
       "\n  run_all(only = \"figures\")\n")
 }

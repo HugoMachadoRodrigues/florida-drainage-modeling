@@ -23,13 +23,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "submission"
 
+# stem, caption, and the formats that stem is available in. Figure 1 comes from
+# analysis/study_area_figures.R, which writes TIFF only: it is a four-panel map,
+# 500 dpi LZW TIFF is within the journal's requirement for combination art, and
+# there is no reason to make that script emit a format nothing needs.
 FIGS = {
-    1: ("fig1_retention_bias", "Water retention and prediction bias at ten heads"),
-    2: ("fig2_bh_horizon", "The spodic Bh horizon against the E horizon above it"),
-    3: ("fig3_agreement_vs_discrimination", "Regional agreement against discrimination"),
-    4: ("fig4_discrimination", "Predicted against reference D1, one panel per product"),
-    5: ("fig5_target_family", "The depth family of targets and its texture control"),
-    6: ("fig6_filter_sweep", "Trimmed dispersion ratio across the population sweep"),
+    1: ("studyarea_map", "The evaluated population, spodic occurrence, Bh depth and texture", (".tif",)),
+    2: ("fig1_retention_bias", "Water retention and prediction bias at ten heads", (".eps", ".tif")),
+    3: ("fig2_bh_horizon", "The spodic Bh horizon against the E horizon above it", (".eps", ".tif")),
+    4: ("fig3_agreement_vs_discrimination", "Regional agreement against discrimination", (".eps", ".tif")),
+    5: ("fig4_discrimination", "Predicted against reference D1, one panel per product", (".eps", ".tif")),
+    6: ("fig5_target_family", "The depth family of targets and its texture control", (".eps", ".tif")),
+    7: ("fig6_filter_sweep", "Trimmed dispersion ratio across the population sweep", (".eps", ".tif")),
 }
 
 DOCS = [
@@ -52,8 +57,8 @@ def check_docx(p):
 
 def main():
     missing = [s for s, _, _ in DOCS if not (ROOT / s).exists()]
-    for n, (stem, _) in FIGS.items():
-        for ext in (".eps", ".tif"):
+    for n, (stem, _, exts) in FIGS.items():
+        for ext in exts:
             if not (ROOT / "figures" / (stem + ext)).exists():
                 missing.append(f"figures/{stem}{ext}")
     if missing:
@@ -70,8 +75,8 @@ def main():
         assert nobm and noem, f"{dst} carries bookmarks or em dashes"
         rows.append((dst, f"{(OUT / dst).stat().st_size/1e6:.2f} MB", why))
 
-    for n, (stem, why) in FIGS.items():
-        for ext in (".eps", ".tif"):
+    for n, (stem, why, exts) in FIGS.items():
+        for ext in exts:
             dst = f"Figure{n}{ext}"
             shutil.copy2(ROOT / "figures" / (stem + ext), OUT / dst)
             rows.append((dst, f"{(OUT / dst).stat().st_size/1e6:.2f} MB", why))
@@ -100,9 +105,14 @@ def main():
         f.write("supplement is landscape and single-spaced, and its front page states\n")
         f.write("its own page count.\n\n")
         f.write("## Figures\n\n")
-        f.write("Each figure is supplied twice, as EPS for vector and as LZW-compressed\n")
-        f.write("TIFF at 500 dpi. Fonts are restricted to Helvetica throughout. EPS has\n")
-        f.write("no alpha channel, so every fill is a pre-blended opaque colour.\n\n")
+        f.write("Figures 2 to 7 are supplied twice, as EPS for vector and as\n")
+        f.write("LZW-compressed TIFF at 500 dpi. Fonts are restricted to Helvetica\n")
+        f.write("throughout. EPS has no alpha channel, so every fill is a pre-blended\n")
+        f.write("opaque colour.\n\n")
+        f.write("Figure 1 is supplied as LZW-compressed TIFF at 500 dpi only. It is a\n")
+        f.write("four-panel map produced by `analysis/study_area_figures.R`, and 500 dpi\n")
+        f.write("TIFF meets the requirement for combination art. If production asks for\n")
+        f.write("vector, add `postscript()` to that script beside its `tiff()` call.\n\n")
         f.write("## What is NOT here, and why\n\n")
         f.write("The analysis code and the derived quantities are not supplemental\n")
         f.write("files. They are in the repository named in the Data Availability\n")

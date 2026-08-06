@@ -36,13 +36,39 @@ HEADER_XML = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
 OUT = ROOT / "manuscript" / "Machado_Golmohammadi_VZJ_submission.docx"
 
 FIG_FILES = {
-    1: "fig1_retention_bias.png",
-    2: "fig2_bh_horizon.png",
-    3: "fig3_agreement_vs_discrimination.png",
-    4: "fig4_discrimination.png",
-    5: "fig5_target_family.png",
-    6: "fig6_filter_sweep.png",
+    1: "studyarea_map.png",
+    2: "fig1_retention_bias.png",
+    3: "fig2_bh_horizon.png",
+    4: "fig3_agreement_vs_discrimination.png",
+    5: "fig4_discrimination.png",
+    6: "fig5_target_family.png",
+    7: "fig6_filter_sweep.png",
 }
+
+# Figures embedded in the .docx are PNG, because that is what Word places
+# reliably. analysis/figures.R writes one beside each figure it draws, but
+# analysis/study_area_figures.R writes TIFF only, so derive the missing PNG from
+# the TIFF here rather than making that script emit a format it does not need.
+# 2,600 px across a 11 in figure is about 240 dpi, which matches the other six
+# closely enough that no figure looks sharper than its neighbours on the page.
+EMBED_PX = 2600
+
+
+def ensure_png(png):
+    """Write `png` from the TIFF of the same stem if it is not already there."""
+    if png.exists():
+        return True
+    tif = png.with_suffix(".tif")
+    if not tif.exists():
+        return False
+    from PIL import Image
+    im = Image.open(tif).convert("RGB")
+    if im.width > EMBED_PX:
+        h = round(im.height * EMBED_PX / im.width)
+        im = im.resize((EMBED_PX, h), Image.LANCZOS)
+    im.save(png)
+    print(f"  derived {png.name} from {tif.name} at {im.width}x{im.height}")
+    return True
 
 
 def split_blocks(text, header, pattern):
@@ -112,8 +138,10 @@ def main():
     text, tabs = split_blocks(text, "## Tables", r"\*\*Table (\d+)\.\*\*")
     for n, cap in list(figs.items()):
         f = FIGDIR / FIG_FILES[n]
-        if f.exists():
+        if ensure_png(f):
             figs[n] = f"![]({f.as_posix()}){{width=100%}}\n\n{cap}"
+        else:
+            print(f"  WARNING figure {n} has no image file: {f.name}")
     text = insert_at_first_mention(text, figs, r"Fig\.\s*%d(?!\d)", "Figure")
     text = insert_at_first_mention(text, tabs, r"Table\s*%d(?!\d)", "Table")
     print(f"  figures placed: {sorted(figs)}   tables placed: {sorted(tabs)}")
