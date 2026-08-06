@@ -242,7 +242,7 @@ cat("  sample piles into one class cannot separate the classes either side of it
 ##  DOES THE PRODUCT REPRODUCE THE OBSERVED SPATIAL STRUCTURE?
 ## ===========================================================================
 ## Nasta et al. compare the semi-variogram of the observed target with the
-## semi-variogram of the PTF-predicted target, and fit the Gaussian model of
+## semi-variogram of the PTF-predicted target, and fit the model of
 ## their Eq. 14. If a product's variogram has a lower sill, the product carries
 ## less spatial variance than the landscape does. It is the same claim as the
 ## dispersion ratio, made in space.
@@ -305,7 +305,7 @@ for (p in ORD) {
 rownames(VG) <- NULL
 
 cat("\n", strrep("-", 78), "\n", sep = "")
-cat("SPATIAL STRUCTURE  semi-variogram of D1, Gaussian model of Nasta et al. Eq. 14\n")
+cat("SPATIAL STRUCTURE  semi-variogram of D1, model of Nasta et al. Eq. 14\n")
 cat(strrep("-", 78), "\n\n", sep = "")
 cat(sprintf("  %-15s %10s %12s %8s %12s\n", "product", "sill cm2", "range km", "R2", "sill ratio"))
 for (i in seq_len(nrow(VG)))
@@ -363,4 +363,80 @@ saveRDS(list(parametric = P1, functional = P2, bins = BINS, variogram = VG,
              variogram_empirical = VEMP, link = LINK,
              heads = HD, wet = WET, lags = LAG, bin_breaks = brk, bin_labels = lab),
         file.path(D, "data/functional_evaluation_metrics.rds"))
-cat("written: data/functional_evaluation_metrics.rds\n\n")
+cat("written: data/functional_evaluation_metrics.rds\n")
+
+
+## ===========================================================================
+##  SUPPLEMENTARY FIGURE S2   the variograms, so the sills can be seen
+## ===========================================================================
+## A sill reported as a number is a claim; a variogram drawn on shared axes is
+## the evidence for it. Panel (a) overlays the seven fitted models so the
+## collapse is visible at once, and the rest give each series its own empirical
+## points against its fit.
+
+FIG <- file.path(D, "figures"); dir.create(FIG, showWarnings = FALSE, recursive = TRUE)
+DPI <- 500; PS <- 12
+COL <- c(reference = "black", polaris = "#E69F00", rosetta = "#0072B2",
+         solus_rosetta = "#56B4E9", schaap = "#3A5FCD", ssurgo = "#7F7F7F",
+         cogtf = "#009E73")
+SER <- c("reference", ORD)
+NM  <- c(reference = "reference", PR)
+
+model <- function(h, sill, rng) sill * (1 - exp(-(h^1.5) / ((rng / sqrt(3))^1.5)))
+YMAX  <- max(vapply(VEMP, function(v) max(v$gamma[v$pairs >= 30], na.rm = TRUE), 0)) * 1.05
+
+if (!interactive()) pdf(file.path(tempdir(), "screen.pdf"), width = 12, height = 6)
+
+for (target in c("screen", "file")) {
+  if (target == "file")
+    png(file.path(FIG, "variograms.png"), width = 12, height = 6.4, units = "in",
+        res = DPI, pointsize = PS, bg = "white")
+
+  par(mfrow = c(2, 4), mar = c(3.6, 4.0, 2.6, 0.8), oma = c(2.2, 1.6, 3.2, 0.6),
+      mgp = c(2.3, 0.6, 0), tcl = -0.3, las = 1)
+
+  ## (a) every fitted model on one axis
+  plot(NA, xlim = c(0, max(LAG)), ylim = c(0, YMAX), xlab = "lag distance, km",
+       ylab = expression(gamma(h)*","~cm^2), cex.axis = 1.0, cex.lab = 1.05)
+  grid(col = "grey92", lty = 1)
+  hh <- seq(1, max(LAG), by = 2)
+  for (s in SER) {
+    z <- VG[VG$product == NM[[s]], ]
+    if (!is.finite(z$sill)) next
+    lines(hh, model(hh, z$sill, z$range_km), col = COL[[s]],
+          lwd = if (s == "reference") 3.2 else 1.8,
+          lty = if (s == "reference") 1 else 2)
+  }
+  mtext("(a) fitted models, all series", 3, line = 0.6, adj = 0, font = 2, cex = 0.95)
+  legend("topleft", bty = "n", cex = 0.78, lwd = c(3.2, rep(1.8, 6)),
+         lty = c(1, rep(2, 6)), col = COL[SER], legend = unname(NM[SER]))
+
+  ## the individual series
+  for (s in SER) {
+    v <- VEMP[[s]]; v <- v[v$pairs >= 30, ]
+    z <- VG[VG$product == NM[[s]], ]
+    plot(NA, xlim = c(0, max(LAG)), ylim = c(0, YMAX), xlab = "lag distance, km",
+         ylab = expression(gamma(h)*","~cm^2), cex.axis = 1.0, cex.lab = 1.05)
+    grid(col = "grey92", lty = 1)
+    if (is.finite(z$sill)) {
+      abline(h = z$sill, col = COL[[s]], lty = 3, lwd = 1.1)
+      lines(hh, model(hh, z$sill, z$range_km), col = COL[[s]], lwd = 2.2)
+    }
+    points(v$h, v$gamma, pch = 21, bg = "white", col = COL[[s]], cex = 0.95, lwd = 1.3)
+    mtext(sprintf("(%s) %s", letters[which(SER == s) + 1], NM[[s]]), 3, line = 0.6,
+          adj = 0, font = 2, cex = 0.95)
+    mtext(sprintf("sill %.1f, %.0f%% of reference", z$sill, 100 * z$sill_ratio),
+          3, line = -1.2, adj = 0.97, cex = 0.8, col = "grey25")
+  }
+
+  mtext("Semi-variograms of the water-release depth", 3, outer = TRUE,
+        line = 1.1, font = 2, cex = 1.25)
+  mtext(paste("Open symbols are the empirical variogram, the solid line its fitted model",
+              "and the dotted line its sill. Every panel shares the same axes."),
+        1, outer = TRUE, line = 0.6, cex = 0.9, col = "grey25")
+
+  if (target == "file") dev.off()
+}
+if (!interactive()) invisible(dev.off())
+unlink(file.path(FIG, paste0("variograms", c(".eps", ".tif"))))
+cat("written: figures/variograms.png\n\n")

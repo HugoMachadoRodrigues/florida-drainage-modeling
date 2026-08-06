@@ -32,6 +32,7 @@ figure placement without failing the build.
 | Figure | File | Drawn by |
 |---|---|---|
 | S1 | `studyarea_cellsweep.png` | `analysis/study_area_sensitivity.R` |
+| S2 | `variograms.png` | `analysis/functional_evaluation_metrics.R` |
 
 ## Not submitted
 
@@ -52,7 +53,7 @@ Rscript -e 'source("run_all.R"); run_all(only = "figures")'
 ```
 
 `figures` draws 2 to 7 and the graphical abstract, `studyarea` draws 1 and the
-two working figures, and `cellsweep` draws S1. Each script also prints its
+two working figures, `cellsweep` draws S1 and `twostage` draws S2. Each script also prints its
 figures to the RStudio Plots pane before writing them, so they can be inspected
 without opening the files.
 

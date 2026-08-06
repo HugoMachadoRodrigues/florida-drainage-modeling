@@ -398,18 +398,51 @@ spreads them correctly.
 
 **The same three quantities in the metrics of the prior functional evaluations.**
 So that the results can be placed beside published work rather than only read on
-their own terms, each stage is also reported in the statistics those studies use.
-At the parametric stage this is the root mean square error, the mean relative
-error, and the integral mean deviation, which integrates measured minus predicted
-water content over ln *h* and summarizes in one number whether a product sits too
-dry or too wet across an interval (Nasta et al., 2021). It is reported over the
-full measured span and over the wet end from 3.5 to 100 cm, the interval a
-shallow water table traverses. At the functional stage this is the descriptive
-block of mean, standard deviation, range, mean absolute difference, root mean
-square error and Pearson correlation, together with the share of each product's
-sample falling in fixed depth classes (Dhungel et al., 2025). The class shares
-carry the same information as the dispersion ratio without requiring a ratio to
-be interpreted. Supplementary Tables S11 and S12 give both stages in full.
+their own terms, each stage is also reported in the statistics those studies use
+(Dhungel et al., 2025; Nasta et al., 2021).
+
+At the parametric stage these are the root mean square error, the mean relative
+error MRE = *N*^-1^ Σ(1 − *P*~i~/*O*~i~) × 100 for predictions *P* against
+measurements *O*, and the integral mean deviation, which averages the difference
+between the measured and the predicted curve over the logarithm of suction:
+
+$$\mathrm{IMD}=\frac{1}{\xi_{u}-\xi_{l}}\int_{\xi_{l}}^{\xi_{u}}
+\left[\theta_{\mathrm{obs}}(\xi)-\theta_{\mathrm{pred}}(\xi)\right]\mathrm{d}\xi,
+\qquad \xi=\ln h$$
+
+evaluated by the trapezoid rule on the measured heads. A positive MRE or a
+positive IMD means the product is systematically too dry. IMD is reported over
+the full measured span and over the wet end from 3.5 to 100 cm, the interval a
+shallow water table traverses.
+
+At the functional stage these are the descriptive block of mean, standard
+deviation, range, mean absolute difference, root mean square error and Pearson
+correlation, together with the share of each product's sample falling in fixed
+depth classes. The class shares carry the same information as the dispersion
+ratio without requiring a ratio to be interpreted.
+
+**Spatial structure.** Dispersion as defined above is a marginal property and
+says nothing about where the variation is placed. A product consulted as a map is
+asked to reproduce spatial structure, which the empirical semi-variogram measures
+directly: for values *z* at locations *x* separated by a lag distance *h*, over
+the *N*(*h*) pairs falling in each lag class,
+
+$$\gamma(h)=\frac{1}{2N(h)}\sum_{i=1}^{N(h)}
+\left[z(x_{i})-z(x_{i}+h)\right]^{2}$$
+
+Each empirical variogram is summarized by the model used in the study this
+comparison is drawn from,
+
+$$\gamma(h)=c\left[1-\exp\!\left(-h^{1.5}/r^{1.5}\right)\right]$$
+
+fitted by least squares weighted by the number of pairs in each lag class. The
+sill *c* is the spatial variance the series carries, *r* is a distance parameter,
+and the practical range, at which the model reaches about 95% of the sill, is
+√3 *r*. Lags run to 240 km in 20 km classes and distances are great-circle.
+Comparing each product's sill with the reference sill asks whether the prediction
+carries as much spatial variance as the landscape does.
+
+Supplementary Tables S11 and S12 give both stages in full.
 
 **Utility against a constant.** Debiased Nash-Sutcliffe efficiency, computed
 after removing each product's mean offset, so that it answers one question: does
@@ -737,7 +770,8 @@ separate the fields either side of it, whatever its mean error.
 
 A product used as a map is asked to reproduce spatial structure, not only
 marginal values, and a semi-variogram tests that directly (Nasta et al., 2021).
-Fitted with the Gaussian model over lags to 240 km, the reference *D*~1~ has a
+Fitted with the model of Section 2.5 over lags to 240 km (Supplementary Figure
+S2), the reference *D*~1~ has a
 sill of 84.8 cm^2^ and a range of 13 km. Three products carry almost none of it:
 the sill is 1.0% of the reference sill for ROSETTA 3, 1.7% for SOLUS100 with
 ROSETTA 3 and 3.9% for POLARIS. Schaap et al. reaches 26.3% and the benchmark
@@ -1116,7 +1150,7 @@ be reported alongside any error statistic.
 Supplemental material accompanies this manuscript. Supplementary Text S1 gives
 the derivation of the efficiency identity, the calibration condition and the
 per-product diagnostic. Supplementary Figure S1 draws the spodic occurrence of
-Figure 1b on nine grids. Supplementary Tables S1 to S12 give the parameter screen
+Figure 1b on nine grids and Supplementary Figure S2 the semi-variograms. Supplementary Tables S1 to S12 give the parameter screen
 counts per product; the retention bias under five population definitions; the
 depth-band attribution of excess release; the two saturation references with the
 robust-scale, trimming and discreteness sensitivity in full; the depth family of

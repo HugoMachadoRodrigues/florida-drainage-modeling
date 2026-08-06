@@ -48,6 +48,8 @@ FIGS = {
 SUPP_FIGS = {
     "S1": ("studyarea_cellsweep", "Spodic occurrence redrawn on nine grids",
            "analysis/study_area_sensitivity.R"),
+    "S2": ("variograms", "Semi-variograms of the water-release depth",
+           "analysis/functional_evaluation_metrics.R"),
 }
 
 DOCS = [
@@ -57,8 +59,8 @@ DOCS = [
      "placed at first mention. Continuous line numbers, no bookmarks."),
     ("manuscript/Machado_Golmohammadi_VZJ_supplement.docx",
      "Machado_Golmohammadi_VZJ_supplement.docx",
-     "Supplemental material, uploaded as a separate file: Supplementary Text S1 "
-     "and Supplementary Tables S1 to S9."),
+     "Supplemental material, uploaded as a separate file: Supplementary Text S1, "
+     "Supplementary Tables S1 to S12 and Supplementary Figures S1 and S2."),
 ]
 
 
@@ -128,8 +130,9 @@ def main():
         f.write("PNG is lossless, so nothing is given up against TIFF, and it is the\n")
         f.write("one format a reader can open straight from the repository. Fonts are\n")
         f.write("restricted to Helvetica throughout.\n\n")
-        f.write("Figure S1 belongs to the supplement rather than the manuscript. It is\n")
-        f.write("listed here because it is uploaded as a figure file like the rest.\n\n")
+        f.write("Figures S1 and S2 belong to the supplement rather than the\n")
+        f.write("manuscript. They are listed here because they are uploaded as figure\n")
+        f.write("files like the rest.\n\n")
         f.write("Each figure names the script that draws it in the table above, and\n")
         f.write("every one of those scripts is in the repository named in the Data\n")
         f.write("Availability Statement. `run_all()` regenerates the whole set.\n\n")

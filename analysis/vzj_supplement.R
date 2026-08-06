@@ -812,7 +812,7 @@ for (i in seq_len(nrow(FE$bins))) { z <- FE$bins[i, ]
   wr("| ", z[[1]], " | ", paste(sprintf("%.1f", unlist(z[-1])), collapse = " | "), " |") }
 wr("")
 wr("**(c) Spatial structure.** Semi-variogram of D1 over lags to 240 km, fitted ",
-   "with the Gaussian model of Nasta et al. (their Eq. 14). The sill is the ",
+   "with the model given in Section 2.5 of the manuscript. The sill is the ",
    "spatial variance the series carries and the sill ratio divides it by the ",
    "reference sill. A product whose sill falls below the reference carries less ",
    "spatial variance than the landscape does.")
@@ -839,6 +839,22 @@ wr("| Product | n | Pearson r | Spearman rho |")
 wr("|---|---|---|---|")
 for (i in seq_len(nrow(FE$link))) { z <- FE$link[i, ]
   wr("| ", z$product, " | ", sprintf("%d | %+.3f | %+.3f |", z$n, z$r, z$rho)) }
+wr("")
+wr("## Supplementary Figure S2")
+wr("")
+wr("FIGURES2IMAGE")
+wr("")
+wr("**Fig. S2.** Semi-variograms of the water-release depth D1 over lags to 240 ",
+   "km in 20 km classes, on great-circle distances. (a) The fitted models of all ",
+   "seven series on one axis. (b) to (h) Each series separately: open symbols are ",
+   "the empirical variogram, the solid line its fitted model and the dotted line ",
+   "its sill. Every panel shares the same axes, so the height a curve reaches is ",
+   "the spatial variance that series carries. The reference rises to a sill of ",
+   "84.8 cm2; POLARIS, ROSETTA 3 and SOLUS100 with ROSETTA 3 are flat lines near ",
+   "zero, at 4, 1 and 2% of it. gSSURGO exceeds the reference at 155%, but its ",
+   "empirical points scatter widely about the fit, which is the poorest of the ",
+   "seven. The model is given in Section 2.5 of the manuscript. Produced by ",
+   "`analysis/functional_evaluation_metrics.R`.")
 wr("")
 wr("The coefficients are negative here and positive in Nasta et al. because the ",
    "two functional targets respond in opposite directions to the same error. A ",
