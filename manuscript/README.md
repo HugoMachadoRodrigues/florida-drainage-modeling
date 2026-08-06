@@ -94,11 +94,28 @@ What the script does beyond format conversion:
   values in `numbering.xml`, and images declared only by `Override` with no
   `Default` extension in `[Content_Types].xml`.
 
-Verified at the last build: manuscript **43 pages, 2.66 MB**; supplement **17
-pages, 0.04 MB**. Both are well inside the 10 MB limit, both carry zero bookmarks
-and zero em dashes, and the manuscript embeds all seven figures. Page counts come
-from a LibreOffice render, not from `docProps/app.xml`, which pandoc leaves at
-the template's stale values.
+Verified at the last build: manuscript **46 pages, 3.95 MB**; supplement **23
+pages, 1.47 MB**. Both are well inside the 10 MB limit, both carry zero bookmarks
+and zero em dashes, the manuscript embeds all seven figures and the supplement
+one. Page counts come from a LibreOffice render, not from `docProps/app.xml`,
+which pandoc leaves at the template's stale values.
 
 Equations convert to native Word equation objects, so they are editable in Word
 rather than images.
+
+## Revisions
+
+Numbered as in `../docs/14-frozen-results.md`, which has authority over the text.
+Each entry says what changed and why, so that a number appearing in one revision
+and not the next can be traced rather than guessed at.
+
+| # | What changed |
+|---|---|
+| 1 | Terminology and notation fixed. Regional agreement separated from accuracy. |
+| 2 | Scoping rules added: six places where a claim over-scoped past the five products under test. |
+| 3 | Title stopped calling the target "measured": only the water contents were measured. |
+| 4 | The Bh result was inverted and corrected. Depth bands stopped mixing saturation references. |
+| 5 | Pandoc style identifiers remapped onto the template. The supplement fell from 148 pages to 16. |
+| 6 | The study-area map entered as Figure 1; the six previous figures became 2 to 7. Population constants defended. |
+| 7 | Every figure became PNG at 500 dpi. The grid sweep entered the supplement as Figure S1. |
+| 8 | Both evaluation stages restated in the metrics of Nasta et al. (2021) and Dhungel et al. (2025). Section 3.5, on spatial structure, is new. |

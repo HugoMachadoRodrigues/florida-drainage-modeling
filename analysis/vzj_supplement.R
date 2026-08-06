@@ -18,6 +18,9 @@
 ##   S9  reliability of the reference and its structure by mapped soil series
 ##  S10  what every constant defining the population rests on, and the sweep of
 ##       the two that decide only how Figure 1b is drawn
+##  S11  the parametric stage in the metrics of Nasta et al. (2021)
+##  S12  the functional stage in the format of Dhungel et al. (2025), with the
+##       semi-variogram comparison and the link between the two stages
 ##
 ## The profiles common to all six products moved the other way, from the
 ## supplement into main-text Table 4, because coverage differs by a factor of 2.5
@@ -38,6 +41,7 @@ RT  <- readRDS(file.path(D, "data/release_threshold.rds"))
 RR  <- readRDS(file.path(D, "data/reference_reliability.rds"))
 BC  <- readRDS(file.path(D, "data/band_contributions.rds"))
 SA  <- readRDS(file.path(D, "data/study_area_sensitivity.rds"))
+FE  <- readRDS(file.path(D, "data/functional_evaluation_metrics.rds"))
 num <- function(x) suppressWarnings(as.numeric(x))
 vg <- function(h,a,n,tr,ts) tr + (ts-tr)/(1+(a*h)^n)^(1-1/n)
 for (k in c("alpha","npar","theta_r","theta_s","sand","silt","clay")) m[[k]] <- num(m[[k]])
@@ -739,6 +743,110 @@ wr("The fourth check in (b) is the weakest of the four and is reported as it ",
 wr("")
 wr("Figure S1 draws all nine grids so that the second check can be seen rather ",
    "than only read.")
+wr("")
+
+## ------------------------------------------------------------------ S11
+wr("## Supplementary Table S11. The parametric stage in the metrics of Nasta et al. (2021)")
+wr("")
+wr("Predicted against measured water content over the layers containing at least ",
+   "85% sand, after the parameter screen. RMSE and IMD are cm3 cm-3. A positive ",
+   "MRE or a positive IMD means the product is systematically too dry, which is ",
+   "the sign convention of their Eqs. 9 and 10. IMD integrates measured minus ",
+   "predicted water content over ln(h) and is given twice: over the full measured ",
+   "span from 3.5 to 345 cm, and over the wet end from 3.5 to 100 cm, which is ",
+   "the interval a shallow water table traverses and therefore the one that ",
+   "governs the release depth. Produced by `analysis/functional_evaluation_metrics.R`.")
+wr("")
+wr("| Product | Layers | RMSE | R2 | MRE % | IMD, full span | IMD, wet end |")
+wr("|---|---|---|---|---|---|---|")
+for (i in seq_len(nrow(FE$parametric))) { z <- FE$parametric[i, ]
+  wr("| ", z$product, " | ", sprintf("%d | %.4f | %.2f | %+.1f | %+.4f | %+.4f |",
+     z$layers, z$rmse, z$r2, z$mre, z$imd_all, z$imd_wet)) }
+wr("")
+wr("MRE and IMD disagree in sign for POLARIS, gSSURGO and CoGTF. They are not in ",
+   "conflict: MRE is a relative error and is dominated by the dry end, where the ",
+   "measured water content is small and a modest absolute excess becomes a large ",
+   "relative one, while IMD is an absolute deviation weighted evenly across ",
+   "ln(h). The two together say that these products are too dry near saturation ",
+   "and too wet in the dry range, which is the reversal Figure 2 shows directly.")
+wr("")
+wr("**Parsimony could not be assessed.** Nasta et al. rank PTFs by an Akaike ",
+   "information criterion that penalises a function by its number of predictors. ",
+   "That statistic requires the predictor count to be published. It is for ",
+   "ROSETTA 3 (3), for SOLUS100 with ROSETTA 3 (4) and for Schaap et al. (4), ",
+   "giving -35.5, -29.7 and -26.0 respectively, but not for POLARIS or CoGTF, ",
+   "which are random forests on environmental covariate stacks whose cardinality ",
+   "is not reported, and not for gSSURGO, which is not a learner. The criterion ",
+   "was designed for pedotransfer functions with a named input list and does not ",
+   "transfer to covariate-stack products. This is a property of the products ",
+   "rather than of the criterion, and it is reported rather than worked around.")
+wr("")
+
+## ------------------------------------------------------------------ S12
+wr("## Supplementary Table S12. The functional stage in the format of Dhungel et al. (2025)")
+wr("")
+wr("The release depth D1 in cm, on the clamped saturation reference, over each ",
+   "product's own screened profiles. MAD is the mean absolute difference from the ",
+   "reference and SD ratio is the standard deviation of the prediction divided by ",
+   "that of the reference on the same profiles. Produced by ",
+   "`analysis/functional_evaluation_metrics.R`.")
+wr("")
+wr("**(a) Descriptive comparison.**")
+wr("")
+wr("| Series | n | Mean | SD | Min | Max | Median | MAD | RMSE | Pearson r | SD ratio |")
+wr("|---|---|---|---|---|---|---|---|---|---|---|")
+for (i in seq_len(nrow(FE$functional))) { z <- FE$functional[i, ]
+  wr("| ", z$product, " | ", sprintf("%d | %.1f | %.2f | %.1f | %.1f | %.1f | %s | %s | %s | %.3f |",
+     z$n, z$mean, z$sd, z$min, z$max, z$median,
+     ifelse(is.na(z$mad_diff), "-", sprintf("%.2f", z$mad_diff)),
+     ifelse(is.na(z$rmse), "-", sprintf("%.2f", z$rmse)),
+     ifelse(is.na(z$r), "-", sprintf("%+.3f", z$r)), z$sd_ratio)) }
+wr("")
+wr("**(b) Share of each sample in fixed depth classes, percent.** This is the bin ",
+   "analysis of Dhungel et al. It carries the same information as the dispersion ",
+   "ratio and needs no ratio to be read.")
+wr("")
+wr("| Series | ", paste(FE$bin_labels, collapse = " | "), " |")
+wr("|---|", paste(rep("---", length(FE$bin_labels)), collapse = "|"), "|")
+for (i in seq_len(nrow(FE$bins))) { z <- FE$bins[i, ]
+  wr("| ", z[[1]], " | ", paste(sprintf("%.1f", unlist(z[-1])), collapse = " | "), " |") }
+wr("")
+wr("**(c) Spatial structure.** Semi-variogram of D1 over lags to 240 km, fitted ",
+   "with the Gaussian model of Nasta et al. (their Eq. 14). The sill is the ",
+   "spatial variance the series carries and the sill ratio divides it by the ",
+   "reference sill. A product whose sill falls below the reference carries less ",
+   "spatial variance than the landscape does.")
+wr("")
+wr("| Series | Sill, cm2 | Range, km | Model R2 | Sill ratio |")
+wr("|---|---|---|---|---|")
+for (i in seq_len(nrow(FE$variogram))) { z <- FE$variogram[i, ]
+  wr("| ", z$product, " | ", sprintf("%.1f | %.0f | %.2f | %.3f |",
+     z$sill, z$range_km, z$r2, z$sill_ratio)) }
+wr("")
+wr("gSSURGO is the one series whose sill exceeds the reference. Its variogram is ",
+   "also the most poorly described by the model, and its excess variance sits in ",
+   "a small number of profiles whose reconstructed curves place D1 beyond 100 cm, ",
+   "past the deepest reference value of 67 cm. Excess spatial variance in the ",
+   "wrong places is not a recovery of spatial structure.")
+wr("")
+wr("**(d) Does the parametric error predict the functional error?** Nasta et al. ",
+   "relate the relative error at each stage per position and report Pearson ",
+   "coefficients from 0.63 to 0.74 for water storage. The equivalent here is the ",
+   "profile-mean relative retention error over the wet end against the relative ",
+   "error in D1.")
+wr("")
+wr("| Product | n | Pearson r | Spearman rho |")
+wr("|---|---|---|---|")
+for (i in seq_len(nrow(FE$link))) { z <- FE$link[i, ]
+  wr("| ", z$product, " | ", sprintf("%d | %+.3f | %+.3f |", z$n, z$r, z$rho)) }
+wr("")
+wr("The coefficients are negative here and positive in Nasta et al. because the ",
+   "two functional targets respond in opposite directions to the same error. A ",
+   "product that is too dry stores less water, which lowers their target, and ",
+   "releases a given volume at a shallower water table, which lowers ours. The ",
+   "magnitudes, 0.32 to 0.56, are somewhat weaker than their 0.63 to 0.74. Either ",
+   "way the functional error is inherited from the retention error rather than ",
+   "produced by the propagation.")
 wr("")
 
 ## ------------------------------------------------------------- FIGURE S1

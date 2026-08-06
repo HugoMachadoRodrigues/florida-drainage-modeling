@@ -707,6 +707,49 @@ Claims tested and abandoned, with what killed each:
   quantity, and there is no field campaign
 - the 68-well design: 2 of 68 wells qualify, none on a Spodosol
 
+## The two stages, and the metrics imported at revision 8
+
+`analysis/functional_evaluation_metrics.R`. Two published studies do most of what
+this paper does, elsewhere and under other names. Their diagnostics are computed
+on our data so the comparison is direct rather than asserted.
+
+**Nasta, Szabó & Romano (2021)**, *J. Hydrol. Regional Studies* 37:100903. The
+two-stage design, parametric then functional, is theirs and Vereecken et al.
+(1992)'s. Imported: IMD (their Eq. 10), MRE (Eq. 9), the semi-variogram with the
+Gaussian model (Eq. 14), and the stage-to-stage error coupling of their Fig. 8.
+
+**Dhungel et al. (2025)**, *Agric. Water Manage.* 319:109806. Imported: the
+descriptive block and the percentage-bin analysis.
+
+| Quantity | Result |
+|---|---|
+| IMD, wet end 3.5 to 100 cm | SOLUS+R3 +0.057, ROSETTA 3 +0.048, gSSURGO +0.035, POLARIS +0.031, Schaap −0.044, CoGTF −0.018 cm³ cm⁻³ |
+| IMD, full span 3.5 to 345 cm | +0.050, +0.042, +0.017, +0.016, −0.057, −0.018. Halves for POLARIS and gSSURGO because their bias reverses beyond 60 cm |
+| Class shares, reference | 11.6 / 33.2 / 37.5 / 14.7 / 3.1% across <20, 20–30, 30–40, 40–50, ≥50 cm |
+| Class shares, worst collapse | POLARIS 90.9% under 20 cm; SOLUS+R3 91.7% and gSSURGO 86.6% in 20–30; ROSETTA 3 76.2% in 20–30 with **zero** profiles below 20 or above 40 against 29.4% of reference profiles outside that band |
+| Variogram sill ratio | ROSETTA 3 0.010, SOLUS+R3 0.017, POLARIS 0.039, Schaap 0.263, CoGTF 0.505, gSSURGO 1.548. Reference sill 84.8 cm², range 13 km, model R² 0.63 |
+| Stage coupling, Pearson | −0.32 to −0.56, against +0.63 to +0.74 in Nasta et al. |
+
+> **Allowed** "ROSETTA 3 returns no profile below 20 cm or above 40 cm".
+> "three products carry under 4% of the reference spatial variance".
+>
+> **Forbidden** reporting the whole-span IMD as the error that governs the
+> release depth: the wet end is the interval a shallow water table traverses, and
+> the whole-span value understates it because the bias reverses beyond 60 cm.
+> Calling the stage coupling a disagreement with Nasta et al.: the sign is
+> opposite because a drier product stores less water, lowering their target, and
+> releases sooner, lowering ours. Quoting an AIC for POLARIS, gSSURGO or CoGTF:
+> their predictor counts are not published, which is why the parsimony criterion
+> does not transfer to covariate-stack products.
+>
+> **Forbidden** treating gSSURGO's sill ratio of 1.548 as recovered spatial
+> structure. Its variogram fit is the worst of the seven (R² 0.20) and the excess
+> sits in profiles whose reconstructed curves place *D*₁ beyond 100 cm, past the
+> deepest reference value of 67 cm.
+
+Section 3.5 of the manuscript is new at this revision and the old 3.5 to 3.7
+became 3.6 to 3.8.
+
 ## Chosen constants, and what each one rests on
 
 Five constants decide what the study-area figures show. They do not all have the

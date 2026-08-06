@@ -6,7 +6,7 @@ Running title: Water-release depth in Florida sandy soils
 - Two products reproduced the regional median release depth to within 3.4 cm.
 - One placed 98% of profiles within 4.2 cm, against a 42.0 cm reference span.
 - Of the five under test none beat a constant here: efficiency -1.22 to -0.00.
-- Three arms share one pedotransfer model; their dispersion ratios differ sevenfold.
+- Three products carried under 4% of the reference spatial variance in a semi-variogram.
 
 # Evaluation of six soil hydraulic products against water-release depth in Florida sands
 
@@ -27,7 +27,7 @@ function; SOLUS, Soil Landscapes of the United States; VG, van Genuchten.
 
 ## Abstract
 
-Soil hydraulic property products, most now produced by machine learning, supply
+Soil hydraulic property products, most now machine-learned, supply
 retention parameters for drainage design and irrigation scheduling where
 measurements are unavailable. They are accepted chiefly on aggregate error, a
 criterion a model minimizes by predicting the conditional mean, so a collapsed
@@ -60,8 +60,9 @@ look good. We asked whether they can also tell one field from another. Using
 6,008 laboratory measurements from 579 sandy Florida soil profiles, we found that
 one widely used map matched the regional average to within 2.5 cm while giving
 nearly the same answer everywhere: 98% of fields fell inside a 4.2 cm range,
-where the measurements spanned 42 cm. None of the five maps tested ranked fields
-better than chance, and correcting them afterwards did not help. What limits them
+where the measurements spanned 42 cm. Three barely changed from place to place.
+None of the five maps tested ranked fields better than chance, and
+correcting them afterwards did not help. What limits them
 is the information they are built from rather than the kind of model used. A map
 of this sort should not be trusted to say that one field drains sooner than the
 next.
@@ -84,8 +85,18 @@ product is queried at those locations, and an aggregate error statistic is
 reported: root-mean-square error, mean error, or coefficient of determination.
 Functional evaluation, in which parameters are propagated through the model that
 will consume them, was proposed three decades ago (Vereecken et al., 1992) and
-applied periodically since (Nemes et al., 2003; Romano & Nasta, 2016;
-Zakizadeh Abkenar & Rasoulzadeh, 2019), but it remains uncommon.
+applied periodically since (Nasta et al., 2021; Nemes et al., 2003; Romano &
+Nasta, 2016; Zakizadeh Abkenar & Rasoulzadeh, 2019), but it remains uncommon.
+The design is two-staged: a parametric stage comparing predicted against measured
+hydraulic properties, then a functional stage in which the same parameters drive
+the model whose output is the quantity of interest. Nasta et al. (2021) ran that
+design across three European databases and two functional targets, and reported
+that predictive skill deteriorates from the parametric to the functional stage.
+Where no measurement exists, the alternative is to compare products with each
+other and attribute the divergence to the inputs rather than to the model
+(Dhungel et al., 2025). This study follows the two-stage design and reports both
+stages in the metrics those studies use, so that the results are comparable to
+them rather than only internally consistent.
 
 Aggregate error has a property that matters here. A learner fitted under squared
 error estimates the conditional mean of the target given its covariates. Where
@@ -178,7 +189,7 @@ referred to below as the eligible population. A profile criterion is required
 because the propagated quantity integrates over the whole profile, so a single
 loamy layer within the drained column would govern the result. Unlike the sand
 content, the 70% fraction has no external basis; it is therefore swept rather
-than defended, and Section 3.7 reports the result across 19 definitions of the
+than defended, and Section 3.8 reports the result across 19 definitions of the
 evaluated population. Fig. 1 shows the profiles, the spodic horizons within them,
 and the textural range of the archive.
 
@@ -262,7 +273,7 @@ used for the single purpose given in Section 2.5.
 Coverage differs among products, from 578 of 579 eligible profiles for POLARIS to
 229 for Schaap et al. (Table 1). Every comparison is therefore paired within
 product against the measurements at the same horizons, and every cross-product
-comparison is repeated on the profiles common to all six (Section 3.5).
+comparison is repeated on the profiles common to all six (Section 3.6).
 
 ### 2.3. The reference release depth and how it is constructed
 
@@ -290,7 +301,7 @@ because it converts a retention error into a consequence in centimeters of
 water-table position. The 1 cm threshold places the target at a reference median
 water-table depth of 31.7 cm, inside the range a flatwoods water table occupies
 through the year. It is not a universal agronomic criterion, and its influence is
-evaluated explicitly in Section 3.6, both by moving the threshold and by
+evaluated explicitly in Section 3.7, both by moving the threshold and by
 evaluating *V*(*d*) itself at fixed depths.
 
 The quantity on the measured side is derived and not observed. The chain is:
@@ -385,6 +396,21 @@ squares slope of predicted on reference values. The correlation addresses whethe
 a product orders the profiles correctly, which is independent of whether it
 spreads them correctly.
 
+**The same three quantities in the metrics of the prior functional evaluations.**
+So that the results can be placed beside published work rather than only read on
+their own terms, each stage is also reported in the statistics those studies use.
+At the parametric stage this is the root mean square error, the mean relative
+error, and the integral mean deviation, which integrates measured minus predicted
+water content over ln *h* and summarizes in one number whether a product sits too
+dry or too wet across an interval (Nasta et al., 2021). It is reported over the
+full measured span and over the wet end from 3.5 to 100 cm, the interval a
+shallow water table traverses. At the functional stage this is the descriptive
+block of mean, standard deviation, range, mean absolute difference, root mean
+square error and Pearson correlation, together with the share of each product's
+sample falling in fixed depth classes (Dhungel et al., 2025). The class shares
+carry the same information as the dispersion ratio without requiring a ratio to
+be interpreted. Supplementary Tables S11 and S12 give both stages in full.
+
 **Utility against a constant.** Debiased Nash-Sutcliffe efficiency, computed
 after removing each product's mean offset, so that it answers one question: does
 the product carry more information than predicting the population mean at every
@@ -457,7 +483,7 @@ here. It does not validate CoGTF, and it is not the argument that excludes noise
 **Intervals.** Intervals are bootstrap resamples, 2,000 replicates except for the
 horizon-scale quantities of Section 2.4, which use 1,000. For quantities
 reported at a single target the resampling unit is the profile. For the family of
-targets in Section 3.6 it is the mapped soil component, because many profiles
+targets in Section 3.7 it is the mapped soil component, because many profiles
 share one, and the band is simultaneous rather than pointwise, so that it covers
 all five evaluated targets jointly with 95% probability. The 579 profiles fall in 153 components,
 with a median of 2 profiles each and the largest holding 3.3% of the sample.
@@ -467,12 +493,15 @@ Construction and multipliers are in Supplementary Table S8.
 
 Three sensitivities are reported in the main text because each could change the
 reading of the result: the saturation reference (Table 2), the restriction to
-profiles common to all products (Section 3.5), and the choice of target and
-threshold (Section 3.6). Four further analyses are reported in full in the
-supplement and summarized in one paragraph in Section 3.7: a sweep across 19
+profiles common to all products (Section 3.6), and the choice of target and
+threshold (Section 3.7). Four further analyses are reported in full in the
+supplement and summarized in one paragraph in Section 3.8: a sweep across 19
 definitions of the evaluated population, the unrestricted 992-profile run,
 demeaning within textural stratum, and the sensitivity of every dispersion ratio
-to the robust scale and the trimming fraction.
+to the robust scale and the trimming fraction. Both stages are additionally
+reported in the metrics of the prior functional evaluations, together with a
+semi-variogram comparison testing whether each product reproduces the observed
+spatial structure of the target (Supplementary Tables S11 and S12).
 
 The grid on which Fig. 1b is drawn is a display choice rather than a result. Its
 cell size and the minimum number of profiles required before a cell is shaded are
@@ -487,7 +516,7 @@ platform of record is given with the code. Every derived quantity has a producin
 script, and a record of the population, filters, sampling unit and
 interval attaching to each reported number is held with the code. The
 Supplemental Material accompanying this article comprises Supplementary Text S1
-and Tables S1 to S10; the code and the derived quantities are in the repository
+and Tables S1 to S12; the code and the derived quantities are in the repository
 named in the Data Availability Statement, not in the supplemental files.
 
 ## 3. Results
@@ -520,6 +549,16 @@ severely at 30 to 45 cm. Schaap et al. are too wet throughout, most at 80 to 100
 cm. The standalone and SOLUS100-fed ROSETTA 3 arms differ from each other by up
 to 0.032 cm^3^ cm^-3^, which is what substituting machine-learned particle size
 fractions and bulk density for measured ones does to the retention curve.
+
+Summarized as an integral mean deviation over the wet end from 3.5 to 100 cm,
+four of the six sit too dry across that interval and two too wet: SOLUS100 with
+ROSETTA 3 at +0.057 cm^3^ cm^-3^, ROSETTA 3 at +0.048, gSSURGO at +0.035 and
+POLARIS at +0.031 against Schaap et al. at −0.044 and CoGTF at −0.018
+(Supplementary Table S11). Taken over the full measured span the same statistic
+is smaller for all four, and roughly halves for POLARIS and gSSURGO, because the
+sign of their bias reverses beyond 60 cm and the two halves partly cancel. The
+wet-end value is the one that governs a release depth, and reporting only the
+whole-curve value would understate the error in the interval that matters.
 
 Raising the threshold to 92% sand with 6% clay or less, restricting to the USDA
 sand class, and excluding compound horizon designations each leave the sign, the
@@ -681,7 +720,35 @@ The in-domain benchmark reaches a rank correlation of 0.72 (0.67 to 0.77) with a
 trimmed dispersion ratio of 0.70 and an efficiency of 0.51 on the same reference
 values. The target admits an ordered, well-dispersed prediction.
 
-### 3.5. The result holds on the profiles common to all products
+**The same result read as a distribution rather than a ratio.** Sorting each
+sample into fixed depth classes makes the compression visible without a statistic
+(Supplementary Table S12). The reference distributes across all five classes, at
+11.6, 33.2, 37.5, 14.7 and 3.1%. POLARIS places 90.9% of its profiles below 20 cm
+and none beyond 40. ROSETTA 3 places 76.2% between 20 and 30 cm and returns no
+profile at all below 20 cm or beyond 40 cm, against 29.4% of reference profiles
+lying outside that band. SOLUS100 with ROSETTA 3 places 91.7% in the same single
+class, and gSSURGO 86.6%. Schaap et al. is displaced rather than narrow, placing
+79.9% between 30 and 40 cm. The benchmark is the only prediction whose shape
+resembles the reference, at 29.8, 53.4 and 12.8% across the three central
+classes. A product that returns one class for nine profiles in ten cannot
+separate the fields either side of it, whatever its mean error.
+
+### 3.5. The predictions carry little of the observed spatial variance
+
+A product used as a map is asked to reproduce spatial structure, not only
+marginal values, and a semi-variogram tests that directly (Nasta et al., 2021).
+Fitted with the Gaussian model over lags to 240 km, the reference *D*~1~ has a
+sill of 84.8 cm^2^ and a range of 13 km. Three products carry almost none of it:
+the sill is 1.0% of the reference sill for ROSETTA 3, 1.7% for SOLUS100 with
+ROSETTA 3 and 3.9% for POLARIS. Schaap et al. reaches 26.3% and the benchmark
+50.5%. gSSURGO is the exception in the other direction, at 155%, but its
+empirical variogram is poorly described by the model (*R*^2^ = 0.20 against 0.63
+for the reference), and its excess variance sits in a small number of profiles
+whose reconstructed curves place *D*~1~ beyond 100 cm, past the deepest reference
+value of 67 cm. The spatial statement and the marginal statement agree: a
+prediction that does not vary cannot vary in the right places.
+
+### 3.6. The result holds on the profiles common to all products
 
 Coverage differs among products by a factor of 2.5, so the comparison in Table 3
 rests on six different samples. Repeating it on the 78 profiles for which every
@@ -711,7 +778,7 @@ sample. The reference *D*~1~ on this subset has a median of 28.7 cm and a 1st to
 The dispersion and efficiency conclusions of Section 3.4 hold unchanged: no
 product under test exceeds a trimmed dispersion ratio of 0.54 or reaches a
 positive efficiency, and the ordering by dispersion is the same. The one result
-that does change, POLARIS, is treated in Section 3.5. † In-domain benchmark.
+that does change, POLARIS, is treated in Section 3.6. † In-domain benchmark.
 ‡ Survey-derived comparison.
 
 One result does change. On its own 574 profiles POLARIS has a rank correlation of
@@ -724,7 +791,7 @@ efficiency conclusions, and it does not soften the discrimination conclusion. Th
 common set is reported as a confirmation and not as the primary result, because
 restricting to it discards 86% of the data.
 
-### 3.6. The result depends on the target, and the dependence has a cause
+### 3.7. The result depends on the target, and the dependence has a cause
 
 *D*~1~ fixes both arguments of *V*(*d*): the released volume at 1 cm and the
 level set that inverts it. Both were varied.
@@ -796,7 +863,7 @@ could extract usable skill by fitting a local correction. The texture control
 identifies that skill as the measured-texture component, which is also available
 from a particle-size measurement at the site.
 
-### 3.7. Remaining sensitivities
+### 3.8. Remaining sensitivities
 
 **The population restriction does not compress predictions mechanically.** A
 sweep across 19 definitions of the evaluated population holds the benchmark's
@@ -870,6 +937,21 @@ within a few centimeters of the same value for every field in the population; th
 other two emit a wider spread that is uncorrelated with the reference. An
 aggregate error statistic would not have separated these cases, because it is the
 statistic a collapsed prediction optimizes.
+
+**The phenomenon has been seen before and read as a virtue.** Evaluating four
+pedotransfer functions through a Richards-based model on a European transect,
+Nasta et al. (2021) found ROSETTA the most precise of the four in simulated water
+storage, with the smallest standard deviation of the error, and attributed that
+precision to the same mechanism reported here: the method was, in their words,
+somewhat unable to reflect the large parametric variability of their dataset.
+Their study measured the quantity and named it precision. The present results
+argue that when a product is consulted to distinguish one site from another, the
+same quantity is a defect rather than a merit, and that it therefore needs a
+criterion of its own rather than an aside. Nasta et al. (2021) also report that
+predictive skill deteriorates from the parametric to the functional stage, by 3
+to 16% in root mean square error; the deterioration here is larger, because the
+target is a threshold crossing rather than a stored volume, and a threshold
+crossing converts a bias in the retention curve directly into a bias in depth.
 
 The recommendation is not to abandon these products. It is to use them for the
 statements their evaluated properties support, and to treat a site-specific
@@ -971,7 +1053,7 @@ and of Schaap et al. is in Section 2.5 and Supplementary Table S1.
 
 **The evaluation covers six products, one physiographic setting and one class of
 target.** Whether these learners discriminate better for other soil properties or
-at coarser aggregation is untested, and Section 3.6 shows that conclusions stated
+at coarser aggregation is untested, and Section 3.7 shows that conclusions stated
 at a shallow target do not transfer unchanged to a deeper one. What is
 established is that regional agreement did not imply discrimination here, which
 is sufficient to show that the two must be evaluated separately.
@@ -1034,7 +1116,7 @@ be reported alongside any error statistic.
 Supplemental material accompanies this manuscript. Supplementary Text S1 gives
 the derivation of the efficiency identity, the calibration condition and the
 per-product diagnostic. Supplementary Figure S1 draws the spodic occurrence of
-Figure 1b on nine grids. Supplementary Tables S1 to S10 give the parameter screen
+Figure 1b on nine grids. Supplementary Tables S1 to S12 give the parameter screen
 counts per product; the retention bias under five population definitions; the
 depth-band attribution of excess release; the two saturation references with the
 robust-scale, trimming and discreteness sensitivity in full; the depth family of
@@ -1042,8 +1124,11 @@ targets with its texture control; the release-threshold family with its texture
 control; the sweep across 19 population definitions with the unrestricted run and
 the stratum demeaning; the component-clustered simultaneous band with the
 cross-validated recalibration; the reliability of the reference with its
-structure by mapped soil series; and what each constant defining the evaluated
-population rests on, with the grid of Fig. 1b swept across nine settings. The Materials and Methods section is
+structure by mapped soil series; what each constant defining the evaluated
+population rests on, with the grid of Fig. 1b swept across nine settings; and
+both evaluation stages restated in the metrics of the prior functional
+evaluations, with the semi-variogram comparison and the coupling between the
+stages. The Materials and Methods section is
 self-contained; the supplemental material extends the sensitivity analyses rather
 than carrying any step required to follow the argument.
 
@@ -1100,6 +1185,11 @@ Morgan, C. L. S., McBratney, A. B., Wood, E. F., & Yimam, Y. (2019). POLARIS soi
 properties: 30-m probabilistic maps of soil properties over the contiguous United
 States. *Water Resources Research*, *55*, 2916–2938.
 
+Dhungel, R., Anderson, R. G., French, A. N., Skaggs, T. H., Wang, G. E., Li, N.,
+& Scudiero, E. (2025). Impact of soil heterogeneity on evapotranspiration and
+irrigation modeling using POLARIS and SSURGO-based soil hydraulic properties.
+*Agricultural Water Management*, *319*, 109806.
+
 Duke, H. R. (1972). Capillary properties of soils: Influence upon specific yield.
 *Transactions of the ASAE*, *15*, 688–691.
 
@@ -1148,6 +1238,10 @@ relationships to the correlation coefficient. *Monthly Weather Review*, *116*,
 
 Nachabe, M. H. (2002). Analytical expressions for transient specific yield and
 shallow water table drainage. *Water Resources Research*, *38*, 1193.
+
+Nasta, P., Szabó, B., & Romano, N. (2021). Evaluation of pedotransfer functions
+for predicting soil hydraulic properties: A voyage from regional to field scales
+across Europe. *Journal of Hydrology: Regional Studies*, *37*, 100903.
 
 Nauman, T. W., Kienast-Brown, S., Roecker, S. M., Brungard, C., White, D.,
 Philippe, J., & Thompson, J. A. (2024). Soil landscapes of the United States
