@@ -23,18 +23,31 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "submission"
 
-# stem, caption, and the formats that stem is available in. Figure 1 comes from
-# analysis/study_area_figures.R, which writes TIFF only: it is a four-panel map,
-# 500 dpi LZW TIFF is within the journal's requirement for combination art, and
-# there is no reason to make that script emit a format nothing needs.
+# Every figure is PNG at 500 dpi and nothing else. PNG is lossless, so nothing is
+# given up against TIFF, and it is the one format a reader can open straight from
+# the repository. Each entry names the script that draws it, because a figure
+# nobody can regenerate is not reproducible whatever format it ships in.
 FIGS = {
-    1: ("studyarea_map", "The evaluated population, spodic occurrence, Bh depth and texture", (".tif",)),
-    2: ("fig1_retention_bias", "Water retention and prediction bias at ten heads", (".eps", ".tif")),
-    3: ("fig2_bh_horizon", "The spodic Bh horizon against the E horizon above it", (".eps", ".tif")),
-    4: ("fig3_agreement_vs_discrimination", "Regional agreement against discrimination", (".eps", ".tif")),
-    5: ("fig4_discrimination", "Predicted against reference D1, one panel per product", (".eps", ".tif")),
-    6: ("fig5_target_family", "The depth family of targets and its texture control", (".eps", ".tif")),
-    7: ("fig6_filter_sweep", "Trimmed dispersion ratio across the population sweep", (".eps", ".tif")),
+    1: ("studyarea_map", "The evaluated population, spodic occurrence, Bh depth and texture",
+        "analysis/study_area_figures.R"),
+    2: ("fig1_retention_bias", "Water retention and prediction bias at ten heads",
+        "analysis/figures.R"),
+    3: ("fig2_bh_horizon", "The spodic Bh horizon against the E horizon above it",
+        "analysis/figures.R"),
+    4: ("fig3_agreement_vs_discrimination", "Regional agreement against discrimination",
+        "analysis/figures.R"),
+    5: ("fig4_discrimination", "Predicted against reference D1, one panel per product",
+        "analysis/figures.R"),
+    6: ("fig5_target_family", "The depth family of targets and its texture control",
+        "analysis/figures.R"),
+    7: ("fig6_filter_sweep", "Trimmed dispersion ratio across the population sweep",
+        "analysis/figures.R"),
+}
+
+# supplied with the supplement, not the manuscript
+SUPP_FIGS = {
+    "S1": ("studyarea_cellsweep", "Spodic occurrence redrawn on nine grids",
+           "analysis/study_area_sensitivity.R"),
 }
 
 DOCS = [
@@ -57,10 +70,9 @@ def check_docx(p):
 
 def main():
     missing = [s for s, _, _ in DOCS if not (ROOT / s).exists()]
-    for n, (stem, _, exts) in FIGS.items():
-        for ext in exts:
-            if not (ROOT / "figures" / (stem + ext)).exists():
-                missing.append(f"figures/{stem}{ext}")
+    for stem, _, _ in list(FIGS.values()) + list(SUPP_FIGS.values()):
+        if not (ROOT / "figures" / (stem + ".png")).exists():
+            missing.append(f"figures/{stem}.png")
     if missing:
         sys.exit("build these first, they are missing:\n  " + "\n  ".join(missing))
 
@@ -75,17 +87,24 @@ def main():
         assert nobm and noem, f"{dst} carries bookmarks or em dashes"
         rows.append((dst, f"{(OUT / dst).stat().st_size/1e6:.2f} MB", why))
 
-    for n, (stem, why, exts) in FIGS.items():
-        for ext in exts:
-            dst = f"Figure{n}{ext}"
-            shutil.copy2(ROOT / "figures" / (stem + ext), OUT / dst)
-            rows.append((dst, f"{(OUT / dst).stat().st_size/1e6:.2f} MB", why))
+    for n, (stem, why, script) in FIGS.items():
+        dst = f"Figure{n}.png"
+        shutil.copy2(ROOT / "figures" / (stem + ".png"), OUT / dst)
+        rows.append((dst, f"{(OUT / dst).stat().st_size/1e6:.2f} MB",
+                     f"{why}. Drawn by `{script}`"))
 
-    ga = ROOT / "figures" / "graphical_abstract.tif"
+    for n, (stem, why, script) in SUPP_FIGS.items():
+        dst = f"Figure{n}.png"
+        shutil.copy2(ROOT / "figures" / (stem + ".png"), OUT / dst)
+        rows.append((dst, f"{(OUT / dst).stat().st_size/1e6:.2f} MB",
+                     f"Supplemental. {why}. Drawn by `{script}`"))
+
+    ga = ROOT / "figures" / "graphical_abstract.png"
     if ga.exists():
-        shutil.copy2(ga, OUT / "GraphicalAbstract.tif")
-        rows.append(("GraphicalAbstract.tif", f"{ga.stat().st_size/1e6:.2f} MB",
-                     "Optional graphical abstract, not cited in the text"))
+        shutil.copy2(ga, OUT / "GraphicalAbstract.png")
+        rows.append(("GraphicalAbstract.png", f"{ga.stat().st_size/1e6:.2f} MB",
+                     "Optional graphical abstract, not cited in the text. "
+                     "Drawn by `analysis/figures.R`"))
 
     man = OUT / "MANIFEST.md"
     with man.open("w") as f:
@@ -105,14 +124,17 @@ def main():
         f.write("supplement is landscape and single-spaced, and its front page states\n")
         f.write("its own page count.\n\n")
         f.write("## Figures\n\n")
-        f.write("Figures 2 to 7 are supplied twice, as EPS for vector and as\n")
-        f.write("LZW-compressed TIFF at 500 dpi. Fonts are restricted to Helvetica\n")
-        f.write("throughout. EPS has no alpha channel, so every fill is a pre-blended\n")
-        f.write("opaque colour.\n\n")
-        f.write("Figure 1 is supplied as LZW-compressed TIFF at 500 dpi only. It is a\n")
-        f.write("four-panel map produced by `analysis/study_area_figures.R`, and 500 dpi\n")
-        f.write("TIFF meets the requirement for combination art. If production asks for\n")
-        f.write("vector, add `postscript()` to that script beside its `tiff()` call.\n\n")
+        f.write("Every figure is PNG at 500 dpi and is supplied in no other format.\n")
+        f.write("PNG is lossless, so nothing is given up against TIFF, and it is the\n")
+        f.write("one format a reader can open straight from the repository. Fonts are\n")
+        f.write("restricted to Helvetica throughout.\n\n")
+        f.write("Figure S1 belongs to the supplement rather than the manuscript. It is\n")
+        f.write("listed here because it is uploaded as a figure file like the rest.\n\n")
+        f.write("Each figure names the script that draws it in the table above, and\n")
+        f.write("every one of those scripts is in the repository named in the Data\n")
+        f.write("Availability Statement. `run_all()` regenerates the whole set.\n\n")
+        f.write("If production asks for vector rather than raster, add `postscript()`\n")
+        f.write("beside the `png()` call in the script named for that figure.\n\n")
         f.write("## What is NOT here, and why\n\n")
         f.write("The analysis code and the derived quantities are not supplemental\n")
         f.write("files. They are in the repository named in the Data Availability\n")

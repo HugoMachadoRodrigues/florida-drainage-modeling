@@ -45,30 +45,27 @@ FIG_FILES = {
     7: "fig6_filter_sweep.png",
 }
 
-# Figures embedded in the .docx are PNG, because that is what Word places
-# reliably. analysis/figures.R writes one beside each figure it draws, but
-# analysis/study_area_figures.R writes TIFF only, so derive the missing PNG from
-# the TIFF here rather than making that script emit a format it does not need.
-# 2,600 px across a 11 in figure is about 240 dpi, which matches the other six
-# closely enough that no figure looks sharper than its neighbours on the page.
+# figures/ holds PNG at 500 dpi and nothing else. Those are the archival copies
+# and the files the journal is given. Embedding them at full size would push the
+# .docx past the 10 MB limit on its own, so each is downsampled into the build
+# directory first and the repository copy is never touched. What ships as a
+# figure file and what Word shows inline are two different things.
 EMBED_PX = 2600
 
 
-def ensure_png(png):
-    """Write `png` from the TIFF of the same stem if it is not already there."""
-    if png.exists():
-        return True
-    tif = png.with_suffix(".tif")
-    if not tif.exists():
-        return False
+def embed_copy(png):
+    """A copy of `png` narrow enough to embed, or None if the figure is missing."""
+    if not png.exists():
+        return None
     from PIL import Image
-    im = Image.open(tif).convert("RGB")
-    if im.width > EMBED_PX:
-        h = round(im.height * EMBED_PX / im.width)
-        im = im.resize((EMBED_PX, h), Image.LANCZOS)
-    im.save(png)
-    print(f"  derived {png.name} from {tif.name} at {im.width}x{im.height}")
-    return True
+    im = Image.open(png)
+    if im.width <= EMBED_PX:
+        return png
+    h = round(im.height * EMBED_PX / im.width)
+    out = BUILD / f"embed_{png.name}"
+    BUILD.mkdir(parents=True, exist_ok=True)
+    im.convert("RGB").resize((EMBED_PX, h), Image.LANCZOS).save(out)
+    return out
 
 
 def split_blocks(text, header, pattern):
@@ -137,11 +134,11 @@ def main():
     text, figs = split_blocks(text, "## Figure captions", r"\*\*Fig\. (\d+)\.\*\*")
     text, tabs = split_blocks(text, "## Tables", r"\*\*Table (\d+)\.\*\*")
     for n, cap in list(figs.items()):
-        f = FIGDIR / FIG_FILES[n]
-        if ensure_png(f):
+        f = embed_copy(FIGDIR / FIG_FILES[n])
+        if f is not None:
             figs[n] = f"![]({f.as_posix()}){{width=100%}}\n\n{cap}"
         else:
-            print(f"  WARNING figure {n} has no image file: {f.name}")
+            print(f"  WARNING figure {n} has no image file: {FIG_FILES[n]}")
     text = insert_at_first_mention(text, figs, r"Fig\.\s*%d(?!\d)", "Figure")
     text = insert_at_first_mention(text, tabs, r"Table\s*%d(?!\d)", "Table")
     print(f"  figures placed: {sorted(figs)}   tables placed: {sorted(tabs)}")

@@ -6,10 +6,11 @@ can accept. ACSESS asks for supplemental material as a single file, uploaded
 separately from the manuscript, with its own title block and its items numbered
 S1, S2 and so on. That is what this produces.
 
-It differs from build_vzj_docx.py in three ways: there are no figures to place,
-there are no tables to hoist to a first mention because every table here IS the
-section, and there is no line numbering, which the journal asks for on the
-manuscript and not on the supplement.
+It differs from build_vzj_docx.py in two ways: there are no tables to hoist to a
+first mention, because every table here IS the section it sits in, and there is
+no line numbering, which the journal asks for on the manuscript and not on the
+supplement. Figures are placed, but by marker substitution rather than by
+first-mention search, for the same reason.
 
 The two invariants are the same and are asserted, not hoped for: no bookmarks,
 because pandoc emits one per heading and the authors asked for none, and no em
@@ -35,6 +36,28 @@ HEADER_XML = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
               '<w:p/></w:hdr>')
 
 OUT = ROOT / "manuscript" / "Machado_Golmohammadi_VZJ_supplement.docx"
+FIGDIR = ROOT / "figures"
+
+# marker written by analysis/vzj_supplement.R -> the figure that replaces it
+SUPP_FIGS = {"FIGURES1IMAGE": "studyarea_cellsweep.png"}
+
+# figures/ holds PNG at 500 dpi. The nine-panel sweep is 6,000 px across, which
+# is a 3 MB embed on its own, so Word gets a downsampled copy and the archival
+# file is left alone. Same rule and same width as the manuscript builder.
+EMBED_PX = 2600
+
+
+def embed_copy(png):
+    """A copy of `png` narrow enough to embed, or the original if already small."""
+    from PIL import Image
+    im = Image.open(png)
+    if im.width <= EMBED_PX:
+        return png
+    h = round(im.height * EMBED_PX / im.width)
+    out = BUILD / f"embed_{png.name}"
+    BUILD.mkdir(parents=True, exist_ok=True)
+    im.convert("RGB").resize((EMBED_PX, h), Image.LANCZOS).save(out)
+    return out
 
 
 PLACEHOLDER = "PAGECOUNTPLACEHOLDER"
@@ -105,6 +128,21 @@ def main():
     n_tables = len(re.findall(r"^## Supplementary Table (S\d+)", text, re.M))
     n_text = len(re.findall(r"^## Supplementary Text (S\d+)", text, re.M))
 
+    # The supplement's figures are placed here rather than in vzj_supplement.R,
+    # so that the markdown carries a readable marker and only the builder needs
+    # to know where the image lives or how wide it may be. Same downsampling
+    # rule as the manuscript: figures/ keeps 500 dpi, Word gets a copy that fits.
+    for marker, stem in SUPP_FIGS.items():
+        src = FIGDIR / stem
+        if not src.exists():
+            print(f"  WARNING {marker} has no image file: {stem}")
+            text = text.replace(marker + "\n\n", "")
+            continue
+        img = embed_copy(src)
+        text = text.replace(marker, f"![]({img.as_posix()}){{width=100%}}")
+        print(f"  placed {stem} for {marker}")
+    n_figs = len(re.findall(r"^\*\*Fig\. (S\d+)\.\*\*", text, re.M))
+
     md = BUILD / "vzj_supplement_body.md"
     md.write_text(text)
     subprocess.run(["pandoc", str(md), "-o", str(OUT), "--from=markdown",
@@ -156,7 +194,7 @@ def main():
     assert "<w:bookmark" not in x, "bookmarks survived"
     assert "—" not in x, "em dash in the document"
     assert PLACEHOLDER not in x, "page count placeholder was never filled"
-    print(f"  Text sections: {n_text}   Tables: {n_tables}")
+    print(f"  Text sections: {n_text}   Tables: {n_tables}   Figures: {n_figs}")
     print(f"  template headers blanked: {n_hdr}")
     print(f"  bookmarks stripped: {n_bm}, remaining 0   em dashes: {x.count(chr(8212))}")
     print(f"  written: {OUT.name}  ({OUT.stat().st_size/1e6:.2f} MB)")

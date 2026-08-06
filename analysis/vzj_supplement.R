@@ -731,5 +731,31 @@ wr("The fourth check in (b) is the weakest of the four and is reported as it ",
    "the second and third checks establish. No quantity in the main text depends ",
    "on either constant.")
 wr("")
+wr("Figure S1 draws all nine grids so that the second check can be seen rather ",
+   "than only read.")
+wr("")
+
+## ------------------------------------------------------------- FIGURE S1
+## The image is placed by build_vzj_supplement_docx.py, which looks for the
+## caption marker below. Written as a path relative to the repository root so
+## the markdown is readable on its own.
+wr("## Supplementary Figure S1")
+wr("")
+wr("FIGURES1IMAGE")
+wr("")
+wr("**Fig. S1.** Spodic occurrence redrawn on nine grids, three cell sizes by ",
+   "three thresholds on the number of profiles a cell must contain before it is ",
+   "shaded. The setting used for Figure 1b of the main text, 0.50 degree cells ",
+   "with at least five profiles, is outlined. Colour is the share of profiles in ",
+   "the cell with a described Bh horizon, on the same scale in every panel; ",
+   "filled symbols are profiles with a described Bh and crosses are profiles ",
+   "without one. Each panel is annotated with the number of cells shaded, the ",
+   "share of profiles those cells hold, and the peninsula minus panhandle ",
+   "difference in the shaded-cell mean. The difference runs ",
+   sprintf("%.2f to %.2f", min(SA$sweep$diff), max(SA$sweep$diff)),
+   " and is positive in all nine. What the two constants change is how much of ",
+   "the map is shaded, not what the shading says. Produced by ",
+   "`analysis/study_area_sensitivity.R`.")
+wr("")
 close(con)
 cat("written:", OUT, "\n")

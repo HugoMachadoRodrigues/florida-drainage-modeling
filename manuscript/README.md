@@ -7,11 +7,11 @@ requirements, both verified July 2026. The style template is Schaap et al.
 the draft states plainly.
 
 Every number comes from the twenty scripts driven by `../run_all.R`; see
-`../docs/14-frozen-results.md`, which has authority over this text. There are
-seven figures. Figure 1 is the study area, from
-`../analysis/study_area_figures.R`, and is TIFF only. Figures 2 to 7 come from
-`../analysis/figures.R` as EPS for vector, LZW TIFF at 500 dpi, and PNG at 300
-dpi for reading on screen.
+`../docs/14-frozen-results.md`, which has authority over this text.
+
+There are seven figures in the manuscript and one in the supplement, all PNG at
+500 dpi and in no other format. `../figures/README.md` maps each file to the
+script that draws it.
 
 ## House rules already applied
 

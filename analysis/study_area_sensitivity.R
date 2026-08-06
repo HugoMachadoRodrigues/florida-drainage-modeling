@@ -22,7 +22,7 @@
 ##  the only values that work.
 ##
 ##  Reads only:   data/study_area.rds        written by study_area_figures.R
-##  Writes only:  figures/studyarea_cellsweep.tif
+##  Writes only:  figures/studyarea_cellsweep.png
 ##                data/study_area_sensitivity.rds
 ##
 ##  Same conventions as study_area_figures.R: base R plus `maps`, linear code,
@@ -56,42 +56,18 @@ ASP <- 1 / cos(27.5 * pi / 180)
 
 DPI <- 500
 PS  <- 13
-TMP_PNG <- file.path(tempdir(), "cellsweep_render.png")
 
 KEYCOL <- colorRampPalette(c("#FFF5F0", "#67000D"))(5)   # 5 classes of 0.2
 BRK    <- seq(0, 1, by = 0.2)
 
-## ------------------------------------------------- HOW THE TIFF IS WRITTEN
-## Identical to study_area_figures.R, and identical for the same reason:
-## capabilities("cairo") reports TRUE on a Mac with no XQuartz, tiff() then
-## writes nothing and exits zero. Probe it by writing a real file.
-probe <- tempfile(fileext = ".tif")
-CAIRO <- tryCatch({
-  tiff(probe, width = 2, height = 2, units = "in", res = 72, type = "cairo")
-  par(mar = c(0, 0, 0, 0)); plot.new(); dev.off()
-  file.exists(probe) && file.size(probe) > 0
-}, error = function(e) FALSE, warning = function(w) FALSE)
-unlink(probe)
+## ------------------------------------------------- HOW THE FILE IS WRITTEN
+## Identical to study_area_figures.R: PNG at 500 dpi, and png() needs neither
+## cairo nor XQuartz, so there is nothing to probe and nothing to fall back to.
+open_png  <- function(f, w, h) png(f, width = w, height = h, units = "in",
+                                   res = DPI, pointsize = PS, bg = "white")
+close_png <- function(f) dev.off()
 
-if (CAIRO) {
-  open_tif  <- function(f, w, h) tiff(f, width = w, height = h, units = "in",
-                                      res = DPI, pointsize = PS, bg = "white",
-                                      compression = "lzw", type = "cairo")
-  close_tif <- function(f) dev.off()
-} else {
-  message("XQuartz is not installed, so tiff() cannot compress. Install it with\n",
-          "    brew install --cask xquartz\n",
-          "and restart R. Using PNG plus Pillow meanwhile; the file is identical.")
-  open_tif  <- function(f, w, h) png(TMP_PNG, width = w, height = h, units = "in",
-                                     res = DPI, pointsize = PS, bg = "white")
-  close_tif <- function(f) {
-    dev.off()
-    system2("python3", c("-c", shQuote(sprintf(
-      "from PIL import Image; im=Image.open(%s).convert('RGB'); im.save(%s, compression='tiff_lzw', dpi=(%d,%d))",
-      shQuote(TMP_PNG, type = "cmd"), shQuote(f, type = "cmd"), DPI, DPI))))
-    unlink(TMP_PNG)
-  }
-}
+unlink(file.path(FIG, paste0("studyarea_cellsweep", c(".eps", ".tif"))))
 
 if (!interactive()) pdf(file.path(tempdir(), "screen.pdf"), width = 12, height = 12)
 
@@ -319,7 +295,7 @@ cat("  do is move the pattern, and that is what checks 2 and 3 establish.\n\n")
 
 for (target in c("screen", "file")) {
 
-  if (target == "file") open_tif(file.path(FIG, "studyarea_cellsweep.tif"), 12, 13.5)
+  if (target == "file") open_png(file.path(FIG, "studyarea_cellsweep.png"), 12, 13.5)
 
   par(mfrow = c(3, 3), mar = c(0.4, 0.4, 2.8, 0.4),
       oma = c(11.0, 0.6, 8.0, 0.6), xaxs = "i", yaxs = "i")
@@ -382,7 +358,7 @@ for (target in c("screen", "file")) {
                 min(C2$diff), max(C2$diff)),
         3, line = -4.6, cex = 1.1, col = "grey25")
 
-  if (target == "file") close_tif(file.path(FIG, "studyarea_cellsweep.tif"))
+  if (target == "file") close_png(file.path(FIG, "studyarea_cellsweep.png"))
 }
 
 if (!interactive()) invisible(dev.off())
@@ -410,5 +386,5 @@ cat(sprintf("  resolutions compared     Spearman %.3f adjacent, %.3f across the 
             max(C4$rho), min(C4$rho)))
 cat("  CELL and MIN_IN_CELL decide how much of the map is shaded, not what it\n")
 cat("  says. They are legibility choices and can be defended as such.\n\n")
-cat("written: figures/studyarea_cellsweep.tif\n")
+cat("written: figures/studyarea_cellsweep.png\n")
 cat("written: data/study_area_sensitivity.rds\n\n")

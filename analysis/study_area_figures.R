@@ -1,7 +1,7 @@
 ## ============================================================================
 ##  STUDY AREA, SAMPLE INVENTORY, AND WHERE THE SPODIC HORIZONS ARE
 ##
-##  Three figures, written to figures/ as LZW-compressed TIFF at 500 dpi and
+##  Three figures, written to figures/ as PNG at 500 dpi and
 ##  nothing else. Run inside RStudio and each figure is drawn to the Plots pane
 ##  first, so you see it before it is written to disk.
 ##
@@ -10,7 +10,7 @@
 ##  figure. The second pass draws the same thing into the file. Nothing else
 ##  differs between the two, and there is no other reason for the loop.
 ##
-##  How the file is written is decided once, in the block marked HOW THE TIFF IS
+##  How the file is written is decided once, in the block marked HOW THE FILE IS
 ##  WRITTEN below, and never again.
 ##
 ##  The code is deliberately linear. Everything is base R plus the `maps`
@@ -26,9 +26,9 @@
 ##                               a ".c" column means that product survived the
 ##                               parameter screen on every layer of that profile
 ##
-##  Writes only:  figures/studyarea_map.tif
-##                figures/studyarea_inventory.tif
-##                figures/studyarea_flow.tif
+##  Writes only:  figures/studyarea_map.png
+##                figures/studyarea_inventory.png
+##                figures/studyarea_flow.png
 ##                data/study_area.rds
 ## ============================================================================
 
@@ -47,7 +47,6 @@ CELL        <- 0.50   # side of the Bh-occurrence grid cell, in degrees
 MIN_IN_CELL <- 5      # a cell is shaded only once this many profiles fall in it
 
 DPI <- 500            # every figure is written at this resolution
-TMP_PNG <- file.path(tempdir(), "studyarea_render.png")   # deleted after each figure
 PS  <- 12             # base font size in points; raise it to enlarge every label
 
 ## products, in the order used throughout the paper
@@ -62,42 +61,19 @@ PCH <- c(polaris = 21, rosetta = 24, solus_rosetta = 25,
 ## the physical parameter screen, identical to analysis/screen_and_d1.R
 ALPHA_LO <- 1e-4; ALPHA_HI <- 0.5; TS_LO <- 0.15; TS_HI <- 0.80
 
-## ------------------------------------------------- HOW THE TIFF IS WRITTEN
-## capabilities("cairo") cannot be trusted: on a Mac without XQuartz it still
-## reports TRUE, tiff(type = "cairo") then falls back to the null device, and the
-## script writes nothing while exiting zero. So write a small cairo TIFF and see
-## whether a file actually appears. The probe is 2 inches square with no margins,
-## because a 1-inch device cannot hold the default ones and would fail for a
-## reason that has nothing to do with cairo.
-probe <- tempfile(fileext = ".tif")
-CAIRO <- tryCatch({
-  tiff(probe, width = 2, height = 2, units = "in", res = 72, type = "cairo")
-  par(mar = c(0, 0, 0, 0)); plot.new(); dev.off()
-  file.exists(probe) && file.size(probe) > 0
-}, error = function(e) FALSE, warning = function(w) FALSE)
-unlink(probe)
+## ------------------------------------------------- HOW THE FILE IS WRITTEN
+## PNG at 500 dpi and nothing else. png() needs neither cairo nor XQuartz, so
+## this is the whole of it: the cairo probe, the two device routes and the Pillow
+## conversion that used to sit here existed only to get a compressed TIFF out of
+## a machine that could not write one.
+open_png  <- function(f, w, h) png(f, width = w, height = h, units = "in",
+                                   res = DPI, pointsize = PS, bg = "white")
+close_png <- function(f) dev.off()
 
-if (CAIRO) {
-  ## the direct route: R writes the compressed TIFF itself
-  open_tif  <- function(f, w, h) tiff(f, width = w, height = h, units = "in",
-                                      res = DPI, pointsize = PS, bg = "white",
-                                      compression = "lzw", type = "cairo")
-  close_tif <- function(f) dev.off()
-} else {
-  ## without XQuartz, tiff() cannot compress, so render a PNG and convert it
-  message("XQuartz is not installed, so tiff() cannot compress. Install it with\n",
-          "    brew install --cask xquartz\n",
-          "and restart R; the file is identical either way. Using PNG plus Pillow.")
-  open_tif  <- function(f, w, h) png(TMP_PNG, width = w, height = h, units = "in",
-                                     res = DPI, pointsize = PS, bg = "white")
-  close_tif <- function(f) {
-    dev.off()
-    system2("python3", c("-c", shQuote(sprintf(
-      "from PIL import Image; im=Image.open(%s).convert('RGB'); im.save(%s, compression='tiff_lzw', dpi=(%d,%d))",
-      shQuote(TMP_PNG, type = "cmd"), shQuote(f, type = "cmd"), DPI, DPI))))
-    unlink(TMP_PNG)
-  }
-}
+## the EPS and TIFF these figures used to be written as, removed on every run so
+## a stale copy in the working tree cannot be mistaken for a current one
+unlink(file.path(FIG, outer(c("studyarea_map", "studyarea_inventory", "studyarea_flow"),
+                            c(".eps", ".tif"), paste0)))
 
 ## With Rscript there is no Plots pane, so a throwaway PDF stands in for it and
 ## the first pass of each figure has somewhere to draw. Closed at the end.
@@ -172,10 +148,10 @@ usa <- map("state", plot = FALSE, fill = TRUE)
 ##  FIGURE 1   the study area
 ## ============================================================================
 ## Each figure is drawn twice: pass 1 to whatever device is already open, which
-## in RStudio is the Plots pane, and pass 2 into the TIFF.
+## in RStudio is the Plots pane, and pass 2 into the PNG.
 
 for (target in c("screen", "file")) {
-  if (target == "file") open_tif(file.path(FIG, "studyarea_map.tif"), 11, 11.4)
+  if (target == "file") open_png(file.path(FIG, "studyarea_map.png"), 11, 11.4)
 
   par(mfrow = c(2, 2), mar = c(4.0, 4.6, 3.0, 1.0), oma = c(0, 0, 2.4, 0),
       mgp = c(2.7, 0.7, 0), tcl = -0.3, las = 1, xaxs = "i", yaxs = "i")
@@ -322,10 +298,10 @@ for (target in c("screen", "file")) {
   mtext("Florida soil-hydraulic profiles: location, spodic occurrence, Bh depth and texture",
         3, outer = TRUE, line = 0.3, font = 2, cex = 1.35)
 
-  if (target == "file") close_tif(file.path(FIG, "studyarea_map.tif"))
+  if (target == "file") close_png(file.path(FIG, "studyarea_map.png"))
 }
-stopifnot(file.exists(file.path(FIG, "studyarea_map.tif")))
-cat("written: figures/studyarea_map.tif\n")
+stopifnot(file.exists(file.path(FIG, "studyarea_map.png")))
+cat("written: figures/studyarea_map.png\n")
 
 ## ============================================================================
 ##  FIGURE 2   the sample inventory
@@ -341,7 +317,7 @@ tp   <- sort(table(patt), decreasing = TRUE)
 tp   <- tp[seq_len(min(10, length(tp)))]
 
 for (target in c("screen", "file")) {
-  if (target == "file") open_tif(file.path(FIG, "studyarea_inventory.tif"), 11.5, 12)
+  if (target == "file") open_png(file.path(FIG, "studyarea_inventory.png"), 11.5, 12)
 
   par(mfrow = c(2, 2), oma = c(0, 0, 2.4, 0), mgp = c(2.7, 0.7, 0),
       tcl = -0.3, las = 1)
@@ -429,10 +405,10 @@ for (target in c("screen", "file")) {
   mtext("Which profiles each product covers, and which they share",
         3, outer = TRUE, line = 0.3, font = 2, cex = 1.35)
 
-  if (target == "file") close_tif(file.path(FIG, "studyarea_inventory.tif"))
+  if (target == "file") close_png(file.path(FIG, "studyarea_inventory.png"))
 }
-stopifnot(file.exists(file.path(FIG, "studyarea_inventory.tif")))
-cat("written: figures/studyarea_inventory.tif\n")
+stopifnot(file.exists(file.path(FIG, "studyarea_inventory.png")))
+cat("written: figures/studyarea_inventory.png\n")
 
 ## ============================================================================
 ##  FIGURE 3   the sample cascade
@@ -447,7 +423,7 @@ steps <- c("measured layers"         = nrow(m),
 unit  <- c("layers", "profiles", "profiles", "profiles", "profiles")
 
 for (target in c("screen", "file")) {
-  if (target == "file") open_tif(file.path(FIG, "studyarea_flow.tif"), 11.5, 6)
+  if (target == "file") open_png(file.path(FIG, "studyarea_flow.png"), 11.5, 6)
 
   par(mfrow = c(1, 1), mar = c(0.8, 1.2, 2.6, 1.2), oma = c(0, 0, 0, 0),
       xaxs = "i", yaxs = "i")
@@ -488,10 +464,10 @@ for (target in c("screen", "file")) {
   mtext("From measured layers to the evaluated population", 3, line = 0.6,
         font = 2, cex = 1.35)
 
-  if (target == "file") close_tif(file.path(FIG, "studyarea_flow.tif"))
+  if (target == "file") close_png(file.path(FIG, "studyarea_flow.png"))
 }
-stopifnot(file.exists(file.path(FIG, "studyarea_flow.tif")))
-cat("written: figures/studyarea_flow.tif\n")
+stopifnot(file.exists(file.path(FIG, "studyarea_flow.png")))
+cat("written: figures/studyarea_flow.png\n")
 
 ## ---------------------------------------------------------------- SUMMARY
 cat("\n=== coverage of the eligible population ===\n\n")

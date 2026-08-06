@@ -755,6 +755,22 @@ constant; they are legibility choices for one panel and are defended as such.
 > Calling the fourth check strong: 0.546 across a sixteenfold change in cell area
 > is moderate, and it is reported as moderate.
 
+### Figure format, changed at revision 7
+
+Every figure is **PNG at 500 dpi** and is written in no other format. EPS and
+TIFF are gone, and each figure script deletes any stale copy of its own outputs
+in those formats on every run. The sensitivity sweep became **Supplementary
+Figure S1**, placed by marker substitution in `build_vzj_supplement_docx.py`
+rather than by the first-mention search the manuscript builder uses.
+
+`figures/README.md` maps every file to the script that draws it.
+
+> **Forbidden** embedding the 500 dpi files directly in either `.docx`: the seven
+> manuscript figures alone carry the document past the journal's 10 MB limit.
+> Both builders downsample a copy into `manuscript/build_vzj/` at 2,600 px and
+> embed that. The files in `figures/` are the archival copies and the ones the
+> journal is given, and nothing may overwrite them at a lower resolution.
+
 ### Figure numbering, changed at revision 6
 
 The study-area map became **Fig. 1** and the six previous figures became **Fig. 2

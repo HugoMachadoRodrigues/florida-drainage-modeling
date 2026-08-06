@@ -1,0 +1,67 @@
+# Figures
+
+Every figure here is **PNG at 500 dpi** and is written in no other format. PNG is
+lossless, so nothing is given up against TIFF, and it is the one format that
+opens from a repository page without a converter. EPS and TIFF were dropped at
+revision 7; the scripts delete any stale copy they find, so a leftover file in
+the working tree cannot be mistaken for a current one.
+
+Nothing in this directory is edited by hand. Each file is written by the script
+named beside it, and `run_all()` from the repository root regenerates the whole
+set in about four minutes.
+
+## Manuscript
+
+| Figure | File | Drawn by |
+|---|---|---|
+| 1 | `studyarea_map.png` | `analysis/study_area_figures.R` |
+| 2 | `fig1_retention_bias.png` | `analysis/figures.R` |
+| 3 | `fig2_bh_horizon.png` | `analysis/figures.R` |
+| 4 | `fig3_agreement_vs_discrimination.png` | `analysis/figures.R` |
+| 5 | `fig4_discrimination.png` | `analysis/figures.R` |
+| 6 | `fig5_target_family.png` | `analysis/figures.R` |
+| 7 | `fig6_filter_sweep.png` | `analysis/figures.R` |
+
+The file stems are the names the figures had before they were renumbered, and
+they are deliberately unchanged. `analysis/build_vzj_docx.py` and
+`analysis/assemble_submission.py` both key on them, and renaming a stem breaks
+figure placement without failing the build.
+
+## Supplement
+
+| Figure | File | Drawn by |
+|---|---|---|
+| S1 | `studyarea_cellsweep.png` | `analysis/study_area_sensitivity.R` |
+
+## Not submitted
+
+| File | Drawn by | What it is |
+|---|---|---|
+| `graphical_abstract.png` | `analysis/figures.R` | Optional, not cited in the text |
+| `studyarea_inventory.png` | `analysis/study_area_figures.R` | Coverage per product, pairwise overlap, coverage patterns, common support |
+| `studyarea_flow.png` | `analysis/study_area_figures.R` | The sample cascade from 6,008 layers to the evaluated set |
+
+The last two are working figures. They are kept because they answer the two
+questions a reader of Figure 1 asks next, and either could be promoted into the
+supplement without regenerating anything.
+
+## Regenerating one figure
+
+```
+Rscript -e 'source("run_all.R"); run_all(only = "figures")'
+```
+
+`figures` draws 2 to 7 and the graphical abstract, `studyarea` draws 1 and the
+two working figures, and `cellsweep` draws S1. Each script also prints its
+figures to the RStudio Plots pane before writing them, so they can be inspected
+without opening the files.
+
+## Resolution
+
+500 dpi is set once per script, in the constant `DPI` in the two study-area
+scripts and in the `dpi` argument of `render()` in `analysis/figures.R`.
+
+The `.docx` builders do **not** embed these files directly: at 500 dpi the seven
+manuscript figures alone would carry the document past the journal's 10 MB
+limit. Each builder downsamples a copy into `manuscript/build_vzj/` and embeds
+that. The files here are the archival copies and the ones the journal is given.

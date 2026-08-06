@@ -182,7 +182,7 @@ than defended, and Section 3.7 reports the result across 19 definitions of the
 evaluated population. Fig. 1 shows the profiles, the spodic horizons within them,
 and the textural range of the archive.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/figures/studyarea_map.png){width=100%}
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_vzj/embed_studyarea_map.png){width=100%}
 
 **Fig. 1.** The evaluated population. (a) The 1,003 Florida profiles carrying a
 complete measured retention curve, with the 579 eligible profiles marked; the
@@ -476,8 +476,9 @@ to the robust scale and the trimming fraction.
 
 The grid on which Fig. 1b is drawn is a display choice rather than a result. Its
 cell size and the minimum number of profiles required before a cell is shaded are
-swept in Supplementary Table S10, which also records what each constant defining
-the evaluated population rests on.
+swept across nine settings in Supplementary Table S10 and drawn in Supplementary
+Figure S1; the same table records what each constant defining the evaluated
+population rests on.
 
 ### 2.7. Software and reproducibility
 
@@ -499,7 +500,7 @@ measurements fall steeply between 30 and 60 cm, from a median water content of
 0.339 to 0.187 cm^3^ cm^-3^, which is the interval a shallow water table
 traverses.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/figures/fig1_retention_bias.png){width=100%}
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_vzj/embed_fig1_retention_bias.png){width=100%}
 
 **Fig. 2.** Water retention and prediction bias over the 4,077 measured layers
 containing at least 85% sand. (a) Median measured water content against matric
@@ -541,7 +542,7 @@ of 279 for POLARIS, 83% of 145 for gSSURGO, 67% of 279 for ROSETTA 3, 81% of 278
 for SOLUS100 with ROSETTA 3, 86% of 176 for Schaap et al., and 89% of 269 for
 CoGTF.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/figures/fig2_bh_horizon.png){width=100%}
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_vzj/embed_fig2_bh_horizon.png){width=100%}
 
 **Fig. 3.** Within-profile comparison of the spodic Bh horizon against the
 eluvial E horizon directly above it. Each arrow runs from the median bias at E to
@@ -605,7 +606,7 @@ unrelated. The median error spans 18 cm across the six products, while among the
 five under test only gSSURGO has a rank correlation distinguishable from zero,
 and that one is negative. Table 3 gives the four criteria in full.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/figures/fig3_agreement_vs_discrimination.png){width=100%}
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_vzj/embed_fig3_agreement_vs_discrimination.png){width=100%}
 
 **Fig. 4.** Regional agreement against discrimination for *D*~1~, the water-table
 depth releasing 1 cm of water, over the eligible profiles. Symbols are the median
@@ -648,7 +649,7 @@ detectable inverse association, which is worse than carrying no information.
 Fitted slopes are 0.01 or smaller in absolute value for the four, and −0.11 for
 gSSURGO.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/figures/fig4_discrimination.png){width=100%}
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_vzj/embed_fig4_discrimination.png){width=100%}
 
 **Fig. 5.** Predicted against reference *D*~1~, one panel per product, over all
 eligible profiles for which that product supplies complete parameters after
@@ -744,7 +745,7 @@ ROSETTA 3 rises from 0.03 for 0 to 30 cm to 0.55 for 90 to 120 cm. In the upper
 30 cm no product under test has skill at any target, while the benchmark holds
 0.71 there.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/figures/fig5_target_family.png){width=100%}
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_vzj/embed_fig5_target_family.png){width=100%}
 
 **Fig. 6.** Correlation with the reference values for the drained volume taken at
 four water-table depths. (a) Spearman rank correlation as computed. (b) Pearson
@@ -808,7 +809,7 @@ property of the covariate set, since a product not driven by texture is unaffect
 by the same restriction. The number of profiles changes with the setting by
 construction, from 992 to 312, so these are not the same profiles at every row.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/figures/fig6_filter_sweep.png){width=100%}
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_vzj/embed_fig6_filter_sweep.png){width=100%}
 
 **Fig. 7.** Trimmed dispersion ratio against the sand threshold defining the
 evaluated population, across the sweep of 19 settings. A texture-driven
@@ -1032,7 +1033,8 @@ be reported alongside any error statistic.
 
 Supplemental material accompanies this manuscript. Supplementary Text S1 gives
 the derivation of the efficiency identity, the calibration condition and the
-per-product diagnostic. Supplementary Tables S1 to S10 give the parameter screen
+per-product diagnostic. Supplementary Figure S1 draws the spodic occurrence of
+Figure 1b on nine grids. Supplementary Tables S1 to S10 give the parameter screen
 counts per product; the retention bias under five population definitions; the
 depth-band attribution of excess release; the two saturation references with the
 robust-scale, trimming and discreteness sensitivity in full; the depth family of

@@ -398,8 +398,9 @@ to the robust scale and the trimming fraction.
 
 The grid on which Fig. 1b is drawn is a display choice rather than a result. Its
 cell size and the minimum number of profiles required before a cell is shaded are
-swept in Supplementary Table S10, which also records what each constant defining
-the evaluated population rests on.
+swept across nine settings in Supplementary Table S10 and drawn in Supplementary
+Figure S1; the same table records what each constant defining the evaluated
+population rests on.
 
 ### 2.7. Software and reproducibility
 
@@ -871,7 +872,8 @@ be reported alongside any error statistic.
 
 Supplemental material accompanies this manuscript. Supplementary Text S1 gives
 the derivation of the efficiency identity, the calibration condition and the
-per-product diagnostic. Supplementary Tables S1 to S10 give the parameter screen
+per-product diagnostic. Supplementary Figure S1 draws the spodic occurrence of
+Figure 1b on nine grids. Supplementary Tables S1 to S10 give the parameter screen
 counts per product; the retention bias under five population definitions; the
 depth-band attribution of excess release; the two saturation references with the
 robust-scale, trimming and discreteness sensitivity in full; the depth family of

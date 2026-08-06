@@ -1,9 +1,10 @@
 ## Figures for the Vadose Zone Journal submission.
 ##
-## Format requirements: EPS or TIFF; line art >= 1000 dpi, halftone >= 300,
-## combination >= 500; fonts limited to Arial, Courier, Times, Symbol. So
-## Helvetica throughout, EPS for vector, LZW TIFF at 500 dpi, PNG at 300 for
-## inspection. No transparency anywhere: EPS has no alpha channel.
+## Format: PNG at 500 dpi and nothing else, which meets the journal's 500 dpi
+## requirement for combination art. Fonts are limited to Arial, Courier, Times
+## and Symbol, so Helvetica throughout. Transparency is avoided anywhere it would
+## change the printed colour, a habit kept from the EPS era that costs nothing
+## and keeps every fill predictable.
 ##
 ## DESIGN RULE: every figure must show a RESULT and carry its own conclusion on
 ## the plot. A figure that plots numbers the reader could read from a table has
@@ -26,22 +27,10 @@
 suppressWarnings(suppressMessages(library(stats)))
 set.seed(20260728)
 
-## The TIFF is written by R's own cairo device. That device reports success and
-## writes nothing when cairo cannot load, and capabilities("cairo") says TRUE
-## even then, so check it for real before drawing anything. The probe is two
-## inches square with no margins, because a one-inch device cannot hold the
-## default ones and would fail for a reason unrelated to cairo.
-probe <- tempfile(fileext = ".tif")
-cairo_ok <- tryCatch({
-  tiff(probe, width = 2, height = 2, units = "in", res = 72, type = "cairo")
-  par(mar = c(0, 0, 0, 0)); plot.new(); dev.off()
-  file.exists(probe) && file.size(probe) > 0
-}, error = function(e) FALSE, warning = function(w) FALSE)
-unlink(probe)
-if (!cairo_ok)
-  stop("cairo is not available, so tiff() cannot write a compressed file.\n",
-       "  brew install --cask xquartz\n",
-       "then restart R. Stopping rather than writing nothing silently.")
+## Every figure is written once, as PNG at 500 dpi, and in no other format. PNG
+## is lossless, it is the one raster format a reader can open from the repository
+## without a converter, and png() needs neither cairo nor XQuartz, so the probe
+## and the hard stop that used to guard the TIFF device are gone with it.
 D   <- Sys.getenv("FDM_ROOT", unset = ".")
 FIG <- file.path(D, "figures"); dir.create(FIG, showWarnings = FALSE, recursive = TRUE)
 
@@ -69,18 +58,13 @@ gp <- function(s,p,w) num(s[[paste0(p,"_",w)]])
 S <- m[which(m$sand >= 85), ]
 
 render <- function(name, w, h, draw, oma = c(0,0,0,0), dpi = 500) {
-  for (dev in c("eps","tiff","png")) {
-    if (dev=="eps") postscript(file.path(FIG, paste0(name,".eps")), width=w, height=h,
-        pointsize=9, horizontal=FALSE, onefile=FALSE, paper="special",
-        family="Helvetica", colormodel="rgb")
-    if (dev=="tiff") tiff(file.path(FIG, paste0(name,".tif")), width=w, height=h,
-        units="in", res=dpi, pointsize=9, family="Helvetica", bg="white",
-        compression="lzw", type="cairo")
-    if (dev=="png") png(file.path(FIG, paste0(name,".png")), width=w, height=h,
-        units="in", res=300, pointsize=9, family="Helvetica", bg="white")
-    par(mgp=c(2.2,0.55,0), tcl=-0.28, las=1, oma=oma, xaxs="i", yaxs="i")
-    draw(); dev.off()
-  }
+  png(file.path(FIG, paste0(name,".png")), width=w, height=h,
+      units="in", res=dpi, pointsize=9, family="Helvetica", bg="white")
+  par(mgp=c(2.2,0.55,0), tcl=-0.28, las=1, oma=oma, xaxs="i", yaxs="i")
+  draw(); dev.off()
+  ## the EPS and TIFF this figure used to be written as, so a stale copy in the
+  ## working tree cannot be mistaken for a current one
+  unlink(file.path(FIG, paste0(name, c(".eps", ".tif"))))
 }
 grid0 <- function(v=NULL,h=NULL,col="grey90"){ if(!is.null(v)) abline(v=v,col=col,lwd=0.6)
   if(!is.null(h)) abline(h=h,col=col,lwd=0.6) }
