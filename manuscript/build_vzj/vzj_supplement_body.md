@@ -1,6 +1,6 @@
 # Supplementary material
 
-**Regional agreement need not imply site discrimination in soil hydraulic products**
+**Evaluation of six soil hydraulic products against water-release depth in Florida sands**
 
 H. R. Machado and G. Golmohammadi
 

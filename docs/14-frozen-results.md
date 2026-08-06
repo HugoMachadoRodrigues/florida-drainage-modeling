@@ -40,20 +40,22 @@ level set. It is the **reference** *D*₁, or measurement-derived *D*₁.
 
 **The title, and why it no longer names the target.** It read "against measured
 water-release depth" until revision 3, which contradicted the body on the one
-line a reader sees first, and became "measurement-derived" there. At revision 4
-it was cut to eleven words for the journal's limit and is now
+line a reader sees first, and became "measurement-derived" there. At revision 5 it settled at
 
-> Regional agreement need not imply site discrimination in soil hydraulic products
+> Evaluation of six soil hydraulic products against water-release depth in Florida sands
 
-which drops Florida, the target and the word measured altogether. The **running
-title**, "Water-release depth in Florida sandy soils", now carries the setting and
-the target and is the only place they appear before the abstract.
+which is the descriptive form, twelve words, naming what was evaluated, against
+what, and where. It claims nothing, so nothing in it can be over-scoped, and it
+uses no term the reader has not met.
 
-**It quantifies over nothing, and that is deliberate.** An intermediate version
-read "Regional agreement without site discrimination in six soil hydraulic
-property products", which asserts regional agreement of six products where Table 3
-gives it for two: POLARIS is 13.8 cm out and gSSURGO 7.1 cm. The title now states
-the general claim the paper demonstrates and leaves every count to the text.
+Two intermediate versions were tried and rejected. "Regional agreement without
+site discrimination in six soil hydraulic property products" asserts regional
+agreement of six products where Table 3 gives it for two: POLARIS is 13.8 cm out
+and gSSURGO 7.1 cm. "Regional agreement need not imply site discrimination in
+soil hydraulic products" fixed that but reads as a thesis statement built from
+two terms this paper defines, which a reader meets for the first time in the
+title. The **running title**, "Water-release depth in Florida sandy soils", is
+unchanged throughout.
 
 > **Forbidden** any title or running head that attributes a criterion to all six
 > products. Two of the six achieve regional agreement, one of the six achieves
