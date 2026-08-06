@@ -25,6 +25,23 @@
 
 suppressWarnings(suppressMessages(library(stats)))
 set.seed(20260728)
+
+## The TIFF is written by R's own cairo device. That device reports success and
+## writes nothing when cairo cannot load, and capabilities("cairo") says TRUE
+## even then, so check it for real before drawing anything. The probe is two
+## inches square with no margins, because a one-inch device cannot hold the
+## default ones and would fail for a reason unrelated to cairo.
+probe <- tempfile(fileext = ".tif")
+cairo_ok <- tryCatch({
+  tiff(probe, width = 2, height = 2, units = "in", res = 72, type = "cairo")
+  par(mar = c(0, 0, 0, 0)); plot.new(); dev.off()
+  file.exists(probe) && file.size(probe) > 0
+}, error = function(e) FALSE, warning = function(w) FALSE)
+unlink(probe)
+if (!cairo_ok)
+  stop("cairo is not available, so tiff() cannot write a compressed file.\n",
+       "  brew install --cask xquartz\n",
+       "then restart R. Stopping rather than writing nothing silently.")
 D   <- Sys.getenv("FDM_ROOT", unset = ".")
 FIG <- file.path(D, "figures"); dir.create(FIG, showWarnings = FALSE, recursive = TRUE)
 
@@ -56,8 +73,9 @@ render <- function(name, w, h, draw, oma = c(0,0,0,0), dpi = 500) {
     if (dev=="eps") postscript(file.path(FIG, paste0(name,".eps")), width=w, height=h,
         pointsize=9, horizontal=FALSE, onefile=FALSE, paper="special",
         family="Helvetica", colormodel="rgb")
-    if (dev=="tiff") png(file.path(FIG, paste0(name,"_hires.png")), width=w, height=h,
-        units="in", res=dpi, pointsize=9, family="Helvetica", bg="white")
+    if (dev=="tiff") tiff(file.path(FIG, paste0(name,".tif")), width=w, height=h,
+        units="in", res=dpi, pointsize=9, family="Helvetica", bg="white",
+        compression="lzw", type="cairo")
     if (dev=="png") png(file.path(FIG, paste0(name,".png")), width=w, height=h,
         units="in", res=300, pointsize=9, family="Helvetica", bg="white")
     par(mgp=c(2.2,0.55,0), tcl=-0.28, las=1, oma=oma, xaxs="i", yaxs="i")
@@ -333,13 +351,6 @@ render("graphical_abstract", 5.9, 3.4, oma=c(0,0,0,0), dpi=500, draw=function(){
   box(lwd=0.9)
 })
 
-for (f in list.files(FIG, "_hires\\.png$", full.names=TRUE)) {
-  out <- sub("_hires\\.png$", ".tif", f)
-  system2("python3", c("-c", shQuote(sprintf(
-    "from PIL import Image; im=Image.open(%s).convert('RGB'); im.save(%s, compression='tiff_lzw', dpi=(500,500))",
-    shQuote(f, type="cmd"), shQuote(out, type="cmd")))))
-  unlink(f)
-}
 ## names retired when the figures were renumbered to match first mention, and
 ## earlier abandoned panels
 RETIRED <- c("fig1_accuracy_vs_discrimination", "fig1_workflow", "fig2_retention_bias",
