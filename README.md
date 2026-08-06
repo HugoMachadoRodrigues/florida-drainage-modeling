@@ -64,8 +64,11 @@ Rscript analysis/record_environment.R
 
 `analysis/study_area_figures.R` is separate from that sequence. It draws the
 study area, the sample inventory and the sample cascade into
-`figures/studyarea_*`, reads only stored objects, and writes nothing the
-manuscript depends on, so it can be run at any time.
+`figures/studyarea_*.tif` at 500 dpi, reads only stored objects, and writes
+nothing the manuscript depends on, so it can be run at any time. Run it inside
+RStudio and each figure appears in the Plots pane before it is written. It is
+written linearly rather than through helper functions, and every constant that
+decides what is drawn is in one block at the top.
 
 Every script resolves paths from `FDM_ROOT`, defaulting to the working
 directory, so the sequence runs in any clone provided you start at its root.
