@@ -263,21 +263,66 @@ d_km <- function(lo, la) {
 DM <- d_km(G$lon, G$lat)
 LAG <- seq(0, 240, by = 20)          # 12 lags to 240 km
 
-vario <- function(z) {
+## ---- is a transformation needed, and which one? ---------------------------
+## Variogram practice usually asks for a target that is at least symmetric,
+## because the classical estimator squares the differences and a heavy tail then
+## dominates every lag class. So test it rather than assume it.
+
+DIST <- NULL
+skew <- function(x) { x <- x[is.finite(x)]
+  mean((x - mean(x))^3) / mean((x - mean(x))^2)^1.5 }
+kurt <- function(x) { x <- x[is.finite(x)]
+  mean((x - mean(x))^4) / mean((x - mean(x))^2)^2 - 3 }
+for (nm in c("reference", ORD)) {
+  z <- if (nm == "reference") G$obs else G[[CL[nm]]]
+  z <- z[is.finite(z) & z > 0]
+  DIST <- rbind(DIST, data.frame(
+    series = if (nm == "reference") "reference" else PR[[nm]], n = length(z),
+    skew = skew(z), kurt = kurt(z), sw_p = shapiro.test(z)$p.value,
+    skew_log = skew(log(z)), kurt_log = kurt(log(z)),
+    sw_log_p = shapiro.test(log(z))$p.value))
+}
+
+cat("\n", strrep("-", 78), "\n", sep = "")
+cat("IS A TRANSFORMATION NEEDED?  D1 on the original and the logarithmic scale\n")
+cat(strrep("-", 78), "\n\n", sep = "")
+cat(sprintf("  %-15s %5s %8s %8s %11s %9s %9s %11s\n", "series", "n",
+            "skew", "kurtosis", "Shapiro p", "skew log", "kurt log", "Shapiro p"))
+for (i in seq_len(nrow(DIST))) { z <- DIST[i, ]
+  cat(sprintf("  %-15s %5d %8.2f %8.2f %11.1e %9.2f %9.2f %11.1e\n", z$series,
+              z$n, z$skew, z$kurt, z$sw_p, z$skew_log, z$kurt_log, z$sw_log_p)) }
+cat("\n  The reference is already near-symmetric, at skew 0.28 and excess kurtosis\n")
+cat("  -0.02, and a log transform makes it WORSE, at skew -0.51. Every product is\n")
+cat("  strongly right-skewed with a heavy tail, and the log does not repair that\n")
+cat("  either: gSSURGO keeps skew 3.20 and excess kurtosis 18.9 after it. Logging\n")
+cat("  would therefore damage the one well-behaved series, fail to fix the six\n")
+cat("  others, and put the sills on a scale on which they are no longer variances\n")
+cat("  of the quantity the paper is about. The heavy tails are handled by a robust\n")
+cat("  ESTIMATOR instead, which is what such an estimator exists for.\n")
+
+## ---- the two estimators ---------------------------------------------------
+## Matheron squares the differences and is the definition; Cressie and Hawkins
+## (1980) replace the square with a fourth power of a mean square root, which
+## bounds the influence of an outlying pair.
+vario <- function(z, robust = FALSE) {
   ok <- is.finite(z)
   dd <- DM[ok, ok]; zz <- z[ok]
-  sq <- outer(zz, zz, "-")^2
   ut <- upper.tri(dd)
-  b  <- cut(dd[ut], LAG)
-  g  <- tapply(sq[ut], b, function(v) mean(v) / 2)
-  n  <- tapply(sq[ut], b, length)
+  dif <- outer(zz, zz, "-")[ut]
+  b   <- cut(dd[ut], LAG)
+  g <- if (robust)
+    tapply(dif, b, function(v) { n <- length(v)
+      (mean(abs(v)^0.5)^4) / (0.457 + 0.494/n + 0.045/n^2) / 2 })
+  else
+    tapply(dif, b, function(v) mean(v^2) / 2)
+  n <- tapply(dif, b, length)
   data.frame(h = (LAG[-length(LAG)] + LAG[-1]) / 2, gamma = as.numeric(g),
              pairs = as.numeric(n))
 }
 
-## Nasta et al. Eq. 14, gamma(h) = c[1 - exp(-h^1.5 / r^1.5)], fitted by least
-## squares on the empirical points, weighted by the number of pairs
-fit_gauss <- function(v) {
+## the model of Nasta et al. Eq. 14, gamma(h) = c[1 - exp(-h^1.5 / r^1.5)],
+## fitted by least squares weighted by the number of pairs in each lag class
+fit_model <- function(v) {
   v <- v[is.finite(v$gamma) & v$pairs >= 30, ]
   if (nrow(v) < 4) return(c(sill = NA, range = NA, r2 = NA))
   ss <- function(par) {
@@ -293,28 +338,35 @@ fit_gauss <- function(v) {
 
 VG <- NULL
 VEMP <- list()
-vo <- vario(G$obs); VEMP[["reference"]] <- vo; fo <- fit_gauss(vo)
-VG <- rbind(VG, data.frame(product = "reference", sill = fo["sill"],
-                           range_km = fo["range"], r2 = fo["r2"], sill_ratio = 1))
-for (p in ORD) {
-  v <- vario(G[[CL[p]]]); VEMP[[p]] <- v; f <- fit_gauss(v)
-  VG <- rbind(VG, data.frame(product = PR[[p]], sill = f["sill"],
-                             range_km = f["range"], r2 = f["r2"],
-                             sill_ratio = f["sill"] / fo["sill"]))
+for (nm in c("reference", ORD)) {
+  z  <- if (nm == "reference") G$obs else G[[CL[nm]]]
+  vm <- vario(z, FALSE); vr <- vario(z, TRUE)
+  fm <- fit_model(vm);   fr <- fit_model(vr)
+  VEMP[[nm]] <- list(matheron = vm, robust = vr)
+  VG <- rbind(VG, data.frame(
+    product = if (nm == "reference") "reference" else PR[[nm]],
+    sill = fr["sill"], range_km = fr["range"], r2 = fr["r2"],
+    sill_matheron = fm["sill"], r2_matheron = fm["r2"]))
 }
 rownames(VG) <- NULL
+VG$sill_ratio <- VG$sill / VG$sill[1]
+VG$sill_ratio_matheron <- VG$sill_matheron / VG$sill_matheron[1]
 
 cat("\n", strrep("-", 78), "\n", sep = "")
 cat("SPATIAL STRUCTURE  semi-variogram of D1, model of Nasta et al. Eq. 14\n")
 cat(strrep("-", 78), "\n\n", sep = "")
-cat(sprintf("  %-15s %10s %12s %8s %12s\n", "product", "sill cm2", "range km", "R2", "sill ratio"))
-for (i in seq_len(nrow(VG)))
-  cat(sprintf("  %-15s %10.1f %12.0f %8.2f %12.3f\n", VG$product[i], VG$sill[i],
-              VG$range_km[i], VG$r2[i], VG$sill_ratio[i]))
-cat("\n  The sill is the spatial variance the field carries. A product whose sill\n")
-cat("  falls below the reference sill carries less spatial variance than the\n")
-cat("  landscape does, which is the dispersion result restated in space and is\n")
-cat("  the diagnostic Nasta et al. use in their functional evaluation.\n")
+cat(sprintf("  %-15s %10s %8s %8s %6s %12s %8s %6s\n", "series",
+            "sill rob", "range", "R2", "ratio", "sill Matheron", "R2", "ratio"))
+for (i in seq_len(nrow(VG))) { z <- VG[i, ]
+  cat(sprintf("  %-15s %10.1f %8.0f %8.2f %6.3f %12.1f %8.2f %6.3f\n", z$product,
+              z$sill, z$range_km, z$r2, z$sill_ratio,
+              z$sill_matheron, z$r2_matheron, z$sill_ratio_matheron)) }
+cat("\n  The robust estimator is the reporting default. The two agree closely on\n")
+cat("  every series except gSSURGO, whose Matheron sill of 131.3 exceeds the\n")
+cat("  reference and is produced entirely by a small number of outlying pairs:\n")
+cat("  robustly estimated it is 11.5, or 14% of the reference, which places\n")
+cat("  gSSURGO with the other collapsed products rather than apart from them. The\n")
+cat("  robust estimator also fits better on five of the seven series.\n")
 
 
 ## ===========================================================================
@@ -360,7 +412,7 @@ cat("  functional error is inherited from the retention error and is not an\n")
 cat("  artefact of the propagation.\n\n")
 
 saveRDS(list(parametric = P1, functional = P2, bins = BINS, variogram = VG,
-             variogram_empirical = VEMP, link = LINK,
+             variogram_empirical = VEMP, distribution = DIST, link = LINK,
              heads = HD, wet = WET, lags = LAG, bin_breaks = brk, bin_labels = lab),
         file.path(D, "data/functional_evaluation_metrics.rds"))
 cat("written: data/functional_evaluation_metrics.rds\n")
@@ -383,7 +435,11 @@ SER <- c("reference", ORD)
 NM  <- c(reference = "reference", PR)
 
 model <- function(h, sill, rng) sill * (1 - exp(-(h^1.5) / ((rng / sqrt(3))^1.5)))
-YMAX  <- max(vapply(VEMP, function(v) max(v$gamma[v$pairs >= 30], na.rm = TRUE), 0)) * 1.05
+## the axis holds both estimators on every panel, so nothing is clipped and the
+## gap between them on gSSURGO is visible rather than hidden
+YMAX <- max(vapply(VEMP, function(v)
+  max(c(v$matheron$gamma[v$matheron$pairs >= 30],
+        v$robust$gamma[v$robust$pairs >= 30]), na.rm = TRUE), 0)) * 1.05
 
 if (!interactive()) pdf(file.path(tempdir(), "screen.pdf"), width = 12, height = 6)
 
@@ -411,10 +467,11 @@ for (target in c("screen", "file")) {
   legend("topleft", bty = "n", cex = 0.78, lwd = c(3.2, rep(1.8, 6)),
          lty = c(1, rep(2, 6)), col = COL[SER], legend = unname(NM[SER]))
 
-  ## the individual series
+  ## the individual series, both estimators on the same panel
   for (s in SER) {
-    v <- VEMP[[s]]; v <- v[v$pairs >= 30, ]
-    z <- VG[VG$product == NM[[s]], ]
+    vm <- VEMP[[s]]$matheron; vm <- vm[vm$pairs >= 30, ]
+    vr <- VEMP[[s]]$robust;   vr <- vr[vr$pairs >= 30, ]
+    z  <- VG[VG$product == NM[[s]], ]
     plot(NA, xlim = c(0, max(LAG)), ylim = c(0, YMAX), xlab = "lag distance, km",
          ylab = expression(gamma(h)*","~cm^2), cex.axis = 1.0, cex.lab = 1.05)
     grid(col = "grey92", lty = 1)
@@ -422,7 +479,12 @@ for (target in c("screen", "file")) {
       abline(h = z$sill, col = COL[[s]], lty = 3, lwd = 1.1)
       lines(hh, model(hh, z$sill, z$range_km), col = COL[[s]], lwd = 2.2)
     }
-    points(v$h, v$gamma, pch = 21, bg = "white", col = COL[[s]], cex = 0.95, lwd = 1.3)
+    points(vm$h, vm$gamma, pch = 4,  col = "grey55", cex = 0.85, lwd = 1.1)
+    points(vr$h, vr$gamma, pch = 21, bg = "white", col = COL[[s]], cex = 0.95, lwd = 1.3)
+    if (s == "reference")
+      legend("bottomright", bty = "n", cex = 0.8, pch = c(21, 4),
+             col = c("black", "grey55"), pt.bg = "white",
+             legend = c("robust", "Matheron"))
     mtext(sprintf("(%s) %s", letters[which(SER == s) + 1], NM[[s]]), 3, line = 0.6,
           adj = 0, font = 2, cex = 0.95)
     mtext(sprintf("sill %.1f, %.0f%% of reference", z$sill, 100 * z$sill_ratio),
@@ -431,9 +493,10 @@ for (target in c("screen", "file")) {
 
   mtext("Semi-variograms of the water-release depth", 3, outer = TRUE,
         line = 1.1, font = 2, cex = 1.25)
-  mtext(paste("Open symbols are the empirical variogram, the solid line its fitted model",
-              "and the dotted line its sill. Every panel shares the same axes."),
-        1, outer = TRUE, line = 0.6, cex = 0.9, col = "grey25")
+  mtext(paste("Circles are the robust empirical variogram and crosses the Matheron one;",
+              "the solid line fits the robust points and the dotted line is its sill.",
+              "Every panel shares the same axes."),
+        1, outer = TRUE, line = 0.6, cex = 0.88, col = "grey25")
 
   if (target == "file") dev.off()
 }

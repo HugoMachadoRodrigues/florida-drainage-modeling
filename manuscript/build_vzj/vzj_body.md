@@ -6,7 +6,7 @@ Running title: Water-release depth in Florida sandy soils
 - Two products reproduced the regional median release depth to within 3.4 cm.
 - One placed 98% of profiles within 4.2 cm, against a 42.0 cm reference span.
 - Of the five under test none beat a constant here: efficiency -1.22 to -0.00.
-- Three products carried under 4% of the reference spatial variance in a semi-variogram.
+- Three products carried under 2% of the reference spatial variance in a semi-variogram.
 
 # Evaluation of six soil hydraulic products against water-release depth in Florida sands
 
@@ -442,6 +442,29 @@ and the practical range, at which the model reaches about 95% of the sill, is
 Comparing each product's sill with the reference sill asks whether the prediction
 carries as much spatial variance as the landscape does.
 
+**Why the target is not transformed, and what is done instead.** The estimator
+above squares differences, so one outlying pair can dominate a lag class, and it
+is common to transform a skewed target before estimating a variogram. Here that
+would be the wrong repair. The reference *D*~1~ is already close to symmetric,
+with a skewness of 0.28 and an excess kurtosis of -0.02, and taking logarithms
+makes it worse rather than better, at a skewness of -0.51. The six predictions
+are strongly right-skewed, with skewness from 0.79 to 6.22 and excess kurtosis to
+43.0, and a logarithm does not repair that either: gSSURGO retains a skewness of
+3.20 and an excess kurtosis of 18.9 after it. A transform would therefore damage
+the only well-behaved series, fail on the six others, and place the sills on a
+scale on which they are no longer variances of the quantity under study. The
+heavy tails are handled instead by the robust estimator of Cressie and Hawkins
+(1980), which replaces the mean square difference by
+
+$$\bar{\gamma}(h)=\frac{1}{2}\left[\frac{1}{N(h)}\sum_{i=1}^{N(h)}
+\left|z(x_{i})-z(x_{i}+h)\right|^{1/2}\right]^{4}
+\Big/\left(0.457+\frac{0.494}{N(h)}+\frac{0.045}{N(h)^{2}}\right)$$
+
+and bounds the influence of any one pair. The robust estimate is the reporting
+default and the classical one accompanies it in Supplementary Table S12, where
+the two are shown to agree on every series but one. Supplementary Table S12 also
+gives the skewness, kurtosis and Shapiro-Wilk test behind this paragraph.
+
 Supplementary Tables S11 and S12 give both stages in full.
 
 **Utility against a constant.** Debiased Nash-Sutcliffe efficiency, computed
@@ -772,15 +795,23 @@ A product used as a map is asked to reproduce spatial structure, not only
 marginal values, and a semi-variogram tests that directly (Nasta et al., 2021).
 Fitted with the model of Section 2.5 over lags to 240 km (Supplementary Figure
 S2), the reference *D*~1~ has a
-sill of 84.8 cm^2^ and a range of 13 km. Three products carry almost none of it:
-the sill is 1.0% of the reference sill for ROSETTA 3, 1.7% for SOLUS100 with
-ROSETTA 3 and 3.9% for POLARIS. Schaap et al. reaches 26.3% and the benchmark
-50.5%. gSSURGO is the exception in the other direction, at 155%, but its
-empirical variogram is poorly described by the model (*R*^2^ = 0.20 against 0.63
-for the reference), and its excess variance sits in a small number of profiles
-whose reconstructed curves place *D*~1~ beyond 100 cm, past the deepest reference
-value of 67 cm. The spatial statement and the marginal statement agree: a
-prediction that does not vary cannot vary in the right places.
+sill of 84.4 cm^2^ and a practical range of 14 km. No product under test
+approaches it. The sill is 0.6% of the reference sill for ROSETTA 3, 1.0% for
+SOLUS100 with ROSETTA 3, 1.6% for POLARIS, 13.6% for gSSURGO and 25.3% for
+Schaap et al.; the in-domain benchmark reaches 47.3%. The spatial statement and
+the marginal statement agree: a prediction that does not vary cannot vary in the
+right places.
+
+gSSURGO is the one series for which the choice of estimator matters. Its
+classical sill is 131.3 cm^2^, half again the reference, which would place it
+alone among the products as carrying more spatial variance than the landscape.
+That value is produced entirely by a small number of outlying pairs: its
+reconstructed curves place *D*~1~ beyond 100 cm on a few profiles, past the
+deepest reference value of 67 cm, and squared differences involving those pairs
+dominate every lag class they enter. Robustly estimated the sill is 11.5 cm^2^,
+and the model fit improves from *R*^2^ = 0.20 to 0.46. The apparent excess was an
+artefact of the estimator rather than a property of the product, and gSSURGO
+belongs with the others rather than apart from them.
 
 ### 3.6. The result holds on the profiles common to all products
 
@@ -1218,6 +1249,10 @@ Chaney, N. W., Minasny, B., Herman, J. D., Nauman, T. W., Brungard, C. W.,
 Morgan, C. L. S., McBratney, A. B., Wood, E. F., & Yimam, Y. (2019). POLARIS soil
 properties: 30-m probabilistic maps of soil properties over the contiguous United
 States. *Water Resources Research*, *55*, 2916–2938.
+
+Cressie, N., & Hawkins, D. M. (1980). Robust estimation of the variogram: I.
+*Journal of the International Association for Mathematical Geology*, *12*,
+115–125.
 
 Dhungel, R., Anderson, R. G., French, A. N., Skaggs, T. H., Wang, G. E., Li, N.,
 & Scudiero, E. (2025). Impact of soil heterogeneity on evapotranspiration and

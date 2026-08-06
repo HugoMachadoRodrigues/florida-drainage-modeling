@@ -811,25 +811,52 @@ wr("|---|", paste(rep("---", length(FE$bin_labels)), collapse = "|"), "|")
 for (i in seq_len(nrow(FE$bins))) { z <- FE$bins[i, ]
   wr("| ", z[[1]], " | ", paste(sprintf("%.1f", unlist(z[-1])), collapse = " | "), " |") }
 wr("")
-wr("**(c) Spatial structure.** Semi-variogram of D1 over lags to 240 km, fitted ",
-   "with the model given in Section 2.5 of the manuscript. The sill is the ",
-   "spatial variance the series carries and the sill ratio divides it by the ",
-   "reference sill. A product whose sill falls below the reference carries less ",
-   "spatial variance than the landscape does.")
+wr("**(c) Is a transformation needed?** Variogram practice usually asks for a ",
+   "target that is at least symmetric, because the classical estimator squares ",
+   "differences and a heavy tail then dominates every lag class. Tested rather ",
+   "than assumed. Shapiro-Wilk p-values are reported for completeness; at these ",
+   "sample sizes the test rejects on departures too small to matter, so the ",
+   "moments are what the decision rests on.")
 wr("")
-wr("| Series | Sill, cm2 | Range, km | Model R2 | Sill ratio |")
-wr("|---|---|---|---|---|")
+wr("| Series | n | Skewness | Excess kurtosis | Shapiro-Wilk p | Skewness, log | Excess kurtosis, log | Shapiro-Wilk p, log |")
+wr("|---|---|---|---|---|---|---|---|")
+for (i in seq_len(nrow(FE$distribution))) { z <- FE$distribution[i, ]
+  wr("| ", z$series, " | ", sprintf("%d | %+.2f | %+.2f | %.1e | %+.2f | %+.2f | %.1e |",
+     z$n, z$skew, z$kurt, z$sw_p, z$skew_log, z$kurt_log, z$sw_log_p)) }
+wr("")
+wr("The reference is already near-symmetric and a logarithm makes it worse, ",
+   "moving its skewness from +0.28 to -0.51. Every product is strongly ",
+   "right-skewed and the logarithm does not repair that either: gSSURGO retains ",
+   "a skewness of 3.20 and an excess kurtosis of 18.9 after it. Transforming ",
+   "would damage the only well-behaved series, fail on the six others, and put ",
+   "the sills on a scale on which they are no longer variances of the quantity ",
+   "under study. The heavy tails are handled by the robust estimator of Cressie ",
+   "and Hawkins (1980) instead, which is what such an estimator exists for.")
+wr("")
+wr("**(d) Spatial structure.** Semi-variogram of D1 over lags to 240 km, fitted ",
+   "with the model given in Section 2.5 of the manuscript. The robust estimate is ",
+   "the reporting default and the classical estimate of Matheron accompanies it. ",
+   "The sill is the spatial variance the series carries and the ratio divides it ",
+   "by the reference sill on the same estimator.")
+wr("")
+wr("| Series | Sill, robust | Range, km | R2 | Ratio | Sill, Matheron | R2 | Ratio |")
+wr("|---|---|---|---|---|---|---|---|")
 for (i in seq_len(nrow(FE$variogram))) { z <- FE$variogram[i, ]
-  wr("| ", z$product, " | ", sprintf("%.1f | %.0f | %.2f | %.3f |",
-     z$sill, z$range_km, z$r2, z$sill_ratio)) }
+  wr("| ", z$product, " | ", sprintf("%.1f | %.0f | %.2f | %.3f | %.1f | %.2f | %.3f |",
+     z$sill, z$range_km, z$r2, z$sill_ratio, z$sill_matheron, z$r2_matheron,
+     z$sill_ratio_matheron)) }
 wr("")
-wr("gSSURGO is the one series whose sill exceeds the reference. Its variogram is ",
-   "also the most poorly described by the model, and its excess variance sits in ",
-   "a small number of profiles whose reconstructed curves place D1 beyond 100 cm, ",
-   "past the deepest reference value of 67 cm. Excess spatial variance in the ",
-   "wrong places is not a recovery of spatial structure.")
+wr("The two estimators agree on every series but gSSURGO, where the classical ",
+   "sill of 131.3 cm2 exceeds the reference and the robust sill is 11.5. The ",
+   "difference is diagnostic rather than a matter of taste: gSSURGO's ",
+   "reconstructed curves place D1 beyond 100 cm on a few profiles, past the ",
+   "deepest reference value of 67 cm, and squared differences involving those ",
+   "pairs dominate every lag class they enter. The robust fit is also better, at ",
+   "R2 0.46 against 0.20. Reported classically, gSSURGO would appear to be the ",
+   "one product carrying more spatial variance than the landscape; that ",
+   "appearance is an artefact of the estimator.")
 wr("")
-wr("**(d) Does the parametric error predict the functional error?** Nasta et al. ",
+wr("**(e) Does the parametric error predict the functional error?** Nasta et al. ",
    "relate the relative error at each stage per position and report Pearson ",
    "coefficients from 0.63 to 0.74 for water storage. The equivalent here is the ",
    "profile-mean relative retention error over the wet end against the relative ",
@@ -846,15 +873,19 @@ wr("FIGURES2IMAGE")
 wr("")
 wr("**Fig. S2.** Semi-variograms of the water-release depth D1 over lags to 240 ",
    "km in 20 km classes, on great-circle distances. (a) The fitted models of all ",
-   "seven series on one axis. (b) to (h) Each series separately: open symbols are ",
-   "the empirical variogram, the solid line its fitted model and the dotted line ",
-   "its sill. Every panel shares the same axes, so the height a curve reaches is ",
-   "the spatial variance that series carries. The reference rises to a sill of ",
-   "84.8 cm2; POLARIS, ROSETTA 3 and SOLUS100 with ROSETTA 3 are flat lines near ",
-   "zero, at 4, 1 and 2% of it. gSSURGO exceeds the reference at 155%, but its ",
-   "empirical points scatter widely about the fit, which is the poorest of the ",
-   "seven. The model is given in Section 2.5 of the manuscript. Produced by ",
-   "`analysis/functional_evaluation_metrics.R`.")
+   "seven series on one axis. (b) to (h) Each series separately: circles are the ",
+   "robust empirical variogram of Cressie and Hawkins (1980), crosses the ",
+   "classical estimator of Matheron, the solid line the model fitted to the ",
+   "robust points and the dotted line its sill. Every panel shares the same axes, ",
+   "so the height a curve reaches is the spatial variance that series carries, ",
+   "and the gap between circles and crosses is the influence of outlying pairs. ",
+   "The reference rises to a sill of 84.4 cm2 and the two estimators sit on top ",
+   "of one another there. POLARIS, ROSETTA 3 and SOLUS100 with ROSETTA 3 are flat ",
+   "lines near zero, at 2, 1 and 1% of it. gSSURGO is the one series where the ",
+   "two estimators separate: its crosses climb past the reference sill while its ",
+   "circles stay near 11.5 cm2, which is what a handful of profiles with D1 ",
+   "beyond 100 cm does to a squared difference. The model is given in Section 2.5 ",
+   "of the manuscript. Produced by `analysis/functional_evaluation_metrics.R`.")
 wr("")
 wr("The coefficients are negative here and positive in Nasta et al. because the ",
    "two functional targets respond in opposite directions to the same error. A ",

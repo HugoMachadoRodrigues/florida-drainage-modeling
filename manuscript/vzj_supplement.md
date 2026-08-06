@@ -586,21 +586,35 @@ The release depth D1 in cm, on the clamped saturation reference, over each produ
 | gSSURGO | 9.7 | 86.6 | 1.7 | 0.3 | 1.7 |
 | CoGTF | 2.7 | 29.8 | 53.4 | 12.8 | 1.3 |
 
-**(c) Spatial structure.** Semi-variogram of D1 over lags to 240 km, fitted with the model given in Section 2.5 of the manuscript. The sill is the spatial variance the series carries and the sill ratio divides it by the reference sill. A product whose sill falls below the reference carries less spatial variance than the landscape does.
+**(c) Is a transformation needed?** Variogram practice usually asks for a target that is at least symmetric, because the classical estimator squares differences and a heavy tail then dominates every lag class. Tested rather than assumed. Shapiro-Wilk p-values are reported for completeness; at these sample sizes the test rejects on departures too small to matter, so the moments are what the decision rests on.
 
-| Series | Sill, cm2 | Range, km | Model R2 | Sill ratio |
-|---|---|---|---|---|
-| reference | 84.8 | 13 | 0.63 | 1.000 |
-| POLARIS | 3.3 | 9 | 0.01 | 0.039 |
-| ROSETTA 3 | 0.9 | 15 | 0.64 | 0.010 |
-| SOLUS100 + R3 | 1.4 | 13 | 0.38 | 0.017 |
-| Schaap et al. | 22.3 | 36 | 0.36 | 0.263 |
-| gSSURGO | 131.3 | 86 | 0.20 | 1.548 |
-| CoGTF | 42.8 | 19 | 0.52 | 0.505 |
+| Series | n | Skewness | Excess kurtosis | Shapiro-Wilk p | Skewness, log | Excess kurtosis, log | Shapiro-Wilk p, log |
+|---|---|---|---|---|---|---|---|
+| reference | 579 | +0.28 | -0.02 | 1.0e-03 | -0.51 | -0.08 | 7.8e-08 |
+| POLARIS | 574 | +4.22 | +28.92 | 1.4e-31 | +2.91 | +15.10 | 7.5e-27 |
+| ROSETTA 3 | 555 | +2.42 | +10.06 | 6.6e-26 | +2.17 | +7.80 | 9.5e-25 |
+| SOLUS100 + R3 | 459 | +3.17 | +17.63 | 3.9e-26 | +2.66 | +12.21 | 2.6e-24 |
+| Schaap et al. | 229 | +1.25 | +1.74 | 3.9e-11 | +0.89 | +0.54 | 2.2e-08 |
+| gSSURGO | 290 | +6.22 | +42.98 | 2.0e-30 | +3.20 | +18.91 | 3.1e-24 |
+| CoGTF | 554 | +0.79 | +3.29 | 3.3e-10 | -0.24 | +0.72 | 4.6e-05 |
 
-gSSURGO is the one series whose sill exceeds the reference. Its variogram is also the most poorly described by the model, and its excess variance sits in a small number of profiles whose reconstructed curves place D1 beyond 100 cm, past the deepest reference value of 67 cm. Excess spatial variance in the wrong places is not a recovery of spatial structure.
+The reference is already near-symmetric and a logarithm makes it worse, moving its skewness from +0.28 to -0.51. Every product is strongly right-skewed and the logarithm does not repair that either: gSSURGO retains a skewness of 3.20 and an excess kurtosis of 18.9 after it. Transforming would damage the only well-behaved series, fail on the six others, and put the sills on a scale on which they are no longer variances of the quantity under study. The heavy tails are handled by the robust estimator of Cressie and Hawkins (1980) instead, which is what such an estimator exists for.
 
-**(d) Does the parametric error predict the functional error?** Nasta et al. relate the relative error at each stage per position and report Pearson coefficients from 0.63 to 0.74 for water storage. The equivalent here is the profile-mean relative retention error over the wet end against the relative error in D1.
+**(d) Spatial structure.** Semi-variogram of D1 over lags to 240 km, fitted with the model given in Section 2.5 of the manuscript. The robust estimate is the reporting default and the classical estimate of Matheron accompanies it. The sill is the spatial variance the series carries and the ratio divides it by the reference sill on the same estimator.
+
+| Series | Sill, robust | Range, km | R2 | Ratio | Sill, Matheron | R2 | Ratio |
+|---|---|---|---|---|---|---|---|
+| reference | 84.4 | 14 | 0.65 | 1.000 | 84.8 | 0.63 | 1.000 |
+| POLARIS | 1.3 | 11 | 0.26 | 0.016 | 3.3 | 0.01 | 0.039 |
+| ROSETTA 3 | 0.5 | 15 | 0.67 | 0.006 | 0.9 | 0.64 | 0.010 |
+| SOLUS100 + R3 | 0.8 | 16 | 0.78 | 0.010 | 1.4 | 0.38 | 0.017 |
+| Schaap et al. | 21.3 | 98 | 0.40 | 0.253 | 22.3 | 0.36 | 0.263 |
+| gSSURGO | 11.5 | 58 | 0.46 | 0.136 | 131.3 | 0.20 | 1.548 |
+| CoGTF | 39.9 | 40 | 0.50 | 0.473 | 42.8 | 0.52 | 0.505 |
+
+The two estimators agree on every series but gSSURGO, where the classical sill of 131.3 cm2 exceeds the reference and the robust sill is 11.5. The difference is diagnostic rather than a matter of taste: gSSURGO's reconstructed curves place D1 beyond 100 cm on a few profiles, past the deepest reference value of 67 cm, and squared differences involving those pairs dominate every lag class they enter. The robust fit is also better, at R2 0.46 against 0.20. Reported classically, gSSURGO would appear to be the one product carrying more spatial variance than the landscape; that appearance is an artefact of the estimator.
+
+**(e) Does the parametric error predict the functional error?** Nasta et al. relate the relative error at each stage per position and report Pearson coefficients from 0.63 to 0.74 for water storage. The equivalent here is the profile-mean relative retention error over the wet end against the relative error in D1.
 
 | Product | n | Pearson r | Spearman rho |
 |---|---|---|---|
@@ -615,7 +629,7 @@ gSSURGO is the one series whose sill exceeds the reference. Its variogram is als
 
 FIGURES2IMAGE
 
-**Fig. S2.** Semi-variograms of the water-release depth D1 over lags to 240 km in 20 km classes, on great-circle distances. (a) The fitted models of all seven series on one axis. (b) to (h) Each series separately: open symbols are the empirical variogram, the solid line its fitted model and the dotted line its sill. Every panel shares the same axes, so the height a curve reaches is the spatial variance that series carries. The reference rises to a sill of 84.8 cm2; POLARIS, ROSETTA 3 and SOLUS100 with ROSETTA 3 are flat lines near zero, at 4, 1 and 2% of it. gSSURGO exceeds the reference at 155%, but its empirical points scatter widely about the fit, which is the poorest of the seven. The model is given in Section 2.5 of the manuscript. Produced by `analysis/functional_evaluation_metrics.R`.
+**Fig. S2.** Semi-variograms of the water-release depth D1 over lags to 240 km in 20 km classes, on great-circle distances. (a) The fitted models of all seven series on one axis. (b) to (h) Each series separately: circles are the robust empirical variogram of Cressie and Hawkins (1980), crosses the classical estimator of Matheron, the solid line the model fitted to the robust points and the dotted line its sill. Every panel shares the same axes, so the height a curve reaches is the spatial variance that series carries, and the gap between circles and crosses is the influence of outlying pairs. The reference rises to a sill of 84.4 cm2 and the two estimators sit on top of one another there. POLARIS, ROSETTA 3 and SOLUS100 with ROSETTA 3 are flat lines near zero, at 2, 1 and 1% of it. gSSURGO is the one series where the two estimators separate: its crosses climb past the reference sill while its circles stay near 11.5 cm2, which is what a handful of profiles with D1 beyond 100 cm does to a squared difference. The model is given in Section 2.5 of the manuscript. Produced by `analysis/functional_evaluation_metrics.R`.
 
 The coefficients are negative here and positive in Nasta et al. because the two functional targets respond in opposite directions to the same error. A product that is too dry stores less water, which lowers their target, and releases a given volume at a shallower water table, which lowers ours. The magnitudes, 0.32 to 0.56, are somewhat weaker than their 0.63 to 0.74. Either way the functional error is inherited from the retention error rather than produced by the propagation.
 

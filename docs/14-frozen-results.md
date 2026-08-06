@@ -727,7 +727,9 @@ descriptive block and the percentage-bin analysis.
 | IMD, full span 3.5 to 345 cm | +0.050, +0.042, +0.017, +0.016, −0.057, −0.018. Halves for POLARIS and gSSURGO because their bias reverses beyond 60 cm |
 | Class shares, reference | 11.6 / 33.2 / 37.5 / 14.7 / 3.1% across <20, 20–30, 30–40, 40–50, ≥50 cm |
 | Class shares, worst collapse | POLARIS 90.9% under 20 cm; SOLUS+R3 91.7% and gSSURGO 86.6% in 20–30; ROSETTA 3 76.2% in 20–30 with **zero** profiles below 20 or above 40 against 29.4% of reference profiles outside that band |
-| Variogram sill ratio | ROSETTA 3 0.010, SOLUS+R3 0.017, POLARIS 0.039, Schaap 0.263, CoGTF 0.505, gSSURGO 1.548. Reference sill 84.8 cm², range 13 km, model R² 0.63 |
+| Distribution of *D*₁ | Reference skew +0.28, excess kurtosis −0.02, already symmetric; log makes it **worse** (−0.51). Products skew +0.79 to +6.22, kurtosis to 43.0; log does not repair them (gSSURGO stays at +3.20 and 18.9). **No transform.** |
+| Variogram sill ratio, **robust** | ROSETTA 3 0.006, SOLUS+R3 0.010, POLARIS 0.016, gSSURGO 0.136, Schaap 0.253, CoGTF 0.473. Reference sill 84.4 cm², practical range 14 km, model R² 0.65 |
+| Variogram sill ratio, Matheron | ROSETTA 3 0.010, SOLUS+R3 0.017, POLARIS 0.039, Schaap 0.263, CoGTF 0.505, **gSSURGO 1.548**. The last is an outlier artefact and is not reportable as a result |
 | Stage coupling, Pearson | −0.32 to −0.56, against +0.63 to +0.74 in Nasta et al. |
 
 > **Allowed** "ROSETTA 3 returns no profile below 20 cm or above 40 cm".
@@ -742,10 +744,18 @@ descriptive block and the percentage-bin analysis.
 > their predictor counts are not published, which is why the parsimony criterion
 > does not transfer to covariate-stack products.
 >
-> **Forbidden** treating gSSURGO's sill ratio of 1.548 as recovered spatial
-> structure. Its variogram fit is the worst of the seven (R² 0.20) and the excess
-> sits in profiles whose reconstructed curves place *D*₁ beyond 100 cm, past the
-> deepest reference value of 67 cm.
+> **Forbidden** reporting gSSURGO's Matheron sill ratio of 1.548 as a result of
+> any kind. It is produced entirely by a few pairs involving profiles whose
+> reconstructed curves place *D*₁ beyond 100 cm, past the deepest reference value
+> of 67 cm; robustly estimated the ratio is 0.136 and the fit improves from
+> R² 0.20 to 0.46. The claim "gSSURGO is the one product carrying more spatial
+> variance than the landscape" was in the manuscript at revision 8 and is **wrong**.
+>
+> **Forbidden** log-transforming *D*₁ before the variogram. It is the obvious
+> move and it is the wrong one here: the reference is the only near-symmetric
+> series and the log damages it, the six products stay heavy-tailed after it, and
+> the sills stop being variances of the quantity the paper is about. The heavy
+> tails are an estimator problem and take an estimator solution.
 
 Section 3.5 of the manuscript is new at this revision and the old 3.5 to 3.7
 became 3.6 to 3.8.
