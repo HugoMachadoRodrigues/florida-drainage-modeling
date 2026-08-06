@@ -65,12 +65,16 @@ ALPHA_LO <- 1e-4; ALPHA_HI <- 0.5; TS_LO <- 0.15; TS_HI <- 0.80
 ## ------------------------------------------------- HOW THE TIFF IS WRITTEN
 ## capabilities("cairo") cannot be trusted: on a Mac without XQuartz it still
 ## reports TRUE, tiff(type = "cairo") then falls back to the null device, and the
-## script writes nothing while exiting zero. So open a one-pixel cairo TIFF and
-## see whether a file actually appears.
+## script writes nothing while exiting zero. So write a small cairo TIFF and see
+## whether a file actually appears. The probe is 2 inches square with no margins,
+## because a 1-inch device cannot hold the default ones and would fail for a
+## reason that has nothing to do with cairo.
 probe <- tempfile(fileext = ".tif")
-CAIRO <- tryCatch({ tiff(probe, 1, 1, units = "in", res = 72, type = "cairo")
-                    plot.new(); dev.off(); file.exists(probe) },
-                  error = function(e) FALSE, warning = function(w) FALSE)
+CAIRO <- tryCatch({
+  tiff(probe, width = 2, height = 2, units = "in", res = 72, type = "cairo")
+  par(mar = c(0, 0, 0, 0)); plot.new(); dev.off()
+  file.exists(probe) && file.size(probe) > 0
+}, error = function(e) FALSE, warning = function(w) FALSE)
 unlink(probe)
 
 if (CAIRO) {
