@@ -27,6 +27,12 @@ DRAINMOD*EULA*.rtf
 manuscript/build/
 manuscript/*.pdf
 
+# The downsampled copies the two .docx builders embed. Regenerated on every
+# build from figures/, so versioning them added 5.5 MB of new blobs per rebuild
+# for nothing. The markdown beside them stays tracked: it is what pandoc was
+# actually given, and it is small and diffable.
+manuscript/build_vzj/embed_*.png
+
 # --- DRAINMOD arm -------------------------------------------------------
 # Extends the rule above. The model is licensed software: its inputs, its
 # outputs, its bundled example soils and its vendor documentation are kept in
