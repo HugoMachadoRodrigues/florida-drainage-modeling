@@ -812,14 +812,28 @@ separate the fields either side of it, whatever its mean error.
 
 A product used as a map is asked to reproduce spatial structure, not only
 marginal values, and a semi-variogram tests that directly (Nasta et al., 2021).
-Fitted with the model of Section 2.5 over lags to 400 km (Supplementary Figure
-S2), the reference *D*~1~ resolves two
+Fitted with the model of Section 2.5 over lags to 400 km (Fig. 6), the reference *D*~1~ resolves two
 scales: a component of practical range 17 km and a second near 369 km, over a
 nugget of 35.96 cm^2^ in a sill of 94.99. The nested form is selected for exactly
 two of the seven series, and they are the reference and the in-domain benchmark,
 which resolves the same two scales, 17 km and 371 km, over a nugget of only 7% of
 its sill. The five products under test are each fitted by a single structure:
 they have nothing to nest.
+
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_vzj/embed_variograms.png){width=100%}
+
+**Fig. 6.** Semi-variograms of the water-release depth *D*~1~ over lags to
+400 km, on great-circle distances, with lag classes narrow near the origin
+because 1,039 pairs lie closer than 10 km. (a) All seven fitted models on one
+axis, which is how the sills are compared. (b) to (h) Each series on its own
+axis, which is how the nugget and the ranges are read; a series with a sill of
+0.5 cm^2^ drawn on an axis reaching 95 is a flat line whatever its structure.
+Symbols are the robust empirical variogram, the solid line the fitted model, the
+dashed line the nugget, the dotted line the sill and the vertical lines the
+practical ranges. Colours, line types and symbols are those used throughout. The
+reference and the in-domain benchmark are the only two series for which the
+corrected Akaike criterion selects a nested model, and both resolve the same two
+scales, near 17 km and near 370 km.
 
 No product under test approaches the reference sill. It is 0.5% of it for
 ROSETTA 3, 0.9% for SOLUS100 with ROSETTA 3, 1.6% for POLARIS, 12.4% for gSSURGO
@@ -828,7 +842,7 @@ statement and the marginal statement agree: a prediction that does not vary
 cannot vary in the right places.
 
 **The maps make the distinction that the sills cannot.** Interpolated over the
-state by ordinary kriging on their own variograms (Supplementary Figure S3), the
+state by ordinary kriging on their own variograms (Fig. 7), the
 five products divide into two failures rather than one. POLARIS, ROSETTA 3 and
 SOLUS100 with ROSETTA 3 return maps whose standard deviation is 9 to 17% of the
 reference map's: they are close to uniform across Florida. gSSURGO returns a map
@@ -838,6 +852,21 @@ improvement, because both correlate negatively with the kriged reference map, at
 -0.31. The benchmark reaches +0.82. A map that varies in the wrong places is
 worse than a flat one for a user choosing between two fields, because it
 substitutes confident misdirection for an honest absence of information.
+
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_vzj/embed_kriged_maps.png){width=100%}
+
+**Fig. 7.** Ordinary kriging of the water-release depth over Florida, each series
+interpolated on its own fitted variogram from the same 579 profile locations, on
+one colour scale, with 40 neighbours per system on a 0.10° grid. Beneath each
+panel are the standard deviation of the map and its correlation with the kriged
+reference map, in red where that correlation is negative. Three products return
+maps that are close to uniform across the state; two return maps that vary as
+much as the reference and disagree with it. The reference map is itself smooth
+because the reference carries 38% of its variance in the nugget, so part of the
+structure in the release depth lies below the shortest lag this sampling
+resolves. The correlation is the quantity to read first: kriging shrinks toward
+the local mean in proportion to the nugget, so map spread alone rewards a small
+nugget rather than a useful map.
 
 Two cautions belong with these maps. The reference itself carries 38% of its
 variance in the nugget, so part of the structure in the release depth lies below
@@ -897,7 +926,7 @@ level set that inverts it. Both were varied.
 **Holding the volume and moving the depth.** Evaluating the drained volume itself
 at water-table depths of 30, 60, 90 and 120 cm, which spans the range over which
 drains are set, raises the rank correlations with depth for five of the six
-products (Fig. 6, Supplementary Table S5). The Spearman coefficient of ROSETTA 3
+products (Fig. 8, Supplementary Table S5). The Spearman coefficient of ROSETTA 3
 rises from 0.06 at *D*~1~ to 0.51 at *V*(120), that of SOLUS100 with ROSETTA 3
 from 0.00 to 0.31, and that of gSSURGO from −0.29 to 0.21. Under a
 component-clustered simultaneous band the rise separates *D*~1~ from *V*(120) for
@@ -912,7 +941,7 @@ ROSETTA 3 rises from 0.03 for 0 to 30 cm to 0.55 for 90 to 120 cm. In the upper
 
 ![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_vzj/embed_fig5_target_family.png){width=100%}
 
-**Fig. 6.** Correlation with the reference values for the drained volume taken at
+**Fig. 8.** Correlation with the reference values for the drained volume taken at
 four water-table depths. (a) Spearman rank correlation as computed. (b) Pearson
 correlation after partialling out depth-weighted measured sand and clay over 0 to
 120 cm together with maximum measured depth; the control is linear, so the
@@ -968,7 +997,7 @@ sweep across 19 definitions of the evaluated population holds the benchmark's
 trimmed dispersion ratio between 0.70 and 0.73 and its rank correlation between
 0.72 and 0.75 at every setting, including no filter at all, while ROSETTA 3 falls
 from 0.39 to 0.06 in dispersion and from 0.21 to 0.04 in rank correlation over the
-same range (Fig. 7, Supplementary Table S7). A texture-only prediction does narrow
+same range (Fig. 9, Supplementary Table S7). A texture-only prediction does narrow
 as the textural range narrows; what the sweep establishes is that this is a
 property of the covariate set, since a product not driven by texture is unaffected
 by the same restriction. The number of profiles changes with the setting by
@@ -976,7 +1005,7 @@ construction, from 992 to 312, so these are not the same profiles at every row.
 
 ![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_vzj/embed_fig6_filter_sweep.png){width=100%}
 
-**Fig. 7.** Trimmed dispersion ratio against the sand threshold defining the
+**Fig. 9.** Trimmed dispersion ratio against the sand threshold defining the
 evaluated population, across the sweep of 19 settings. A texture-driven
 prediction narrows as the textural range narrows; the benchmark, predicting from
 environmental covariates, is unaffected by the same restriction and holds 0.71 to
@@ -1035,6 +1064,35 @@ within a few centimeters of the same value for every field in the population; th
 other two emit a wider spread that is uncorrelated with the reference. An
 aggregate error statistic would not have separated these cases, because it is the
 statistic a collapsed prediction optimizes.
+
+**The map is where the failure becomes visible, and it has two forms.**
+Section 3.4 separates the products by dispersion, and on that criterion alone the
+five fall on a spectrum from a ratio of 0.08 to 0.55. Kriged over the state and
+put side by side (Fig. 7), they separate instead into two distinct failures, and
+the distinction matters for what a user should do with each. POLARIS, ROSETTA 3
+and SOLUS100 with ROSETTA 3 return maps whose standard deviation is a tenth to a
+sixth of the reference map's: they are close to a single colour across Florida,
+and a reader can see at once that they carry no site information. gSSURGO and
+Schaap et al. return maps that vary, at 96 and 65% of the reference map's spread,
+and that variation is the more dangerous of the two outcomes, because it looks
+like information. Every product under test correlates negatively with the kriged
+reference map, from -0.16 to -0.31, so the variation gSSURGO and Schaap et al.
+display is not weak agreement but mild disagreement.
+
+The practical consequence is asymmetric. A near-uniform map advertises its own
+uselessness: nobody allocates drain spacing from a constant. A map that varies in
+the wrong places does not, and it will be used, because it looks exactly like a
+map that carries information. The benchmark shows this is a property of the
+covariates rather than of mapping: on the same locations, the same interpolation
+and the same colour scale, it reaches +0.82.
+
+The variograms behind those maps say the same thing about structure rather than
+about values (Fig. 6). The reference resolves two spatial scales, near 17 km and
+near 370 km, and so does the benchmark. The five products under test resolve
+neither; a single structure fits each of them, and for POLARIS even that runs to
+the boundary of the study area, which is what an essentially flat variogram looks
+like when a model is fitted to it. A product cannot place variation correctly at
+a scale it does not represent at all.
 
 **The phenomenon has been seen before and read as a virtue.** Evaluating four
 pedotransfer functions through a Richards-based model on a European transect,
@@ -1214,8 +1272,7 @@ be reported alongside any error statistic.
 Supplemental material accompanies this manuscript. Supplementary Text S1 gives
 the derivation of the efficiency identity, the calibration condition and the
 per-product diagnostic. Supplementary Figure S1 draws the spodic occurrence of
-Figure 1b on nine grids, Supplementary Figure S2 the semi-variograms and
-Supplementary Figure S3 the kriged maps. Supplementary Tables S1 to S12 give the parameter screen
+Figure 1b on nine grids. Supplementary Tables S1 to S12 give the parameter screen
 counts per product; the retention bias under five population definitions; the
 depth-band attribution of excess release; the two saturation references with the
 robust-scale, trimming and discreteness sensitivity in full; the depth family of

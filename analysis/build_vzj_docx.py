@@ -41,8 +41,10 @@ FIG_FILES = {
     3: "fig2_bh_horizon.png",
     4: "fig3_agreement_vs_discrimination.png",
     5: "fig4_discrimination.png",
-    6: "fig5_target_family.png",
-    7: "fig6_filter_sweep.png",
+    6: "variograms.png",
+    7: "kriged_maps.png",
+    8: "fig5_target_family.png",
+    9: "fig6_filter_sweep.png",
 }
 
 # figures/ holds PNG at 500 dpi and nothing else. Those are the archival copies

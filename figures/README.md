@@ -19,8 +19,10 @@ set in about four minutes.
 | 3 | `fig2_bh_horizon.png` | `analysis/figures.R` |
 | 4 | `fig3_agreement_vs_discrimination.png` | `analysis/figures.R` |
 | 5 | `fig4_discrimination.png` | `analysis/figures.R` |
-| 6 | `fig5_target_family.png` | `analysis/figures.R` |
-| 7 | `fig6_filter_sweep.png` | `analysis/figures.R` |
+| 6 | `variograms.png` | `analysis/spatial_structure.R` |
+| 7 | `kriged_maps.png` | `analysis/spatial_structure.R` |
+| 8 | `fig5_target_family.png` | `analysis/figures.R` |
+| 9 | `fig6_filter_sweep.png` | `analysis/figures.R` |
 
 The file stems are the names the figures had before they were renumbered, and
 they are deliberately unchanged. `analysis/build_vzj_docx.py` and
@@ -52,8 +54,8 @@ supplement without regenerating anything.
 Rscript -e 'source("run_all.R"); run_all(only = "figures")'
 ```
 
-`figures` draws 2 to 7 and the graphical abstract, `studyarea` draws 1 and the
-two working figures, `cellsweep` draws S1 and `twostage` draws S2. Each script also prints its
+`figures` draws 2 to 5, 8 and 9 plus the graphical abstract, `studyarea` draws 1
+and the two working figures, `spatial` draws 6 and 7, and `cellsweep` draws S1. Each script also prints its
 figures to the RStudio Plots pane before writing them, so they can be inspected
 without opening the files.
 

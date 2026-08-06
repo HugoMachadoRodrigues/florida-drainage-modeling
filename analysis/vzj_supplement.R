@@ -916,37 +916,5 @@ wr("**Fig. S1.** Spodic occurrence redrawn on nine grids, three cell sizes by ",
    "the map is shaded, not what the shading says. Produced by ",
    "`analysis/study_area_sensitivity.R`.")
 wr("")
-wr("## Supplementary Figure S2")
-wr("")
-wr("FIGURES2IMAGE")
-wr("")
-wr("**Fig. S2.** Semi-variograms of the water-release depth. (a) All seven fitted ",
-   "models on one axis, which is how the sills are compared. (b) to (h) Each ",
-   "series on its own axis, which is how the nugget and the ranges are read; a ",
-   "series with a sill of 0.5 cm2 drawn on an axis reaching 95 is a flat line ",
-   "whatever its structure. Circles are the robust empirical variogram, the solid ",
-   "line the fitted model, the dashed line the nugget, the dotted line the sill ",
-   "and the vertical lines the practical ranges. The reference and the in-domain ",
-   "benchmark are the only two series fitted with a nested model, and both ",
-   "resolve the same two scales. Produced by `analysis/spatial_structure.R`.")
-wr("")
-wr("## Supplementary Figure S3")
-wr("")
-wr("FIGURES3IMAGE")
-wr("")
-wr("**Fig. S3.** Ordinary kriging of the water-release depth over Florida, each ",
-   "series on its own fitted variogram, from the same 579 profile locations and ",
-   "on one colour scale. Beneath each panel are the standard deviation of the map ",
-   "and its correlation with the kriged reference map, in red where that ",
-   "correlation is negative. The reference map is smooth because the reference ",
-   "itself carries 38% of its variance in the nugget: the structure in the release ",
-   "depth lies partly below the shortest lag this sampling resolves. Read the ",
-   "correlation before the spread. Produced by `analysis/spatial_structure.R`.")
-wr("")
-
-## ------------------------------------------------------------- FIGURE S1
-## The image is placed by build_vzj_supplement_docx.py, which looks for the
-## caption marker below. Written as a path relative to the repository root so
-## the markdown is readable on its own.
 close(con)
 cat("written:", OUT, "\n")

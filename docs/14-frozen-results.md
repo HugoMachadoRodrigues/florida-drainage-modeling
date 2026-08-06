@@ -837,6 +837,20 @@ rather than by the first-mention search the manuscript builder uses.
 > embed that. The files in `figures/` are the archival copies and the ones the
 > journal is given, and nothing may overwrite them at a lower resolution.
 
+### Figure numbering, changed again at revision 9
+
+The variograms and the kriged maps were promoted from the supplement into the
+main text as **Fig. 6** and **Fig. 7**, by order of first mention in Section 3.5.
+The previous 6 and 7, the target family and the filter sweep, became **8** and
+**9**. The supplement keeps one figure, S1. Nine main-text figures now, from
+three scripts: `figures.R` draws 2 to 5, 8 and 9; `study_area_figures.R` draws 1;
+`spatial_structure.R` draws 6 and 7.
+
+> **Forbidden** citing a figure by its file stem. `fig5_target_family.png` is
+> Figure 8 and `fig6_filter_sweep.png` is Figure 9; the stems are the names those
+> figures had before two renumberings and are deliberately unchanged, because
+> both builders key on them.
+
 ### Figure numbering, changed at revision 6
 
 The study-area map became **Fig. 1** and the six previous figures became **Fig. 2
