@@ -34,7 +34,6 @@ figure placement without failing the build.
 | Figure | File | Drawn by |
 |---|---|---|
 | S1 | `studyarea_cellsweep.png` | `analysis/study_area_sensitivity.R` |
-| S2 | `variograms.png` | `analysis/functional_evaluation_metrics.R` |
 
 ## Not submitted
 

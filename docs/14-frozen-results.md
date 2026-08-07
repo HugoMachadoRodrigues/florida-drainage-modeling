@@ -773,6 +773,26 @@ descriptive block and the percentage-bin analysis.
 Section 3.5 of the manuscript is new at this revision and the old 3.5 to 3.7
 became 3.6 to 3.8.
 
+## Wording bounds fixed at revision 10
+
+Revision 5 of the review accepted the analysis and attacked the claims made from
+it. Every quotation in it was checked against the manuscript and all fifteen were
+accurate, which had not been true of earlier rounds.
+
+| Claim | Bound now in force |
+|---|---|
+| Covariates | **Forbidden** "the available covariates were the primary limitation". The design confounds covariate set with training domain, spatial support and hierarchical member. **Allowed** "the results do not support the class of learner alone as an explanation" |
+| Kriged maps | **Forbidden** presenting the map correlations as independent validation. Both surfaces pass through the same sampling, variogram and smoothing. **Allowed** "comparisons between two reconstructed surfaces" |
+| Aggregate error | **Forbidden** "a mean or root-mean-square criterion rewards a collapsed prediction" as a general claim. The property is of squared-error loss and the conditional mean. **Allowed** "an acceptable aggregate error does not on its own establish that between-site information has been preserved" |
+| Ranking | **Forbidden** "none ranked fields better than chance": four products are indistinguishable from zero but gSSURGO is detectably worse, at ρ = −0.29 (−0.40 to −0.18). **Allowed** "no useful positive ranking" |
+| Bh mechanism | **Forbidden** "which is what illuviation of organic matter and aluminium does to retention". No organic carbon or extractable aluminium is available on these profiles. **Allowed** "consistent with the greater retention expected from" |
+| Literature | **Forbidden** "machine learning is now the default method", "products are validated in a consistent way", "accepted chiefly on aggregate error", each of which asserts a survey nobody ran |
+
+> **Refuted by checking.** The reviewer reported equations appearing broken or
+> omitted in the .docx. All seven are native Word equation objects with intact
+> content and no literal `$` survives into the file; the breakage was in their
+> extraction. Verify with `m:oMath` counts before answering this in the letter.
+
 ## Chosen constants, and what each one rests on
 
 Five constants decide what the study-area figures show. They do not all have the
