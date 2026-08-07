@@ -1334,7 +1334,8 @@ survey-derived comparison whose curve was reconstructed from three anchors.
 400 km, on great-circle distances, with lag classes narrow near the origin
 because 1,039 pairs lie closer than 10 km. (a) All seven fitted models on one
 axis, which is how the sills are compared. (b) to (h) Each series on its own
-axis, which is how the nugget and the ranges are read; a series with a sill of
+axis, which is how the nugget and the ranges are read, with (i) a note on how to
+read them; a series with a sill of
 0.5 cm^2^ drawn on an axis reaching 95 is a flat line whatever its structure.
 Symbols are the robust empirical variogram, the solid line the fitted model, the
 dashed line the nugget, the dotted line the sill and the vertical lines the
@@ -1347,7 +1348,8 @@ scales, near 17 km and near 370 km.
 interpolated on its own fitted variogram from the same 579 profile locations, on
 one colour scale, with 40 neighbours per system on a 0.10° grid. Beneath each
 panel are the standard deviation of the map and its correlation with the kriged
-reference map, in red where that correlation is negative. Three products return
+reference map, in red where that correlation is negative, and panel (h) is a note
+on how to read them. Three products return
 maps that are close to uniform across the state; two return maps that vary as
 much as the reference and disagree with it. The reference map is itself smooth
 because the reference carries 38% of its variance in the nugget, so part of the

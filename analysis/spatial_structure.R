@@ -70,7 +70,12 @@ AMAX  <- 400 / sqrt(3)    # no component may range beyond the study area
 DAICC <- -2               # the nested model is taken only if it wins by more than this
 KN    <- 40               # neighbours entering each kriging system
 CELL  <- 0.10             # grid spacing of the maps, degrees
-DPI   <- 500; PS <- 12
+DPI   <- 500
+## Both figures carry eight panels. Drawn 12 inches wide and printed at the
+## journal's 180 mm they were reduced by a factor of 1.7, which took 12 pt type
+## down to about 7 pt on the page. They are now drawn three panels across on a
+## 10 inch canvas at 17 pt, so the same reduction lands near 12 pt.
+PS    <- 17
 
 PR  <- c(polaris = "POLARIS", rosetta = "ROSETTA 3", solus_rosetta = "SOLUS100 + R3",
          schaap = "Schaap et al.", ssurgo = "gSSURGO", cogtf = "CoGTF")
@@ -330,16 +335,16 @@ cat("\nwritten: data/spatial_structure.rds\n")
 ##  4. FIGURES
 ## ===========================================================================
 
-if (!interactive()) pdf(file.path(tempdir(), "screen.pdf"), width = 12, height = 7)
+if (!interactive()) pdf(file.path(tempdir(), "screen.pdf"), width = 10, height = 10.4)
 hh <- seq(0.5, max(LAG), length.out = 500)
 
 ## ---- the variograms: shared axis once, free axes seven times ---------------
 for (target in c("screen", "file")) {
   if (target == "file")
-    png(file.path(FIG, "variograms.png"), width = 12, height = 7.1, units = "in",
+    png(file.path(FIG, "variograms.png"), width = 10, height = 10.4, units = "in",
         res = DPI, pointsize = PS, family = "Helvetica", bg = "white")
-  par(mfrow = c(2, 4), mar = c(3.8, 4.3, 3.9, 1.0), oma = c(3.2, 1.4, 3.4, 0.6),
-      mgp = c(2.5, 0.6, 0), tcl = -0.3, las = 1)
+  par(mfrow = c(3, 3), mar = c(3.6, 4.2, 3.6, 0.9), oma = c(3.4, 1.2, 3.6, 0.5),
+      mgp = c(2.4, 0.6, 0), tcl = -0.3, las = 1)
 
   ymax <- max(vapply(SER, function(s) sill_of(VE[[s]]$fit$p), 0)) * 1.08
   plot(NA, xlim = c(0, max(LAG)), ylim = c(0, ymax), xlab = "lag distance, km",
@@ -366,21 +371,27 @@ for (target in c("screen", "file")) {
     lines(hh, gmod(hh, p), col = COL[[s]], lwd = 2.4, lty = LTY[[s]])
     points(v$h, v$gamma, pch = PCH[[s]], bg = "white", col = COL[[s]],
            cex = 1.05, lwd = 1.3)
-    mtext(sprintf("(%s) %s", letters[i + 1], NM[[s]]), 3, line = 1.85,
-          adj = 0, font = 2, cex = 0.95)
-    mtext(sprintf("%s model, nugget %.2f of sill %.2f", VG$model[i], p[1], sl),
-          3, line = 1.00, adj = 0, cex = 0.72, col = "grey25")
-    mtext(if (length(rg) == 2) sprintf("ranges %.0f and %.0f km", rg[1], rg[2])
-          else sprintf("range %.0f km", rg[1]),
-          3, line = 0.20, adj = 0, cex = 0.72, col = "grey25")
+    mtext(sprintf("(%s) %s", letters[i + 1], NM[[s]]), 3, line = 1.75,
+          adj = 0, font = 2, cex = 0.92)
+    mtext(sprintf("nugget %.2f, sill %.2f", p[1], sl),
+          3, line = 0.95, adj = 0, cex = 0.62, col = "grey25")
+    mtext(if (length(rg) == 2) sprintf("%s, ranges %.0f and %.0f km", VG$model[i], rg[1], rg[2])
+          else sprintf("%s, range %.0f km", VG$model[i], rg[1]),
+          3, line = 0.20, adj = 0, cex = 0.62, col = "grey25")
   }
+  ## the ninth slot carries what would otherwise run off the foot of the figure
+  plot.new()
+  legend("center", bty = "n", cex = 0.85, adj = 0,
+         legend = c("Panel (a) shares one axis, so the",
+                    "sills can be compared. Every other",
+                    "panel has its own, so the nugget",
+                    "and the ranges can be read.",
+                    "",
+                    "Dashed line the nugget.",
+                    "Dotted line the sill.",
+                    "Vertical lines the ranges."))
   mtext("Semi-variograms of the water-release depth", 3, outer = TRUE,
-        line = 1.2, font = 2, cex = 1.25)
-  mtext(paste("Panel (a) shares one axis, so the sills can be compared;",
-              "every other panel has its own, so the nugget and the ranges can be read."),
-        1, outer = TRUE, line = 0.6, cex = 0.88, col = "grey25")
-  mtext("Dashed line the nugget, dotted line the sill, vertical lines the practical ranges.",
-        1, outer = TRUE, line = 1.7, cex = 0.88, col = "grey25")
+        line = 1.0, font = 2, cex = 1.15)
   if (target == "file") dev.off()
 }
 
@@ -391,9 +402,9 @@ KEY <- colorRampPalette(c("#08306B", "#4292C6", "#F7F7F7", "#EF8A62", "#67001F")
 
 for (target in c("screen", "file")) {
   if (target == "file")
-    png(file.path(FIG, "kriged_maps.png"), width = 12.5, height = 7.6, units = "in",
+    png(file.path(FIG, "kriged_maps.png"), width = 10, height = 10.8, units = "in",
         res = DPI, pointsize = PS, family = "Helvetica", bg = "white")
-  par(mfrow = c(2, 4), mar = c(0.5, 0.5, 3.4, 0.5), oma = c(6.5, 0.8, 4.0, 0.8),
+  par(mfrow = c(3, 3), mar = c(0.5, 0.5, 3.6, 0.5), oma = c(5.5, 0.8, 3.6, 0.8),
       xaxs = "i", yaxs = "i")
 
   for (s in SER) {
@@ -409,48 +420,45 @@ for (target in c("screen", "file")) {
     polygon(fl$x, fl$y, border = "grey30", lwd = 1.0)
     box(lwd = if (s == "reference") 2.6 else 1.0,
         col = if (s == "reference") "black" else "grey40")
-    mtext(sprintf("(%s) %s", letters[i], NM[[s]]), 3, line = 1.75,
-          adj = 0, font = 2, cex = 1.02)
+    mtext(sprintf("(%s) %s", letters[i], NM[[s]]), 3, line = 1.85,
+          adj = 0, font = 2, cex = 0.98)
     mtext(if (s == "reference") sprintf("map SD %.2f cm", MAP$map_sd[1])
-          else sprintf("map SD %.2f cm, %.0f%% of reference",
+          else sprintf("map SD %.2f cm, %.0f%% of ref.",
                        MAP$map_sd[i], 100 * MAP$map_sd_ratio[i]),
-          3, line = 0.85, adj = 0, cex = 0.76, col = "grey25")
+          3, line = 0.95, adj = 0, cex = 0.68, col = "grey25")
     mtext(if (s == "reference")
-            sprintf("%s model, nugget %.0f%% of sill",
-                    VG$model[1], 100 * VG$nugget_ratio[1])
-          else sprintf("r with reference map %+.2f", MAP$map_r[i]),
-          3, line = 0.05, adj = 0, cex = 0.76,
+            sprintf("nugget %.0f%% of sill", 100 * VG$nugget_ratio[1])
+          else sprintf("r with reference %+.2f", MAP$map_r[i]),
+          3, line = 0.20, adj = 0, cex = 0.68,
           col = if (s != "reference" && MAP$map_r[i] < 0) "#8B1A1A" else "grey25")
   }
 
   plot.new()
-  legend("center", bty = "n", cex = 0.92, adj = 0, title = "how to read these maps",
+  legend("center", bty = "n", cex = 0.85, adj = 0,
          legend = c(
-           "Each map is kriged on its own fitted",
-           "variogram, from the same 579 profile",
+           "Each map is kriged on its own",
+           "variogram, from the same 579",
            "locations, on one colour scale.",
            "",
-           "Read the correlation before the spread.",
-           "Kriging shrinks toward the local mean in",
-           "proportion to the nugget, so spread alone",
-           "rewards a small nugget rather than a",
-           "useful map.",
+           "Read the correlation before the",
+           "spread: kriging shrinks toward the",
+           "local mean in proportion to the",
+           "nugget, so spread alone rewards a",
+           "small nugget, not a useful map.",
            "",
-           sprintf("gSSURGO carries %.0f%% of the reference", 100 * MAP$map_sd_ratio[6]),
-           sprintf("variation and correlates %+.2f with it.", MAP$map_r[6]),
-           "It varies in the wrong places. Only the",
-           sprintf("in-domain benchmark agrees, at %+.2f.", MAP$map_r[7])))
+           sprintf("gSSURGO carries %.0f%% of the", 100 * MAP$map_sd_ratio[6]),
+           sprintf("reference variation at r = %+.2f.", MAP$map_r[6]),
+           "It varies in the wrong places."))
 
   par(mfrow = c(1, 1), oma = c(0, 0, 0, 0), mar = c(0, 0, 0, 0), fig = c(0, 1, 0, 1))
   par(new = TRUE)
   plot(NA, xlim = c(0, 1), ylim = c(0, 1), axes = FALSE, xlab = "", ylab = "")
-  kx <- seq(0.34, 0.66, length.out = length(BRK))
-  rect(kx[-length(kx)], 0.055, kx[-1], 0.082, col = KEY, border = "white", lwd = 0.5)
-  rect(min(kx), 0.055, max(kx), 0.082, border = "grey35", lwd = 0.6)
-  text(kx, 0.033, sprintf("%.0f", BRK), cex = 0.95)
-  text(0.5, 0.106, expression("ordinary kriging estimate of "*D[1]*", cm"), cex = 1.1)
-  mtext("Ordinary kriging of the release depth, each series on its own variogram",
-        3, line = -2.2, cex = 1.3, font = 2)
+  kx <- seq(0.30, 0.70, length.out = length(BRK))
+  rect(kx[-length(kx)], 0.050, kx[-1], 0.074, col = KEY, border = "white", lwd = 0.5)
+  rect(min(kx), 0.050, max(kx), 0.074, border = "grey35", lwd = 0.6)
+  text(kx, 0.030, sprintf("%.0f", BRK), cex = 0.92)
+  text(0.5, 0.098, expression("ordinary kriging estimate of "*D[1]*", cm"), cex = 1.0)
+  mtext("Ordinary kriging of the release depth", 3, line = -2.0, cex = 1.15, font = 2)
   if (target == "file") dev.off()
 }
 if (!interactive()) invisible(dev.off())
