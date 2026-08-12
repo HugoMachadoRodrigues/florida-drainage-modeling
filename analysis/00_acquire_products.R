@@ -116,24 +116,31 @@ DO_FETCH    <- "--fetch" %in% ARGS
 ## times on the machine that ran the extraction, and they are written here
 ## because the alternative is no date at all.
 ##
-## Two independent kinds of evidence, and they do not carry equal weight:
+## Three kinds of evidence, and they do not carry equal weight:
 ##
-##   STUB     a cached point extraction under
-##            ~/Library/Caches/org.R-project.R/R/hydroPed/. 54 of them survive,
-##            spanning 2026-07-25 12:13:02 to 2026-07-26 10:30:47. These are
-##            strong evidence that the endpoint answered on that date, but they
-##            come from the SINGLE-SITE path only: the statewide extraction runs
+##   STUB     a cached single-point response left in the R user cache directory
+##            of the machine that ran the extraction. 54 survive, spanning
+##            2026-07-25 12:13:02 to 2026-07-26 10:30:47. These are strong
+##            evidence that the endpoint answered on that date, but they come
+##            from the SINGLE-SITE path only: the statewide extraction runs
 ##            through a code path with no cache, so no stub exists for it.
-##   MODULE   the last commit touching that product's module in hydroPed, which
-##            bounds when the code that queried it last changed.
+##   MODULE   the last commit touching that product's fetcher in the extraction
+##            code as it stood then, which bounds when the querying code last
+##            changed. Off this repository, so take it on the record below.
+##   REPO     the outer bound, and the only one a reader can check without that
+##            machine: data/raw_curves_florida.rds entered this repository at
+##            2026-07-28 07:22:17, in commit da7ed16. Nothing was fetched after
+##            that. Verify with
+##              git log --diff-filter=A -- data/raw_curves_florida.rds
 ##
-## The one hard bound on the whole extraction is the output object itself:
-## hydroPed/inst/results/florida_evaluation_set.rds carries mtime 2026-07-26
-## 12:40, so every fetch completed before then, and no module predates
-## 2026-07-25. The extraction window is therefore 25 to 26 July 2026.
+## So the window rests on STUB and MODULE, and REPO caps it. An earlier draft of
+## this header cited a tighter cap, 2026-07-26 12:40, from an object outside the
+## repository. That cap is dropped here in favour of one that can be checked,
+## which costs two days of precision on the backstop and changes nothing about
+## the window itself: no stub and no module falls outside 25 to 26 July 2026.
 
 ACCESS <- list(
-  gshp    = list(date = "2026-07-25/26", basis = "MODULE 2026-07-25 13:20; bounded by output 07-26 12:40"),
+  gshp    = list(date = "2026-07-25/26", basis = "MODULE 2026-07-25 13:20; capped by REPO 07-28 07:22"),
   polaris = list(date = "2026-07-25",    basis = "STUB 30 files 12:13:02-12:14:47; MODULE 07-25 20:17"),
   ssurgo  = list(date = "2026-07-25/26", basis = "MODULE 2026-07-25 13:20; no stub, SDA is not cached"),
   rosetta = list(date = "2026-07-25/26", basis = "MODULE 2026-07-25 12:37; no stub, the API is not cached"),
