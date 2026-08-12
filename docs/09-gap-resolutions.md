@@ -25,8 +25,10 @@ Bradford County. And on page 7, verbatim:
 
 **A published DRAINMOD application to Florida flatwoods, with the model's author
 as a coauthor, assumed uniform conductivity through a Spodosol profile.** That is
-a documented instance of exactly the assumption `hydroPed` measured and found
-untenable, in the exact soil, by the people best placed to know better. It is not
+a documented instance of exactly the assumption Paper 1 measured and found
+untenable: in 91% of profiles the Bh horizon is wetter than its own paired E, by
+a median of +0.072 cm³ cm⁻³ at 30 to 60 cm. In the exact soil, by the people best
+placed to know better. It is not
 a criticism of that paper, which was about non-pattern drainage in forests and
 had no reason to resolve the Bh horizon. It is the cleanest possible motivation
 for this study.
@@ -53,10 +55,10 @@ What we can actually put behind a layered profile, verified by querying the set:
 
 | | count |
 |---|---|
-| Florida layers with a complete van Genuchten curve (θr, θs, α, n) | **6,041** |
-| of those, with laboratory Ksat on the same layer | 5,973 |
+| Florida layers with a complete van Genuchten curve (θr, θs, α, n) | **6,008** |
+| of those, with laboratory Ksat on the same layer | 5,969 |
 | spodic layers with **both** curve and Ksat | **589 of 589** |
-| profiles with three or more measured layers | 974 |
+| profiles with three or more measured layers | 967 |
 | **profiles carrying a spodic layer *and* at least one other measured layer** | **294** |
 
 That last row is the one that matters. Amatya et al. assumed one conductivity
@@ -65,16 +67,17 @@ have 294 Florida profiles where the spodic horizon and the horizons around it
 were each measured. That is what makes a stratified run possible, and it is
 availability rather than existence that changed.
 
-**One caveat that must travel with this set.** `hydroPed` records that the
-Florida block is **39.6% of the entire global GSHP database**, and flags it with
-`is_training_block`. Any globally trained product evaluated here is being tested
-substantially on its own training data, so agreement measures memorisation as
-much as skill.
+**One caveat that must travel with this set.** The Florida block is close to two
+fifths of the entire global GSHP database, and every layer of it carries
+`is_training_block` in the stored file. Any globally trained product evaluated
+here is being tested substantially on its own training data, so agreement
+measures memorisation as much as skill. Paper 1 answers this by reporting CoGTF,
+which was trained on these records, apart from the five products under test.
 
 That cuts both ways, and the second way is the useful one: **if a product saw
-these profiles during training and still returns a concordance at or below 0.06
-for spodic drainable porosity, the failure is not a data gap. It is that a
-texture-driven functional form has no term capable of expressing cementation.**
+these profiles during training and still cannot order one site against another,
+the failure is not a data gap. It is that the covariates the product is given do
+not carry between-site information at this target.**
 
 Provenance is thin in one respect worth stating: the `method` field is
 `unknown` for all 6,008 Florida records. The laboratory procedure behind each

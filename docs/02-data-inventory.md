@@ -8,29 +8,32 @@ obtained by querying the source, not by reading its documentation.
 
 ## Soil hydraulic properties, measured
 
-### Florida characterization set (`hydroPed`)
+### Florida characterization set (GSHP Florida block)
 
-**1,013 profiles, 6,041 layers, 589 of them spodic.** Water retention curves and
+**1,003 profiles, 6,008 layers, 589 of them spodic.** Water retention curves and
 saturated hydraulic conductivity, from soil cores. Every major Florida soil order
-represented. This is the reference against which the seven products were
-benchmarked in Paper 1.
+represented. This is the reference against which the products were benchmarked in
+Paper 1, and it is held here as
+[`../data/raw_curves_florida.rds`](../data/raw_curves_florida.rds).
 
-Completeness, measured rather than assumed:
+Completeness, measured rather than assumed. Every row below is a query against
+that file, not a figure carried over from anywhere:
 
 | | count |
 |---|---|
-| layers with a complete van Genuchten curve | 6,041 (100%) |
-| with laboratory Ksat on the same layer | 5,973 (99%) |
+| layers with a complete van Genuchten curve | 6,008 (100%) |
+| with laboratory Ksat on the same layer | 5,969 (99%) |
 | spodic layers with both | **589 of 589** |
-| profiles with three or more measured layers | 974 |
+| profiles with three or more measured layers | 967 |
 | **profiles with a spodic layer and at least one other measured layer** | **294** |
-| layers with organic carbon | 3 |
-| layers with bulk density | 29 |
+| layers with organic carbon | 0 |
+| layers with bulk density | 0 |
 
 The 294 stratified spodic profiles are what allow a layered DRAINMOD run instead
 of the uniform-conductivity assumption used in the only published Florida
-application. Organic carbon and bulk density are effectively absent, which
-constrains any pedotransfer work on this set.
+application. Organic carbon and bulk density are absent outright, not merely
+sparse, which constrains any pedotransfer work on this set: a product needing
+either has to supply it from a map.
 
 **Provenance and its limits.** The measurements are the University of Florida's
 own characterization data, reaching us through GSHP (Gupta et al., 2022,
@@ -40,12 +43,13 @@ newly available.** The `method` field is `unknown` for all 6,008 Florida records
 so the laboratory procedure behind each curve is not recoverable.
 
 **Training contamination, which must appear in any results table.** This Florida
-block is **39.6% of the entire global GSHP database**. A globally trained product
+block is close to two fifths of the entire global GSHP database, and every layer
+in it carries `is_training_block` in the stored file. A globally trained product
 evaluated here is being tested largely on its own training data, and agreement
-measures memorisation as much as skill. `hydroPed` marks it with
-`is_training_block`. The corollary is the useful part: a product that saw these
-profiles in training and still fails on spodic drainable porosity is not failing
-for want of data.
+measures memorisation as much as skill. Paper 1 handles this by reporting CoGTF,
+whose training data contain these records, apart from the five products under
+test. The corollary is the useful part: a product that saw these profiles in
+training and still cannot order sites is not failing for want of data.
 
 ### OpenLandMap-soildb
 
@@ -95,8 +99,8 @@ Outside North America the *diagnostic* horizons total roughly 1,200.
 **Florida-specific spodic count is 18.** Not a typo: soildb holds 18
 curve-fittable spodic horizons in Florida against 1,385 elsewhere in North
 America. Florida is therefore an out-of-region validation target, not a training
-set, and `hydroPed`'s 589 measured Florida spodic layers are 33 times denser than
-the compendium.
+set, and the 589 measured Florida spodic layers in the characterization set above
+are 33 times denser than the compendium.
 
 ### SoilKsatDB
 
@@ -108,8 +112,17 @@ Florida (`Florida_ksat_data`, 6,532 of 13,258 in the soildb Ksat table).
 
 ## Soil hydraulic properties, estimated
 
-Seven products, all benchmarked in Paper 1 against the measured Florida set.
-Lin's concordance for drainable porosity in spodic horizons is given.
+Seven products extracted against the measured Florida set. Paper 1 as submitted
+evaluates six of them, dropping HiHydroSoil, and its outcome is the release depth
+D1 rather than the column below.
+
+**The concordance column is superseded and must not be attributed to Paper 1.**
+It comes from an earlier spodic drainable-porosity analysis that the submitted
+paper replaced, and the cementation reading once attached to it is in the
+withdrawn list of [`14-frozen-results.md`](14-frozen-results.md): zero of the 589
+spodic layers carries an `m` suffix. The column is kept here only as a ranking of
+which products were furthest off in the spodic horizon, which is what Paper 2
+needs when it chooses inputs.
 
 | product | resolution | spodic concordance |
 |---|---|---|

@@ -425,9 +425,9 @@ table. Paper 1 found that in the spodic horizon it does not: Lin's concordance
 **Two more things worth taking from it.**
 
 Their H3 derived drainable porosity from the **rain-to-rise ratio**,
-μ = P/ΔH, citing Kabat (1988), the same quantity `hydroPed`'s `syrecover()`
-computes. That is a published precedent for using the water-table-fluctuation
-estimate as a DRAINMOD input, and it should be cited as such.
+μ = P/ΔH, citing Kabat (1988). That is the same quantity this project recovers
+from water-table fluctuation, and a published precedent for using that estimate
+as a DRAINMOD input. It should be cited as such.
 
 And the paper's own numbers are weaker than its abstract. Water table depth:
 R² 0.68/0.69/0.68, efficiency index 0.55/0.51/**0.64**: measured data (H3)

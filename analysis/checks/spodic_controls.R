@@ -3,8 +3,9 @@
 ## The raw spodic-versus-non-spodic table is not enough. The two groups may
 ## differ in sand content, depth, saturated water content, curve steepness and
 ## laboratory protocol, and a difference in the displacement could reflect any of
-## those rather than the horizon. And the 589 curves are not independent: they
-## come from 1,013 profiles, so a layer-level test overstates its own precision.
+## those rather than the horizon. And the 589 spodic curves are not independent:
+## they nest in 294 profiles out of the 1,003 in the set, so a layer-level test
+## overstates its own precision.
 ##
 ## Design:
 ##   outcome    displacement = log10(alpha_product / alpha_measured), per layer
@@ -18,7 +19,7 @@
 
 suppressWarnings(suppressMessages(library(stats)))
 set.seed(20260728)
-EVAL <- "~/Documents/hydroPed/inst/results/florida_evaluation_set.rds"
+EVAL <- "data/raw_curves_florida.rds"
 TAX  <- "data/series_taxonomy.csv"
 NB <- 2000
 PROD <- c(polaris = "POLARIS", ssurgo = "gSSURGO", rosetta = "ROSETTA 3",

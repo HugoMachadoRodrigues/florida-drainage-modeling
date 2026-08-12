@@ -18,14 +18,17 @@ Ultisols (4) and Vertisols (2). Flatwoods Spodosols perch water above a cemented
 horizon and drain slowly; ridge Entisols drain almost freely; Histosols behave
 differently again.
 
-A companion benchmark (`hydroPed`) established that seven published soil
-hydraulic products all fail to predict drainable porosity in Florida spodic
-horizons, with Lin's concordance at or below 0.06, and traced the failure to
-physics rather than to resolution or method: cementation is not a texture
-property. DRAINMOD's reference report states that the slope of its central soil
-input, the drainage-volume against water-table-depth relation, **is** the
-drainable porosity. The parameter the products cannot predict is the parameter
-the model leans on hardest.
+Paper 1, the benchmark in this repository, evaluated six published soil hydraulic
+products against 6,008 measured Florida retention curves and propagated them to
+D1, the water-table depth that releases 1 cm of water. It found regional
+agreement without dispersion or discrimination: one product placed 98% of
+profiles inside a 4.2 cm window where the reference spanned 42.0 cm, rank
+correlations against the reference ran from -0.29 to 0.06, and at that target no
+product beat a constant prediction of the population mean. DRAINMOD's reference
+report states that the slope of its central soil input, the drainage-volume
+against water-table-depth relation, **is** the drainable porosity. D1 is a point
+on that same relation. The quantity the products cannot resolve between sites is
+the quantity the model leans on hardest.
 
 ## Design
 

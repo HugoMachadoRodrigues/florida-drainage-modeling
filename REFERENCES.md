@@ -180,7 +180,7 @@ by the authors to "soils where the profile is homogeneous", and they write that
 description, as in H2, could be suggested." Their stated mechanism is that the
 estimated and measured curves agreed below 100 cm tension, the wet end that
 governs drainable porosity under a shallow water table, while disagreeing most
-at 100–1000 cm. Also a precedent for `hydroPed`'s method: their H3 derived
+at 100–1000 cm. Also a precedent for the method used here: their H3 derived
 drainable porosity from the rain-to-rise ratio μ = P/ΔH, citing Kabat (1988).
 Their own indices are weaker than the abstract: water-table efficiency index
 0.55/0.51/0.64 (measured inputs best) but drainage-volume efficiency index
@@ -257,11 +257,14 @@ geoscience applications. *Earth System Science Data*, **13**(4), 1593–1612.
 
 ## Self-citation
 
-This package is downstream of `hydroPed` (Paper 1), which established that seven
-published soil hydraulic products fail to predict drainable porosity in Florida
-spodic horizons (Lin's concordance ≤ 0.06). That result is the reason this
-package exists: the slope of the relation DRAINMOD ingests **is** drainable
-porosity. Cite the eventual publication, not the repository.
+This work is downstream of Paper 1, the benchmark held in this repository as
+[`manuscript/vzj_manuscript.md`](manuscript/vzj_manuscript.md), which established
+that six published soil hydraulic products reproduce the regional median
+water-release depth in Florida sands without preserving either the dispersion
+among sites or their ordering, and that at that target none beats a constant
+prediction of the mean. That result is the reason this work exists: the slope of
+the relation DRAINMOD ingests **is** drainable porosity, and the release depth is
+a point on that relation. Cite the eventual publication, not the repository.
 
 ## Watershed modelling
 

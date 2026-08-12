@@ -183,7 +183,7 @@ that texture does not conduct at 1 cm/hour. For the same layers gSSURGO gives a
 median 793 cm/day and POLARIS 454 cm/day, thirty and twenty times higher.
 
 This is not a units error and not an assumption made here. GSHP carries
-`ksat_lab` and `ksat_field` as separate columns, and for Florida **all 5,973
+`ksat_lab` and `ksat_field` as separate columns, and for Florida **all 5,969
 values sit in `ksat_lab` and none in `ksat_field`**. The compilation itself
 records these as laboratory determinations. `ksat_method` is `unknown` for all
 6,008 Florida records, so the specific procedure is unrecoverable.

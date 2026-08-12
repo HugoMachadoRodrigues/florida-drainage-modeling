@@ -99,9 +99,10 @@ integrating the hydrostatic-equilibrium profile, and agrees with DRAINMOD's own
 
 In DRAINMOD 7 the derivation runs on van Genuchten parameters, the failing
 routine is `HYDK_GENUCHTEN`, and the installation ships a ROSETTA file for the
-texture route. That is the route `hydroPed` measured at a concordance of 0.06 or
-below for drainable porosity in Florida spodic horizons, and the reason for
-supplying measured curves instead.
+texture route. That is the route Paper 1 measured against 6,008 Florida curves
+and found unable to separate one site from another: at D1 its rank correlation
+with the reference was 0.06, and it beat no constant prediction of the mean. That
+is the reason for supplying measured curves instead.
 
 ## The batch list
 
