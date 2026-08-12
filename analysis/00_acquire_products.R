@@ -93,6 +93,36 @@ DO_FETCH    <- "--fetch" %in% ARGS
 ##   identifier redirects to the latest version and the file listing belongs to
 ##   that version, so /records/<id>/files/<name> 404s intermittently.
 
+## ---- when each endpoint was exercised --------------------------------------
+## NONE OF THESE DATES IS RECORDED. Every one is INFERRED from file modification
+## times on the machine that ran the extraction, and they are written here
+## because the alternative is no date at all.
+##
+## Two independent kinds of evidence, and they do not carry equal weight:
+##
+##   STUB     a cached point extraction under
+##            ~/Library/Caches/org.R-project.R/R/hydroPed/. 54 of them survive,
+##            spanning 2026-07-25 12:13:02 to 2026-07-26 10:30:47. These are
+##            strong evidence that the endpoint answered on that date, but they
+##            come from the SINGLE-SITE path only: the statewide extraction runs
+##            through a code path with no cache, so no stub exists for it.
+##   MODULE   the last commit touching that product's module in hydroPed, which
+##            bounds when the code that queried it last changed.
+##
+## The one hard bound on the whole extraction is the output object itself:
+## hydroPed/inst/results/florida_evaluation_set.rds carries mtime 2026-07-26
+## 12:40, so every fetch completed before then, and no module predates
+## 2026-07-25. The extraction window is therefore 25 to 26 July 2026.
+
+ACCESS <- list(
+  gshp    = list(date = "2026-07-25/26", basis = "MODULE 2026-07-25 13:20; bounded by output 07-26 12:40"),
+  polaris = list(date = "2026-07-25",    basis = "STUB 30 files 12:13:02-12:14:47; MODULE 07-25 20:17"),
+  ssurgo  = list(date = "2026-07-25/26", basis = "MODULE 2026-07-25 13:20; no stub, SDA is not cached"),
+  rosetta = list(date = "2026-07-25/26", basis = "MODULE 2026-07-25 12:37; no stub, the API is not cached"),
+  solus   = list(date = "2026-07-26",    basis = "STUB 1 file 10:30:47; MODULE 07-26 10:34"),
+  schaap  = list(date = "2026-07-25/26", basis = "MODULE 2026-07-25 20:17; no stub for the statewide path"),
+  cogtf   = list(date = "2026-07-25",    basis = "STUB 20 files 12:13:58-12:14:47; MODULE 07-25 13:04"))
+
 ENDPOINTS <- list(
 
   gshp = list(
@@ -156,6 +186,9 @@ print_urls <- function() {
     for (f in c("api", "endpoint", "template", "bucket", "vg", "ksat"))
       if (!is.null(e[[f]])) cat(sprintf("  %-9s %s\n", f, e[[f]]))
     if (!is.null(e$file_key)) cat(sprintf("  %-9s %s\n", "file", e$file_key))
+    a <- ACCESS[[k]]
+    if (!is.null(a))
+      cat(sprintf("  %-9s %s   INFERRED, not recorded: %s\n", "accessed", a$date, a$basis))
     cat(sprintf("  %-9s %s\n", "note", e$note))
   }
   cat("\nWorked examples of the two templates that are easy to get wrong:\n")
@@ -617,11 +650,14 @@ write_manifest <- function() {
   rows <- do.call(rbind, lapply(names(ENDPOINTS), function(k) {
     e <- ENDPOINTS[[k]]
     u <- c(e$api, e$endpoint, e$template, e$bucket, e$vg)
-    data.frame(source = k, what = e$what, endpoint = u[1], note = e$note,
-               stringsAsFactors = FALSE)
+    a <- ACCESS[[k]]
+    data.frame(source = k, what = e$what, endpoint = u[1],
+               accessed = if (is.null(a)) NA_character_ else a$date,
+               accessed_is_inferred = TRUE,
+               inference_basis = if (is.null(a)) NA_character_ else a$basis,
+               note = e$note, stringsAsFactors = FALSE)
   }))
-  rows$verified_reachable <- NA
-  rows$checked_on <- format(Sys.Date())
+  rows$manifest_written_on <- format(Sys.Date())
   saveRDS(rows, file.path(D, "data/acquisition_manifest.rds"))
   cat("\nwritten: data/acquisition_manifest.rds\n")
   print(rows[, c("source", "endpoint")], right = FALSE)
