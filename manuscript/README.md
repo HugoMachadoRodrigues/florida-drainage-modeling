@@ -63,10 +63,10 @@ and the exact placeholders to fill.
 ## Word export
 
 `Machado_Golmohammadi_VZJ_submission.docx`: built by
-`../analysis/build_vzj_docx.py`, and the supplement by
-`../analysis/build_vzj_supplement_docx.py`. Both are a rebuild rather than a hand
+`../analysis/20_build_vzj_docx.py`, and the supplement by
+`../analysis/21_build_vzj_supplement_docx.py`. Both are a rebuild rather than a hand
 edit: change the markdown, re-run the script, or run `run_all()` and get the
-whole chain. `../analysis/assemble_submission.py` then gathers both documents,
+whole chain. `../analysis/22_assemble_submission.py` then gathers both documents,
 the thirteen figure files and a manifest into `../submission/`.
 
 What the script does beyond format conversion:

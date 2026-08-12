@@ -1,6 +1,6 @@
 # Environment of record
 
-Written by `analysis/record_environment.R`. Regenerate it whenever the
+Written by `analysis/19_record_environment.R`. Regenerate it whenever the
 analysis is rerun, and quote the R version from here in Section 2.7 of the
 manuscript rather than citing R by year alone.
 

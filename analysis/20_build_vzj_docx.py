@@ -14,7 +14,7 @@ Beyond a format conversion this script:
   3. patches the package for continuous line numbers and removes every bookmark
      pandoc emits
 
-Usage: python3 analysis/build_vzj_docx.py
+Usage: python3 analysis/20_build_vzj_docx.py
 """
 
 import re

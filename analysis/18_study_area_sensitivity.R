@@ -1,10 +1,10 @@
 ## ============================================================================
 ##  DOES PANEL (b) DEPEND ON THE GRID IT IS DRAWN ON?
 ##
-##  study_area_figures.R draws spodic occurrence on a 0.50 degree grid and shades
+##  17_study_area_figures.R draws spodic occurrence on a 0.50 degree grid and shades
 ##  a cell only once at least 5 profiles fall in it. Neither number has an
 ##  external basis. SAND_LAYER = 85 is the USDA sand class boundary and
-##  SAND_FRAC = 0.70 is swept in population_sensitivity.R, but CELL and
+##  SAND_FRAC = 0.70 is swept in 03_population_sensitivity.R, but CELL and
 ##  MIN_IN_CELL were chosen so the panel would read well, and nothing until now
 ##  showed that the pattern is a property of the soils rather than of the grid.
 ##
@@ -21,11 +21,11 @@
 ##  the figure keeps 0.50 and 5 because they are legible, not because they are
 ##  the only values that work.
 ##
-##  Reads only:   data/study_area.rds        written by study_area_figures.R
+##  Reads only:   data/study_area.rds        written by 17_study_area_figures.R
 ##  Writes only:  figures/studyarea_cellsweep.png
 ##                data/study_area_sensitivity.rds
 ##
-##  Same conventions as study_area_figures.R: base R plus `maps`, linear code,
+##  Same conventions as 17_study_area_figures.R: base R plus `maps`, linear code,
 ##  each figure drawn to the Plots pane before it is written to disk.
 ## ============================================================================
 
@@ -61,7 +61,7 @@ KEYCOL <- colorRampPalette(c("#FFF5F0", "#67000D"))(5)   # 5 classes of 0.2
 BRK    <- seq(0, 1, by = 0.2)
 
 ## ------------------------------------------------- HOW THE FILE IS WRITTEN
-## Identical to study_area_figures.R: PNG at 500 dpi, and png() needs neither
+## Identical to 17_study_area_figures.R: PNG at 500 dpi, and png() needs neither
 ## cairo nor XQuartz, so there is nothing to probe and nothing to fall back to.
 open_png  <- function(f, w, h) png(f, width = w, height = h, units = "in",
                                    res = DPI, pointsize = PS,

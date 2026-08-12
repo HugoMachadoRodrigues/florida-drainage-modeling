@@ -58,7 +58,7 @@ COL <- c(polaris = "#E69F00", rosetta = "#0072B2", solus_rosetta = "#56B4E9",
 PCH <- c(polaris = 21, rosetta = 24, solus_rosetta = 25,
          schaap = 23, ssurgo = 22, cogtf = 8)
 
-## the physical parameter screen, identical to analysis/screen_and_d1.R
+## the physical parameter screen, identical to analysis/02_screen_and_d1.R
 ALPHA_LO <- 1e-4; ALPHA_HI <- 0.5; TS_LO <- 0.15; TS_HI <- 0.80
 
 ## ------------------------------------------------- HOW THE FILE IS WRITTEN

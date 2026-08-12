@@ -65,14 +65,14 @@ literature/
 # Documents and high-resolution rasters are rebuilt from the sources in
 # analysis/ by a single command, and every rebuild was adding a new
 # multi-megabyte blob to history. They are deliverables, not sources.
-#   .docx   analysis/build_aiia_docx.py
-#   .tif    analysis/aiia_figures.R
-# Vector figures (.eps) and 300 dpi previews (.png) stay tracked: they are the
-# submission format and the thing you look at on the web.
+#   .docx   analysis/20_build_vzj_docx.py, analysis/21_build_vzj_supplement_docx.py
+# Figures stay tracked as PNG at 500 dpi: that is the submission format and the
+# thing you look at on the web. .tif and .eps are no longer produced at all and
+# are ignored so a stale local copy cannot be committed by accident.
 *.docx
 *.tif
+*.eps
 *.pdf
-manuscript/build_aiia/
 
-# derived: rebuilt by analysis/assemble_submission.py
+# derived: rebuilt by analysis/22_assemble_submission.py
 submission/

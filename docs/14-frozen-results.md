@@ -70,7 +70,7 @@ unchanged throughout.
       992 with at least two measured layers
       579 with >=70% of layers at sand >=85%          <- the eligible population
 
-- **script** `final_sandy_analysis.R`, `d1_full_and_dispersion.R`
+- **script** `01_final_sandy_analysis.R`, `d1_full_and_dispersion.R`
 - **object** `data/final_sandy_set.rds`, `data/d1_all_eligible.rds`
 - **filters** sand ≥ 85% at layer level; ≥ 70% of a profile's layers sandy
 - **unit** layer for retention, profile for everything propagated
@@ -133,7 +133,7 @@ depth 203 cm (p = 0.08), six layers (p = 0.51), Bh in 42 vs 46% (p = 0.32), and
 
 Product minus measured θ, cm³ cm⁻³, at ten standardised heads.
 
-- **script** `screen_and_d1.R` (screened), `final_sandy_analysis.R` (population)
+- **script** `02_screen_and_d1.R` (screened), `01_final_sandy_analysis.R` (population)
 - **unit** layer · **n** at sand ≥ 85% after the physical screen: POLARIS 4,072,
   ROSETTA 3 4,062, CoGTF 3,943, SOLUS100+R3 3,935, Schaap 3,120, gSSURGO 2,035
 - **statistic** median over layers, no fit on the measured side
@@ -173,7 +173,7 @@ Product minus measured θ, cm³ cm⁻³, at ten standardised heads.
 
 ## 2. Pedological specificity: Bh against its own E
 
-- **script** `verify_bh_vs_e.R` (the counts), `shape_mediation.R` (the
+- **script** `10_verify_bh_vs_e.R` (the counts), `11_shape_mediation.R` (the
   adjustment), `verify_horizon_effect.R`, `spodic_controls.R`
 - **unit** profile (paired Bh–E within the same profile), aggregated as the
   median bias per horizon type per profile
@@ -212,7 +212,7 @@ is largest in Bh for only four; for Schaap it is the smallest in its row
 (+0.013 against +0.065 at E) and for CoGTF the third largest.
 
 **Shape adjustment.** The outcome is the **signed** bias, which is what
-`lm(b ~ Bh)` fits; `abs()` appears nowhere in `shape_mediation.R`, and its own
+`lm(b ~ Bh)` fits; `abs()` appears nowhere in `11_shape_mediation.R`, and its own
 banner read "absolute bias" until revision 5. Signed is the consistent choice
 because the Bh result above is a signed shortfall.
 
@@ -245,7 +245,7 @@ of six; only ROSETTA 3 reaches −0.004 (−0.009, +0.001).
 
 ## 3. Cross-scale propagation
 
-- **script** `scale_coupling.R`, `where_the_error_sits.R`
+- **script** `scale_coupling.R`, `12_where_the_error_sits.R`
 - **unit** profile · **statistic** Spearman ρ within product; band means
 
 Signed net horizon error against signed D1 error: ρ = 0.50–0.68 for the five
@@ -289,8 +289,8 @@ V_prod = 5.354; median excess 4.09 cm (IQR 3.24–5.03).
 
 ## 4. Spatial discrimination
 
-- **script** `screen_and_d1.R` (guards, both saturation references, dbNSE),
-  `population_sensitivity.R` (filter sweep, unrestricted run, demeaning)
+- **script** `02_screen_and_d1.R` (guards, both saturation references, dbNSE),
+  `03_population_sensitivity.R` (filter sweep, unrestricted run, demeaning)
 - **object** `data/d1_corrected.rds`, `data/corrected_metrics.rds`,
   `data/d1_all992.rds`, `data/filter_sweep.rds`
 - **unit** profile · **interval** 2,000 bootstrap resamples of profiles
@@ -337,7 +337,7 @@ layers; 3 in 29 and −1 in 39. Measured bulk density is finite in **0 of 6,008*
 records, which is why. SOLUS supplies its own on 5,952 layers, so that arm ran R3H3.
 
 **Discreteness**, on the **CLAMPED** columns of `data/d1_corrected.rds`, produced
-by `dispersion_and_reference.R`. Distinct values of D1 rounded to 0.1 cm, and the
+by `08_dispersion_and_reference.R`. Distinct values of D1 rounded to 0.1 cm, and the
 share of profiles in the five commonest: reference 283 of 579 (5%); ROSETTA 3
 **44 of 555 (41%)**; SOLUS100+R3 52 of 459 (33%); POLARIS 74 of 574 (25%);
 gSSURGO 90 of 290 (17%); Schaap 120 of 229 (11%); CoGTF 229 of 554 (6%). Report as
@@ -368,7 +368,7 @@ Supplementary Table S4 only.
 
 ### Robust scale, and the trimming fraction
 
-- **script** `dispersion_and_reference.R` · **object** `data/dispersion_and_reference.rds`
+- **script** `08_dispersion_and_reference.R` · **object** `data/dispersion_and_reference.rds`
 
 Four scale ratios on the clamped reference, and the trimmed ratio at six trimming
 fractions. The three robust scales rank the six products **identically**, Spearman
@@ -397,7 +397,7 @@ gSSURGO changes rank, and only when the trimming is switched off or nearly so.
 
 ### Profiles common to all six products, CLAMPED
 
-- **script** `dispersion_and_reference.R` · **n = 78** after the screen, 84 before
+- **script** `08_dispersion_and_reference.R` · **n = 78** after the screen, 84 before
 
 Reference on the common set: median 28.7 cm, SD 8.47, p1–p99 span 34.7 cm.
 
@@ -427,7 +427,7 @@ association on this subset.
 
 ### The release-threshold family
 
-- **script** `release_threshold.R` · **object** `data/release_threshold.rds`
+- **script** `05_release_threshold.R` · **object** `data/release_threshold.rds`
 
 D_q at q = 0.5, 1, 2, 5 cm. **Two censoring rules** make the four columns
 comparable: D_q inside the 1–200 cm grid, and inside the profile's own maximum
@@ -466,7 +466,7 @@ rises 0.090 → 0.158 → 0.233 → 0.326.
 
 ### The identity linking the criteria, and the ceiling
 
-- **script** `efficiency_ceiling.R` · **object** `data/identity_ceiling.rds`
+- **script** `07_efficiency_ceiling.R` · **object** `data/identity_ceiling.rds`
 
 The debiased Nash-Sutcliffe efficiency is exactly **NSE_db = 2αr − α²**, with
 α = SD(pred)/SD(obs) and r the **Pearson** correlation. Verified against the
@@ -515,7 +515,7 @@ ROSETTA 3, shortfall 0.0033; CoGTF, 0.0019.
 
 ### Clustered simultaneous band, and cross-validated recalibration
 
-- **script** `band_and_recalibration.R` · **objects** `data/target_family_band.rds`,
+- **script** `06_band_and_recalibration.R` · **objects** `data/target_family_band.rds`,
   `data/cv_recalibration.rds`
 
 **Clustering unit is the mapped soil component**, not the profile: 579 profiles in
@@ -551,7 +551,7 @@ established for them.
 
 ### The target family
 
-- **script** `target_family.R` · **object** `data/target_family.rds`
+- **script** `04_target_family.R` · **object** `data/target_family.rds`
 
 D1 is one level set of V(d). Evaluated on the drained volume itself, Spearman
 rises with depth: ROSETTA 3 from +0.061 at D1 to +0.508 at V(120), SOLUS from
@@ -581,7 +581,7 @@ against 9.7. Schaap 37.3 against 21.5. CoGTF 41.8 against 33.0. gSSURGO 41.0
 against 77.5. The native-reference predicted spans (3.7, 5.5, 9.7, 20.4, 34.4,
 82.9) are superseded and forbidden.
 
-**The restriction objection is answered, not assumed away.** `population_sensitivity.R`
+**The restriction objection is answered, not assumed away.** `03_population_sensitivity.R`
 now runs on the **CLAMPED** reference throughout; every number below moved when it
 did, and the native-reference values are superseded.
 
@@ -612,7 +612,7 @@ stratum and 37.5 outside (Wilcoxon p = 1.1e-15).
 
 **Context for the reference.**
 
-- **script** `reference_reliability.R` · **object** `data/reference_reliability.rds`
+- **script** `09_reference_reliability.R` · **object** `data/reference_reliability.rds`
 
 Until revision 2 these five numbers had **no producing script**, which the
 reproducibility statement forbids. They now do, and two of them moved.
@@ -709,7 +709,7 @@ Claims tested and abandoned, with what killed each:
 
 ## The two stages, and the metrics imported at revision 8
 
-`analysis/functional_evaluation_metrics.R`. Two published studies do most of what
+`analysis/13_functional_evaluation_metrics.R`. Two published studies do most of what
 this paper does, elsewhere and under other names. Their diagnostics are computed
 on our data so the comparison is direct rather than asserted.
 
@@ -800,15 +800,15 @@ same standing, and the difference matters when the choices are questioned.
 
 | constant | value | basis |
 |---|---|---|
-| `SAND_LAYER` | 85 % sand | external. The USDA sand class boundary, `sand >= 85 & silt + 1.5 clay < 15`, coded in `analysis/vzj_supplement.R`. Our filter uses only the first half of the rule, so it admits some loamy sands, and Table S2 therefore also reports the strict USDA class |
-| `SAND_FRAC` | 0.70 of layers | convention, but swept. `analysis/population_sensitivity.R` crosses seven sand thresholds with three fractions, 19 population definitions. CoGTF holds trimmed gamma 0.695 to 0.726 and rho 0.718 to 0.747 at every one; ROSETTA 3 falls 0.394 to 0.056 and 0.209 to 0.036 |
+| `SAND_LAYER` | 85 % sand | external. The USDA sand class boundary, `sand >= 85 & silt + 1.5 clay < 15`, coded in `analysis/15_vzj_supplement.R`. Our filter uses only the first half of the rule, so it admits some loamy sands, and Table S2 therefore also reports the strict USDA class |
+| `SAND_FRAC` | 0.70 of layers | convention, but swept. `analysis/03_population_sensitivity.R` crosses seven sand thresholds with three fractions, 19 population definitions. CoGTF holds trimmed gamma 0.695 to 0.726 and rho 0.718 to 0.747 at every one; ROSETTA 3 falls 0.394 to 0.056 and 0.209 to 0.036 |
 | `MIN_LAYERS` | 2 | structural. A one-layer profile has no vertical structure for a layered hydrostatic integral. Costs 11 of 1,003 profiles |
 | `CELL` | 0.50 degrees | display only, swept below |
 | `MIN_IN_CELL` | 5 profiles | display only, swept below |
 
 ### CELL and MIN_IN_CELL do not decide what the occurrence panel says
 
-`analysis/study_area_sensitivity.R`. The panel is **Fig. 1b of the manuscript**
+`analysis/18_study_area_sensitivity.R`. The panel is **Fig. 1b of the manuscript**
 from revision 6 onward, so the grid is now something a reader sees and a reviewer
 may question. It claims that spodic horizons are concentrated in the peninsular
 flatwoods and are uncommon in the panhandle. Four checks, from no grid at all to
@@ -846,7 +846,7 @@ constant; they are legibility choices for one panel and are defended as such.
 Every figure is **PNG at 500 dpi** and is written in no other format. EPS and
 TIFF are gone, and each figure script deletes any stale copy of its own outputs
 in those formats on every run. The sensitivity sweep became **Supplementary
-Figure S1**, placed by marker substitution in `build_vzj_supplement_docx.py`
+Figure S1**, placed by marker substitution in `21_build_vzj_supplement_docx.py`
 rather than by the first-mention search the manuscript builder uses.
 
 `figures/README.md` maps every file to the script that draws it.
@@ -863,8 +863,8 @@ The variograms and the kriged maps were promoted from the supplement into the
 main text as **Fig. 6** and **Fig. 7**, by order of first mention in Section 3.5.
 The previous 6 and 7, the target family and the filter sweep, became **8** and
 **9**. The supplement keeps one figure, S1. Nine main-text figures now, from
-three scripts: `figures.R` draws 2 to 5, 8 and 9; `study_area_figures.R` draws 1;
-`spatial_structure.R` draws 6 and 7.
+three scripts: `16_figures.R` draws 2 to 5, 8 and 9; `17_study_area_figures.R` draws 1;
+`14_spatial_structure.R` draws 6 and 7.
 
 > **Forbidden** citing a figure by its file stem. `fig5_target_family.png` is
 > Figure 8 and `fig6_filter_sweep.png` is Figure 9; the stems are the names those
@@ -876,9 +876,9 @@ three scripts: `figures.R` draws 2 to 5, 8 and 9; `study_area_figures.R` draws 1
 The study-area map became **Fig. 1** and the six previous figures became **Fig. 2
 to Fig. 7**. The mapping is retention bias 1 → 2, Bh against E 2 → 3, agreement
 against discrimination 3 → 4, predicted against reference 4 → 5, target family
-5 → 6, filter sweep 6 → 7. `analysis/figures.R` still writes them under their
+5 → 6, filter sweep 6 → 7. `analysis/16_figures.R` still writes them under their
 original stems, `fig1_` to `fig6_`; the renumbering lives in the `FIG_FILES` map
-of `build_vzj_docx.py` and the `FIGS` map of `assemble_submission.py`.
+of `20_build_vzj_docx.py` and the `FIGS` map of `22_assemble_submission.py`.
 
 > **Forbidden** citing a figure by its file stem, and changing the stems: the
 > stems are what the two builders key on, and renaming them silently breaks the
@@ -890,30 +890,30 @@ All paths are relative to the repository root and every script is run from there
 
 | script | produces |
 |---|---|
-| `analysis/final_sandy_analysis.R` | population, retention bias at each measured head |
-| `analysis/screen_and_d1.R` | parameter screen, D1 on both saturation references, dbNSE |
-| `analysis/population_sensitivity.R` | filter sweep, unrestricted population, demeaning |
-| `analysis/verify_bh_vs_e.R` | the Bh against E contrast, direction and magnitude |
-| `analysis/shape_mediation.R` | the P60 shape adjustment |
-| `analysis/where_the_error_sits.R` | the 0 to 30 cm band attribution |
+| `analysis/01_final_sandy_analysis.R` | population, retention bias at each measured head |
+| `analysis/02_screen_and_d1.R` | parameter screen, D1 on both saturation references, dbNSE |
+| `analysis/03_population_sensitivity.R` | filter sweep, unrestricted population, demeaning |
+| `analysis/10_verify_bh_vs_e.R` | the Bh against E contrast, direction and magnitude |
+| `analysis/11_shape_mediation.R` | the P60 shape adjustment |
+| `analysis/12_where_the_error_sits.R` | the 0 to 30 cm band attribution |
 | `analysis/d1_distribution_shape.R` | tail and discreteness diagnosis |
 | `analysis/d1_sensitivity.R` | threshold and interpolation sensitivity |
 | `analysis/d1_full_and_dispersion.R` | the sample audit and the pre-correction baseline |
-| `analysis/release_threshold.R` | D_q at q = 0.5, 1, 2, 5 cm, with its texture control |
-| `analysis/reference_reliability.R` | reliability of the reference, ICC by soil series, between-series dispersion |
-| `analysis/dispersion_and_reference.R` | robust scales, trimming sweep, both saturation references, common support |
-| `analysis/efficiency_ceiling.R` | the identity, the per-product ceiling and the calibration diagnostic |
-| `analysis/target_family.R` | V(30/60/90/120) with the texture control |
-| `analysis/band_and_recalibration.R` | component-clustered sup-t band, cross-validated recalibration |
-| `analysis/vzj_supplement.R` | Text S1 and supplementary tables S1 to S8 |
-| `analysis/figures.R` | the six figures |
-| `analysis/study_area_figures.R` | the study area map, the sample inventory and the cascade |
-| `analysis/study_area_sensitivity.R` | whether the occurrence panel depends on CELL and MIN_IN_CELL |
+| `analysis/05_release_threshold.R` | D_q at q = 0.5, 1, 2, 5 cm, with its texture control |
+| `analysis/09_reference_reliability.R` | reliability of the reference, ICC by soil series, between-series dispersion |
+| `analysis/08_dispersion_and_reference.R` | robust scales, trimming sweep, both saturation references, common support |
+| `analysis/07_efficiency_ceiling.R` | the identity, the per-product ceiling and the calibration diagnostic |
+| `analysis/04_target_family.R` | V(30/60/90/120) with the texture control |
+| `analysis/06_band_and_recalibration.R` | component-clustered sup-t band, cross-validated recalibration |
+| `analysis/15_vzj_supplement.R` | Text S1 and supplementary tables S1 to S8 |
+| `analysis/16_figures.R` | the six figures |
+| `analysis/17_study_area_figures.R` | the study area map, the sample inventory and the cascade |
+| `analysis/18_study_area_sensitivity.R` | whether the occurrence panel depends on CELL and MIN_IN_CELL |
 | `analysis/checks/*` | comparability controls, horizon effect, cross-scale coupling, vertical compensation |
-| `analysis/build_vzj_docx.py` | the manuscript .docx on the ACSESS template |
-| `analysis/build_vzj_supplement_docx.py` | the supplement .docx on the same template |
-| `analysis/assemble_submission.py` | gathers both, the six figures and a manifest into `submission/` |
-| `analysis/record_environment.R` | `docs/environment.md`, the R version and platform of record |
+| `analysis/20_build_vzj_docx.py` | the manuscript .docx on the ACSESS template |
+| `analysis/21_build_vzj_supplement_docx.py` | the supplement .docx on the same template |
+| `analysis/22_assemble_submission.py` | gathers both, the six figures and a manifest into `submission/` |
+| `analysis/19_record_environment.R` | `docs/environment.md`, the R version and platform of record |
 
 **How the .docx is built, and the one thing that had been silently broken.**
 Pandoc's `--reference-doc` supplies a template's fonts, but pandoc names its

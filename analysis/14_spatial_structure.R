@@ -83,7 +83,7 @@ ORD <- names(PR)
 SER <- c("reference", ORD)
 NM  <- c(reference = "reference", PR)
 ## colour, line type and symbol per product are the conventions of
-## analysis/figures.R, unchanged, so that a reader moving between a main-text
+## analysis/16_figures.R, unchanged, so that a reader moving between a main-text
 ## figure and this one meets one visual language rather than two
 COL <- c(reference = "black", polaris = "#E69F00", rosetta = "#0072B2",
          solus_rosetta = "#56B4E9", schaap = "#3A5FCD", ssurgo = "#7F7F7F",

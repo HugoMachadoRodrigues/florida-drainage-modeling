@@ -22,7 +22,7 @@
 ##      AIC  their Eq. 11, which penalises a PTF by its number of predictors.
 ##      Their functional evaluation #1 asks whether a product reproduces the
 ##      observed SPATIAL structure. That half is large enough to have its own
-##      script: see analysis/spatial_structure.R.
+##      script: see analysis/14_spatial_structure.R.
 ##      Their own words on ROSETTA, which is this paper's thesis found in
 ##      European data and left as an aside: "ROSETTA is the most precise PTF in
 ##      terms of water storage ... partly because this indirect method is
@@ -43,7 +43,7 @@
 ##      two aggregation scales reported side by side.
 ##
 ##  The spatial half of their functional evaluation is large enough to have its
-##  own script and lives in analysis/spatial_structure.R: variograms, the nested
+##  own script and lives in analysis/14_spatial_structure.R: variograms, the nested
 ##  model, and ordinary kriging.
 ##
 ##  Reads only:   data/final_sandy_set.rds, data/d1_corrected.rds
@@ -68,7 +68,7 @@ num <- function(x) suppressWarnings(as.numeric(x))
 vg  <- function(h, a, n, tr, ts) tr + (ts - tr) / (1 + (a * h)^n)^(1 - 1/n)
 gp  <- function(p, w) num(m[[paste0(p, "_", w)]])
 
-## the physical screen, identical to analysis/screen_and_d1.R
+## the physical screen, identical to analysis/02_screen_and_d1.R
 ALPHA_LO <- 1e-4; ALPHA_HI <- 0.5; TS_LO <- 0.15; TS_HI <- 0.80
 admissible <- function(p) {
   a <- gp(p, "alpha"); n <- gp(p, "npar"); tr <- gp(p, "theta_r"); ts <- gp(p, "theta_s")

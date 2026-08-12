@@ -14,34 +14,34 @@ set in about four minutes.
 
 | Figure | File | Drawn by |
 |---|---|---|
-| 1 | `studyarea_map.png` | `analysis/study_area_figures.R` |
-| 2 | `fig1_retention_bias.png` | `analysis/figures.R` |
-| 3 | `fig2_bh_horizon.png` | `analysis/figures.R` |
-| 4 | `fig3_agreement_vs_discrimination.png` | `analysis/figures.R` |
-| 5 | `fig4_discrimination.png` | `analysis/figures.R` |
-| 6 | `variograms.png` | `analysis/spatial_structure.R` |
-| 7 | `kriged_maps.png` | `analysis/spatial_structure.R` |
-| 8 | `fig5_target_family.png` | `analysis/figures.R` |
-| 9 | `fig6_filter_sweep.png` | `analysis/figures.R` |
+| 1 | `studyarea_map.png` | `analysis/17_study_area_figures.R` |
+| 2 | `fig1_retention_bias.png` | `analysis/16_figures.R` |
+| 3 | `fig2_bh_horizon.png` | `analysis/16_figures.R` |
+| 4 | `fig3_agreement_vs_discrimination.png` | `analysis/16_figures.R` |
+| 5 | `fig4_discrimination.png` | `analysis/16_figures.R` |
+| 6 | `variograms.png` | `analysis/14_spatial_structure.R` |
+| 7 | `kriged_maps.png` | `analysis/14_spatial_structure.R` |
+| 8 | `fig5_target_family.png` | `analysis/16_figures.R` |
+| 9 | `fig6_filter_sweep.png` | `analysis/16_figures.R` |
 
 The file stems are the names the figures had before they were renumbered, and
-they are deliberately unchanged. `analysis/build_vzj_docx.py` and
-`analysis/assemble_submission.py` both key on them, and renaming a stem breaks
+they are deliberately unchanged. `analysis/20_build_vzj_docx.py` and
+`analysis/22_assemble_submission.py` both key on them, and renaming a stem breaks
 figure placement without failing the build.
 
 ## Supplement
 
 | Figure | File | Drawn by |
 |---|---|---|
-| S1 | `studyarea_cellsweep.png` | `analysis/study_area_sensitivity.R` |
+| S1 | `studyarea_cellsweep.png` | `analysis/18_study_area_sensitivity.R` |
 
 ## Not submitted
 
 | File | Drawn by | What it is |
 |---|---|---|
-| `graphical_abstract.png` | `analysis/figures.R` | Optional, not cited in the text |
-| `studyarea_inventory.png` | `analysis/study_area_figures.R` | Coverage per product, pairwise overlap, coverage patterns, common support |
-| `studyarea_flow.png` | `analysis/study_area_figures.R` | The sample cascade from 6,008 layers to the evaluated set |
+| `graphical_abstract.png` | `analysis/16_figures.R` | Optional, not cited in the text |
+| `studyarea_inventory.png` | `analysis/17_study_area_figures.R` | Coverage per product, pairwise overlap, coverage patterns, common support |
+| `studyarea_flow.png` | `analysis/17_study_area_figures.R` | The sample cascade from 6,008 layers to the evaluated set |
 
 The last two are working figures. They are kept because they answer the two
 questions a reader of Figure 1 asks next, and either could be promoted into the
@@ -61,9 +61,9 @@ without opening the files.
 ## Resolution
 
 500 dpi is set once per script, in the constant `DPI` in the two study-area
-scripts and in the `dpi` argument of `render()` in `analysis/figures.R`.
+scripts and in the `dpi` argument of `render()` in `analysis/16_figures.R`.
 
-The `.docx` builders do **not** embed these files directly: at 500 dpi the seven
+The `.docx` builders do **not** embed these files directly: at 500 dpi the nine
 manuscript figures alone would carry the document past the journal's 10 MB
 limit. Each builder downsamples a copy into `manuscript/build_vzj/` and embeds
 that. The files here are the archival copies and the ones the journal is given.

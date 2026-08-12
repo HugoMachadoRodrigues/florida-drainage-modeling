@@ -12,7 +12,7 @@ con <- file(out, "w"); wr <- function(...) cat(..., "\n", sep = "", file = con)
 
 wr("# Environment of record")
 wr("")
-wr("Written by `analysis/record_environment.R`. Regenerate it whenever the")
+wr("Written by `analysis/19_record_environment.R`. Regenerate it whenever the")
 wr("analysis is rerun, and quote the R version from here in Section 2.7 of the")
 wr("manuscript rather than citing R by year alone.")
 wr("")

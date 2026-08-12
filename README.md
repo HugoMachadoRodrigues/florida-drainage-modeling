@@ -32,43 +32,55 @@ missing. Then:
 ```r
 source("run_all.R")
 run_all(dry = TRUE)   # see the plan, touch nothing
-run_all()             # about twenty minutes end to end
+run_all()             # 3.4 minutes end to end, measured, all 22 steps
 ```
 
 `run_all()` takes `to =` to stop after a named step, `only =` to run one, and
 `docs = FALSE` to skip the two Word builds. It reports which step failed and how
 to rerun it alone.
 
-To drive it by hand instead, run from the repository root, in this order:
+To drive it by hand instead, run from the repository root. **The number in front
+of each script is its position in the chain.** Run them in ascending order and
+the dependencies are satisfied by construction:
 
 ```bash
-Rscript analysis/final_sandy_analysis.R
-Rscript analysis/screen_and_d1.R
-Rscript analysis/population_sensitivity.R
-Rscript analysis/target_family.R
-Rscript analysis/release_threshold.R
-Rscript analysis/band_and_recalibration.R
-Rscript analysis/efficiency_ceiling.R
-Rscript analysis/dispersion_and_reference.R
-Rscript analysis/verify_bh_vs_e.R
-Rscript analysis/shape_mediation.R
-Rscript analysis/where_the_error_sits.R
-Rscript analysis/reference_reliability.R
-Rscript analysis/vzj_supplement.R
-Rscript analysis/figures.R
-python3 analysis/build_vzj_docx.py
-python3 analysis/build_vzj_supplement_docx.py
-python3 analysis/assemble_submission.py
-Rscript analysis/record_environment.R
+Rscript analysis/01_final_sandy_analysis.R          # the population, retention bias per head
+Rscript analysis/02_screen_and_d1.R                 # parameter screen, D1, both saturation references
+Rscript analysis/03_population_sensitivity.R        # filter sweep, unrestricted population
+Rscript analysis/04_target_family.R                 # V(30/60/90/120), measured-texture control
+Rscript analysis/05_release_threshold.R             # D_q at 0.5, 1, 2 and 5 cm
+Rscript analysis/06_band_and_recalibration.R        # sup-t band, cross-validated recalibration
+Rscript analysis/07_efficiency_ceiling.R            # the identity and the per-product ceiling
+Rscript analysis/08_dispersion_and_reference.R      # robust scales, trimming, common support
+Rscript analysis/09_reference_reliability.R         # reliability of the reference, ICC by series
+Rscript analysis/10_verify_bh_vs_e.R                # the Bh against E contrast
+Rscript analysis/11_shape_mediation.R               # the P60 shape adjustment
+Rscript analysis/12_where_the_error_sits.R          # depth-band attribution
+Rscript analysis/13_functional_evaluation_metrics.R # IMD, MRE, class shares
+Rscript analysis/14_spatial_structure.R             # variograms, nested model, kriging
+Rscript analysis/15_vzj_supplement.R                # Text S1, Tables S1 to S13
+Rscript analysis/16_figures.R                       # Figures 2 to 5, 8, 9
+Rscript analysis/17_study_area_figures.R            # Figure 1, inventory, sample cascade
+Rscript analysis/18_study_area_sensitivity.R        # Figure S1, the CELL sweep
+Rscript analysis/19_record_environment.R            # docs/environment.md
+python3 analysis/20_build_vzj_docx.py               # the manuscript .docx
+python3 analysis/21_build_vzj_supplement_docx.py    # the supplement .docx
+python3 analysis/22_assemble_submission.py          # submission/, with a manifest
 ```
 
-`analysis/study_area_figures.R` is separate from that sequence. It draws the
-study area, the sample inventory and the sample cascade into
-`figures/studyarea_*.tif` at 500 dpi, reads only stored objects, and writes
-nothing the manuscript depends on, so it can be run at any time. Run it inside
-RStudio and each figure appears in the Plots pane before it is written. It is
-written linearly rather than through helper functions, and every constant that
-decides what is drawn is in one block at the top.
+`analysis/00_acquire_products.R` sits outside the chain and is numbered 00
+because it comes before all of it: it names the endpoint of every product and
+checks the stored values against them. It is not part of a rebuild, since a full
+fetch moves gigabytes.
+
+**Only four of those orderings are forced**, and the rest is convention:
+`01` defines the population, so everything follows it; `02` writes
+`data/d1_corrected.rds`, which everything downstream propagates; `04` must
+precede `05`, which reads its measured texture covariates; and `15` must follow
+every script whose object it tabulates. Scripts `16` to `18` only read stored
+objects and write figures, so they can be run at any time, in any order. Run one
+of them inside RStudio and each figure appears in the Plots pane before it is
+written.
 
 Every script resolves paths from `FDM_ROOT`, defaulting to the working
 directory, so the sequence runs in any clone provided you start at its root.
@@ -78,24 +90,24 @@ The last three build the two Word files on the ACSESS template and gather them
 with the figures into `submission/`, which is what the journal is given. That
 directory is derived: never edit anything in it, rebuild instead.
 
-In order: population and retention bias; parameter screen, *D*₁ and both
-saturation references; the filter sweep and unrestricted population; the depth
-family of targets with its texture control; the release-threshold family with the
-same control; the component-clustered simultaneous band and the cross-validated
-recalibration; the per-product efficiency ceiling; the robust-scale, trimming,
-saturation-reference and common-support checks; the Bh against E contrast;
-the shape adjustment behind the Bh residual; depth-band attribution; Text S1 and
-supplementary tables S1 to S9; six figures as EPS and TIFF; the two submission
-documents built on the ACSESS template; and the environment of record.
-
-`target_family.R` must run before `release_threshold.R`, which reads its measured
-texture covariates, and both before `vzj_supplement.R`.
-
-
 `analysis/checks/` holds the supporting verification cited in `docs/14`:
 comparability controls for the spodic stratum, the horizon-effect test, the
-cross-scale coupling test and the vertical compensation index. They are not on
-the path above because no number in the manuscript depends on rerunning them.
+cross-scale coupling test and the vertical compensation index. They carry no
+number because they are not on the path above: no figure in the manuscript
+depends on rerunning them.
+
+Three scripts in `analysis/` carry no number, and they are not all alike.
+`d1_distribution_shape.R` writes nothing: it is the diagnostic behind the
+statement that gSSURGO's matching standard deviation is carried by its tails.
+`d1_sensitivity.R` writes `data/d1_sensitivity.rds`, which only
+`checks/scale_coupling.R` reads, so it belongs with `checks/`.
+
+`d1_full_and_dispersion.R` is the exception worth knowing about. It writes
+`data/d1_all_eligible.rds`, and step `12` reads that object, so it is genuinely
+upstream of the chain even though `run_all()` does not run it. The chain works
+because that file is stored and committed. Rerunning it would repeat the
+vectorised integration over all 579 profiles, which is why it is left out of a
+routine rebuild rather than because it is superseded.
 
 ## Layout
 
@@ -103,18 +115,18 @@ the path above because no number in the manuscript depends on rerunning them.
 |---|---|---|
 | `analysis/` | everything that produces a number in the manuscript | yes |
 | `manuscript/` | the current submission and its source | yes |
-| `figures/` | six figures as EPS, LZW TIFF at 500 dpi and PNG | yes |
+| `figures/` | every figure as PNG at 500 dpi, with the script that draws it | yes |
 | `data/` | derived per-profile and per-layer results | yes |
 | `docs/` | the contract, and the record of how the design was arrived at | yes |
-| `archive/` | superseded work, kept for provenance | yes |
-| `submission/` | the two Word files, six figures as EPS and TIFF, and a manifest | no, derived |
+| `submission/` | the two Word files, eleven figures as PNG, and a manifest | no, derived |
 | `drainmod/` | the simulation arm, see its own [README](drainmod/README.md) | probes only |
 | `literature/` | publisher PDFs, cited in `REFERENCES.md` | no |
 
-`archive/` holds the version written for Artificial Intelligence in Agriculture,
-an earlier Vadose Zone Journal draft it had replaced, the 68-well field design
-that the geometry screen in [`docs/10`](docs/10-geometry-screen.md) invalidated,
-and the earlier proposals. Nothing there is current.
+Superseded work is not carried in this repository. The version written for
+Artificial Intelligence in Agriculture, the earlier Vadose Zone Journal draft it
+replaced, the 68-well field design that the geometry screen in
+[`docs/10`](docs/10-geometry-screen.md) invalidated and the earlier proposals are
+recoverable from the history, not from a directory.
 
 ## How the results were audited
 
@@ -171,4 +183,4 @@ efficiency decomposition is Murphy (1988) and Gupta et al. (2009), the target
 family and texture control are soil physics, and one of the six products
 evaluated was itself published in VZJ. Soil science is absent from the AIIA
 stated scope, which was a standing desk-rejection risk. The superseded version is
-in `archive/aiia/`.
+in the history, not in the working tree.

@@ -6,7 +6,7 @@ can accept. ACSESS asks for supplemental material as a single file, uploaded
 separately from the manuscript, with its own title block and its items numbered
 S1, S2 and so on. That is what this produces.
 
-It differs from build_vzj_docx.py in two ways: there are no tables to hoist to a
+It differs from 20_build_vzj_docx.py in two ways: there are no tables to hoist to a
 first mention, because every table here IS the section it sits in, and there is
 no line numbering, which the journal asks for on the manuscript and not on the
 supplement. Figures are placed, but by marker substitution rather than by
@@ -16,7 +16,7 @@ The two invariants are the same and are asserted, not hoped for: no bookmarks,
 because pandoc emits one per heading and the authors asked for none, and no em
 dashes anywhere.
 
-Usage: python3 analysis/build_vzj_supplement_docx.py
+Usage: python3 analysis/21_build_vzj_supplement_docx.py
 """
 
 import re
@@ -38,7 +38,7 @@ HEADER_XML = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
 OUT = ROOT / "manuscript" / "Machado_Golmohammadi_VZJ_supplement.docx"
 FIGDIR = ROOT / "figures"
 
-# marker written by analysis/vzj_supplement.R -> the figure that replaces it
+# marker written by analysis/15_vzj_supplement.R -> the figure that replaces it
 SUPP_FIGS = {"FIGURES1IMAGE": "studyarea_cellsweep.png"}
 
 # figures/ holds PNG at 500 dpi. The nine-panel sweep is 6,000 px across, which
@@ -128,7 +128,7 @@ def main():
     n_tables = len(re.findall(r"^## Supplementary Table (S\d+)", text, re.M))
     n_text = len(re.findall(r"^## Supplementary Text (S\d+)", text, re.M))
 
-    # The supplement's figures are placed here rather than in vzj_supplement.R,
+    # The supplement's figures are placed here rather than in 15_vzj_supplement.R,
     # so that the markdown carries a readable marker and only the builder needs
     # to know where the image lives or how wide it may be. Same downsampling
     # rule as the manuscript: figures/ keeps 500 dpi, Word gets a copy that fits.
