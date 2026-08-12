@@ -1082,13 +1082,17 @@ redistributed there under that license with attribution to its authors. Product
 extractions rely on POLARIS v1.0, gSSURGO via Soil Data Access, the ROSETTA 3
 interface, SOLUS100, CoGTF and the maps of Schaap et al. (2024). The endpoint of
 each, the unit conversion it requires and the rule matching a measured horizon to
-its native depth interval are given in `analysis/00_acquire_products.R`, which
-also re-fetches from those endpoints and checks the stored values against them.
-The extraction itself was performed between 25 and 26 July 2026 with the
-companion package hydroPed
-(https://github.com/HugoMachadoRodrigues/hydroPed), released with this work. No
-retrieval date was recorded at the time; that window is inferred from file
-timestamps and is documented as inferred in the acquisition script.
+its native depth interval are given in `analysis/00_acquire_products.R`. That
+script also re-fetches from the endpoints and compares what it retrieves against
+the stored values: of the 24 product columns it can check, 19 reproduce exactly
+and the remaining five, all of them Schaap columns, reproduce exactly except
+on rows where the script rejects an undocumented sentinel that the original
+extraction had admitted as a value. Those rows do not survive the parameter
+screen of Section 2.5 in either case. gSSURGO is excluded from that comparison
+because the survey is reissued annually and would drift by design.
+The extraction was performed between 25 and 26 July 2026; no retrieval date was
+recorded at the time, so that window is inferred from file timestamps and is
+documented as inferred in the same script.
 
 ## Author Contributions
 

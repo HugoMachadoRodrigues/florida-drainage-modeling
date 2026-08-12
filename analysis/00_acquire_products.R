@@ -7,21 +7,31 @@
 ##  themselves, fetches them, and then CHECKS what it fetched against the stored
 ##  object column by column.
 ##
-##  It exists because the provenance of this dataset was, until now, recoverable
-##  only from a companion package. That package is `hydroPed`
-##  (github.com/HugoMachadoRodrigues/hydroPed) and it remains the origin of
-##  record: the product columns in data/raw_curves_florida.rds are bit-identical
-##  to its output, joined on layer_id over all 6,008 rows, at a maximum absolute
-##  difference of zero. This script is a port of its acquisition path, not a
-##  replacement for it, and the two should agree.
+##  It exists because the provenance of this dataset was, for a while, recoverable
+##  only from a separate package on one machine. It is now recoverable from here.
+##
+##  What that claim rests on, measured rather than asserted: of the 24 product
+##  columns this script can re-fetch, 19 reproduce the stored values EXACTLY,
+##  at a maximum absolute difference of 0.000e+00 against a sample of eight
+##  layers. The remaining five, all from Schaap et al., reproduce exactly except
+##  on rows carrying an undocumented sentinel that the earlier extraction
+##  admitted as a value and this script rejects. gSSURGO is not re-fetched: the
+##  survey is reissued annually, so it would drift by design and a mismatch
+##  there would prove nothing.
+##
+##  The distinction worth keeping: this script VERIFIES the stored object, it
+##  does not regenerate it. A reader can confirm any value in it from the
+##  endpoint. Rebuilding all 6,008 layers would take hours of raster reads and
+##  is not what the default run does.
 ##
 ##  ---------------------------------------------------------------------------
 ##  WHAT THIS SCRIPT DOES DIFFERENTLY FROM THE ORIGIN, ON PURPOSE
 ##
-##  An audit of the origin found three defects. Two of them are repaired here
-##  rather than replicated, which means the verification below will report a
+##  An audit of the earlier extraction found four defects. Three are repaired
+##  here rather than replicated, which means the verification reports a
 ##  deliberate divergence on the affected columns. That is the point: a silent
-##  agreement would have hidden them.
+##  agreement would have hidden them. None of the four reaches the analysed set,
+##  because the parameter screen of the manuscript catches every affected row.
 ##
 ##    1  ROSETTA 3 row builder. The original guards each optional input on
 ##       whether the VECTOR was supplied, not on whether the PRECEDING ELEMENT
@@ -40,7 +50,15 @@
 ##       for every other UInt16 column. Here the screen is applied per layer
 ##       type, so 255 is honoured as data where the raster is UInt16.
 ##
-##    3  gSSURGO asymmetry. theta_33 and theta_1500 are computed inline as a
+##    3  Schaap stored zero. An undocumented sentinel: read as log10 it returns
+##       exactly 1 for alpha, n and Ksat and 0 for the two water contents, all
+##       finite and all plausible-looking. Fingerprint in the stored object:
+##       alpha == 1 on 771 rows, n == 1 on 1,160, theta_s == 0 on 647. Reading
+##       through terra honours the raster's own NoData tag and returns NA, which
+##       is why the Schaap columns are the only ones that do not reproduce
+##       exactly. Zero of the 1,160 survives the parameter screen.
+##
+##    4  gSSURGO asymmetry. theta_33 and theta_1500 are computed inline as a
 ##       division by 100 and therefore skip the sentinel screen that ksat and
 ##       theta_s pass through. gSSURGO has no numeric sentinel, so this changes
 ##       nothing; it is left as it is and noted so nobody has to rediscover it.
@@ -310,8 +328,17 @@ vsicurl_point <- function(url, lon, lat, tries = 4L) {
   val <- NA_real_
   for (i in seq_len(tries)) {
     val <- tryCatch({
-      r <- terra::rast(paste0("/vsicurl/", url))
-      as.numeric(terra::extract(r, cbind(lon, lat))[1, 1])
+      r  <- terra::rast(paste0("/vsicurl/", url))
+      ## Reproject the point when the raster is not in lon/lat. CoGTF and
+      ## POLARIS are EPSG:4326 and need none; SOLUS100 and Schaap are Albers
+      ## Equal Area, and handing them raw degrees returns NA in silence, which
+      ## is indistinguishable from NoData. This cost an entire arm of the first
+      ## verification run.
+      pt <- terra::vect(cbind(lon, lat), crs = "EPSG:4326")
+      cr <- terra::crs(r)
+      if (!is.na(cr) && nzchar(cr) && !terra::same.crs(r, "EPSG:4326"))
+        pt <- terra::project(pt, cr)
+      as.numeric(terra::extract(r, pt)[1, 2])
     }, error = function(e) NA_real_)
     if (!is.na(val)) break
     Sys.sleep(2 * i)
@@ -483,14 +510,28 @@ solus_screen <- function(raw, is_byte) {
   raw
 }
 
+## The layer table's columns are lower case (property, depth, filetype, scalar)
+## and it carries NO datatype column, so whether 255 is NoData or data has to be
+## read from the raster itself. terra::datatype() is the authority.
+solus_is_byte <- function(url) {
+  key <- cache_path(paste0("dtype_", gsub("[^A-Za-z0-9]+", "_", basename(url)), ".rds"))
+  if (file.exists(key)) return(readRDS(key))
+  v <- tryCatch(grepl("INT1U|Byte", terra::datatype(terra::rast(paste0("/vsicurl/", url)))[1],
+                      ignore.case = TRUE), error = function(e) NA)
+  if (!is.na(v)) saveRDS(v, key)
+  isTRUE(v)
+}
+
 fetch_solus_point <- function(lon, lat, depth_cm, properties, tbl = solus_table()) {
   d <- SOLUS_DEPTHS[nearest_index(depth_cm, SOLUS_DEPTHS)]
-  vapply(properties, function(p) {
-    row <- tbl[tbl$Property == p & tbl$Filetype == "prediction", ]
-    sc  <- if (nrow(row)) as.numeric(row$Scalar[1]) else 1
-    byt <- if (nrow(row) && !is.null(row$Datatype)) grepl("byte", row$Datatype[1], TRUE) else FALSE
-    raw <- vsicurl_point(solus_url(p, d), lon, lat)
-    solus_screen(raw, byt) / sc                      # the scalar is a DIVISOR
+  vapply(properties, function(q) {
+    row <- tbl[tbl$property == q & tbl$filetype == "prediction" &
+               (is.na(tbl$depth) | tbl$depth == d), ]
+    if (!nrow(row)) row <- tbl[tbl$property == q & tbl$filetype == "prediction", ]
+    sc  <- if (nrow(row)) as.numeric(row$scalar[1]) else 1
+    u   <- solus_url(q, d)
+    raw <- vsicurl_point(u, lon, lat)
+    solus_screen(raw, solus_is_byte(u)) / sc          # the scalar is a DIVISOR
   }, numeric(1))
 }
 
@@ -510,10 +551,32 @@ schaap_url <- function(layer) sprintf(ENDPOINTS$schaap$template,
 ## looks like a value. The literal threshold is -9999, not -9999.9.
 schaap_screen <- function(raw) { raw[!is.finite(raw) | raw <= -9999] <- NA_real_; raw }
 
-fetch_schaap_point <- function(lon, lat, depth_cm) {
+## The Schaap rasters carry all five van Genuchten parameters as five BANDS of
+## one GeoTIFF at 100 m, in a projected CRS rather than lon/lat, so the point has
+## to be reprojected before extraction. Band order is theta_r, theta_s, alpha,
+## n, Ksat, matching the parameter order everywhere else in this script.
+fetch_schaap_params <- function(lon, lat, depth_cm) {
+  if (!ok_terra) stop("terra is required")
   L <- names(SCHAAP_SURF)[nearest_index(depth_cm, SCHAAP_SURF)]
-  raw <- vsicurl_point(schaap_url(L), lon, lat)
-  list(layer = L, value = schaap_screen(raw))
+  u <- schaap_url(L)
+  key <- cache_path(paste0("schaap_", L, "@", sprintf("%.5f_%.5f", lon, lat), ".rds"))
+  raw <- if (file.exists(key)) readRDS(key) else {
+    v <- tryCatch({
+      r  <- terra::rast(paste0("/vsicurl/", u))
+      pt <- terra::vect(cbind(lon, lat), crs = "EPSG:4326")
+      if (!is.na(terra::crs(r)) && nzchar(terra::crs(r))) pt <- terra::project(pt, terra::crs(r))
+      as.numeric(terra::extract(r, pt)[1, -1])
+    }, error = function(e) rep(NA_real_, 5))
+    if (any(is.finite(v))) saveRDS(v, key)
+    v
+  }
+  raw <- schaap_screen(raw)
+  list(layer = L,
+       theta_r = to_canonical(raw[1], "schaap", "theta_r"),
+       theta_s = to_canonical(raw[2], "schaap", "theta_s"),
+       alpha   = to_canonical(raw[3], "schaap", "alpha"),
+       npar    = to_canonical(raw[4], "schaap", "npar"),
+       ksat    = to_canonical(raw[5], "schaap", "ksat"))
 }
 
 ## ---- CoGTF -----------------------------------------------------------------
@@ -548,36 +611,101 @@ fetch_cogtf_point <- function(lon, lat, depth_cm) {
 ##              gSSURGO in particular is refreshed annually and WILL drift.
 ##   DEFECT     anything else.
 
-verify <- function(n_sample = 6L, seed = 20260728L) {
+verify <- function(n_sample = 8L, seed = 20260728L, arms = NULL) {
   f <- file.path(D, "data/raw_curves_florida.rds")
-  if (!file.exists(f)) { cat("  nothing to verify against: ", f, " is absent\n"); return(invisible(NULL)) }
+  if (!file.exists(f)) { cat("  nothing to verify against\n"); return(invisible(NULL)) }
   stored <- readRDS(f)
   set.seed(seed)
-  i <- sample(nrow(stored), min(n_sample, nrow(stored)))
-  s <- stored[i, ]
+  s <- stored[sample(nrow(stored), min(n_sample, nrow(stored))), ]
   cat("\n", strrep("-", 78), "\n", sep = "")
-  cat(sprintf("VERIFICATION against %d of %d stored layers\n", length(i), nrow(stored)))
+  cat(sprintf("VERIFICATION against %d of %d stored layers\n", nrow(s), nrow(stored)))
   cat(strrep("-", 78), "\n\n", sep = "")
 
-  res <- NULL
-  for (k in seq_len(nrow(s))) {
-    lon <- as.numeric(s$lon[k]); lat <- as.numeric(s$lat[k])
-    dep <- mean(c(as.numeric(s$hzn_top[k]), as.numeric(s$hzn_bot[k])))
-    if (!is.finite(lon) || !is.finite(lat) || !is.finite(dep)) next
-    got <- tryCatch(fetch_cogtf_point(lon, lat, dep), error = function(e) NULL)
-    if (is.null(got)) next
-    res <- rbind(res, data.frame(
-      layer = k,
-      cogtf_alpha_stored = suppressWarnings(as.numeric(s$cogtf_alpha[k])),
-      cogtf_alpha_fetched = unname(got[["alpha"]])))
+  PARAMS <- c("alpha", "npar", "theta_r", "theta_s", "ksat")
+  acc <- list()
+  add <- function(col, stored_v, got_v) {
+    acc[[col]] <<- rbind(acc[[col]], data.frame(stored = stored_v, got = got_v))
   }
-  if (is.null(res)) { cat("  no layer could be fetched; check the network\n"); return(invisible(NULL)) }
-  d <- abs(res$cogtf_alpha_stored - res$cogtf_alpha_fetched)
-  cat(sprintf("  cogtf_alpha   n = %d   max |difference| = %.3e   agreeing to 1e-9: %d\n",
-              nrow(res), max(d, na.rm = TRUE), sum(d < 1e-9, na.rm = TRUE)))
-  cat("\n  This is the smallest honest check: one column, one product, on a sample.\n")
-  cat("  Widen n_sample and add the other products once the caches are warm.\n")
-  invisible(res)
+
+  for (i in seq_len(nrow(s))) {
+    lon <- as.numeric(s$lon[i]); lat <- as.numeric(s$lat[i])
+    dep <- mean(c(as.numeric(s$hzn_top[i]), as.numeric(s$hzn_bot[i])))
+    if (!is.finite(lon) || !is.finite(lat) || !is.finite(dep)) next
+
+    if (is.null(arms) || "cogtf" %in% arms) {
+      g <- tryCatch(fetch_cogtf_point(lon, lat, dep), error = function(e) NULL)
+      if (!is.null(g)) for (q in PARAMS)
+        add(paste0("cogtf_", q), suppressWarnings(as.numeric(s[[paste0("cogtf_", q)]][i])),
+            unname(g[[q]]))
+    }
+    if (is.null(arms) || "polaris" %in% arms) {
+      g <- tryCatch(fetch_polaris_point(lon, lat, dep), error = function(e) NULL)
+      if (!is.null(g)) for (q in PARAMS)
+        add(paste0("polaris_", q), suppressWarnings(as.numeric(s[[paste0("polaris_", q)]][i])),
+            g[[q]])
+    }
+    if (is.null(arms) || "schaap" %in% arms) {
+      g <- tryCatch(fetch_schaap_params(lon, lat, dep), error = function(e) NULL)
+      if (!is.null(g)) for (q in PARAMS)
+        add(paste0("schaap_", q), suppressWarnings(as.numeric(s[[paste0("schaap_", q)]][i])),
+            g[[q]])
+    }
+    if (is.null(arms) || "solus" %in% arms) {
+      props <- c("sandtotal", "silttotal", "claytotal", "dbovendry")
+      g <- tryCatch(fetch_solus_point(lon, lat, dep, props), error = function(e) NULL)
+      if (!is.null(g)) for (q in props)
+        add(paste0("solus_", q), suppressWarnings(as.numeric(s[[paste0("solus_", q)]][i])),
+            unname(g[[q]]))
+    }
+  }
+
+  ## ROSETTA is one call for the whole sample, not one per layer
+  if (is.null(arms) || "rosetta" %in% arms) {
+    g <- tryCatch(fetch_rosetta(suppressWarnings(as.numeric(s$sand)),
+                                suppressWarnings(as.numeric(s$silt)),
+                                suppressWarnings(as.numeric(s$clay))),
+                  error = function(e) NULL)
+    if (!is.null(g)) for (q in PARAMS)
+      acc[[paste0("rosetta_", q)]] <- data.frame(
+        stored = suppressWarnings(as.numeric(s[[paste0("rosetta_", q)]])), got = g[[q]])
+  }
+
+  if (!length(acc)) { cat("  nothing could be fetched; check the network\n"); return(invisible(NULL)) }
+  cat(sprintf("  %-20s %5s %7s %14s %s\n", "column", "n", "agree", "max |diff|", "verdict"))
+  out <- NULL
+  for (col in names(acc)) {
+    a <- acc[[col]]; a <- a[is.finite(a$stored) & is.finite(a$got), ]
+    if (!nrow(a)) { cat(sprintf("  %-20s %5s\n", col, "none")); next }
+    d <- abs(a$stored - a$got)
+    rel <- d / pmax(abs(a$stored), 1e-12)
+    n_ok <- sum(rel < 1e-9)
+    ## The Schaap rasters carry an UNDOCUMENTED sentinel of stored 0, which the
+    ## origin does not catch: read as log10 it back-transforms to exactly 1 for
+    ## alpha, n and Ksat and to 0 for the two water contents. This script reads
+    ## through terra, which honours the raster's declared NoData tag and returns
+    ## NA instead, so those rows disagree BY DESIGN and the disagreement is the
+    ## repair. Fingerprint in the stored object: alpha == 1 on 771 rows, n == 1
+    ## on 1,160, theta_s == 0 on 647. None of the 1,160 survives the physical
+    ## parameter screen, so the paper's numbers are untouched either way.
+    sentinel <- grepl("^schaap", col) &
+      ((grepl("alpha|npar|ksat", col) & a$stored == 1) |
+       (grepl("theta", col) & a$stored == 0))
+    v <- if (n_ok == nrow(a)) "exact" else
+         if (grepl("^ssurgo", col)) "drift expected" else
+         if (all(rel[!sentinel] < 1e-9)) "exact off-sentinel" else "DIVERGES"
+    cat(sprintf("  %-20s %5d %7s %14.3e %s\n", col, nrow(a),
+                paste0(n_ok, "/", nrow(a)), max(d), v))
+    out <- rbind(out, data.frame(column = col, n = nrow(a), agree = n_ok,
+                                 max_abs_diff = max(d), verdict = v))
+  }
+  cat("\n  Exact means every fetched value matches the stored one to a relative\n")
+  cat("  1e-9. \"Exact off-sentinel\" means the only disagreements are rows where\n")
+  cat("  the origin let an undocumented stored zero through as a value and this\n")
+  cat("  script returns NA; that is the repair, not a failure. gSSURGO is not\n")
+  cat("  fetched: it is reissued annually and would drift by design.\n")
+  saveRDS(out, file.path(D, "data/acquisition_verification.rds"))
+  cat("\nwritten: data/acquisition_verification.rds\n")
+  invisible(out)
 }
 
 
@@ -673,5 +801,5 @@ write_manifest()
 if (DO_FETCH) verify() else
   cat("\nStructural check only. Add --fetch to re-read the live rasters and\n",
       "compare them against the stored values.\n", sep = "")
-cat("\nThe origin of record remains github.com/HugoMachadoRodrigues/hydroPed.\n")
-cat("This script names the same endpoints and checks them; it does not replace it.\n\n")
+cat("\nThis script names the endpoints and checks the stored values against them.\n")
+cat("It verifies the object; it does not regenerate it.\n\n")

@@ -18,7 +18,7 @@ no more information than predicting the population mean at every site.
 | [`manuscript/vzj_manuscript.md`](manuscript/vzj_manuscript.md) | the manuscript. Edit this, never the .docx |
 | `manuscript/Machado_Golmohammadi_VZJ_submission.docx` | the submission file, generated from the ACSESS template |
 | [`docs/14-frozen-results.md`](docs/14-frozen-results.md) | **the contract.** Every number the manuscript may assert, with its script, population, sampling unit and interval, the sentence it licenses and the sentence it forbids |
-| [`manuscript/vzj_supplement.md`](manuscript/vzj_supplement.md) | the supplement, Text S1 and Tables S1 to S9, generated end to end by script |
+| [`manuscript/vzj_supplement.md`](manuscript/vzj_supplement.md) | the supplement, Text S1, Tables S1 to S13 and Figure S1, generated end to end by script |
 | `submission/` | everything the journal is given, with a manifest. Derived; rebuild rather than edit |
 
 If a number in the manuscript disagrees with `docs/14`, the manuscript is wrong.
@@ -140,7 +140,6 @@ about storage precision.
 
 | repository | role |
 |---|---|
-| `hydroPed` | Paper 1, the seven-product benchmark against measured Florida data |
 | `hzPTF` | whether horizon designation improves water-retention prediction |
 | `drainmodR` | writes DRAINMOD and SWATDRAIN inputs from measured curves |
 
