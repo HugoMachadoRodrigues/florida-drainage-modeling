@@ -1272,9 +1272,13 @@ will be made publicly available at
 https://github.com/HugoMachadoRodrigues/florida-drainage-modeling on acceptance,
 and are available from the corresponding author before then; the GSHP extract is
 redistributed there under that license with attribution to its authors. Product
-extractions rely on POLARIS, gSSURGO via Soil Data Access, the ROSETTA 3
-interface, SOLUS100, CoGTF and the maps of Schaap et al. (2024); the access route
-for each is documented in the code.
+extractions rely on POLARIS v1.0, gSSURGO via Soil Data Access, the ROSETTA 3
+interface, SOLUS100, CoGTF and the maps of Schaap et al. (2024). The endpoint of
+each, the unit conversion it requires and the rule matching a measured horizon to
+its native depth interval are given in `analysis/00_acquire_products.R`, which
+also re-fetches from those endpoints and checks the stored values against them.
+The extraction itself was performed with the companion package hydroPed
+(https://github.com/HugoMachadoRodrigues/hydroPed), released with this work.
 
 ## Author Contributions
 

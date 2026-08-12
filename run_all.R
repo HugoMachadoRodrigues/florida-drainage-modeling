@@ -13,6 +13,12 @@
 ##   target_family         ->  release_threshold, which reads its texture covariates
 ## and vzj_supplement must come after every script that writes an object it reads.
 ##
+## Provenance sits outside this chain, in analysis/00_acquire_products.R, which
+## names the endpoint of every product and checks the stored values against them.
+## It is not a step here because a full fetch moves gigabytes and takes hours:
+##   Rscript analysis/00_acquire_products.R --urls     every endpoint, no network
+##   Rscript analysis/00_acquire_products.R --verify   check the cache
+##
 ## Timings on a 2026 laptop: the whole chain is about four minutes, of which
 ## reference_reliability is roughly half, because it refits the reference forty
 ## times. No other step takes longer than half a minute.
