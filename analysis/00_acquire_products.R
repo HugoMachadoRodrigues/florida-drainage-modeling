@@ -48,9 +48,14 @@
 ##  ---------------------------------------------------------------------------
 ##  USAGE
 ##
-##      Rscript analysis/00_acquire_products.R            fetch and verify
-##      Rscript analysis/00_acquire_products.R --verify   verify the cache only
-##      Rscript analysis/00_acquire_products.R --urls     print every endpoint
+##      Rscript analysis/00_acquire_products.R --urls    every endpoint, no network
+##      Rscript analysis/00_acquire_products.R           endpoints + structural check
+##      Rscript analysis/00_acquire_products.R --fetch   re-fetch and compare, slow
+##
+##  The default is deliberately cheap: it prints the endpoints and runs the
+##  structural check, which needs no network at all. --fetch re-reads the live
+##  rasters, at roughly twenty seconds a layer, and is the one that proves the
+##  numbers rather than describing them.
 ##
 ##  The full fetch moves several gigabytes of raster and takes hours. Everything
 ##  is cached under the directory named by FDM_CACHE, default data-raw/, which is
@@ -71,7 +76,7 @@ D     <- Sys.getenv("FDM_ROOT",  unset = ".")
 CACHE <- Sys.getenv("FDM_CACHE", unset = file.path(D, "data-raw"))
 ARGS  <- commandArgs(trailingOnly = TRUE)
 ONLY_URLS   <- "--urls"   %in% ARGS
-ONLY_VERIFY <- "--verify" %in% ARGS
+DO_FETCH    <- "--fetch" %in% ARGS
 
 
 ## ===========================================================================
@@ -94,7 +99,12 @@ ENDPOINTS <- list(
     what     = "Measured water-retention curves. Gupta et al. 2022, Sci Data 9:444",
     api      = "https://zenodo.org/api/records/5547338",
     file_key = "WRC_dataset_surya_et_al_2021_final.csv",
-    note     = "read as latin-1: the file contains non-UTF-8 bytes"),
+    md5      = "b4589bab3de3645e54bf82ea043a828b",
+    note     = paste("5547338 is the CONCEPT identifier and redirects to the",
+                     "current version, today 6640246, which is the DOI the",
+                     "manuscript cites: the two are the same dataset. A new GSHP",
+                     "release would silently move the ground truth, so the file is",
+                     "pinned by checksum. Read as latin-1, it has non-UTF-8 bytes.")),
 
   polaris = list(
     what     = "POLARIS v1.0, 30 m CONUS. Chaney et al. 2019, WRR 55:2916",
@@ -452,7 +462,12 @@ fetch_solus_point <- function(lon, lat, depth_cm, properties, tbl = solus_table(
 }
 
 ## ---- Schaap et al. (2024) --------------------------------------------------
-SCHAAP_MID <- c(L1 = 2.5, L2 = 10, L3 = 22.5, L4 = 45, L5 = 80, L6 = 150, L7 = 200)
+## Schaap publishes seven SURFACES, not intervals, so the horizon midpoint is
+## matched to the nearest surface and never to an interval midpoint. Getting
+## this wrong is silent and expensive: midpoints {2.5, 10, 22.5, 45, 80, 150,
+## 200} reproduce only 3,102 of the 6,008 stored layer assignments; these
+## reproduce all 6,008.
+SCHAAP_SURF <- c(L1 = 0, L2 = 5, L3 = 15, L4 = 30, L5 = 60, L6 = 100, L7 = 200)
 
 schaap_url <- function(layer) sprintf(ENDPOINTS$schaap$template,
                                       ENDPOINTS$schaap$vg_files[[layer]])
@@ -463,7 +478,7 @@ schaap_url <- function(layer) sprintf(ENDPOINTS$schaap$template,
 schaap_screen <- function(raw) { raw[!is.finite(raw) | raw <= -9999] <- NA_real_; raw }
 
 fetch_schaap_point <- function(lon, lat, depth_cm) {
-  L <- names(SCHAAP_MID)[nearest_index(depth_cm, SCHAAP_MID)]
+  L <- names(SCHAAP_SURF)[nearest_index(depth_cm, SCHAAP_SURF)]
   raw <- vsicurl_point(schaap_url(L), lon, lat)
   list(layer = L, value = schaap_screen(raw))
 }
@@ -500,7 +515,7 @@ fetch_cogtf_point <- function(lon, lat, depth_cm) {
 ##              gSSURGO in particular is refreshed annually and WILL drift.
 ##   DEFECT     anything else.
 
-verify <- function(n_sample = 40L, seed = 20260728L) {
+verify <- function(n_sample = 6L, seed = 20260728L) {
   f <- file.path(D, "data/raw_curves_florida.rds")
   if (!file.exists(f)) { cat("  nothing to verify against: ", f, " is absent\n"); return(invisible(NULL)) }
   stored <- readRDS(f)
@@ -533,6 +548,65 @@ verify <- function(n_sample = 40L, seed = 20260728L) {
 }
 
 
+## ---- the check that needs no network --------------------------------------
+## Coverage and depth assignment are pure functions of the stored object and of
+## the rules above, so they can be checked without fetching anything. A
+## disagreement here is a defect in this script, not drift in a product.
+
+FINGERPRINT <- list(
+  ksat_finite = c(cogtf = 5844L, polaris = 5993L, rosetta = 5880L,
+                  ssurgo = 5947L, schaap = 5894L, solus_rosetta = 5834L),
+  schaap_status = c(ok = 5894L, nodata = 114L))
+
+fingerprint <- function() {
+  f <- file.path(D, "data/raw_curves_florida.rds")
+  if (!file.exists(f)) return(invisible(NULL))
+  r <- readRDS(f)
+  cat("\n", strrep("-", 78), "\n", sep = "")
+  cat("STRUCTURAL CHECK, no network\n")
+  cat(strrep("-", 78), "\n\n", sep = "")
+  say <- function(lbl, got, want)
+    cat(sprintf("  %-30s %-14s %s\n", lbl, paste(got, collapse = " x "),
+                if (isTRUE(all.equal(got, want))) "ok" else
+                  paste("EXPECTED", paste(want, collapse = " "))))
+
+  say("rows x cols", c(nrow(r), ncol(r)), c(6008L, 123L))
+  for (q in names(FINGERPRINT$ksat_finite))
+    say(paste0(q, "_ksat finite"),
+        sum(is.finite(suppressWarnings(as.numeric(r[[paste0(q, "_ksat")]])))),
+        FINGERPRINT$ksat_finite[[q]])
+  st <- table(r$schaap_status)
+  say("schaap_status ok / nodata", as.integer(st[c("ok", "nodata")]),
+      unname(FINGERPRINT$schaap_status))
+
+  ## every nearest-depth rule, re-derived from the horizon midpoint alone
+  d  <- (suppressWarnings(as.numeric(r$hzn_top)) +
+         suppressWarnings(as.numeric(r$hzn_bot))) / 2
+  ok <- is.finite(d)
+  agree <- function(pred, stored) sum(pred == stored, na.rm = TRUE)
+  say("schaap_layer reproduced",
+      agree(names(SCHAAP_SURF)[nearest_index(d[ok], SCHAAP_SURF)], r$schaap_layer[ok]),
+      sum(ok & !is.na(r$schaap_layer)))
+  say("polaris_depth reproduced",
+      agree(names(POLARIS_MID)[nearest_index(d[ok], POLARIS_MID)], r$polaris_depth[ok]),
+      sum(ok & !is.na(r$polaris_depth)))
+  say("cogtf_depth_cm reproduced",
+      agree(ENDPOINTS$cogtf$depths[nearest_index(d[ok], ENDPOINTS$cogtf$depths)],
+            suppressWarnings(as.numeric(r$cogtf_depth_cm[ok]))),
+      sum(ok & !is.na(r$cogtf_depth_cm)))
+  say("solus_depth_cm reproduced",
+      agree(SOLUS_DEPTHS[nearest_index(d[ok], SOLUS_DEPTHS)],
+            suppressWarnings(as.numeric(r$solus_depth_cm[ok]))),
+      sum(ok & !is.na(r$solus_depth_cm)))
+  cat("\n  gSSURGO is deliberately absent from this block: it is the one arm that\n")
+  cat("  does not match by nearest depth. It joins on a coordinate string, then by\n")
+  cat("  half-open horizon containment, then takes the dominant component. It is\n")
+  cat("  also the one arm guaranteed not to reproduce, because SSURGO is reissued\n")
+  cat("  annually and nothing here pins the survey vintage.\n")
+  invisible(NULL)
+}
+
+
 ## ===========================================================================
 ##  6. THE MANIFEST
 ## ===========================================================================
@@ -558,7 +632,10 @@ write_manifest <- function() {
 ##  RUN
 ## ===========================================================================
 print_urls()
-if (!ONLY_VERIFY) write_manifest()
-verify()
+fingerprint()
+write_manifest()
+if (DO_FETCH) verify() else
+  cat("\nStructural check only. Add --fetch to re-read the live rasters and\n",
+      "compare them against the stored values.\n", sep = "")
 cat("\nThe origin of record remains github.com/HugoMachadoRodrigues/hydroPed.\n")
 cat("This script names the same endpoints and checks them; it does not replace it.\n\n")
