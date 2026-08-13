@@ -133,7 +133,12 @@ for (p in ORD) {
   tr <- suppressWarnings(as.numeric(m[[paste0(p, "_theta_r")]]))
   ts <- suppressWarnings(as.numeric(m[[paste0(p, "_theta_s")]]))
 
-  has <- is.finite(a) & is.finite(n) & is.finite(tr) & is.finite(ts)
+  ## A horizon that cannot enter the column cannot make the profile incomplete
+  ## either. Without this the flag counted SOLUS100+R3 at 458 while the analysis,
+  ## which drops those horizons, evaluated 459: a pre-screen count below its own
+  ## post-screen count, which is impossible.
+  thick <- suppressWarnings(as.numeric(m$hzn_bot) - as.numeric(m$hzn_top)) > 0
+  has <- (is.finite(a) & is.finite(n) & is.finite(tr) & is.finite(ts)) | !thick
   P[[paste0("pre_", p)]] <- as.logical(tapply(has, m$profile_id, all)[ids])
   P[[paste0("cov_", p)]] <- P$profile_id %in%
                             R$profile_id[is.finite(R[[paste0(p, ".c")]])]

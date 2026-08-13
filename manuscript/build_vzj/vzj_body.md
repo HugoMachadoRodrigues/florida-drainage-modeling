@@ -232,7 +232,7 @@ benchmark.
 |---|---|---|---|---|
 | POLARIS | Random forest (DSMART-HPC) | environmental covariates, SSURGO | 30 m | 577 |
 | ROSETTA 3 | Neural network, 1,000 bootstrap replicas | measured sand, silt, clay (R3H2) | point | 554 |
-| SOLUS100 + ROSETTA 3 | Tree ensemble feeding a neural network | covariates to particle size and bulk density, then R3H3 | 100 m | 458 |
+| SOLUS100 + ROSETTA 3 | Tree ensemble feeding a neural network | covariates to particle size and bulk density, then R3H3 | 100 m | 459 |
 | Schaap et al. (2024) | Neural network on machine-learned maps | SoilGrids+ property maps (R3H3) | 100 m, 7 depths | 552 |
 | gSSURGO ‡ | Not learned; curve reconstructed here | expert-delineated map unit components | polygon | 309 |
 | CoGTF † | Random forest | environmental covariates, global | 1 km | 553 |
