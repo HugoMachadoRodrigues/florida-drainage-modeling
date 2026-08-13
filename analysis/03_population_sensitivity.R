@@ -40,6 +40,14 @@ d1 <- function(v) if (!any(is.finite(v))||max(v,na.rm=TRUE)<1) NA_real_ else
 W <- as.matrix(m[, paste0("w.", HD)])
 one <- function(q) {
   ix <- which(m$profile_id==q); ix <- ix[order(m$hzn_top[ix])]
+  ## A horizon with bot <= top describes no soil, so it can never contain a grid
+  ## point and would only ever be reached by the nearest-horizon fallback below.
+  ## Dropping it keeps that fallback for genuine gaps instead of letting it build
+  ## a column out of nothing. Florida_dataset110 has four such horizons and no
+  ## others, so its whole column was synthetic.
+  ix <- ix[is.finite(m$hzn_top[ix]) & is.finite(m$hzn_bot[ix]) &
+           m$hzn_bot[ix] > m$hzn_top[ix]]
+  if (length(ix) < 2) return(NULL)
   if (any(!is.finite(m$hzn_top[ix])|!is.finite(m$hzn_bot[ix]))) return(NULL)
   li <- vapply(HG, function(z){ j <- which(m$hzn_top[ix]<=z & m$hzn_bot[ix]>z)
     if(length(j)) j[1] else which.min(ifelse(z<m$hzn_top[ix], m$hzn_top[ix]-z, z-m$hzn_bot[ix]))},1L)
@@ -89,15 +97,15 @@ stat <- function(d, col) { ok <- is.finite(d$obs)&is.finite(d[[col]])
     rmse=sqrt(mean((y-x)^2)), nse=nse_db(x,y), span=diff(unname(quantile(y,c(.01,.99))))) }
 
 cat("\n=== the unrestricted run against the published population ===\n\n")
-cat(sprintf("%-16s %26s %26s\n","", "eligible 579", "all profiles"))
+cat(sprintf("%-16s %26s %26s\n","", sprintf("eligible %d", sum(RA$elig)), "all profiles"))
 cat(sprintf("%-16s %7s %7s %7s %7s  %7s %7s %7s %7s\n","product",
             "n","trimSD","rho","dbNSE","n","trimSD","rho","dbNSE"))
 E <- RA[RA$elig, ]
 for (p in names(PR)) { a <- stat(E,cc(p)); b <- stat(RA,cc(p))
   cat(sprintf("%-16s %7.0f %7.3f %+7.3f %7.2f  %7.0f %7.3f %+7.3f %7.2f\n", PR[[p]],
       a[1],a[2],a[3],a[5], b[1],b[2],b[3],b[5])) }
-cat(sprintf("\n  measured D1: SD %.2f cm on the eligible 579, %.2f cm on all %d\n",
-    sd(E$obs,na.rm=TRUE), sd(RA$obs,na.rm=TRUE), nrow(RA)))
+cat(sprintf("\n  measured D1: SD %.2f cm on the eligible %d, %.2f cm on all %d\n",
+    sd(E$obs,na.rm=TRUE), nrow(E), sd(RA$obs,na.rm=TRUE), nrow(RA)))
 cat(sprintf("  measured p1-p99 span: %.1f cm eligible, %.1f cm unrestricted\n",
     diff(quantile(E$obs,c(.01,.99),na.rm=TRUE)), diff(quantile(RA$obs,c(.01,.99),na.rm=TRUE))))
 cat(sprintf("  profile-median sand: SD %.2f points eligible, %.2f unrestricted\n",

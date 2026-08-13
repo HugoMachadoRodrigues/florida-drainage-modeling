@@ -57,7 +57,14 @@ for (j in seq_along(HD))
 ## ------------------------------------------------------------ the integrator
 prof_rows <- function(q) {
   ix <- which(m$profile_id == q); ix <- ix[order(m$hzn_top[ix])]
-  if (any(!is.finite(m$hzn_top[ix]) | !is.finite(m$hzn_bot[ix]))) return(NULL)
+  ## A horizon with bot <= top describes no soil, so it can never contain a grid
+  ## point and would only ever be reached by the nearest-horizon fallback below.
+  ## Dropping it keeps that fallback for genuine gaps instead of letting it build
+  ## a column out of nothing. Florida_dataset110 has four such horizons and no
+  ## others, so its whole column was synthetic.
+  ix <- ix[is.finite(m$hzn_top[ix]) & is.finite(m$hzn_bot[ix]) &
+           m$hzn_bot[ix] > m$hzn_top[ix]]
+  if (length(ix) < 2) return(NULL)
   li <- vapply(HG, function(z) { j <- which(m$hzn_top[ix] <= z & m$hzn_bot[ix] > z)
     if (length(j)) j[1] else which.min(ifelse(z < m$hzn_top[ix], m$hzn_top[ix]-z, z-m$hzn_bot[ix]))}, 1L)
   ix[li]

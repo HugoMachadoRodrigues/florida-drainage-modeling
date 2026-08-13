@@ -114,7 +114,15 @@ P$bh_top   <- as.numeric(tapply(bh_top_layer, m$profile_id,
 P$bh_thick <- as.numeric(tapply(bh_thk_layer, m$profile_id,
                      function(z) if (all(is.na(z))) NA else sum(z, na.rm = TRUE))[ids])
 
-P$eligible <- is.finite(P$frac85) & P$frac85 >= SAND_FRAC & P$nlayer >= MIN_LAYERS
+## Eligibility must match the definition the analysis uses, or this map marks a
+## population the paper does not evaluate. A horizon with no thickness cannot
+## enter the hydrostatic integral, so it does not count toward MIN_LAYERS here
+## either. Three profiles lose every horizon this way and one of them, otherwise
+## sandy enough, is why the eligible count is 578 and not 579.
+P$nlayer_thick <- as.numeric(tapply(
+  as.numeric(m$hzn_bot) - as.numeric(m$hzn_top), m$profile_id,
+  function(z) sum(z > 0, na.rm = TRUE))[ids])
+P$eligible <- is.finite(P$frac85) & P$frac85 >= SAND_FRAC & P$nlayer_thick >= MIN_LAYERS
 
 ## ------------------------------------------------- coverage, per product
 ## "pre" is whether the product supplied a complete parameter set on every layer
@@ -452,7 +460,7 @@ for (target in c("screen", "file")) {
   }
 
   segments(0, 1.34, 1.38, 1.34, col = "grey80", lwd = 1.0)
-  text(0, 1.00, "of the 579 eligible profiles, each product covers", adj = 0,
+  text(0, 1.00, sprintf("of the %d eligible profiles, each product covers", nrow(E)), adj = 0,
        cex = 1.08, font = 3, col = "grey25")
   post <- sort(colSums(COV), decreasing = TRUE)
   xs   <- seq(0.02, 0.88, length.out = length(post))

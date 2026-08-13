@@ -253,9 +253,13 @@ cat("Distinct values of D1 rounded to 0.1 cm, and the share of profiles receivin
 cat("one of the five commonest. An earlier version reported these on the native\n")
 cat("reference while every other quantity was clamped.\n\n")
 cat(sprintf("%-16s %10s %12s %14s\n", "series", "n", "distinct", "top-five share"))
+## head() rather than [1:5]: a series emitting fewer than five distinct values
+## would index past the end of the table, and sum() would carry the NA into the
+## share as a silent blank rather than failing. The margin is not as wide as it
+## looks, since the count of distinct values depends on the rounding one line up.
 disc <- function(v) { v <- round(v[is.finite(v)], 1)
   c(n = length(v), k = length(unique(v)),
-    share = sum(sort(table(v), decreasing = TRUE)[1:5])/length(v)) }
+    share = sum(head(sort(table(v), decreasing = TRUE), 5))/length(v)) }
 DISC <- rbind(MEASURED = disc(R$obs),
               t(vapply(names(PR), function(p) disc(R[[paste0(p, ".c")]]), numeric(3))))
 for (i in seq_len(nrow(DISC)))

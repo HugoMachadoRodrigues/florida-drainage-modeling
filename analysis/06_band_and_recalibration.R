@@ -100,6 +100,11 @@ for (p in names(PR)) { b <- BAND[[p]]
   for (i in seq_len(nrow(b))) cat(sprintf("%-16s %-13s %+8.3f (%+.2f,%+.2f) %+8s (%+.2f,%+.2f)\n",
       if (i == 1) PR[[p]] else "", b$target[i], b$rho[i], b$sim_lo[i], b$sim_hi[i],
       "", b$pw_lo[i], b$pw_hi[i])) }
+## The clustering counts travel with the object, so the supplement can state them
+## instead of carrying them as literals that go stale when the population moves.
+attr(BAND, "n_profiles")   <- nrow(TF)
+attr(BAND, "n_components") <- length(cl)
+attr(BAND, "largest_share") <- max(lengths(cl)) / nrow(TF)
 saveRDS(BAND, file.path(D, "data/target_family_band.rds"))
 
 cat("\n  Does the rise survive a band that covers the whole curve?\n")

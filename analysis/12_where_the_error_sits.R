@@ -19,7 +19,14 @@
 
 suppressWarnings(suppressMessages(library(stats)))
 set.seed(20260728)
-m <- readRDS("data/final_sandy_set.rds"); D1 <- readRDS("data/d1_all_eligible.rds")
+## The reference D1 comes from the object of record written by step 02, not from
+## data/d1_all_eligible.rds. That object is written by an unnumbered script that
+## run_all() does not run, so it drifts: after the zero-thickness guard it still
+## held 579 profiles while every other step held 578. Its raw_log column is the
+## same quantity as obs here, agreeing to 0 on every profile except the one the
+## guard corrected.
+m <- readRDS("data/final_sandy_set.rds"); D1 <- readRDS("data/d1_corrected.rds")
+D1$raw_log <- D1$obs
 num <- function(x) suppressWarnings(as.numeric(x))
 vg <- function(h,a,n,tr,ts) tr+(ts-tr)/(1+(a*h)^n)^(1-1/n)
 for (k in c("alpha","npar","theta_r","theta_s","hzn_top","hzn_bot")) m[[k]] <- num(m[[k]])
@@ -83,7 +90,11 @@ for (p in names(PR)) {
   for (v in mu) cat(sprintf("%12.3f", v))
   cat(sprintf("%12.3f %7.0f%%  (n=%d)\n", tot, 100*mu[1]/tot, sum(ok)))
 }
-saveRDS(do.call(rbind, BAND_OUT),
-        "data/band_contributions.rds")
+## The subset counts travel with the object so the supplement states them
+## rather than carrying them as literals.
+BAND_MAT <- do.call(rbind, BAND_OUT)
+attr(BAND_MAT, "n_in")  <- length(sel)
+attr(BAND_MAT, "n_out") <- nrow(D1) - length(sel)
+saveRDS(BAND_MAT, "data/band_contributions.rds")
 cat("\nCheck: the band means sum to the total by construction. The 'share 0-10'\n")
 cat("column is the top band as a fraction of the total excess.\n")

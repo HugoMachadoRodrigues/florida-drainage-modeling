@@ -298,6 +298,7 @@ for (s in SER) KR[[s]] <- krige(series(s), VE[[s]]$fit$p)
 
 MAP <- data.frame(
   series   = unname(NM[SER]),
+  n_loc    = vapply(SER, function(s) sum(is.finite(series(s))), 0),
   map_min  = vapply(SER, function(s) min(KR[[s]]$pred), 0),
   map_max  = vapply(SER, function(s) max(KR[[s]]$pred), 0),
   map_sd   = vapply(SER, function(s) sd(KR[[s]]$pred), 0),
@@ -311,12 +312,16 @@ rownames(MAP) <- NULL
 cat("\n", strrep("-", 78), "\n", sep = "")
 cat("3. WHAT THE KRIGED MAPS CARRY\n")
 cat(strrep("-", 78), "\n\n", sep = "")
-cat(sprintf("  %-15s %8s %8s %8s %10s %9s %9s %8s\n", "series", "map min",
-            "map max", "map SD", "kriging SD", "SD / ref", "r vs ref", "rho"))
+cat(sprintf("  %-15s %7s %8s %8s %8s %10s %9s %9s %8s\n", "series", "n loc",
+            "map min", "map max", "map SD", "kriging SD", "SD / ref", "r vs ref", "rho"))
 for (i in seq_len(nrow(MAP))) { z <- MAP[i, ]
-  cat(sprintf("  %-15s %8.1f %8.1f %8.2f %10.2f %9.3f %+9.3f %+8.3f\n", z$series,
-              z$map_min, z$map_max, z$map_sd, z$krige_sd, z$map_sd_ratio,
+  cat(sprintf("  %-15s %7.0f %8.1f %8.1f %8.2f %10.2f %9.3f %+9.3f %+8.3f\n", z$series,
+              z$n_loc, z$map_min, z$map_max, z$map_sd, z$krige_sd, z$map_sd_ratio,
               z$map_r, z$map_rho)) }
+cat("\n  The location counts differ by design: each series is kriged where it is\n")
+cat("  defined, so coverage and skill are not separated in these panels. The\n")
+cat("  comparison a reader should trust is the correlation, which is taken\n")
+cat("  between kriged surfaces on one common grid.\n")
 cat("\n  Read the correlation before the spread. Every product under test gives a\n")
 cat("  map that disagrees with the reference map, and gSSURGO does so while\n")
 cat(sprintf("  carrying %.0f%% of its variation: it varies in the wrong places, which is\n",
@@ -437,8 +442,9 @@ for (target in c("screen", "file")) {
   legend("center", bty = "n", cex = 0.85, adj = 0,
          legend = c(
            "Each map is kriged on its own",
-           "variogram, from the same 579",
-           "locations, on one colour scale.",
+           sprintf("variogram, from the %d to %d", min(MAP$n_loc), max(MAP$n_loc)),
+           "locations where that series is",
+           "defined, on one colour scale.",
            "",
            "Read the correlation before the",
            "spread: kriging shrinks toward the",

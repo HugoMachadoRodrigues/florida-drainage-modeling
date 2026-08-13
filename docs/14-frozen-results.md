@@ -51,7 +51,7 @@ uses no term the reader has not met.
 Two intermediate versions were tried and rejected. "Regional agreement without
 site discrimination in six soil hydraulic property products" asserts regional
 agreement of six products where Table 3 gives it for two: POLARIS is 13.8 cm out
-and gSSURGO 7.1 cm. "Regional agreement need not imply site discrimination in
+and gSSURGO 7.2 cm. "Regional agreement need not imply site discrimination in
 soil hydraulic products" fixed that but reads as a thesis statement built from
 two terms this paper defines, which a reader meets for the first time in the
 title. The **running title**, "Water-release depth in Florida sandy soils", is
@@ -68,10 +68,10 @@ unchanged throughout.
     6,008 layers with a full measured retention curve
     1,003 profiles represented
       992 with at least two measured layers
-      579 with >=70% of layers at sand >=85%          <- the eligible population
+      579 with >=70% of layers at sand >=85%; 578 build a column  <- the eligible population
 
-- **script** `01_final_sandy_analysis.R`, `d1_full_and_dispersion.R`
-- **object** `data/final_sandy_set.rds`, `data/d1_all_eligible.rds`
+- **script** `01_final_sandy_analysis.R`, `02_screen_and_d1.R`
+- **object** `data/final_sandy_set.rds`, `data/d1_corrected.rds`
 - **filters** sand ≥ 85% at layer level; ≥ 70% of a profile's layers sandy
 - **unit** layer for retention, profile for everything propagated
 - **texture** sand median 92.2% (IQR 80.2–96.2); 4,077 layers at sand ≥ 85%;
@@ -82,15 +82,15 @@ Subsets, each used only where required:
 
 | subset | n | why |
 |---|---|---|
-| eligible | 579 | headline D1 analysis, all products |
+| eligible | 578 | headline D1 analysis, all products |
 | reaching 30 cm | 320 | the 0–30 cm fixed-depth band decomposition needs D1_obs ≥ 30 |
 | common to all six | 78 after the screen, 84 before | main-text Table 4, a confirmation and never the headline |
-| per product | 229–578 | coverage differs; comparisons paired within product |
+| per product | 228–577 | coverage differs; comparisons paired within product |
 
-Product coverage: POLARIS 578, ROSETTA 3 555, CoGTF 554, SOLUS100+R3 459,
-gSSURGO 310, Schaap 229.
+Product coverage: POLARIS 577, ROSETTA 3 554, CoGTF 553, SOLUS100+R3 459,
+gSSURGO 309, Schaap 228.
 
-> **Allowed** "579 profiles in which at least 70% of measured layers contained
+> **Allowed** "578 profiles in which at least 70% of measured layers contained
 > ≥85% sand." / "Coverage differed among products, so every comparison was
 > paired within product against the same measured horizons."
 >
@@ -101,23 +101,23 @@ gSSURGO 310, Schaap 229.
 ### The 500-profile cap, retired
 
 A simple random, unstratified draw, `set.seed(7)`, reproducible and matching the
-stored result row for row; the 500 and the 79 left out were indistinguishable on
+stored result row for row; the 500 and the 78 left out were indistinguishable on
 sand, depth, layer count, layer thickness, θ at 3.5 cm and Bh frequency (all
 p ≥ 0.49). It bounded the runtime of the per-centimetre raw-point integration,
 not a λ grid. The integrator is now vectorised, the required heads take only
 150 distinct values, so a profile is one 150×150 matrix, and reproduces the
-stored result at **exactly zero difference**. All 579 are used; the median moved
+stored result at **exactly zero difference**. All 578 are used; the median moved
 31.8 → 31.7 cm.
 
 > **Allowed** in the reproducibility record only: "The final analysis used all
-> 579 eligible profiles."
+> 578 eligible profiles."
 >
 > **Forbidden** presenting 500 as the analysis population, or attributing the
 > cap to the λ grid.
 
 ### The 320-profile band subset
 
-Compositionally similar to the 259 excluded, sand 95.4 vs 95.5% (p = 0.19),
+Compositionally similar to the 258 excluded, sand 95.4 vs 95.5% (p = 0.19),
 depth 203 cm (p = 0.08), six layers (p = 0.51), Bh in 42 vs 46% (p = 0.32), and
 **intentionally later-releasing**, because D1_obs ≥ 30 cm is the criterion.
 
@@ -254,7 +254,7 @@ against |ΔD1|: ρ = 0.07–0.33, much weaker.
 
 Excess volume already released at each profile's **observed** D1, by the band it
 came from. The statistic is the band mean, so the bands add to the total exactly;
-**320 profiles** (per product 158–320 by coverage); all bands lie inside
+**320 profiles** (per product 158–319 by coverage); all bands lie inside
 0–D1_obs:
 
 **CLAMPED, and screened, from revision 4.** The product side had been integrating
@@ -263,11 +263,11 @@ inside every cell; and only α > 0, n > 1 were tested rather than the full scree
 
 | product | 0–10 cm | 10–20 | 20–30 | **total** | share 0–10 | n | total, native |
 |---|---|---|---|---|---|---|---|
-| POLARIS | 1.246 | 1.238 | 0.749 | **3.234** | 39% | 319 | 3.957 |
-| ROSETTA 3 | 0.758 | 0.474 | 0.128 | **1.359** | 56% | 314 | 1.367 |
+| POLARIS | 1.246 | 1.238 | 0.749 | **3.233** | 39% | 319 | 3.957 |
+| ROSETTA 3 | 0.758 | 0.473 | 0.128 | **1.359** | 56% | 314 | 1.367 |
 | SOLUS100+R3 | 1.098 | 0.631 | 0.159 | **1.888** | 58% | 255 | 1.892 |
-| Schaap | 0.045 | 0.124 | 0.029 | **0.198** | 23% | 158 | 0.234 |
-| gSSURGO | 0.613 | 0.686 | 0.397 | **1.696** | 36% | 167 | 2.185 |
+| Schaap | 0.045 | 0.124 | 0.029 | **0.197** | 23% | 158 | 0.233 |
+| gSSURGO | 0.613 | 0.686 | 0.397 | **1.696** | 36% | 167 | 2.184 |
 | CoGTF \* | 0.190 | 0.103 | −0.013 | **0.281** | 68% | 312 | 0.295 |
 
 > **Forbidden** the native-reference totals 3.949, 2.413, 1.892, 1.367, 0.234,
@@ -281,7 +281,7 @@ V_prod = 5.354; median excess 4.09 cm (IQR 3.24–5.03).
 >
 > **Forbidden** calling this a decomposition of the whole profile: it covers
 > 0–30 cm only. "POLARIS concentrates its error in the top 20 cm": its 0–10 cm
-> share is 38%, lower than ROSETTA's 56%. "ROSETTA errs uniformly over
+> share is 39%, lower than ROSETTA's 56%. "ROSETTA errs uniformly over
 > 0–150 cm": nothing was measured below 30 cm. Any table where band medians are
 > compared with a median of sums.
 
@@ -318,13 +318,13 @@ in Supplementary Table S4, nowhere else.
 
 | product | n | agreement (cm) | SD ratio | trimmed | IQR | Spearman (95% CI) | slope | **dbNSE** | **ceiling** | p99−p1 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| MEASURED | 579 | ref | ref | ref | ref | ref | ref | ref | ref | 41.6 |
-| POLARIS | 574 | −13.8 | 0.192 | 0.122 | 0.111 | +0.029 (−0.05, +0.11) | 0.00 | −0.029 | 0.0004 | 9.7 |
-| gSSURGO | 290 | −7.1 | 0.998 | 0.269 | 0.186 | **−0.288 (−0.40, −0.18)** | −0.11 | **−1.215** | **0** | 77.5 |
-| ROSETTA 3 | 555 | **−2.5** | 0.096 | **0.080** | 0.067 | +0.061 (−0.02, +0.14) | 0.00 | **−0.002** | **0.0015** | **4.2** |
-| SOLUS100+R3 | 459 | −3.4 | 0.136 | 0.101 | 0.101 | +0.004 (−0.09, +0.10) | −0.00 | −0.021 | **0** | 6.0 |
-| Schaap | 229 | +4.4 | 0.567 | 0.547 | 0.586 | −0.023 (−0.16, +0.11) | 0.01 | −0.307 | 0.0002 | 21.5 |
-| CoGTF \* | 554 | +0.7 | 0.759 | 0.703 | 0.665 | **+0.722 (+0.67, +0.77)** | 0.54 | **+0.510** | 0.5123 | 33.0 |
+| MEASURED | 578 | ref | ref | ref | ref | ref | ref | ref | ref | 41.6 |
+| POLARIS | 573 | −13.8 | 0.192 | 0.122 | 0.111 | +0.032 (−0.05, +0.12) | 0.00 | −0.029 | 0.0005 | 9.7 |
+| gSSURGO | 289 | −7.2 | 0.998 | 0.269 | 0.185 | **−0.280 (−0.39, −0.16)** | −0.10 | **−1.202** | **0** | 77.5 |
+| ROSETTA 3 | 554 | **−2.5** | 0.096 | **0.081** | 0.067 | +0.066 (−0.02, +0.15) | 0.00 | **−0.001** | **0.0017** | **4.2** |
+| SOLUS100+R3 | 459 | −3.6 | 0.136 | 0.102 | 0.102 | +0.001 (−0.10, +0.10) | −0.00 | −0.021 | **0** | 6.0 |
+| Schaap | 228 | +4.4 | 0.570 | 0.552 | 0.602 | −0.026 (−0.16, +0.10) | 0.01 | −0.315 | 0.0001 | 21.7 |
+| CoGTF \* | 553 | +0.7 | 0.760 | 0.704 | 0.676 | **+0.720 (+0.67, +0.77)** | 0.54 | **+0.509** | 0.5110 | 33.0 |
 
 **Screen counts.** The physical screen removes **70** gSSURGO layers (α above
 0.5 cm⁻¹, maximum 4.09e10) and 1,154 Schaap nodata sentinels. An earlier audit
@@ -338,9 +338,9 @@ records, which is why. SOLUS supplies its own on 5,952 layers, so that arm ran R
 
 **Discreteness**, on the **CLAMPED** columns of `data/d1_corrected.rds`, produced
 by `08_dispersion_and_reference.R`. Distinct values of D1 rounded to 0.1 cm, and the
-share of profiles in the five commonest: reference 283 of 579 (5%); ROSETTA 3
-**44 of 555 (41%)**; SOLUS100+R3 52 of 459 (33%); POLARIS 74 of 574 (25%);
-gSSURGO 90 of 290 (17%); Schaap 120 of 229 (11%); CoGTF 229 of 554 (6%). Report as
+share of profiles in the five commonest: reference 282 of 578 (5%); ROSETTA 3
+**44 of 554 (41%)**; SOLUS100+R3 52 of 459 (33%); POLARIS 74 of 573 (25%);
+gSSURGO 88 of 289 (17%); Schaap 121 of 228 (11%); CoGTF 229 of 553 (6%). Report as
 observed; the cause was not tested.
 
 > **Forbidden** the native-reference counts 43 / 54 / 76 / 99 / 108 / 237, which
@@ -357,11 +357,11 @@ Supplementary Table S4 only.
 | product | trimSD free | trimSD clamped | span free | span clamped | dbNSE free | dbNSE clamped |
 |---|---|---|---|---|---|---|
 | POLARIS | 0.126 | **0.122** | 9.7 | **9.7** | −0.031 | **−0.029** |
-| gSSURGO | 0.366 | **0.269** | 82.9 | **77.5** | −1.379 | **−1.215** |
-| ROSETTA 3 | 0.073 | **0.080** | 3.7 | **4.2** | −0.001 | **−0.002** |
-| SOLUS100+R3 | 0.098 | **0.101** | 5.5 | **6.0** | −0.018 | **−0.021** |
-| Schaap | 0.507 | **0.547** | 20.4 | **21.5** | −0.267 | **−0.307** |
-| CoGTF \* | 0.720 | **0.703** | 34.4 | **33.0** | +0.509 | **+0.510** |
+| gSSURGO | 0.367 | **0.269** | 82.9 | **77.5** | −1.366 | **−1.202** |
+| ROSETTA 3 | 0.074 | **0.081** | 3.7 | **4.2** | −0.001 | **−0.001** |
+| SOLUS100+R3 | 0.098 | **0.102** | 5.5 | **6.0** | −0.018 | **−0.021** |
+| Schaap | 0.512 | **0.552** | 20.5 | **21.7** | −0.274 | **−0.315** |
+| CoGTF \* | 0.721 | **0.704** | 34.4 | **33.0** | +0.507 | **+0.509** |
 
 > **Forbidden** the 3.7 cm span, which is the free-reference value; the paired
 > clamped span is **4.2 cm**. Mixing references within a row.
@@ -377,12 +377,12 @@ the single product responsible is gSSURGO.
 
 | product | SD | trimmed 5% | IQR | MAD | 0% | 1% | 2.5% | 5% | 10% | 20% |
 |---|---|---|---|---|---|---|---|---|---|---|
-| POLARIS | 0.192 | 0.122 | 0.111 | 0.104 | 0.192 | 0.145 | 0.130 | 0.122 | 0.119 | 0.112 |
-| gSSURGO | 0.998 | 0.269 | 0.186 | 0.185 | 0.998 | 0.674 | 0.317 | 0.269 | 0.214 | 0.179 |
-| ROSETTA 3 | 0.096 | 0.080 | 0.067 | 0.061 | 0.096 | 0.087 | 0.084 | 0.080 | 0.075 | 0.067 |
-| SOLUS100+R3 | 0.136 | 0.101 | 0.101 | 0.089 | 0.136 | 0.115 | 0.109 | 0.101 | 0.097 | 0.101 |
-| Schaap | 0.567 | 0.547 | 0.586 | 0.544 | 0.567 | 0.553 | 0.547 | 0.547 | 0.560 | 0.594 |
-| CoGTF \* | 0.759 | 0.703 | 0.665 | 0.675 | 0.759 | 0.719 | 0.712 | 0.703 | 0.694 | 0.657 |
+| POLARIS | 0.192 | 0.122 | 0.111 | 0.105 | 0.192 | 0.145 | 0.131 | 0.122 | 0.119 | 0.112 |
+| gSSURGO | 0.998 | 0.269 | 0.185 | 0.184 | 0.998 | 0.671 | 0.304 | 0.269 | 0.214 | 0.177 |
+| ROSETTA 3 | 0.096 | 0.081 | 0.067 | 0.061 | 0.096 | 0.087 | 0.084 | 0.081 | 0.075 | 0.067 |
+| SOLUS100+R3 | 0.136 | 0.102 | 0.102 | 0.089 | 0.136 | 0.115 | 0.109 | 0.102 | 0.098 | 0.101 |
+| Schaap | 0.570 | 0.552 | 0.602 | 0.555 | 0.570 | 0.557 | 0.551 | 0.552 | 0.565 | 0.600 |
+| CoGTF \* | 0.760 | 0.704 | 0.676 | 0.676 | 0.760 | 0.720 | 0.713 | 0.704 | 0.694 | 0.657 |
 
 The product ordering is identical at every fraction from **2.5%** upward. Only
 gSSURGO changes rank, and only when the trimming is switched off or nearly so.
@@ -399,31 +399,31 @@ gSSURGO changes rank, and only when the trimming is switched off or nearly so.
 
 - **script** `08_dispersion_and_reference.R` · **n = 78** after the screen, 84 before
 
-Reference on the common set: median 28.7 cm, SD 8.47, p1–p99 span 34.7 cm.
+Reference on the common set: median 29.1 cm, SD 8.48, p1–p99 span 34.7 cm.
 
 | product | agreement (cm) | trimmed γ | MAD γ | Spearman (95% CI) | dbNSE |
 |---|---|---|---|---|---|
-| POLARIS | −10.4 | 0.139 | 0.139 | **−0.327 (−0.50, −0.12)** | −0.132 |
-| gSSURGO | −3.5 | 0.495 | 0.409 | **−0.381 (−0.55, −0.18)** | −0.772 |
-| ROSETTA 3 | +1.0 | 0.090 | 0.074 | +0.018 (−0.21, +0.24) | −0.004 |
-| SOLUS100+R3 | −0.2 | 0.126 | 0.135 | −0.030 (−0.26, +0.20) | −0.023 |
-| Schaap | +7.0 | 0.532 | 0.427 | +0.026 (−0.21, +0.25) | −0.221 |
-| CoGTF \* | +2.1 | 0.727 | 0.725 | **+0.724 (+0.56, +0.83)** | +0.470 |
+| POLARIS | −10.8 | 0.138 | 0.135 | **−0.307 (−0.49, −0.11)** | −0.129 |
+| gSSURGO | −3.9 | 0.485 | 0.411 | **−0.371 (−0.53, −0.17)** | −0.680 |
+| ROSETTA 3 | +0.6 | 0.089 | 0.072 | +0.027 (−0.21, +0.25) | −0.003 |
+| SOLUS100+R3 | −0.6 | 0.127 | 0.133 | −0.062 (−0.29, +0.17) | −0.028 |
+| Schaap | +6.6 | 0.536 | 0.433 | −0.023 (−0.26, +0.21) | −0.268 |
+| CoGTF \* | +1.9 | 0.740 | 0.698 | **+0.723 (+0.57, +0.83)** | +0.476 |
 
-**POLARIS changes sign and becomes detectable on the common set.** On its own 574
-profiles it is +0.029 and not distinguishable from zero; here it is −0.327 with an
+**POLARIS changes sign and becomes detectable on the common set.** On its own 573
+profiles it is +0.032 and not distinguishable from zero; here it is −0.307 with an
 interval excluding zero. Two products, not one, carry a detectable inverse
 association on this subset.
 
 > **Allowed** "no product under test exceeds a trimmed dispersion ratio of 0.54,
 > none reaches a positive efficiency, and the benchmark keeps ρ = 0.72". /
-> "regional agreement improves for ROSETTA 3 and SOLUS on this subset, to 1.0 and
-> 0.2 cm, and they still order the profiles no better than chance."
+> "regional agreement improves for ROSETTA 3 and SOLUS on this subset, to 0.6 and
+> 0.6 cm, and they still order the profiles no better than chance."
 >
 > **Forbidden** presenting n = 78 as the headline population; it discards 86% of
-> the data. The free-reference common-set values (POLARIS 0.144, gSSURGO 0.593)
+> the data. The free-reference common-set values (POLARIS 0.142, gSSURGO 0.583)
 > alongside clamped ones. "Every conclusion of Section 3.4 holds on this subset":
-> POLARIS's rank correlation does not; it moves from +0.03 to −0.33.
+> POLARIS's rank correlation does not; it moves from +0.03 to −0.31.
 
 ### The release-threshold family
 
@@ -439,28 +439,28 @@ Spearman ρ / dbNSE:
 | product | q = 0.5 | q = 1 | q = 2 | q = 5 |
 |---|---|---|---|---|
 | POLARIS | +0.03 / −0.02 | +0.03 / −0.03 | +0.01 / −0.04 | −0.01 / −0.06 |
-| gSSURGO | −0.24 / −0.95 | −0.29 / −0.96 | −0.24 / −0.88 | −0.07 / −0.62 |
-| ROSETTA 3 | −0.03 / −0.01 | +0.06 / −0.00 | **+0.18 / +0.02** | **+0.32 / +0.08** |
+| gSSURGO | −0.23 / −0.94 | −0.28 / −0.94 | −0.23 / −0.86 | −0.06 / −0.59 |
+| ROSETTA 3 | −0.03 / −0.00 | +0.07 / −0.00 | **+0.19 / +0.02** | **+0.32 / +0.08** |
 | SOLUS100+R3 | +0.00 / −0.01 | +0.00 / −0.02 | +0.05 / −0.03 | +0.14 / −0.02 |
-| Schaap | −0.03 / −0.16 | −0.03 / −0.31 | −0.03 / −0.57 | +0.03 / −1.10 |
+| Schaap | −0.04 / −0.16 | −0.03 / −0.32 | −0.03 / −0.58 | +0.03 / −1.11 |
 | CoGTF \* | +0.66 / +0.40 | +0.73 / +0.52 | +0.79 / +0.61 | +0.80 / +0.60 |
 
-Trimmed γ: POLARIS 0.096/0.119/0.152/0.198; gSSURGO 0.224/0.268/0.339/0.424;
-ROSETTA 3 0.030/0.078/0.154/0.246; SOLUS 0.045/0.101/0.161/0.202; Schaap
-0.373/0.548/0.794/1.177; CoGTF 0.659/0.697/0.764/0.793.
+Trimmed γ: POLARIS 0.096/0.120/0.152/0.198; gSSURGO 0.223/0.268/0.336/0.424;
+ROSETTA 3 0.030/0.079/0.155/0.246; SOLUS 0.045/0.101/0.162/0.202; Schaap
+0.374/0.553/0.804/1.179; CoGTF 0.658/0.698/0.766/0.794.
 
-**The same texture control applies.** ROSETTA 3's Pearson r goes 0.289 → 0.089 at
+**The same texture control applies.** ROSETTA 3's Pearson r goes 0.292 → 0.094 at
 q = 5 on partialling out depth-weighted sand, clay and column depth; SOLUS 0.124 →
-0.000; CoGTF 0.783 → 0.784. The measured-texture ceiling on the reference D_q
-rises 0.090 → 0.158 → 0.233 → 0.326.
+0.002; CoGTF 0.782 → 0.784. The measured-texture ceiling on the reference D_q
+rises 0.091 → 0.160 → 0.235 → 0.327.
 
 > **Allowed** "every conclusion stated for D1 holds at 0.5 and 2 cm". / "at 5 cm
 > ROSETTA 3 reaches ρ = 0.32 and dbNSE +0.08, which is the depth rise arriving by
 > another route: a 5 cm release needs a median water table at 58 cm."
 >
 > **Forbidden** quoting the q = 1 column as identical to Table 3: the depth
-> censoring removes 4 gSSURGO profiles and moves its efficiency from −1.22 to
-> −0.96. "The result holds at every threshold" without naming 5 cm. Reading the
+> censoring removes 4 gSSURGO profiles and moves its efficiency from −1.20 to
+> −0.94. "The result holds at every threshold" without naming 5 cm. Reading the
 > q = 5 rise as the products improving; the control refutes it exactly as it does
 > for V(120).
 
@@ -470,7 +470,7 @@ rises 0.090 → 0.158 → 0.233 → 0.326.
 
 The debiased Nash-Sutcliffe efficiency is exactly **NSE_db = 2αr − α²**, with
 α = SD(pred)/SD(obs) and r the **Pearson** correlation. Verified against the
-computed efficiencies on all six products: largest |difference| **1.6e-15**. It
+computed efficiencies on all six products: largest |difference| **1.8e-15**. It
 is an algebraic identity, not an approximation.
 
 Maximising over admissible α gives the **ceiling**: r² if r ≥ 0, attained at
@@ -482,7 +482,7 @@ correlation, because α cannot be negative.
 manuscript and the supplement, never α, because α is the van Genuchten parameter.
 The stored object `data/identity_ceiling.rds` still names that column `alpha`, and
 its `unearned` column is γ − max(r, 0), not γ − r; for a negative r the calibrated
-value is γ = 0, so gSSURGO's excess is 0.998, not 1.108.
+value is γ = 0, so gSSURGO's excess is 0.998, not 1.101.
 
 **These values are on the CLAMPED reference**, matching the table above. An
 earlier version of this block carried free-reference values (achieved −1.3795 for
@@ -490,19 +490,19 @@ gSSURGO, ceiling 0.0013 for ROSETTA 3) inside a section already declared clamped
 
 | product | γ | r (Pearson) | achieved | **ceiling** | 95% CI | γ − max(r,0) |
 |---|---|---|---|---|---|---|
-| POLARIS | 0.192 | +0.020 | −0.0291 | 0.0004 | 0–0.0084 | 0.172 |
-| gSSURGO | 0.998 | −0.110 | −1.2145 | **0** | 0–0 | 0.998 |
-| ROSETTA 3 | 0.096 | +0.038 | −0.0019 | **0.0015** | 0–0.0134 | 0.058 |
-| SOLUS100+R3 | 0.136 | −0.008 | −0.0206 | **0** | 0–0.0055 | 0.136 |
-| Schaap | 0.567 | +0.013 | −0.3068 | 0.0002 | 0–0.0204 | 0.554 |
-| CoGTF \* | 0.759 | +0.716 | +0.5104 | 0.5123 | 0.442–0.587 | 0.044 |
+| POLARIS | 0.192 | +0.022 | −0.0286 | 0.0005 | 0–0.0093 | 0.170 |
+| gSSURGO | 0.998 | −0.103 | −1.2016 | **0** | 0–0 | 0.998 |
+| ROSETTA 3 | 0.096 | +0.041 | −0.0014 | **0.0017** | 0–0.0145 | 0.055 |
+| SOLUS100+R3 | 0.136 | −0.010 | −0.0212 | **0** | 0–0.0051 | 0.136 |
+| Schaap | 0.570 | +0.009 | −0.3148 | 0.0001 | 0–0.0188 | 0.561 |
+| CoGTF \* | 0.760 | +0.715 | +0.5089 | 0.5110 | 0.440–0.588 | 0.046 |
 
 **Calibration.** For the population conditional-mean optimum, Cov(f\*,Y) = Var(f\*)
-gives γ = r. ROSETTA 3 (γ − r = 0.058) and CoGTF (0.044) satisfy it; the other
+gives γ = r. ROSETTA 3 (γ − r = 0.055) and CoGTF (0.046) satisfy it; the other
 four emit dispersion their correlation does not justify. **At their ceiling:**
-ROSETTA 3, shortfall 0.0033; CoGTF, 0.0019.
+ROSETTA 3, shortfall 0.0031; CoGTF, 0.0021.
 
-> **Allowed** "ROSETTA 3 sits at its ceiling, and its ceiling is 0.0013." /
+> **Allowed** "ROSETTA 3 sits at its ceiling, and its ceiling is 0.0017." /
 > "No rescaling of dispersion raises the efficiency above r²." / "α = r is the
 > calibration condition a conditional-mean predictor satisfies."
 >
@@ -518,11 +518,11 @@ ROSETTA 3, shortfall 0.0033; CoGTF, 0.0019.
 - **script** `06_band_and_recalibration.R` · **objects** `data/target_family_band.rds`,
   `data/cv_recalibration.rds`
 
-**Clustering unit is the mapped soil component**, not the profile: 579 profiles in
+**Clustering unit is the mapped soil component**, not the profile: 578 profiles in
 153 components, median 2 each, largest holding 3.3%. For the target family the
 band is **simultaneous** (sup-t): one draw reused at every target, deviation
 standardised by its own bootstrap SE, 95th percentile of the maximum as the
-common multiplier. Multipliers 2.32 to 2.44 against 1.96 pointwise.
+common multiplier. Multipliers 2.32 to 2.43 against 1.96 pointwise.
 
 **Under that band the rise with target separates for ROSETTA 3, SOLUS100+R3 and
 gSSURGO only.** POLARIS, Schaap and CoGTF overlap; no change with target is
@@ -533,11 +533,11 @@ established for them.
 | product | D1 as issued | D1 in-sample | **D1 out-of-fold** | V(120) out-of-fold |
 |---|---|---|---|---|
 | POLARIS | −0.029 | 0.000 | **−0.008** | +0.035 |
-| gSSURGO | −1.215 | +0.012 | **−0.420** | +0.017 |
-| ROSETTA 3 | −0.002 | +0.001 | **−0.006** | **+0.233** |
+| gSSURGO | −1.202 | +0.011 | **−0.408** | +0.020 |
+| ROSETTA 3 | −0.001 | +0.002 | **−0.005** | **+0.234** |
 | SOLUS100+R3 | −0.021 | 0.000 | **−0.011** | +0.071 |
-| Schaap | −0.307 | 0.000 | **−0.025** | +0.002 |
-| CoGTF \* | +0.510 | +0.512 | **+0.502** | +0.535 |
+| Schaap | −0.315 | 0.000 | **−0.025** | +0.002 |
+| CoGTF \* | +0.509 | +0.511 | **+0.501** | +0.535 |
 
 > **Allowed** "at D1 no external product reaches zero even under a free-slope
 > recalibration fitted out of fold, so the conclusion does not depend on the
@@ -545,8 +545,8 @@ established for them.
 > three products, not six".
 >
 > **Forbidden** "none beats a constant" without naming the target: at V(120) a
-> recalibrated ROSETTA 3 reaches +0.233. Quoting gSSURGO's in-sample +0.012 as
-> attainable; out of fold it is −0.420. Reading the family as six rising curves;
+> recalibrated ROSETTA 3 reaches +0.234. Quoting gSSURGO's in-sample +0.011 as
+> attainable; out of fold it is −0.408. Reading the family as six rising curves;
 > only three separate under the simultaneous band.
 
 ### The target family
@@ -554,18 +554,18 @@ established for them.
 - **script** `04_target_family.R` · **object** `data/target_family.rds`
 
 D1 is one level set of V(d). Evaluated on the drained volume itself, Spearman
-rises with depth: ROSETTA 3 from +0.061 at D1 to +0.508 at V(120), SOLUS from
-+0.004 to +0.310, gSSURGO from −0.288 to +0.214. CoGTF is flat, 0.70 to 0.80.
+rises with depth: ROSETTA 3 from +0.066 at D1 to +0.508 at V(120), SOLUS from
++0.001 to +0.311, gSSURGO from −0.280 to +0.216. CoGTF is flat, 0.70 to 0.80.
 
 **The control settles the reading.** Partialling out depth-weighted measured sand
 and clay over 0 to 120 cm plus maximum measured depth collapses ROSETTA 3's
-Pearson r at V(120) from **0.498 to 0.008** and SOLUS from 0.302 to −0.010, while
+Pearson r at V(120) from **0.498 to 0.008** and SOLUS from 0.303 to −0.009, while
 CoGTF moves only 0.739 to 0.709. The measured-texture ceiling on the target rises
-from r = 0.160 at D1 to r = 0.514 at V(120). ROSETTA 3 captures 24% of that
+from r = 0.162 at D1 to r = 0.514 at V(120). ROSETTA 3 captures 25% of that
 ceiling at D1 and 97% at V(120).
 
-Non-overlapping increments, ROSETTA 3: +0.029 (0 to 30 cm), +0.371 (30 to 60),
-+0.372 (60 to 90), +0.547 (90 to 120). No product has skill in the upper 30 cm.
+Non-overlapping increments, ROSETTA 3: +0.034 (0 to 30 cm), +0.372 (30 to 60),
++0.370 (60 to 90), +0.548 (90 to 120). No product under test has skill in the upper 30 cm.
 
 > **Allowed** "the products do not improve with depth; the target becomes
 > texture-resolvable with depth". / "each texture-driven product carries the
@@ -576,38 +576,38 @@ Non-overlapping increments, ROSETTA 3: +0.029 (0 to 30 cm), +0.371 (30 to 60),
 > control refutes it. Stating any rank correlation without naming the target.
 
 **Paired spans**, reference and predicted on the same profiles, **CLAMPED**:
-ROSETTA 3 42.0 against 4.2 cm, ratio 0.100. SOLUS 42.0 against 6.0. POLARIS 41.6
-against 9.7. Schaap 37.3 against 21.5. CoGTF 41.8 against 33.0. gSSURGO 41.0
-against 77.5. The native-reference predicted spans (3.7, 5.5, 9.7, 20.4, 34.4,
+ROSETTA 3 42.0 against 4.2 cm, ratio 0.100. SOLUS 42.0 against 6.0. POLARIS 41.7
+against 9.7. Schaap 37.3 against 21.7. CoGTF 41.9 against 33.0. gSSURGO 41.1
+against 77.5. The native-reference predicted spans (3.7, 5.5, 9.7, 20.5, 34.4,
 82.9) are superseded and forbidden.
 
 **The restriction objection is answered, not assumed away.** `03_population_sensitivity.R`
 now runs on the **CLAMPED** reference throughout; every number below moved when it
 did, and the native-reference values are superseded.
 
-Filter sweep over 19 settings, trimmed dispersion ratio: CoGTF stays **0.695 to
-0.726** including no filter at all, while ROSETTA 3 falls **0.394 → 0.056** as the
+Filter sweep over 19 settings, trimmed dispersion ratio: CoGTF stays **0.696 to
+0.728** including no filter at all, while ROSETTA 3 falls **0.396 → 0.056** as the
 sand threshold rises. **The rank correlation was never computed before revision 2**
-and is now in the same object: CoGTF **+0.718 to +0.747** across all 19 settings,
-ROSETTA 3 **+0.209 with no filter down to +0.036**. n runs 992 → 312 across the
+and is now in the same object: CoGTF **+0.718 to +0.746** across all 19 settings,
+ROSETTA 3 **+0.211 with no filter down to +0.043**. n runs 989 → 312 across the
 sweep, so these are **not the same profiles at every row**.
 
 De-restriction buys spread, and for four of five it buys no skill: ROSETTA trimmed
-0.080 → 0.394, RMSE 9.62 → 12.85 cm, dbNSE −0.00 → −0.09, on **918** profiles, not
-992. **POLARIS is the exception**: dbNSE −0.03 → **+0.01** and Spearman +0.029 →
-+0.104, so it crosses zero on the wider population.
+0.081 → 0.396, RMSE 9.61 → 12.85 cm, dbNSE −0.00 → −0.09, on **915** profiles, not
+989. **POLARIS is the exception**: dbNSE −0.03 → **+0.01** and Spearman +0.032 →
++0.108, so it crosses zero on the wider population.
 
-The pooled rank correlation is a between-stratum artefact: ROSETTA pooled +0.209,
-stratum-demeaned +0.080, sand-decile-demeaned +0.010, partialled on sand −0.084;
-CoGTF +0.729, +0.712, +0.726, +0.716. The demeaning block had been mixing
+The pooled rank correlation is a between-stratum artefact: ROSETTA pooled +0.211,
+stratum-demeaned +0.083, sand-decile-demeaned +0.009, partialled on sand −0.083;
+CoGTF +0.729, +0.712, +0.725, +0.716. The demeaning block had been mixing
 references, taking the pooled and demeaned columns on the native reference and
 the partial on the clamped one; all four are clamped now. Reference median D1 is 31.7 cm inside the
-stratum and 37.5 outside (Wilcoxon p = 1.1e-15).
+stratum and 37.5 outside (Wilcoxon p = 2.0e-15).
 
 > **Forbidden** the native-reference sweep values (CoGTF 0.710–0.742, ROSETTA
 > 0.353 → 0.053, RMSE 9.63 → 12.82, dbNSE −0.08, partial −0.073). "Relaxing the
 > filter buys spread but not skill" without naming the POLARIS exception. "the
-> identical profiles at every one of the 19 settings": n runs 992 to 312.
+> identical profiles at every one of the 19 settings": n runs 989 to 312.
 > Asserting a rank correlation across the sweep from the dispersion table.
 
 **Context for the reference.**
@@ -620,25 +620,25 @@ reproducibility statement forbids. They now do, and two of them moved.
 | quantity | value | note |
 |---|---|---|
 | reliability of the reference D1 | **0.92** | 40 replicates, residuals resampled by head through the same integrator; the unsourced earlier value was 0.89 |
-| ICC of D1 by mapped soil series | 0.156 | 526 profiles, 100 series; reproduces |
-| ICC of profile sand by the same labels | 0.586 | reproduces |
+| ICC of D1 by mapped soil series | 0.155 | 525 profiles, 100 series; reproduces |
+| ICC of profile sand by the same labels | 0.589 | reproduces |
 | within-series variance that is reference error | **10%** | was 13% under the 0.89 reliability |
 | between-series dispersion ratio, ROSETTA 3 | **0.110** | was 0.13 |
 
 Leon spans 46.2 cm on 19 profiles. Disattenuation moves the four correlations not
-distinguishable from zero by at most **0.003** and gSSURGO's by **0.013**.
+distinguishable from zero by at most **0.003** and gSSURGO's by **0.012**.
 
 > **Allowed** "noise in the reference does not account for the near-zero
 > correlations; its reliability is 0.92."
 >
 > **Forbidden** "disattenuation moves the external correlations by less than
-> 0.01": true of the four, not of gSSURGO at 0.013. Using CoGTF to argue that
+> 0.01": true of the four, not of gSSURGO at 0.012. Using CoGTF to argue that
 > measurement noise is excluded; the reliability is the argument that works.
 
 > **Allowed** "no detectable association" for the four; "weak inverse association"
-> for gSSURGO at −0.29; "of the five under test, none beat a constant prediction
+> for gSSURGO at −0.28; "of the five under test, none beat a constant prediction
 > of the population mean at this target"; "42.0 cm for the reference against
-> 4.2 cm predicted **on the same 555 profiles**";
+> 4.2 cm predicted **on the same 554 profiles**";
 > "the compression tracks the covariate set, not the sampling".
 >
 > **Forbidden** "41.6 cm against 3.7 cm" without naming the population and without
@@ -657,12 +657,12 @@ five under test, or over all targets what is true only at *D*₁.
 
 | the trap | why it is false | the licensed form |
 |---|---|---|
-| "no product preserved the dispersion / ordering / beat a constant" | CoGTF is one of the six and does all three: γ 0.703, ρ +0.722, dbNSE +0.510 | "of the five under test, none ..." |
-| "the rank correlation does not move from zero for any of the five" | gSSURGO is −0.288 (−0.40, −0.18), which excludes zero | "among the five, only gSSURGO is distinguishable from zero, and that one is negative" |
-| "no efficiency reaches zero on either reference" | CoGTF is +0.509 and +0.510 | "no product under test reaches zero on either" |
-| "no skill in the upper 30 cm at any target" | CoGTF is +0.705 at V(30) and on the 0–30 cm increment | "no product under test has skill in the upper 30 cm" |
+| "no product preserved the dispersion / ordering / beat a constant" | CoGTF is one of the six and does all three: γ 0.704, ρ +0.720, dbNSE +0.509 | "of the five under test, none ..." |
+| "the rank correlation does not move from zero for any of the five" | gSSURGO is −0.280 (−0.39, −0.16), which excludes zero | "among the five, only gSSURGO is distinguishable from zero, and that one is negative" |
+| "no efficiency reaches zero on either reference" | CoGTF is +0.507 and +0.509 | "no product under test reaches zero on either" |
+| "no skill in the upper 30 cm at any target" | CoGTF is +0.704 at V(30) and on the 0–30 cm increment | "no product under test has skill in the upper 30 cm" |
 | "no external product carries usable information" | gSSURGO carries a detectable inverse association, which is worse than none | "no product under test orders the profiles usefully at this target" |
-| "each texture-driven product delivers the textural component and nothing else" | a partial correlation collapsing to ~0 bounds the linear residue; POLARIS, Schaap and gSSURGO retain 0.07–0.12 at V(120) | "most of the recoverable between-site information is associated with the textural component" |
+| "each texture-driven product delivers the textural component and nothing else" | a partial correlation collapsing to ~0 bounds the linear residue; POLARIS, Schaap and gSSURGO retain 0.07–0.13 at V(120) | "most of the recoverable between-site information is associated with the textural component" |
 
 **And one statistic substitution.** The target family reports **Spearman** raw
 against **Pearson** partial, because the control is a linear partialling. Never
@@ -683,19 +683,19 @@ Claims tested and abandoned, with what killed each:
 - "Bh is worse because its curves are flat": residual excludes zero in five of six
 - "the error was larger in Bh in 67-89% of profiles": that was the DIRECTIONAL
   count (Bh drier than E) presented as a magnitude claim; on absolute error it is
-  65-80% for the four dry-biased products but 41% (Schaap) and 47% (CoGTF)
+  65-80% for the four dry-biased products but 36% (Schaap) and 45% (CoGTF)
 - "Bh has the largest absolute bias in every stratum table row": four of six
 - "CoGTF gets D1 right by vertical compensation": compensation index median 0.21
 - "horizon error does not predict profile error": signed net error ρ 0.50–0.68
-- "POLARIS concentrates its error in the top 20 cm": 38%, below ROSETTA's 56%
+- "POLARIS concentrates its error in the top 20 cm": 39%, below ROSETTA's 56%
 - "ROSETTA errs uniformly over 0–150 cm": nothing measured below 30 cm
 - "the products compress observed variability": as first written it was false for
   gSSURGO; compression is recovered only with robust statistics
 - "attenuation cannot account for the external results": CoGTF is in-sample
 - "the products compress because squared-error training and ensembling shrink
   variance": CoGTF is a squared-error tree ensemble and does not compress
-- "gSSURGO reproduces the observed dispersion" (untrimmed SD 1.07): its trimmed
-  ratio is 0.37 and its IQR ratio 0.24 once divergent fits are screened
+- "gSSURGO reproduces the observed dispersion" (untrimmed SD 1.05): its trimmed
+  ratio is 0.37 and its IQR ratio 0.23 once divergent fits are screened
 - "POLARIS median error −16.6 cm" as a like-for-like figure: that is the free
   saturation reference; clamped it is −13.8
 - the Schaap retention bias row as published: 899 of 4,077 sandy layers entered
@@ -725,14 +725,14 @@ descriptive block and the percentage-bin analysis.
 |---|---|
 | IMD, wet end 3.5 to 100 cm | SOLUS+R3 +0.057, ROSETTA 3 +0.048, gSSURGO +0.035, POLARIS +0.031, Schaap −0.044, CoGTF −0.018 cm³ cm⁻³ |
 | IMD, full span 3.5 to 345 cm | +0.050, +0.042, +0.017, +0.016, −0.057, −0.018. Halves for POLARIS and gSSURGO because their bias reverses beyond 60 cm |
-| Class shares, reference | 11.6 / 33.2 / 37.5 / 14.7 / 3.1% across <20, 20–30, 30–40, 40–50, ≥50 cm |
-| Class shares, worst collapse | POLARIS 90.9% under 20 cm; SOLUS+R3 91.7% and gSSURGO 86.6% in 20–30; ROSETTA 3 76.2% in 20–30 with **zero** profiles below 20 or above 40 against 29.4% of reference profiles outside that band |
-| Distribution of *D*₁ | Reference skew +0.28, excess kurtosis −0.02, already symmetric; log makes it **worse** (−0.51). Products skew +0.79 to +6.22. **No transform**; heavy tails take a robust estimator |
-| Variogram, nested where AICc prefers it | Reference c₀ 35.96, sill 94.99, nugget 38%, ranges **17 km and 369 km**, R² 0.95. CoGTF nested too: c₀ 3.69, sill 52.08, nugget **7%**, ranges 17 km and 371 km, R² 0.99. The five under test are single-structure |
-| Sill ratio | ROSETTA 3 0.005, SOLUS+R3 0.009, POLARIS 0.016, gSSURGO 0.124, Schaap 0.203, CoGTF 0.548 |
-| Kriged map SD, share of reference | POLARIS 0.13, ROSETTA 3 0.09, SOLUS+R3 0.17, Schaap 0.65, gSSURGO 0.96, CoGTF 1.10 |
-| Kriged map correlation with the reference map | POLARIS −0.31, ROSETTA 3 −0.16, SOLUS+R3 −0.30, Schaap −0.23, gSSURGO −0.25, **CoGTF +0.82**. All five under test are negative |
-| Stage coupling, Pearson | −0.32 to −0.56, against +0.63 to +0.74 in Nasta et al. |
+| Class shares, reference | 11.4 / 33.2 / 37.5 / 14.7 / 3.1% across <20, 20–30, 30–40, 40–50, ≥50 cm |
+| Class shares, worst collapse | POLARIS 90.9% under 20 cm; SOLUS+R3 91.7% and gSSURGO 86.9% in 20–30; ROSETTA 3 76.4% in 20–30 with **zero** profiles below 20 or above 40 against 29.2% of reference profiles outside that band |
+| Distribution of *D*₁ | Reference skew +0.28, excess kurtosis −0.02, already symmetric; log makes it **worse** (−0.52). Products skew +0.79 to +6.27. **No transform**; heavy tails take a robust estimator |
+| Variogram, nested where AICc prefers it | Reference c₀ 35.65, sill 94.44, nugget 38%, ranges **17 km and 363 km**, R² 0.95. CoGTF nested too: c₀ 3.51, sill 51.82, nugget **7%**, ranges 16 km and 366 km, R² 0.99. SOLUS+R3 is nested as well; the other four under test are single-structure |
+| Sill ratio | ROSETTA 3 0.005, SOLUS+R3 0.010, POLARIS 0.016, gSSURGO 0.121, Schaap 0.208, CoGTF 0.549 |
+| Kriged map SD, share of reference | POLARIS 0.12, ROSETTA 3 0.09, SOLUS+R3 0.14, Schaap 0.67, gSSURGO 1.03, CoGTF 1.10 |
+| Kriged map correlation with the reference map | POLARIS −0.30, ROSETTA 3 −0.16, SOLUS+R3 −0.30, Schaap −0.23, gSSURGO −0.22, **CoGTF +0.82**. All five under test are negative |
+| Stage coupling, Pearson | −0.31 to −0.55, against +0.63 to +0.74 in Nasta et al. |
 
 > **Allowed** "ROSETTA 3 returns no profile below 20 cm or above 40 cm".
 > "three products carry under 4% of the reference spatial variance".
@@ -748,20 +748,20 @@ descriptive block and the percentage-bin analysis.
 >
 > **Forbidden** reporting a variogram fitted without a nugget. Forced through the
 > origin the reference reads as a 14 km range; with a nugget and a nested model
-> it is 38% nugget over components at 17 km and 369 km, and half of what the
+> it is 38% nugget over components at 17 km and 363 km, and half of what the
 > single structure called nugget is the short component. Both earlier numbers
 > were artefacts of the model form.
 >
 > **Forbidden** reading the spread of a kriged map as a merit on its own. Kriging
 > shrinks toward the local mean in proportion to the nugget, so spread rewards a
-> small nugget. gSSURGO carries 96% of the reference map's variation at a
-> correlation of −0.25: it varies in the wrong places.
+> small nugget. gSSURGO carries 103% of the reference map's variation at a
+> correlation of −0.22: it varies in the wrong places.
 >
 > **Forbidden** reporting gSSURGO's Matheron sill ratio of 1.548 as a result of
 > any kind. It is produced entirely by a few pairs involving profiles whose
 > reconstructed curves place *D*₁ beyond 100 cm, past the deepest reference value
-> of 67 cm; robustly estimated the ratio is 0.136 and the fit improves from
-> R² 0.20 to 0.46. The claim "gSSURGO is the one product carrying more spatial
+> of 67 cm; robustly estimated the ratio is 0.121 and the fit improves from
+> R² 0.20 to 0.86. The claim "gSSURGO is the one product carrying more spatial
 > variance than the landscape" was in the manuscript at revision 8 and is **wrong**.
 >
 > **Forbidden** log-transforming *D*₁ before the variogram. It is the obvious
@@ -784,7 +784,7 @@ accurate, which had not been true of earlier rounds.
 | Covariates | **Forbidden** "the available covariates were the primary limitation". The design confounds covariate set with training domain, spatial support and hierarchical member. **Allowed** "the results do not support the class of learner alone as an explanation" |
 | Kriged maps | **Forbidden** presenting the map correlations as independent validation. Both surfaces pass through the same sampling, variogram and smoothing. **Allowed** "comparisons between two reconstructed surfaces" |
 | Aggregate error | **Forbidden** "a mean or root-mean-square criterion rewards a collapsed prediction" as a general claim. The property is of squared-error loss and the conditional mean. **Allowed** "an acceptable aggregate error does not on its own establish that between-site information has been preserved" |
-| Ranking | **Forbidden** "none ranked fields better than chance": four products are indistinguishable from zero but gSSURGO is detectably worse, at ρ = −0.29 (−0.40 to −0.18). **Allowed** "no useful positive ranking" |
+| Ranking | **Forbidden** "none ranked fields better than chance": four products are indistinguishable from zero but gSSURGO is detectably worse, at ρ = −0.28 (−0.39 to −0.16). **Allowed** "no useful positive ranking" |
 | Bh mechanism | **Forbidden** "which is what illuviation of organic matter and aluminium does to retention". No organic carbon or extractable aluminium is available on these profiles. **Allowed** "consistent with the greater retention expected from" |
 | Literature | **Forbidden** "machine learning is now the default method", "products are validated in a consistent way", "accepted chiefly on aggregate error", each of which asserts a survey nobody ran |
 
@@ -801,7 +801,7 @@ same standing, and the difference matters when the choices are questioned.
 | constant | value | basis |
 |---|---|---|
 | `SAND_LAYER` | 85 % sand | external. The USDA sand class boundary, `sand >= 85 & silt + 1.5 clay < 15`, coded in `analysis/15_vzj_supplement.R`. Our filter uses only the first half of the rule, so it admits some loamy sands, and Table S2 therefore also reports the strict USDA class |
-| `SAND_FRAC` | 0.70 of layers | convention, but swept. `analysis/03_population_sensitivity.R` crosses seven sand thresholds with three fractions, 19 population definitions. CoGTF holds trimmed gamma 0.695 to 0.726 and rho 0.718 to 0.747 at every one; ROSETTA 3 falls 0.394 to 0.056 and 0.209 to 0.036 |
+| `SAND_FRAC` | 0.70 of layers | convention, but swept. `analysis/03_population_sensitivity.R` crosses seven sand thresholds with three fractions, 19 population definitions. CoGTF holds trimmed gamma 0.696 to 0.728 and rho 0.718 to 0.746 at every one; ROSETTA 3 falls 0.396 to 0.056 and 0.211 to 0.043 |
 | `MIN_LAYERS` | 2 | structural. A one-layer profile has no vertical structure for a layered hydrostatic integral. Costs 11 of 1,003 profiles |
 | `CELL` | 0.50 degrees | display only, swept below |
 | `MIN_IN_CELL` | 5 profiles | display only, swept below |
@@ -851,7 +851,7 @@ rather than by the first-mention search the manuscript builder uses.
 
 `figures/README.md` maps every file to the script that draws it.
 
-> **Forbidden** embedding the 500 dpi files directly in either `.docx`: the seven
+> **Forbidden** embedding the 500 dpi files directly in either `.docx`: the nine
 > manuscript figures alone carry the document past the journal's 10 MB limit.
 > Both builders downsample a copy into `manuscript/build_vzj/` at 2,600 px and
 > embed that. The files in `figures/` are the archival copies and the ones the
@@ -912,7 +912,7 @@ All paths are relative to the repository root and every script is run from there
 | `analysis/checks/*` | comparability controls, horizon effect, cross-scale coupling, vertical compensation |
 | `analysis/20_build_vzj_docx.py` | the manuscript .docx on the ACSESS template |
 | `analysis/21_build_vzj_supplement_docx.py` | the supplement .docx on the same template |
-| `analysis/22_assemble_submission.py` | gathers both, the six figures and a manifest into `submission/` |
+| `analysis/22_assemble_submission.py` | gathers both, the nine main-text figures, Figure S1, the graphical abstract and a manifest into `submission/` |
 | `analysis/19_record_environment.R` | `docs/environment.md`, the R version and platform of record |
 
 **How the .docx is built, and the one thing that had been silently broken.**

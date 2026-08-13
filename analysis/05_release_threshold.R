@@ -64,7 +64,14 @@ elig <- names(tb)[tb >= 2 & ps[names(tb)] >= 0.7]; elig <- elig[!is.na(elig)]
 
 one <- function(q) {
   ix <- which(m$profile_id == q); ix <- ix[order(m$hzn_top[ix])]
-  if (any(!is.finite(m$hzn_top[ix]) | !is.finite(m$hzn_bot[ix]))) return(NULL)
+  ## A horizon with bot <= top describes no soil, so it can never contain a grid
+  ## point and would only ever be reached by the nearest-horizon fallback below.
+  ## Dropping it keeps that fallback for genuine gaps instead of letting it build
+  ## a column out of nothing. Florida_dataset110 has four such horizons and no
+  ## others, so its whole column was synthetic.
+  ix <- ix[is.finite(m$hzn_top[ix]) & is.finite(m$hzn_bot[ix]) &
+           m$hzn_bot[ix] > m$hzn_top[ix]]
+  if (length(ix) < 2) return(NULL)
   li <- vapply(HG, function(z) { j <- which(m$hzn_top[ix] <= z & m$hzn_bot[ix] > z)
     if (length(j)) j[1] else which.min(ifelse(z < m$hzn_top[ix], m$hzn_top[ix]-z, z-m$hzn_bot[ix]))}, 1L)
   rows <- ix[li]
@@ -139,19 +146,24 @@ for (qq in as.character(QS)) {
               qq, length(o), median(o), diff(quantile(o, c(.01,.99)))))
   cat(sprintf("%-16s %5s %9s %9s %22s %8s %9s %9s\n", "product", "n", "median",
               "trimSD", "Spearman (95% CI)", "dbNSE", "obs span", "pred span"))
-  M <- NULL; MP <- NULL
+  ## Labels are accumulated with the rows, never assigned positionally afterwards.
+  ## M and MP are filled under two independent guards, so a product can be absent
+  ## from one and present in the other; naming them by position would then slide
+  ## every later row onto the wrong product and every v[p, ] lookup would read a
+  ## neighbour's numbers without failing.
+  M <- NULL; MP <- NULL; MN <- character(0); MPN <- character(0)
   for (p in names(PR)) {
     ok <- COMMON[[p]]
     okp <- is.finite(d$obs) & is.finite(d[[p]])
     if (sum(ok) < 30) next
-    if (sum(okp) >= 30) MP <- rbind(MP, metrics(d$obs[okp], d[[p]][okp]))
-    v <- metrics(d$obs[ok], d[[p]][ok]); M <- rbind(M, v)
+    if (sum(okp) >= 30) { MP <- rbind(MP, metrics(d$obs[okp], d[[p]][okp])); MPN <- c(MPN, p) }
+    v <- metrics(d$obs[ok], d[[p]][ok]); M <- rbind(M, v); MN <- c(MN, p)
     cat(sprintf("%-16s %5.0f %9.1f %9.3f  %+.3f (%+.2f, %+.2f) %8.3f %9.1f %9.1f\n",
         PR[[p]], v["n"], v["err"], v["sdt"], v["rho"], v["lo"], v["hi"],
         v["nse"], v["ospan"], v["pspan"]))
   }
-  rownames(M) <- names(PR)[seq_len(nrow(M))]
-  if (!is.null(MP)) rownames(MP) <- names(PR)[seq_len(nrow(MP))]
+  rownames(M) <- MN
+  if (!is.null(MP)) rownames(MP) <- MPN
   RES[[qq]] <- M; RES_PT[[qq]] <- MP
 }
 

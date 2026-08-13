@@ -205,8 +205,10 @@ wr("Excess water released (cm) by each product at each profile's own reference "
    "profiles whose reference D1 reaches 30 cm, so the bands sum to the total ",
    "exactly. This is the contribution of the 0 to 30 cm interval and not a ",
    "decomposition of the whole profile: a residual remains wherever D1 exceeds 30 ",
-   "cm. The 320 profiles are by construction those with later reference release, ",
-   "so the attribution describes them and does not transfer to the 259 excluded.")
+   sprintf("cm. The %d profiles are by construction those with later reference release, ",
+           attr(BC, "n_in")),
+   sprintf("so the attribution describes them and does not transfer to the %d excluded.",
+           attr(BC, "n_out")))
 wr("")
 wr("Both sides are on the clamped saturation reference. An earlier version ",
    "integrated the product from its own theta_s at h = 0 while starting the ",
@@ -427,7 +429,7 @@ for (qq in as.character(QS)) {
   wr("")
 }
 wr("The conclusions stated for D1 hold unchanged at 0.5 cm. At 2 cm they hold ",
-   "except that ROSETTA 3 reaches a rank correlation of 0.18, with an interval ",
+   "except that ROSETTA 3 reaches a rank correlation of 0.19, with an interval ",
    "excluding zero, and a debiased efficiency of +0.03. At 5 cm ROSETTA ",
    "3 reaches a rank correlation of ", sprintf("%.2f", RES[["5"]]["rosetta","rho"]),
    " and a debiased efficiency of ", sprintf("%+.2f", RES[["5"]]["rosetta","nse"]),
@@ -488,7 +490,7 @@ wr("**(a) A sweep across 19 population definitions.** Trimmed dispersion ratio f
    "required to meet it. If restriction compressed predictions mechanically, every ",
    "column would fall together. CoGTF predicts from environmental covariates ",
    "rather than texture and is the control. The number of profiles changes with ",
-   "the setting by construction, from 992 to 312, so these are not the same ",
+   "the setting by construction, from 989 to 312, so these are not the same ",
    "profiles at every row.")
 wr("")
 wr("| Sand threshold | Fraction of layers | n profiles | ",
@@ -579,8 +581,10 @@ wr("Table S5 reports a correlation at five targets on profiles many of which sha
    "profiles, reuses one draw at every target, and applies a sup-t multiplier so ",
    "that it covers all five evaluated targets jointly at 95% rather than each ",
    "point separately. The ",
-   "579 profiles fall in 153 components, median 2 profiles each, the largest ",
-   "holding 3.3% of the sample. Multipliers are 2.32 to 2.44 against the 1.96 a ",
+   sprintf("%d profiles fall in %d components, median 2 profiles each, the largest ",
+           attr(BAND, "n_profiles"), attr(BAND, "n_components")),
+   sprintf("holding %.1f%% of the sample. Multipliers are 2.32 to 2.43 against the 1.96 a ",
+           100 * attr(BAND, "largest_share")),
    "pointwise normal interval would use.")
 wr("")
 wr("| Product | Target | Spearman | Simultaneous 95% | Pointwise 95% |")
@@ -612,8 +616,8 @@ for (i in seq_len(nrow(CV))) { z <- CV[i,]
      sprintf("%+.3f | %+.3f | %+.3f | %+.3f |", z$raw, z$insample, z$oof, z$slope)) }
 wr("")
 wr("At D1 no external product reaches zero out of fold. gSSURGO shows the gap ",
-   "between principle and practice, at +0.012 in sample against -0.420 out of ",
-   "fold. At V(120) a recalibrated ROSETTA 3 reaches +0.233, which the texture ",
+   "between principle and practice, at +0.011 in sample against -0.408 out of ",
+   "fold. At V(120) a recalibrated ROSETTA 3 reaches +0.234, which the texture ",
    "control in Table S5 identifies as the measured particle-size component.")
 wr("")
 
@@ -686,8 +690,8 @@ wr("")
 wr("| Constant | Value | What it rests on |")
 wr("|---|---|---|")
 wr("| Layer sand content | 85% | External. The sand content at which the USDA sand class begins (Soil Survey Staff, 2022). The full class definition adds a condition on silt and clay, so this criterion also admits some loamy sands; Table S2 reports the strict class separately |")
-wr("| Fraction of layers meeting it | 0.70 | A convention with no external basis, and swept for that reason. Table S7 crosses seven sand thresholds with three fractions, 19 population definitions in all |")
-wr("| Minimum measured layers | 2 | Structural. The target integrates over a layered column, and one layer carries no vertical structure. Costs 11 of 1,003 profiles |")
+wr("| Fraction of layers meeting it | 0.70 | A convention with no external basis, and swept for that reason. Table S7 crosses six sand thresholds with three fractions and adds the unfiltered population, 19 definitions in all |")
+wr("| Minimum measured layers | 2 | Structural. The target integrates over a layered column, and one layer carries no vertical structure. Costs 14 of 1,003 profiles |")
 wr("| Grid cell of Figure 1b | 0.50 degrees | Display only. Swept in (b) below |")
 wr("| Profiles required per cell | 5 | Display only. Swept in (b) below |")
 wr("")
@@ -828,7 +832,7 @@ wr("The coefficients are negative here and positive in Nasta et al. because the 
    "two functional targets respond in opposite directions to the same error. A ",
    "product that is too dry stores less water, which lowers their target, and ",
    "releases a given volume at a shallower water table, which lowers ours. The ",
-   "magnitudes, 0.32 to 0.56, are somewhat weaker than their 0.63 to 0.74. Either ",
+   "magnitudes, 0.31 to 0.55, are somewhat weaker than their 0.63 to 0.74. Either ",
    "way the functional error is inherited from the retention error rather than ",
    "produced by the propagation.")
 wr("")
@@ -859,7 +863,7 @@ wr("The reference is the one series already near-symmetric, and the logarithm ",
 wr("")
 wr("**(b) Fitted variograms.** One structure against two, the nested form taken ",
    "only where AICc prefers it by more than two units. Lag classes are uneven, ",
-   "narrow near the origin, because 1,039 pairs lie closer than 10 km and uniform ",
+   "narrow near the origin, because 1,038 pairs lie closer than 10 km and uniform ",
    "classes would discard that resolution. Weights are N(h)/gamma(h)^2.")
 wr("")
 wr("| Series | Model | Nugget | Sill | Nugget/sill | Range 1, km | Range 2, km | R2 | Sill/reference |")
@@ -869,17 +873,20 @@ for (i in seq_len(nrow(SP$variogram))) { z <- SP$variogram[i, ]
      z$model, z$nugget, z$sill, z$nugget_ratio, z$range1,
      ifelse(is.na(z$range2), "-", sprintf("%.0f", z$range2)), z$r2, z$sill_ratio)) }
 wr("")
-wr("The nested form is selected for exactly two series, and they are the two that ",
+wr("The nested form is selected for three series, and two of them are the ones that ",
    "carry structure: the reference and the in-domain benchmark, both resolving a ",
-   "short component near 17 km and a long one near 370 km. The five products ",
+   "short component near 17 km and a long one near 365 km. Four of the five products ",
    "under test have nothing to nest. Fitted with a single structure the reference ",
-   "reads as 74% nugget; fitted with two it is 38%, because half of what the ",
+   "reads as 48% nugget; fitted with two it is 38%, because part of what the ",
    "single structure called nugget is the 17 km component. A single-structure fit ",
    "overstates how unstructured the reference is, which is why the nested form is ",
    "reported.")
 wr("")
 wr("**(c) Ordinary kriging.** Each series interpolated over Florida on its own ",
-   "fitted model, from the same 579 profile locations, with ", SP$neighbours,
+   "fitted model, from the locations at which that series is defined, ",
+   sprintf("%d for the reference and %d to %d for the products, ",
+           SP$maps$n_loc[1], min(SP$maps$n_loc[-1]), max(SP$maps$n_loc[-1])),
+   "with ", SP$neighbours,
    " neighbours per system on a ", sprintf("%.2f", SP$cell), " degree grid.")
 wr("")
 wr("| Series | Map min | Map max | Map SD | Kriging SD | Map SD / reference | r with reference map | rho |")
@@ -891,7 +898,7 @@ wr("")
 wr("Read the correlation before the spread. Kriging shrinks toward the local mean ",
    "in proportion to the nugget, so spread on its own rewards a small nugget ",
    "rather than a useful map. Every product under test produces a map that ",
-   "disagrees with the reference map, and gSSURGO does so while carrying 96% of ",
+   "disagrees with the reference map, and gSSURGO does so while carrying 103% of ",
    "its variation: it varies, but in the wrong places, which is worse than a flat ",
    "map for anyone choosing between two fields. Only the in-domain benchmark ",
    "agrees, at +0.82.")

@@ -3,9 +3,9 @@ Running title: Water-release depth in Florida sandy soils
 ## Core Ideas
 
 - Six soil hydraulic products tested against 6,008 measured Florida retention curves.
-- Two products reproduced the regional median release depth to within 3.4 cm.
+- Two products reproduced the regional median release depth to within 3.6 cm.
 - One placed 98% of profiles within 4.2 cm, against a 42.0 cm reference span.
-- Of the five under test none beat a constant here: efficiency -1.22 to -0.00.
+- Of the five under test none beat a constant here: efficiency -1.20 to -0.00.
 - Kriged patterns from all five products were negatively associated with the reference pattern.
 
 # Evaluation of six soil hydraulic products against water-release depth in Florida sands
@@ -35,15 +35,15 @@ collapsed product is not penalized. We tested whether products passing
 that criterion retain between-site information.
 Six products were evaluated against 6,008 measured Florida water-retention curves
 and propagated under hydrostatic equilibrium to *D*~1~, the water-table depth
-releasing 1 cm of water, on 579 profiles with at least 70% of layers at 85% sand
+releasing 1 cm of water, on 578 profiles with at least 70% of layers at 85% sand
 or more. The sixth, whose training data contain these records, is reported apart
 as an in-domain benchmark. Regional agreement, dispersion and discrimination were
 reported separately. Two products reproduced the reference median *D*~1~ to
-within 3.4 cm, and one placed 98% of profiles inside a 4.2 cm window where the
+within 3.6 cm, and one placed 98% of profiles inside a 4.2 cm window where the
 reference spanned 42.0 cm. Of the five products under test, none preserved the
 reference dispersion, with trimmed standard-deviation ratios of 0.08 to 0.55,
-none preserved the ordering among profiles, with rank correlations of -0.29 to
-0.06, and at this target none beat a constant prediction of the mean. Out-of-fold
+none preserved the ordering among profiles, with rank correlations of -0.28 to
+0.07, and at this target none beat a constant prediction of the mean. Out-of-fold
 recalibration lifted none above zero. The results indicate that the available
 covariates, rather than the class of learner, were the primary limitation: three
 arms use one pedotransfer model and differ in what is supplied to it. A robust
@@ -57,7 +57,8 @@ before a field gives up its water. Where no measurements exist they use
 computer-generated soil maps. Those maps are normally judged by how close their
 average answer is to the average measurement, and by that test several of them
 look good. We asked whether they can also tell one field from another. Using
-6,008 laboratory measurements from 579 sandy Florida soil profiles, we found that
+6,008 laboratory measurements across 1,003 Florida soil profiles, 578 of them
+sandy throughout, we found that
 one widely used map matched the regional average to within 2.5 cm while giving
 nearly the same answer everywhere: 98% of fields fell inside a 4.2 cm range,
 where the measurements spanned 42 cm. Three barely varied across the state.
@@ -175,7 +176,11 @@ used only where a continuous curve is required.
 The Florida block contains 6,008 layers with a complete measured curve in 1,003
 profiles, of which 992 have at least two measured layers. Profiles described by a
 single layer are excluded because the propagated quantity integrates over a
-layered column and one layer carries no vertical structure; the exclusion costs
+layered column and one layer carries no vertical structure. Horizons whose
+recorded top and bottom depths leave them no thickness cannot contribute to that
+integral and are dropped as well, which reduces the 992 to the 989 that build a
+column; 26 horizons have no thickness and one inverts, 27 in all across 5
+profiles. The single-layer rule alone costs
 11 profiles. Sand content has a median of 92.2% (interquartile range 80.2 to
 96.2). Layer-scale results are reported for the 4,077 layers containing at least
 85% sand, which is the sand content at which the USDA sand class begins (Soil
@@ -184,7 +189,7 @@ definition
 adds a condition on silt and clay, so this criterion also admits some loamy
 sands; applying the complete definition leaves the layer-scale result unchanged
 (Section 3.1, Supplementary Table S2). Profile-scale results are reported for the
-579 profiles in which at least 70% of measured layers meet the sand criterion,
+578 profiles in which at least 70% of measured layers meet the sand criterion,
 referred to below as the eligible population. A profile criterion is required
 because the propagated quantity integrates over the whole profile, so a single
 loamy layer within the drained column would govern the result. Unlike the sand
@@ -196,7 +201,7 @@ and the textural range of the archive.
 ![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_vzj/embed_studyarea_map.png){width=100%}
 
 **Fig. 1.** The evaluated population. (a) The 1,003 Florida profiles carrying a
-complete measured retention curve, with the 579 eligible profiles marked; the
+complete measured retention curve, with the 578 eligible profiles marked; the
 inset locates the state. (b) Share of profiles in which a spodic Bh horizon was
 described in the field, counted in 0.5° cells and shown only where at least five
 profiles fall in a cell; filled symbols are profiles with a described Bh and
@@ -225,12 +230,12 @@ benchmark.
 
 | Product | Learner | Inputs | Resolution | Profiles |
 |---|---|---|---|---|
-| POLARIS | Random forest (DSMART-HPC) | environmental covariates, SSURGO | 30 m | 578 |
-| ROSETTA 3 | Neural network, 1,000 bootstrap replicas | measured sand, silt, clay (R3H2) | point | 555 |
-| SOLUS100 + ROSETTA 3 | Tree ensemble feeding a neural network | covariates to particle size and bulk density, then R3H3 | 100 m | 459 |
-| Schaap et al. (2024) | Neural network on machine-learned maps | SoilGrids+ property maps (R3H3) | 100 m, 7 depths | 229 |
-| gSSURGO ‡ | Not learned; curve reconstructed here | expert-delineated map unit components | polygon | 310 |
-| CoGTF † | Random forest | environmental covariates, global | 1 km | 554 |
+| POLARIS | Random forest (DSMART-HPC) | environmental covariates, SSURGO | 30 m | 577 |
+| ROSETTA 3 | Neural network, 1,000 bootstrap replicas | measured sand, silt, clay (R3H2) | point | 554 |
+| SOLUS100 + ROSETTA 3 | Tree ensemble feeding a neural network | covariates to particle size and bulk density, then R3H3 | 100 m | 458 |
+| Schaap et al. (2024) | Neural network on machine-learned maps | SoilGrids+ property maps (R3H3) | 100 m, 7 depths | 552 |
+| gSSURGO ‡ | Not learned; curve reconstructed here | expert-delineated map unit components | polygon | 309 |
+| CoGTF † | Random forest | environmental covariates, global | 1 km | 553 |
 
 † In-domain benchmark, not a product under test: the Florida observations lie
 inside its training data. ‡ Survey-derived comparison: gSSURGO supplies no
@@ -270,8 +275,8 @@ Florida observations lie inside the CoGTF training block, so CoGTF is not treate
 as a product under test; it is reported separately as an in-domain benchmark and
 used for the single purpose given in Section 2.5.
 
-Coverage differs among products, from 578 of 579 eligible profiles for POLARIS to
-229 for Schaap et al. (Table 1). Every comparison is therefore paired within
+Coverage differs among products, from 577 of 578 eligible profiles for POLARIS to
+228 for Schaap et al. (Table 1). Every comparison is therefore paired within
 product against the measurements at the same horizons, and every cross-product
 comparison is repeated on the profiles common to all six (Section 3.6).
 
@@ -507,15 +512,15 @@ the last. Intervals are 95% bootstrap over profiles, 2,000 replicates.
 
 | Product | Profiles | Median error (cm) | Trimmed γ | Spearman ρ (95% CI) | dbNSE | Ceiling |
 |---|---|---|---|---|---|---|
-| POLARIS | 574 | −13.8 | 0.12 | 0.03 (−0.05, 0.11) | −0.03 | 0.0004 |
-| ROSETTA 3 | 555 | **−2.5** | **0.08** | 0.06 (−0.02, 0.14) | **−0.00** | **0.0015** |
-| SOLUS100 + ROSETTA 3 | 459 | −3.4 | 0.10 | 0.00 (−0.09, 0.10) | −0.02 | 0 |
-| Schaap et al. | 229 | +4.4 | 0.55 | −0.02 (−0.16, 0.11) | −0.31 | 0.0002 |
-| gSSURGO ‡ | 290 | −7.1 | 0.27 | **−0.29 (−0.40, −0.18)** | **−1.22** | 0 |
-| CoGTF † | 554 | +0.7 | 0.70 | **0.72 (0.67, 0.77)** | **+0.51** | **0.5123** |
+| POLARIS | 573 | −13.8 | 0.12 | 0.03 (−0.05, 0.12) | −0.03 | 0.0005 |
+| ROSETTA 3 | 554 | **−2.5** | **0.08** | 0.07 (−0.02, 0.15) | **−0.00** | **0.0017** |
+| SOLUS100 + ROSETTA 3 | 459 | −3.6 | 0.10 | 0.00 (−0.10, 0.10) | −0.02 | 0 |
+| Schaap et al. | 228 | +4.4 | 0.55 | −0.03 (−0.16, 0.10) | −0.31 | 0.0001 |
+| gSSURGO ‡ | 289 | −7.2 | 0.27 | **−0.28 (−0.39, −0.16)** | **−1.20** | 0 |
+| CoGTF † | 553 | +0.7 | 0.70 | **0.72 (0.67, 0.77)** | **+0.51** | **0.5110** |
 
 The reference *D*~1~ has a median of 31.7 cm and a 1st to 99th percentile span of
-41.6 cm over the 579 eligible profiles. Bold marks the two rank correlations
+41.6 cm over the 578 eligible profiles. Bold marks the two rank correlations
 distinguishable from zero, the ROSETTA 3 combination of best-but-one agreement
 with narrowest dispersion, and the efficiencies. The interquartile, median
 absolute deviation and untrimmed dispersion ratios, and the same table on the
@@ -531,7 +536,7 @@ prediction, fitted out of fold over ten folds formed by mapped soil component.
 correlation would follow trivially if the reference *D*~1~ were dominated by
 measurement noise. Its reliability, estimated by resampling measured-minus-fitted
 residuals through the same integrator, is 0.92, and correcting each rank
-correlation for that attenuation moves no coefficient by more than 0.013
+correlation for that attenuation moves no product under test by more than 0.012
 (Supplementary Table S9). Separately, and for a different purpose, CoGTF reaches
 a rank correlation of 0.72 through the same integrator, which bounds what is
 attainable on this population. Because its Florida layers lie inside its training
@@ -543,7 +548,7 @@ horizon-scale quantities of Section 2.4, which use 1,000. For quantities
 reported at a single target the resampling unit is the profile. For the family of
 targets in Section 3.7 it is the mapped soil component, because many profiles
 share one, and the band is simultaneous rather than pointwise, so that it covers
-all five evaluated targets jointly with 95% probability. The 579 profiles fall in 153 components,
+all five evaluated targets jointly with 95% probability. The 578 profiles fall in 153 components,
 with a median of 2 profiles each and the largest holding 3.3% of the sample.
 Construction and multipliers are in Supplementary Table S8.
 
@@ -554,7 +559,7 @@ reading of the result: the saturation reference (Table 2), the restriction to
 profiles common to all products (Section 3.6), and the choice of target and
 threshold (Section 3.7). Four further analyses are reported in full in the
 supplement and summarized in one paragraph in Section 3.8: a sweep across 19
-definitions of the evaluated population, the unrestricted 992-profile run,
+definitions of the evaluated population, the unrestricted 989-profile run,
 demeaning within textural stratum, and the sensitivity of every dispersion ratio
 to the robust scale and the trimming fraction. Both stages are additionally
 reported in the metrics of the prior functional evaluations, together with a
@@ -572,8 +577,8 @@ All computation is in R 4.6.1 (R Core Team, 2025), using base packages only; the
 platform of record is given with the code. Every derived quantity has a producing
 script, and a record of the population, filters, sampling unit and
 interval attaching to each reported number is held with the code. The
-Supplemental Material accompanying this article comprises Supplementary Text S1
-and Tables S1 to S13; the code and the derived quantities are in the repository
+Supplemental Material accompanying this article comprises Supplementary Text S1,
+Tables S1 to S13 and Figure S1; the code and the derived quantities are in the repository
 named in the Data Availability Statement, not in the supplemental files.
 
 ## 3. Results
@@ -688,9 +693,9 @@ reference *D*~1~ locates the discrepancy (Supplementary Table S3). At the depth
 where the measurements have released 1.0 cm, POLARIS has already released 3.2 cm
 more, SOLUS100 with ROSETTA 3 1.9, gSSURGO 1.7 and ROSETTA 3 1.4, while Schaap et
 al. and CoGTF are close to the measurements. The profiles used are those whose
-reference *D*~1~ reaches 30 cm, 320 of 579, and by construction they are the
+reference *D*~1~ reaches 30 cm, 320 of 578, and by construction they are the
 later-releasing ones, so the attribution describes them and is not transferred to
-the 259 excluded. A whole-profile mean absolute error
+the 258 excluded. A whole-profile mean absolute error
 over a fixed depth therefore misrepresents the size of the problem, because it
 averages over intervals that had not yet contributed anything before the
 operational threshold was reached.
@@ -713,36 +718,36 @@ only gSSURGO has a rank correlation distinguishable from zero and that one is
 negative. In the shaded region a product cannot order sites.
 
 **On regional agreement**, ROSETTA 3 reproduces the reference median *D*~1~ to
-within 2.5 cm on its 555 paired profiles, CoGTF to 0.7 cm and SOLUS100 with
-ROSETTA 3 to 3.4 cm. POLARIS is 13.8 cm too shallow and gSSURGO 7.1 cm. Judged
+within 2.5 cm on its 554 paired profiles, CoGTF to 0.7 cm and SOLUS100 with
+ROSETTA 3 to 3.6 cm. POLARIS is 13.8 cm too shallow and gSSURGO 7.2 cm. Judged
 only by regional agreement, two of them would appear to perform well.
 
 **On dispersion**, none does. Trimmed standard-deviation ratios are 0.08 for
 ROSETTA 3, 0.10 for SOLUS100 with ROSETTA 3, 0.12 for POLARIS, 0.27 for gSSURGO
-and 0.55 for Schaap et al. On the 555 profiles where the measurement and ROSETTA
+and 0.55 for Schaap et al. On the 554 profiles where the measurement and ROSETTA
 3 are both defined, the paired 1st to 99th percentile spans are 42.0 cm for the
 reference against 4.2 cm predicted, so 98% of those profiles receive a predicted
 release depth inside a 4.2 cm window. Every span reported here is computed on the
 profiles where the reference and that product are both defined, which is why the
 reference span differs slightly among products. ROSETTA 3 returns 44 distinct
 values of *D*~1~ across those profiles, with 41% receiving one of five values,
-whereas the reference takes 283 distinct values with 5% in the five commonest.
+whereas the reference takes 282 distinct values with 5% in the five commonest.
 We report this discretization as observed and do not attribute it to a mechanism.
 
 gSSURGO shows why a standard deviation alone misleads. Its untrimmed ratio of
 1.00 would suggest it reproduces the reference variability exactly. Its trimmed
 ratio is 0.27, its interquartile ratio 0.19 and its median absolute deviation
-ratio 0.19, and its percentile span is 77.5 cm against 41.0 cm on the same
+ratio 0.18, and its percentile span is 77.5 cm against 41.1 cm on the same
 profiles. It has a compressed body and heavy tails, not a reproduced
 distribution.
 
 **On discrimination**, no product under test orders the profiles usefully at this
 target (Fig. 5). Spearman rank correlations are 0.03 for POLARIS (95% CI −0.05 to
-0.11), 0.06 for ROSETTA 3 (−0.02 to 0.14), 0.00 for SOLUS100 with ROSETTA 3
-(−0.09 to 0.10) and −0.02 for Schaap et al. (−0.16 to 0.11), none of them
-distinguishable from zero. gSSURGO is −0.29 (−0.40 to −0.18), a weak but
+0.12), 0.07 for ROSETTA 3 (−0.02 to 0.15), 0.00 for SOLUS100 with ROSETTA 3
+(−0.10 to 0.10) and −0.03 for Schaap et al. (−0.16 to 0.10), none of them
+distinguishable from zero. gSSURGO is −0.28 (−0.39 to −0.16), a weak but
 detectable inverse association, which is worse than carrying no information.
-Fitted slopes are 0.01 or smaller in absolute value for the four, and −0.11 for
+Fitted slopes are 0.01 or smaller in absolute value for the four, and −0.10 for
 gSSURGO.
 
 ![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_vzj/embed_fig4_discrimination.png){width=100%}
@@ -758,13 +763,13 @@ survey-derived comparison whose curve was reconstructed from three anchors.
 
 **On whether the product beats a constant at this target**, none does. Debiased
 Nash-Sutcliffe efficiency is −0.00 for ROSETTA 3, −0.02 for SOLUS100 with ROSETTA
-3, −0.03 for POLARIS, −0.31 for Schaap et al. and −1.22 for gSSURGO. Zero means
+3, −0.03 for POLARIS, −0.31 for Schaap et al. and −1.20 for gSSURGO. Zero means
 the product is worth exactly as much as predicting the population mean at every
 site.
 
 The identity of Section 2.5 reproduces every efficiency in Table 3 to within
-1.6 × 10^-15^, so the three criteria can be read jointly. The attainable ceiling
-is 0.0015 or less for every product under test, and zero for the two whose
+1.9 × 10^-15^, so the three criteria can be read jointly. The attainable ceiling
+is 0.0017 or less for every product under test, and zero for the two whose
 Pearson correlations are negative. ROSETTA 3 already sits at its ceiling, so what
 limits it is the information in its inputs rather than a calibration error the
 user could repair; the other four fall below their own ceilings because they emit
@@ -777,13 +782,13 @@ values. The target admits an ordered, well-dispersed prediction.
 **The same result read as a distribution rather than a ratio.** Sorting each
 sample into fixed depth classes makes the compression visible without a statistic
 (Supplementary Table S12). The reference distributes across all five classes, at
-11.6, 33.2, 37.5, 14.7 and 3.1%. POLARIS places 90.9% of its profiles below 20 cm
-and none beyond 40. ROSETTA 3 places 76.2% between 20 and 30 cm and returns no
-profile at all below 20 cm or beyond 40 cm, against 29.4% of reference profiles
+11.4, 33.2, 37.5, 14.7 and 3.1%. POLARIS places 90.9% of its profiles below 20 cm
+and none beyond 40. ROSETTA 3 places 76.4% between 20 and 30 cm and returns no
+profile at all below 20 cm or beyond 40 cm, against 29.2% of reference profiles
 lying outside that band. SOLUS100 with ROSETTA 3 places 91.7% in the same single
-class, and gSSURGO 86.6%. Schaap et al. is displaced rather than narrow, placing
-79.9% between 30 and 40 cm. The benchmark is the only prediction whose shape
-resembles the reference, at 29.8, 53.4 and 12.8% across the three central
+class, and gSSURGO 86.9%. Schaap et al. is displaced rather than narrow, placing
+79.8% between 30 and 40 cm. The benchmark is the only prediction whose shape
+resembles the reference, at 29.7, 53.5 and 12.8% across the three central
 classes. A product that returns one class for nine profiles in ten cannot
 separate the fields either side of it, whatever its mean error.
 
@@ -792,52 +797,53 @@ separate the fields either side of it, whatever its mean error.
 A product used as a map is asked to reproduce spatial structure, not only
 marginal values, and a semi-variogram tests that directly (Nasta et al., 2021).
 Fitted with the model of Section 2.5 over lags to 400 km (Fig. 6), the reference *D*~1~ resolves two
-scales: a component of practical range 17 km and a second near 369 km, over a
-nugget of 35.96 cm^2^ in a sill of 94.99. The nested form is selected for exactly
-two of the seven series, and they are the reference and the in-domain benchmark,
-which resolves the same two scales, 17 km and 371 km, over a nugget of only 7% of
-its sill. The five products under test are each fitted by a single structure:
-they have nothing to nest.
+scales: a component of practical range 17 km and a second near 363 km, over a
+nugget of 35.65 cm^2^ in a sill of 94.44. The nested form is selected for three of
+the seven series. Two are the reference and the in-domain benchmark, which resolves
+nearly the same two scales, 16 km and 366 km, over a nugget of only 7% of its sill;
+the third is SOLUS100 with ROSETTA 3, at 9 and 313 km. The other four products
+under test are each fitted by a single structure: they have nothing to nest.
 
 ![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_vzj/embed_variograms.png){width=100%}
 
 **Fig. 6.** Semi-variograms of the water-release depth *D*~1~ over lags to
 400 km, on great-circle distances, with lag classes narrow near the origin
-because 1,039 pairs lie closer than 10 km. (a) All seven fitted models on one
+because 1,038 pairs lie closer than 10 km. (a) All seven fitted models on one
 axis, which is how the sills are compared. (b) to (h) Each series on its own
 axis, which is how the nugget and the ranges are read, with (i) a note on how to
 read them; a series with a sill of
-0.5 cm^2^ drawn on an axis reaching 95 is a flat line whatever its structure.
+0.5 cm^2^ drawn on an axis reaching 94 is a flat line whatever its structure.
 Symbols are the robust empirical variogram, the solid line the fitted model, the
 dashed line the nugget, the dotted line the sill and the vertical lines the
 practical ranges. Colours, line types and symbols are those used throughout. The
-reference and the in-domain benchmark are the only two series for which the
+reference and the in-domain benchmark are two of the three series for which the
 corrected Akaike criterion selects a nested model, and both resolve the same two
-scales, near 17 km and near 370 km.
+scales, near 17 km and near 365 km.
 
 No product under test approaches the reference sill. It is 0.5% of it for
-ROSETTA 3, 0.9% for SOLUS100 with ROSETTA 3, 1.6% for POLARIS, 12.4% for gSSURGO
-and 20.3% for Schaap et al., against 54.8% for the benchmark. The spatial
+ROSETTA 3, 1.0% for SOLUS100 with ROSETTA 3, 1.6% for POLARIS, 12.1% for gSSURGO
+and 20.8% for Schaap et al., against 54.9% for the benchmark. The spatial
 statement and the marginal statement agree: a prediction that does not vary
 cannot vary in the right places.
 
 **The maps make the distinction that the sills cannot.** Interpolated over the
 state by ordinary kriging on their own variograms (Fig. 7), the
 five products divide into two failures rather than one. POLARIS, ROSETTA 3 and
-SOLUS100 with ROSETTA 3 return maps whose standard deviation is 9 to 17% of the
+SOLUS100 with ROSETTA 3 return maps whose standard deviation is 9 to 14% of the
 reference map's: they are close to uniform across Florida. gSSURGO returns a map
-carrying 96% of the reference variation and Schaap et al. 65%, and neither is an
+carrying 103% of the reference variation and Schaap et al. 67%, and neither is an
 improvement, because both correlate negatively with the kriged reference map, at
--0.25 and -0.23. Every product under test correlates negatively, from -0.16 to
--0.31. The benchmark reaches +0.82. A map that varies in the wrong places is
+-0.22 and -0.23. Every product under test correlates negatively, from -0.16 to
+-0.30. The benchmark reaches +0.82. A map that varies in the wrong places is
 worse than a flat one for a user choosing between two fields, because it
 substitutes confident misdirection for an honest absence of information.
 
 ![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_vzj/embed_kriged_maps.png){width=100%}
 
 **Fig. 7.** Ordinary kriging of the water-release depth over Florida, each series
-interpolated on its own fitted variogram from the same 579 profile locations, on
-one colour scale, with 40 neighbours per system on a 0.10° grid. Beneath each
+interpolated on its own fitted variogram from the locations where that series is
+defined, 578 for the reference and 228 to 573 for the products, on one colour
+scale, with 40 neighbours per system on a 0.10° grid. Beneath each
 panel are the standard deviation of the map and its correlation with the kriged
 reference map, in red where that correlation is negative, and panel (h) is a note
 on how to read them. Three products return
@@ -853,7 +859,7 @@ Two cautions belong with these maps. The reference itself carries 38% of its
 variance in the nugget, so part of the structure in the release depth lies below
 the shortest lag this sampling resolves and even the reference map is smooth.
 And fitted with a single structure rather than two, the reference would read as
-74% nugget, because half of what one structure calls nugget is the 17 km
+48% nugget, because a seventh of what one structure calls nugget is the 17 km
 component; the nested form is reported for that reason.
 
 ### 3.6. The result holds on the profiles common to all products
@@ -863,25 +869,25 @@ rests on six different samples. Repeating it on the 78 profiles for which every
 product supplies a complete parameter set after screening removes that difference
 entirely (Table 4). The ordering of the six products by dispersion is unchanged,
 no product under test exceeds a trimmed dispersion ratio of 0.54, none reaches a
-positive efficiency, and the benchmark retains ρ = 0.72 (0.56 to 0.83). Regional
-agreement improves on this subset for ROSETTA 3, to 1.0 cm, and for SOLUS100 with
-ROSETTA 3, to 0.2 cm, which sharpens rather than weakens the contrast: those two
+positive efficiency, and the benchmark retains ρ = 0.72 (0.57 to 0.83). Regional
+agreement improves on this subset for ROSETTA 3, to 0.6 cm, and for SOLUS100 with
+ROSETTA 3, to 0.6 cm, which sharpens rather than weakens the contrast: those two
 products then agree with the reference median almost exactly and still order the
 profiles no better than chance.
 
 **Table 4.** The same criteria on the 78 profiles for which every product supplies
 a complete parameter set after screening, so that all six are evaluated on one
-sample. The reference *D*~1~ on this subset has a median of 28.7 cm and a 1st to
+sample. The reference *D*~1~ on this subset has a median of 29.1 cm and a 1st to
 99th percentile span of 34.7 cm. Columns are as in Table 3.
 
 | Product | Median error (cm) | Trimmed γ | Spearman ρ (95% CI) | dbNSE |
 |---|---|---|---|---|
-| POLARIS | −10.4 | 0.14 | **−0.33 (−0.50, −0.12)** | −0.13 |
-| ROSETTA 3 | +1.0 | 0.09 | 0.02 (−0.21, 0.24) | −0.00 |
-| SOLUS100 + ROSETTA 3 | −0.2 | 0.13 | −0.03 (−0.26, 0.20) | −0.02 |
-| Schaap et al. | +7.0 | 0.53 | 0.03 (−0.21, 0.25) | −0.22 |
-| gSSURGO ‡ | −3.5 | 0.50 | **−0.38 (−0.55, −0.18)** | −0.77 |
-| CoGTF † | +2.1 | 0.73 | **0.72 (0.56, 0.83)** | **+0.47** |
+| POLARIS | −10.8 | 0.14 | **−0.31 (−0.49, −0.11)** | −0.13 |
+| ROSETTA 3 | +0.6 | 0.09 | 0.03 (−0.21, 0.25) | −0.00 |
+| SOLUS100 + ROSETTA 3 | −0.6 | 0.13 | −0.06 (−0.29, 0.17) | −0.03 |
+| Schaap et al. | +6.6 | 0.54 | −0.02 (−0.26, 0.21) | −0.27 |
+| gSSURGO ‡ | −3.9 | 0.49 | **−0.37 (−0.53, −0.17)** | −0.68 |
+| CoGTF † | +1.9 | 0.74 | **0.72 (0.57, 0.83)** | **+0.48** |
 
 The dispersion and efficiency conclusions of Section 3.4 hold unchanged: no
 product under test exceeds a trimmed dispersion ratio of 0.54 or reaches a
@@ -889,10 +895,10 @@ positive efficiency, and the ordering by dispersion is the same. The one result
 that does change, POLARIS, is treated in Section 3.6. † In-domain benchmark.
 ‡ Survey-derived comparison.
 
-One result does change. On its own 574 profiles POLARIS has a rank correlation of
-0.03 that is not distinguishable from zero; on the common set it is −0.33 (−0.50
-to −0.12), so two products, not one, carry a detectable inverse association here.
-The common set is a fifth of the size and is drawn toward profiles that every
+One result does change. On its own 573 profiles POLARIS has a rank correlation of
+0.03 that is not distinguishable from zero; on the common set it is −0.31 (−0.49
+to −0.11), so two products, not one, carry a detectable inverse association here.
+The common set is about one seventh of the size and is drawn toward profiles that every
 product can parameterize, so we report the change without treating either
 estimate as superseding the other. It does not affect the dispersion or
 efficiency conclusions, and it does not soften the discrimination conclusion. The
@@ -907,15 +913,15 @@ level set that inverts it. Both were varied.
 **Holding the volume and moving the depth.** Evaluating the drained volume at
 water-table depths of 30, 60, 90 and 120 cm shows the correlations rising with
 depth for the texture-driven products (Fig. 8, Supplementary Table S5): the Spearman coefficient of ROSETTA 3
-rises from 0.06 at *D*~1~ to 0.53 at *V*(120), POLARIS from 0.03 to 0.44 and
-SOLUS100 with ROSETTA 3 from 0.00 to 0.47. gSSURGO stays negative throughout and
-the in-domain benchmark is high and flat, at 0.72 to 0.79, which is what a
+rises from 0.07 at *D*~1~ to 0.51 at *V*(120), POLARIS from 0.03 to 0.19 and
+SOLUS100 with ROSETTA 3 from 0.00 to 0.31. gSSURGO rises from −0.28 to 0.22 and
+the in-domain benchmark is high and flat, at 0.70 to 0.80, which is what a
 prediction already carrying the site information looks like across a family of
 related targets. A simultaneous component-clustered band over the five targets
-leaves the rise significant for the three texture-driven arms. The rise is
+leaves the rise significant for ROSETTA 3, SOLUS100 with ROSETTA 3 and gSSURGO. The rise is
 inherited from the deep increments: over non-overlapping intervals ROSETTA 3
 goes from 0.03 for 0 to 30 cm to 0.55 for 90 to 120 cm, and in the upper 30 cm no
-product under test has skill at any target while the benchmark holds 0.71.
+product under test has skill at any target while the benchmark holds 0.70.
 
 ![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_vzj/embed_fig5_target_family.png){width=100%}
 
@@ -929,10 +935,10 @@ texture-driven products rise with depth in (a) and return to the band in (b),
 while the in-domain benchmark is unaffected.
 
 **Holding the depth and moving the volume.** Repeating the evaluation at release
-thresholds of 0.5, 2 and 5 cm moves the reference median from 23.3 cm to 41.4 and
-57.8 cm and reproduces the same pattern (Supplementary Table S6). At 0.5 cm every
+thresholds of 0.5, 2 and 5 cm moves the reference median from 23.2 cm to 41.3 and
+58.0 cm and reproduces the same pattern (Supplementary Table S6). At 0.5 cm every
 conclusion stated for *D*~1~ holds, and at 2 cm all but one: no product under test
-reaches a positive rank correlation of 0.2, but ROSETTA 3 reaches 0.18 and an
+reaches a positive rank correlation of 0.2, but ROSETTA 3 reaches 0.19 and an
 efficiency of 0.03. At 5 cm it reaches ρ = 0.32 and 0.08. That is the same rise
 the depth family shows, arriving by the same route, because a 5 cm release
 requires a median water-table depth of 58 cm and the deeper target is the one
@@ -944,8 +950,8 @@ product against the sample at *D*~1~ alone.
 **A texture-adjusted control identifies what rises.** Partialling out
 depth-weighted measured sand and clay over 0 to 120 cm, together with maximum
 measured depth, collapses the Pearson correlation of ROSETTA 3 from 0.498 to
-0.008 at *V*(120) and from 0.289 to 0.089 at *D*~5~, and that of SOLUS100 with
-ROSETTA 3 from 0.302 to −0.010 and from 0.124 to 0.000. The in-domain benchmark
+0.008 at *V*(120) and from 0.292 to 0.094 at *D*~5~, and that of SOLUS100 with
+ROSETTA 3 from 0.303 to −0.009 and from 0.124 to 0.002. The in-domain benchmark
 is essentially unaffected on both families. Over the same range the correlation
 attainable from measured texture alone rises from *r* = 0.16 to 0.51 across the
 depth family and from 0.16 to 0.33 across the threshold family.
@@ -953,17 +959,17 @@ depth family and from 0.16 to 0.33 across the threshold family.
 The products therefore do not improve as the target moves. The target becomes
 increasingly predictable from measured texture as it deepens, and for the two
 arms whose correlation the control removes, most of the recoverable between-site
-information is associated with that textural component: ROSETTA 3 captures 24% of
+information is associated with that textural component: ROSETTA 3 captures 25% of
 the texture ceiling at *D*~1~ and 97% of it at *V*(120). For POLARIS, Schaap et
-al. and gSSURGO a partial correlation of 0.07 to 0.12 survives at *V*(120), which
+al. and gSSURGO a partial correlation of 0.07 to 0.13 survives at *V*(120), which
 is small but not zero, so the statement is about how little is left rather than
 about there being nothing.
 
 Cross-validated recalibration reaches the same conclusion without the algebra of
 Section 2.5 (Supplementary Table S8). Fitting a free-slope affine recalibration
 out of fold, at *D*~1~ no product under test reaches zero, the best being ROSETTA
-3 at −0.006, while the benchmark reaches 0.502. Results at *V*(120) differ and are
-also reported: a recalibrated ROSETTA 3 reaches 0.233, so at that target a user
+3 at −0.005, while the benchmark reaches 0.501. Results at *V*(120) differ and are
+also reported: a recalibrated ROSETTA 3 reaches 0.234, so at that target a user
 could extract usable skill by fitting a local correction. The texture control
 identifies that skill as the measured-texture component, which is also available
 from a particle-size measurement at the site.
@@ -974,11 +980,11 @@ from a particle-size measurement at the site.
 sweep across 19 definitions of the evaluated population holds the benchmark's
 trimmed dispersion ratio between 0.70 and 0.73 and its rank correlation between
 0.72 and 0.75 at every setting, including no filter at all, while ROSETTA 3 falls
-from 0.39 to 0.06 and from 0.21 to 0.04 over the same range (Fig. 9,
+from 0.40 to 0.06 and from 0.21 to 0.04 over the same range (Fig. 9,
 Supplementary Table S7). A texture-only prediction does narrow as the textural
 range narrows; what the sweep establishes is that this is a property of the
 covariate set, since a product not driven by texture is unaffected by the same
-restriction. The sample changes with the setting by construction, from 992
+restriction. The sample changes with the setting by construction, from 989
 profiles to 312.
 
 ![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_vzj/embed_fig6_filter_sweep.png){width=100%}
@@ -986,21 +992,21 @@ profiles to 312.
 **Fig. 9.** Trimmed dispersion ratio against the sand threshold defining the
 evaluated population, across the sweep of 19 settings. A texture-driven
 prediction narrows as the textural range narrows; the benchmark, predicting from
-environmental covariates, is unaffected by the same restriction and holds 0.71 to
-0.74 at every setting including no filter at all.
+environmental covariates, is unaffected by the same restriction and holds 0.70 to
+0.73 at every setting including no filter at all.
 
 **Relaxing the filter buys spread, and for four of the five products it buys no
 skill.** On the unrestricted population ROSETTA 3's trimmed dispersion ratio rises
-from 0.08 to 0.39 while its root-mean-square error rises from 9.6 to 12.9 cm and
-its efficiency falls from −0.00 to −0.09, on the 918 profiles it covers there. The
+from 0.08 to 0.40 while its root-mean-square error rises from 9.6 to 12.9 cm and
+its efficiency falls from −0.00 to −0.09, on the 915 profiles it covers there. The
 exception is POLARIS, whose efficiency crosses from −0.03 to +0.01 and whose rank
-correlation rises from 0.03 to 0.10 once the restriction is lifted. We report it
+correlation rises from 0.03 to 0.11 once the restriction is lifted. We report it
 as an exception rather than absorb it: on the wider population POLARIS is
 marginally better than a constant, and on the evaluated population it is not.
 
 **The pooled rank correlation that de-restriction appears to recover is a
 between-stratum artefact.** Reference median *D*~1~ is 31.7 cm inside the eligible
-stratum and 37.5 cm outside it (Wilcoxon *p* = 1.1 × 10^-15^), and ROSETTA 3's
+stratum and 37.5 cm outside it (Wilcoxon *p* = 2.0 × 10^-15^), and ROSETTA 3's
 pooled Spearman of 0.21 falls to 0.08 on demeaning within stratum, to 0.01 within
 sand decile, and to −0.08 on partialling out profile sand, while CoGTF holds 0.73,
 0.71, 0.73 and 0.72 under the identical operations.
@@ -1021,7 +1027,7 @@ acceptable aggregate error does not on its own establish that between-site
 information has been preserved. ROSETTA 3 is the clean demonstration: a median error of
 2.5 cm on a quantity whose measured values span 42.0 cm on the same profiles
 would be reported as a good result in any conventional validation, while its rank
-correlation with those values is 0.06 and its efficiency against a constant is
+correlation with those values is 0.07 and its efficiency against a constant is
 −0.00. The three criteria correspond to three different uses. Agreement in
 regional central tendency supports a statement about the regional median, but it
 does not by itself validate aggregation through a nonlinear hydrologic model. A
@@ -1046,13 +1052,13 @@ Section 3.4 separates the products by dispersion, and on that criterion alone th
 five fall on a spectrum from a ratio of 0.08 to 0.55. Kriged over the state and
 put side by side (Fig. 7), they separate instead into two distinct failures, and
 the distinction matters for what a user should do with each. POLARIS, ROSETTA 3
-and SOLUS100 with ROSETTA 3 return maps whose standard deviation is a tenth to a
-sixth of the reference map's: they are close to a single colour across Florida,
+and SOLUS100 with ROSETTA 3 return maps whose standard deviation is an eleventh to a
+seventh of the reference map's: they are close to a single colour across Florida,
 and a reader can see at once that they carry no site information. gSSURGO and
-Schaap et al. return maps that vary, at 96 and 65% of the reference map's spread,
+Schaap et al. return maps that vary, at 103 and 67% of the reference map's spread,
 and that variation is the more dangerous of the two outcomes, because it looks
 like information. Every product under test correlates negatively with the kriged
-reference map, from -0.16 to -0.31, so the variation gSSURGO and Schaap et al.
+reference map, from -0.16 to -0.30, so the variation gSSURGO and Schaap et al.
 display is not weak agreement but mild disagreement.
 
 The practical consequence is asymmetric. A near-uniform map advertises its own
@@ -1069,7 +1075,7 @@ two interpolated patterns agree rather than how accurate either one is.
 
 The variograms behind those maps say the same thing about structure rather than
 about values (Fig. 6). The reference resolves two spatial scales, near 17 km and
-near 370 km, and so does the benchmark. The five products under test resolve
+near 365 km, and so does the benchmark. The five products under test resolve
 neither; a single structure fits each of them, and for POLARIS even that runs to
 the boundary of the study area, which is what an essentially flat variogram looks
 like when a model is fitted to it. A product cannot place variation correctly at
@@ -1108,7 +1114,7 @@ same ROSETTA 3 pedotransfer model and differ in what is supplied to it: measured
 particle size fractions, SOLUS100 predictions of particle size and bulk density,
 or the SoilGrids+ maps of Ramcharan et al. (2018). Their trimmed dispersion ratios differ
 by a factor of seven, from 0.08 to 0.55, and their retention biases at 60 cm span
-0.16 cm^3^ cm^-3^, of which 0.03 separates the two arms that differ only in
+0.19 cm^3^ cm^-3^, of which 0.03 separates the two arms that differ only in
 whether particle size and bulk density are measured or machine-learned. One
 pedotransfer model, three covariate sets, three outcomes. This comparison is
 immune to the objection that the in-domain benchmark is evaluated in sample,
@@ -1127,7 +1133,7 @@ product tested carries organic carbon or extractable aluminium, so the omission
 could not be varied and the mechanism was not tested.
 
 What the data do establish about repair is narrower and firmer. At *D*~1~ the
-ceiling for the five products under test lies between 0 and 0.0015, and two of
+ceiling for the five products under test lies between 0 and 0.0017, and two of
 them already sit at it. Because that ceiling is derived under non-negative slope,
 the repair was also tested empirically with a free slope and out of fold, and no
 external product reached zero. A product whose covariates carry no information
@@ -1172,7 +1178,7 @@ design, and sampling disturbance may differ systematically between a loose
 eluvial horizon and a coherent illuvial one.
 
 **The reference is largely unresolvable by soil class.** The intraclass
-correlation of the reference *D*~1~ by mapped soil series is 0.16 over 526
+correlation of the reference *D*~1~ by mapped soil series is 0.16 over 525
 profiles in 100 series, while the same labels resolve profile sand content at
 0.59. Only 10% of the within-series variance is attributable to error in
 determining the reference, so the variation is real pedon-to-pedon behavior that
@@ -1211,10 +1217,10 @@ without repeating the evaluation.
 
 Six published soil hydraulic products, five of them machine-learning models, were
 evaluated against 6,008 measured Florida water-retention curves and propagated to
-the water-table depth releasing 1 cm of water on 579 sandy profiles.
+the water-table depth releasing 1 cm of water on 578 sandy profiles.
 
 Regional agreement, dispersion and discrimination separated. Two products
-reproduced the reference median release depth to within 3.4 cm, and one placed
+reproduced the reference median release depth to within 3.6 cm, and one placed
 98% of profiles inside a 4.2 cm window where the reference values spanned 42.0 cm
 on the same profiles. Of the five products under test none preserved the
 reference dispersion, none preserved the ordering among profiles, and none beat a
@@ -1246,7 +1252,7 @@ alongside any error statistic.
 Supplemental material accompanies this manuscript. Supplementary Text S1 gives
 the derivation of the efficiency identity, the calibration condition and the
 per-product diagnostic. Supplementary Figure S1 draws the spodic occurrence of
-Figure 1b on nine grids. Supplementary Tables S1 to S12 give the parameter screen
+Figure 1b on nine grids. Supplementary Tables S1 to S13 give the parameter screen
 counts per product; the retention bias under five population definitions; the
 depth-band attribution of excess release; the two saturation references with the
 robust-scale, trimming and discreteness sensitivity in full; the depth family of

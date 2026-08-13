@@ -88,7 +88,18 @@ MET <- t(vapply(names(PR), function(p){
     rho=suppressWarnings(cor(x,y,method="spearman")), lo=ci[1], hi=ci[2],
     nse=nse_db(x,y), n=length(x))}, numeric(7)))
 
-## ============================================ FIGURE 1  where on the curve
+## The physical parameter screen of Section 2.5, on the sandy layer set. It is
+## defined here, above the first figure that needs it, because every product
+## curve drawn below is a screened curve. It was once defined lower down, and
+## the two retention panels were drawn before it existed: that put the pre-screen
+## Schaap row into a submitted figure, the row docs/14 lists as withdrawn.
+ADMIS <- function(p){ g <- function(w) num(S[[paste0(p,"_",w)]])
+  a <- g("alpha"); n <- g("npar"); tr <- g("theta_r"); ts <- g("theta_s")
+  ok <- is.finite(a)&is.finite(n)&is.finite(tr)&is.finite(ts)&a>=1e-4&a<=0.5&
+        n>1&ts>tr&ts>=0.15&ts<=0.80
+  if (p=="schaap") ok <- ok & !(a==1|n==1|ts==0); ok }
+
+## ======================================= MANUSCRIPT FIGURE 2  where on the curve
 render("fig1_retention_bias", 6.9, 3.6, oma=c(0,0,1.9,0), draw=function(){
   par(mfrow=c(1,2), mar=c(3.4,3.6,0.6,0.8))
   hs <- exp(seq(log(3.5), log(345), length.out=300))
@@ -97,8 +108,9 @@ render("fig1_retention_bias", 6.9, 3.6, oma=c(0,0,1.9,0), draw=function(){
        ylab=expression("Water content ("*cm^3~cm^-3*")"))
   rect(3.5,-1,60,1, col="#F4F4F4", border=NA); grid0(v=c(10,100), h=seq(0.1,0.4,0.1))
   for (p in names(PR)) {
-    a <- median(gp(S,p,"alpha"),na.rm=TRUE); n <- median(gp(S,p,"npar"),na.rm=TRUE)
-    tr <- median(gp(S,p,"theta_r"),na.rm=TRUE); ts <- median(gp(S,p,"theta_s"),na.rm=TRUE)
+    k <- ADMIS(p)
+    a <- median(gp(S,p,"alpha")[k],na.rm=TRUE); n <- median(gp(S,p,"npar")[k],na.rm=TRUE)
+    tr <- median(gp(S,p,"theta_r")[k],na.rm=TRUE); ts <- median(gp(S,p,"theta_s")[k],na.rm=TRUE)
     lines(hs, vg(hs,a,n,tr,ts), col=COL[p], lty=LTY[p], lwd=1.7) }
   th <- vapply(HD, function(h) median(S[[paste0("w.",h)]], na.rm=TRUE), numeric(1))
   lines(HD, th, col="white", lwd=4.5); lines(HD, th, lwd=2.4)
@@ -113,8 +125,9 @@ render("fig1_retention_bias", 6.9, 3.6, oma=c(0,0,1.9,0), draw=function(){
   rect(3.5,-1,60,1, col="#F4F4F4", border=NA); grid0(v=c(10,100), h=seq(-0.1,0.1,0.05))
   abline(h=0, lwd=1.2)
   for (p in names(PR)) {
-    b <- vapply(HD, function(h) median(vg(h, gp(S,p,"alpha"), gp(S,p,"npar"),
-         gp(S,p,"theta_r"), gp(S,p,"theta_s")) - S[[paste0("w.",h)]], na.rm=TRUE), numeric(1))
+    k <- ADMIS(p)
+    b <- vapply(HD, function(h) median((vg(h, gp(S,p,"alpha"), gp(S,p,"npar"),
+         gp(S,p,"theta_r"), gp(S,p,"theta_s")) - S[[paste0("w.",h)]])[k], na.rm=TRUE), numeric(1))
     lines(HD, b, col=COL[p], lty=LTY[p], lwd=1.7)
     points(HD, b, col=COL[p], bg="white", pch=PCH[p], cex=0.62, lwd=1.1) }
   logax(1, c(5,10,30,100,300)); axis(2, lwd=0, lwd.ticks=0.8); box(lwd=0.9)
@@ -129,18 +142,13 @@ render("fig1_retention_bias", 6.9, 3.6, oma=c(0,0,1.9,0), draw=function(){
     pt.bg="white", pt.cex=0.7); par(op)
 })
 
-## ============================================ FIGURE 2  the Bh horizon
+## ======================================= MANUSCRIPT FIGURE 3  the Bh horizon
 h <- m$hzn_desgn
 m$hz <- ifelse(m$is_spodic, "Bh", ifelse(grepl("^E",h), "E", "other"))
 S$hz <- m$hz[which(m$sand >= 85)]
 b3 <- function(s,p) rowMeans(vapply(c(30,45,60), function(hh)
   vg(hh, gp(s,p,"alpha"), gp(s,p,"npar"), gp(s,p,"theta_r"), gp(s,p,"theta_s")) -
     s[[paste0("w.",hh)]], numeric(nrow(s))))
-ADMIS <- function(p){ g <- function(w) num(S[[paste0(p,"_",w)]])
-  a <- g("alpha"); n <- g("npar"); tr <- g("theta_r"); ts <- g("theta_s")
-  ok <- is.finite(a)&is.finite(n)&is.finite(tr)&is.finite(ts)&a>=1e-4&a<=0.5&
-        n>1&ts>tr&ts>=0.15&ts<=0.80
-  if (p=="schaap") ok <- ok & !(a==1|n==1|ts==0); ok }
 PAIR <- lapply(names(PR), function(p){
   b <- b3(S,p); k <- is.finite(b) & ADMIS(p)
   d1 <- tapply(b[S$hz=="Bh"&k], S$profile_id[S$hz=="Bh"&k], median)
@@ -312,7 +320,14 @@ render("fig6_filter_sweep", 6.9, 4.2, oma=c(0,0,2.1,0), draw=function(){
 ## ============================================ GRAPHICAL ABSTRACT
 render("graphical_abstract", 5.9, 3.4, oma=c(0,0,0,0), dpi=500, draw=function(){
   par(mar=c(3.4,0.7,5.0,0.7))
-  o <- R$obs[is.finite(R$obs)]; r3 <- R$rosetta.c[is.finite(R$rosetta.c)]
+  ## Paired, and the pairing is not optional. The spans compared here are the
+  ## reference against ROSETTA 3, so both must be read on the profiles where both
+  ## are defined. docs/14 allows "42.0 cm against 4.2 cm on the same 554 profiles"
+  ## and forbids the unpaired figure. Taking each series on its own finite set
+  ## gave 554 for the prediction and 578 for the reference, whose span is 41.6,
+  ## and printed it as 42.0.
+  k  <- is.finite(R$obs) & is.finite(R$rosetta.c)
+  o  <- R$obs[k]; r3 <- R$rosetta.c[k]
   plot(NA, xlim=c(5,63), ylim=c(0,1.30), axes=FALSE, xlab="", ylab="")
   do <- density(o); dr <- density(r3)
   polygon(do$x, do$y/max(do$y)*0.56+0.05, col="grey85", border="grey15", lwd=1.5)
@@ -327,10 +342,11 @@ render("graphical_abstract", 5.9, 3.4, oma=c(0,0,0,0), dpi=500, draw=function(){
   axis(1, lwd=0, lwd.ticks=0.9)
   mtext(expression(italic(D)[1]*", water-table depth releasing 1 cm of water (cm)"), 1, line=2.1, cex=0.78)
   mtext("Agrees on average, blind between fields", 3, line=3.35, font=2, cex=1.02)
-  mtext("579 Florida sandy profiles span 42.0 cm of water-release depth.", 3, line=2.15, cex=0.76)
+  mtext(sprintf("%d Florida sandy profiles span %.1f cm of water-release depth.",
+                length(o), diff(quantile(o, c(.01,.99)))), 3, line=2.15, cex=0.76)
   mtext("A neural-network hydraulic product places 98% of them within 4.2 cm.", 3,
         line=1.25, cex=0.76, col="#0072B2", font=2)
-  mtext("Median error 2.5 cm, rank correlation 0.06, and no better than predicting the mean.",
+  mtext("Median error 2.5 cm, rank correlation 0.07, and no better than predicting the mean.",
         3, line=0.30, cex=0.68, col="grey30", font=3)
   box(lwd=0.9)
 })

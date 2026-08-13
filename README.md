@@ -102,12 +102,13 @@ statement that gSSURGO's matching standard deviation is carried by its tails.
 `d1_sensitivity.R` writes `data/d1_sensitivity.rds`, which only
 `checks/scale_coupling.R` reads, so it belongs with `checks/`.
 
-`d1_full_and_dispersion.R` is the exception worth knowing about. It writes
-`data/d1_all_eligible.rds`, and step `12` reads that object, so it is genuinely
-upstream of the chain even though `run_all()` does not run it. The chain works
-because that file is stored and committed. Rerunning it would repeat the
-vectorised integration over all 579 profiles, which is why it is left out of a
-routine rebuild rather than because it is superseded.
+`d1_full_and_dispersion.R` writes `data/d1_all_eligible.rds`, and step `12` used
+to read that object. It no longer does, and the reason is worth keeping. Because
+the script sits outside `run_all()`, its output did not move when the
+zero-thickness guard changed the population: every other step held 578 profiles
+while that object still held 579, and step `12` was reading the stale one. Step
+`12` now reads `data/d1_corrected.rds`, the object of record from step `02`. The
+two agree on every profile except the one the guard corrected.
 
 ## Layout
 
