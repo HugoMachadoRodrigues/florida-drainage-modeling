@@ -454,26 +454,26 @@ At D1 no external product reaches zero out of fold. gSSURGO shows the gap betwee
 
 A near-zero rank correlation would follow trivially if the reference D1 were dominated by noise, because that attenuates every association. This table is the evidence that it is not, together with the soil-class structure of the reference. Produced by `analysis/09_reference_reliability.R`.
 
-**(a) Reliability.** The reference D1 was recomputed 40 times per profile with the measured water contents perturbed by residuals resampled from the pooled measured-minus-fitted distribution at the same head. The within-profile variance across replicates estimates the error variance and the variance across profiles estimates the total.
+**(a) Reliability.** The reference D1 was recomputed 500 times per profile with the measured water contents perturbed by residuals resampled from the pooled measured-minus-fitted distribution at the same head. The within-profile variance across replicates estimates the error variance and the variance across profiles estimates the total.
 
 | Quantity | Value |
 |---|---|
 | Variance of the reference D1 across profiles | 88.00 cm2 |
-| Variance within profiles across replicates | 7.30 cm2 |
-| **Reliability, 1 - Var(error)/Var(total)** | **0.92** |
+| Variance within profiles across replicates | 9.88 cm2 |
+| **Reliability, 1 - Var(error)/Var(total)** | **0.89** |
 
 Disattenuating each rank correlation by 1/sqrt(reliability):
 
 | Product | As computed | Disattenuated | Shift |
 |---|---|---|---|
-| POLARIS | +0.032 | +0.034 | +0.001 |
-| ROSETTA 3 | +0.066 | +0.069 | +0.003 |
+| POLARIS | +0.032 | +0.034 | +0.002 |
+| ROSETTA 3 | +0.066 | +0.070 | +0.004 |
 | SOLUS100 + ROSETTA 3 | +0.001 | +0.002 | +0.000 |
-| Schaap et al. | -0.026 | -0.027 | -0.001 |
-| gSSURGO | -0.280 | -0.292 | -0.012 |
-| CoGTF | +0.720 | +0.752 | +0.032 |
+| Schaap et al. | -0.026 | -0.027 | -0.002 |
+| gSSURGO | -0.280 | -0.297 | -0.017 |
+| CoGTF | +0.720 | +0.764 | +0.044 |
 
-The four correlations that are not distinguishable from zero move by at most 0.003, and gSSURGO by 0.012. Noise in the reference does not account for the near-zero correlations.
+The four correlations that are not distinguishable from zero move by at most 0.004, and gSSURGO by 0.017. Noise in the reference does not account for the near-zero correlations.
 
 **(b) Structure by mapped soil series.** One-way intraclass correlation over series carrying at least two profiles.
 
@@ -482,7 +482,7 @@ The four correlations that are not distinguishable from zero move by at most 0.0
 | Reference D1 | 0.155 | 525 | 100 |
 | Profile sand | 0.589 | 525 | 100 |
 
-Within-series variance of the reference D1 is 73.2 cm2, of which 10% is error in determining the reference. The rest is pedon-to-pedon behavior that a series label does not capture.
+Within-series variance of the reference D1 is 73.2 cm2, of which 14% is error in determining the reference. The rest is pedon-to-pedon behavior that a series label does not capture.
 
 **(c) Between-series dispersion ratio.** Within-series variation stripped from both sides: the ratio of the standard deviation of series mean predictions to that of series mean reference values. The compression survives.
 
@@ -543,9 +543,9 @@ Figure S1 draws all nine grids so that the second check can be seen rather than 
 
 ## Supplementary Table S11. The parametric stage in the metrics of Nasta et al. (2021)
 
-Predicted against measured water content over the layers containing at least 85% sand, after the parameter screen. RMSE and IMD are cm3 cm-3. A positive MRE or a positive IMD means the product is systematically too dry, which is the sign convention of their Eqs. 9 and 10. IMD integrates measured minus predicted water content over ln(h) and is given twice: over the full measured span from 3.5 to 345 cm, and over the wet end from 3.5 to 100 cm, which is the interval a shallow water table traverses and therefore the one that governs the release depth. Produced by `analysis/13_functional_evaluation_metrics.R`.
+Predicted against measured water content over the layers containing at least 85% sand, after the parameter screen. RMSE and IMD are cm3 cm-3. A positive MRE or a positive IMD means the product is systematically too dry, which is the sign convention of their Eqs. 9 and 10. IMD integrates measured minus predicted water content over ln(h) and is given twice: over the full measured span from 3.5 to 345 cm, and over the wet end from 3.5 to 100 cm, which is the interval a shallow water table traverses and therefore the one that governs the release depth. *r*^2^ is the squared Pearson correlation between predicted and measured over the pooled layer-by-head cells, not 1 - SSE/SST: the two differ wherever the prediction is biased, and on these data they differ by up to 0.28. The variogram table below uses R2 for a genuine 1 - SSE/SST, so the two headings are deliberately different. Cells are pooled across heads within a layer, so their count is not a count of independent observations and no interval is placed on these columns. Produced by `analysis/13_functional_evaluation_metrics.R`.
 
-| Product | Layers | RMSE | R2 | MRE % | IMD, full span | IMD, wet end |
+| Product | Layers | RMSE | *r*^2^ | MRE % | IMD, full span | IMD, wet end |
 |---|---|---|---|---|---|---|
 | POLARIS | 4072 | 0.0869 | 0.57 | -25.5 | +0.0157 | +0.0308 |
 | ROSETTA 3 | 4062 | 0.0857 | 0.72 | +15.9 | +0.0420 | +0.0476 |

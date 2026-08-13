@@ -761,9 +761,16 @@ wr("Predicted against measured water content over the layers containing at least
    "predicted water content over ln(h) and is given twice: over the full measured ",
    "span from 3.5 to 345 cm, and over the wet end from 3.5 to 100 cm, which is ",
    "the interval a shallow water table traverses and therefore the one that ",
-   "governs the release depth. Produced by `analysis/13_functional_evaluation_metrics.R`.")
+   "governs the release depth. *r*^2^ is the squared Pearson correlation between ",
+   "predicted and measured over the pooled layer-by-head cells, not 1 - SSE/SST: ",
+   "the two differ wherever the prediction is biased, and on these data they ",
+   "differ by up to 0.28. The variogram table below uses R2 for a genuine ",
+   "1 - SSE/SST, so the two headings are deliberately different. Cells are ",
+   "pooled across heads within a layer, so their count is not a count of ",
+   "independent observations and no interval is placed on these columns. ",
+   "Produced by `analysis/13_functional_evaluation_metrics.R`.")
 wr("")
-wr("| Product | Layers | RMSE | R2 | MRE % | IMD, full span | IMD, wet end |")
+wr("| Product | Layers | RMSE | *r*^2^ | MRE % | IMD, full span | IMD, wet end |")
 wr("|---|---|---|---|---|---|---|")
 for (i in seq_len(nrow(FE$parametric))) { z <- FE$parametric[i, ]
   wr("| ", z$product, " | ", sprintf("%d | %.4f | %.2f | %+.1f | %+.4f | %+.4f |",

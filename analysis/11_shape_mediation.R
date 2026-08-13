@@ -29,10 +29,27 @@ s <- s[is.finite(s$rng) & s$rng >= 0.05 & is.finite(s$P60) & s$P60 >= 0 & s$P60 
 
 PR <- c(polaris="POLARIS", ssurgo="gSSURGO", rosetta="ROSETTA 3",
         solus_rosetta="SOLUS100+R3", schaap="Schaap", cogtf="CoGTF*")
+## The physical parameter screen of Section 2.5, at layer level, which is the
+## form 10_verify_bh_vs_e.R uses and the form a layer-level regression needs.
+## Without it this script was the one place in the chain that evaluated
+## inadmissible parameters: 26% of the Schaap rows carrying a Bh designation
+## were n == 1 nodata sentinels, evaluated where the exponent is 0.
+ALPHA_LO <- 1e-4; ALPHA_HI <- 0.5; TS_LO <- 0.15; TS_HI <- 0.80
+admissible <- function(p, df) {
+  a<-num(df[[paste0(p,"_alpha")]]); n<-num(df[[paste0(p,"_npar")]])
+  tr<-num(df[[paste0(p,"_theta_r")]]); ts<-num(df[[paste0(p,"_theta_s")]])
+  ok <- is.finite(a) & is.finite(n) & is.finite(tr) & is.finite(ts) &
+        a >= ALPHA_LO & a <= ALPHA_HI & n > 1 & ts > tr & ts >= TS_LO & ts <= TS_HI
+  if (p == "schaap") ok <- ok & !(a == 1 | n == 1 | ts == 0)
+  ok
+}
+
 bias <- function(p, df) {
   a<-num(df[[paste0(p,"_alpha")]]); n<-num(df[[paste0(p,"_npar")]])
   tr<-num(df[[paste0(p,"_theta_r")]]); ts<-num(df[[paste0(p,"_theta_s")]])
-  rowMeans(sapply(c(30,45,60), function(hh) vg(hh,a,n,tr,ts)-df[[paste0("w.",hh)]]))
+  b <- rowMeans(sapply(c(30,45,60), function(hh) vg(hh,a,n,tr,ts)-df[[paste0("w.",hh)]]))
+  b[!admissible(p, df)] <- NA_real_
+  b
 }
 
 cat("=== 0. THE INTUITIVE NUMBER: how often is Bh worse than its own E? ===\n\n")

@@ -33,7 +33,8 @@ for (k in c("alpha","npar","theta_r","theta_s","hzn_top","hzn_bot","sand"))
   m[[k]] <- num(m[[k]])
 
 DG <- 1:150; HG <- seq(0.5, 149.5, 1); HD <- c(3.5,20,30,45,60,80,100,150,200,345)
-B <- 40
+B <- 500
+NCORE <- max(1L, min(parallel::detectCores() - 1L, 9L))
 vg <- function(h,a,n,tr,ts) tr + (ts - tr)/(1 + (a*h)^n)^(1 - 1/n)
 Vd <- function(TS, TH) vapply(DG, function(dd) sum(TS[1:dd] - TH[cbind(1:dd, dd:1)]), numeric(1))
 d1 <- function(v) if (!any(is.finite(v)) || max(v, na.rm = TRUE) < 1) NA_real_ else
@@ -81,19 +82,31 @@ elig <- R$profile_id[is.finite(R$obs)]
 ROWS <- lapply(elig, prof_rows); names(ROWS) <- elig
 ok <- !vapply(ROWS, is.null, logical(1)); ROWS <- ROWS[ok]; elig <- elig[ok]
 
-cat(sprintf("\n=== reliability: %d replicates on %d profiles ===\n", B, length(elig)))
+## BLOCK resampling: a whole curve's ten residuals are drawn together. Drawing
+## each head independently, which is what this did until now, destroys the
+## structure measured above and builds curves that cannot occur. It also
+## understates the error: independent draws gave Var(error) 7.30 cm2 against
+## 9.89 here, so the reliability it reported, 0.92, was too generous.
+RPOOL <- RESID[stats::complete.cases(RESID), , drop = FALSE]
+cat(sprintf("\n=== reliability: %d replicates on %d profiles, %d curves in the pool ===\n",
+            B, length(elig), nrow(RPOOL)))
+cat("  residuals resampled as whole curves, not head by head\n")
 t0 <- proc.time()[3]
-REP <- matrix(NA_real_, nrow = length(elig), ncol = B, dimnames = list(elig, NULL))
-for (b in seq_len(B)) {
-  WW <- W
-  for (j in seq_along(HD)) {
-    fin <- is.finite(WW[, j])
-    WW[fin, j] <- FIT[fin, j] + sample(POOL[[j]], sum(fin), replace = TRUE)
-  }
+
+one_rep <- function(b) {
+  set.seed(20260728L + b)               # reproducible whichever way the work is split
+  k  <- sample.int(nrow(RPOOL), nrow(W), replace = TRUE)
+  WW <- FIT + RPOOL[k, , drop = FALSE]
   WW[WW < 0] <- 0                       # a water content cannot be negative
-  REP[, b] <- vapply(ROWS, d1_from, numeric(1), WW = WW)
+  vapply(ROWS, d1_from, numeric(1), WW = WW)
 }
-cat(sprintf("  done in %.0f s\n", proc.time()[3] - t0))
+REP <- simplify2array(
+  if (NCORE > 1L && .Platform$OS.type != "windows")
+    parallel::mclapply(seq_len(B), one_rep, mc.cores = NCORE)
+  else lapply(seq_len(B), one_rep))
+dimnames(REP) <- list(elig, NULL)
+cat(sprintf("  done in %.0f s on %d core%s\n", proc.time()[3] - t0, NCORE,
+            if (NCORE == 1L) "" else "s"))
 
 obs <- R$obs[match(elig, R$profile_id)]
 within <- apply(REP, 1, var, na.rm = TRUE)

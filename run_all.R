@@ -19,9 +19,10 @@
 ##   Rscript analysis/00_acquire_products.R --urls     every endpoint, no network
 ##   Rscript analysis/00_acquire_products.R --verify   check the cache
 ##
-## Timings on a 2026 laptop: the whole chain is about four minutes, of which
-## reference_reliability is roughly half, because it refits the reference forty
-## times. No other step takes longer than half a minute.
+## Timings on a 2026 laptop: the whole chain is about five and a half minutes,
+## of which reference_reliability is about three, because it integrates the
+## reference 500 times over 578 profiles. It parallelises over replicates, so
+## that step is core-bound. No other step takes longer than half a minute.
 
 STEPS <- list(
   list(id = "population",   cmd = "analysis/01_final_sandy_analysis.R",
@@ -129,6 +130,6 @@ if (!interactive()) {
 } else {
   cat("run_all() is defined.",
       "\n  run_all(dry = TRUE)   see the plan",
-      "\n  run_all()             run everything, about four minutes",
+      "\n  run_all()             run everything, about five and a half minutes",
       "\n  run_all(only = \"figures\")\n")
 }

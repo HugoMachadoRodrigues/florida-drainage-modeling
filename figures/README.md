@@ -8,7 +8,7 @@ the working tree cannot be mistaken for a current one.
 
 Nothing in this directory is edited by hand. Each file is written by the script
 named beside it, and `run_all()` from the repository root regenerates the whole
-set in about four minutes.
+set in about five and a half minutes.
 
 ## Manuscript
 

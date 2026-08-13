@@ -194,7 +194,7 @@ render("fig3_agreement_vs_discrimination", 6.6, 4.6, oma=c(0,0,0,0), draw=functi
   grid0(v=seq(-15,5,5), h=seq(-0.4,0.8,0.2))
   abline(h=0, lwd=1.2); abline(v=0, lwd=1.2, col="grey45", lty=2)
   text(9.2, 0.83, "useful for a site-specific decision", adj=1, cex=0.68, font=3, col="#1B6B37")
-  text(9.2, -0.37, "returns effectively the same answer for every field",
+  text(9.2, -0.37, "cannot order one field against another",
        adj=1, cex=0.68, font=3, col="#9B2C2C")
   text(0.6, 0.44, "exact regional\nagreement", adj=0, cex=0.6, font=3, col="grey45")
   for (p in names(PR)) {
@@ -210,7 +210,7 @@ render("fig3_agreement_vs_discrimination", 6.6, 4.6, oma=c(0,0,0,0), draw=functi
   mtext(expression("Regional agreement: median error in "*italic(D)[1]*" (cm)"), 1, line=2.3, cex=0.95)
   mtext("Discrimination: rank correlation with the reference", 2, line=2.8, las=0, cex=0.95)
   mtext("Regional agreement and discrimination are unrelated", 3, line=1.25, font=2, cex=1.05)
-  mtext("bars are 95% bootstrap intervals over profiles; only the in-domain benchmark carries site-level information",
+  mtext("bars are 95% bootstrap intervals over profiles; only the in-domain benchmark orders the profiles usefully at this target",
         3, line=0.3, cex=0.62, font=3, col="grey35")
 })
 

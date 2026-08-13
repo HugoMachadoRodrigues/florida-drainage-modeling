@@ -216,11 +216,15 @@ is largest in Bh for only four; for Schaap it is the smallest in its row
 banner read "absolute bias" until revision 5. Signed is the consistent choice
 because the Bh result above is a signed shortfall.
 
-(on the 260–270 profiles per product where P60 is defined;
-P60 = (θ20 − θ60)/(θ20 − θ100), the fraction of 20–100 cm drainage completed by
-60 cm): the Bh coefficient falls by 33% (CoGTF), 47% (SOLUS100+R3), 58% (Schaap),
-61% (POLARIS), 63% (gSSURGO), 87% (ROSETTA 3). The residual excludes zero in five
-of six; only ROSETTA 3 reaches −0.004 (−0.009, +0.001).
+Adjusting for P60 (on the 108–270 profiles per product where P60 is defined and
+the parameters are admissible; P60 = (θ20 − θ60)/(θ20 − θ100), the fraction of
+20–100 cm drainage completed by 60 cm): the Bh coefficient falls by 33% (CoGTF),
+47% (SOLUS100+R3), 60% (Schaap), 61% (POLARIS), 61% (gSSURGO), 87% (ROSETTA 3).
+The residual excludes zero in five of six; only ROSETTA 3 reaches −0.004
+(−0.009, +0.001). The physical screen was added to `11_shape_mediation.R` at
+revision 9; it was the one script in the chain without it, and 26% of the Schaap
+rows carrying a Bh designation were n = 1 sentinels. The printed range, 33 to
+87%, and the five-of-six count are unchanged by it.
 
 > **Allowed** "Every product under-predicted the rise in retention from E to Bh,
 > in 67–89% of profiles." / "The products reproduce 9 to 64% of the measured
@@ -619,21 +623,25 @@ reproducibility statement forbids. They now do, and two of them moved.
 
 | quantity | value | note |
 |---|---|---|
-| reliability of the reference D1 | **0.92** | 40 replicates, residuals resampled by head through the same integrator; the unsourced earlier value was 0.89 |
+| reliability of the reference D1 | **0.89** | 500 replicates, whole residual curves resampled through the same integrator. Was 0.92 at revision 8, when residuals were drawn head by head: that destroyed the correlation across heads, which reaches \|r\| = 0.62, and understated Var(error) at 7.30 cm² against 9.88 here. It is an upper bound on the noise, since the residuals carry van Genuchten lack of fit as well as measurement |
 | ICC of D1 by mapped soil series | 0.155 | 525 profiles, 100 series; reproduces |
 | ICC of profile sand by the same labels | 0.589 | reproduces |
-| within-series variance that is reference error | **10%** | was 13% under the 0.89 reliability |
+| within-series variance that is reference error | **14%** | 9.88 of 73.16 cm²; was 10% under the head-by-head resampling |
 | between-series dispersion ratio, ROSETTA 3 | **0.110** | was 0.13 |
 
 Leon spans 46.2 cm on 19 profiles. Disattenuation moves the four correlations not
-distinguishable from zero by at most **0.003** and gSSURGO's by **0.012**.
+distinguishable from zero by at most **0.004** and gSSURGO's by **0.017**.
 
 > **Allowed** "noise in the reference does not account for the near-zero
-> correlations; its reliability is 0.92."
+> correlations; its reliability is 0.89." / "an upper bound on the noise, since
+> the residuals carry model lack of fit as well as measurement."
 >
 > **Forbidden** "disattenuation moves the external correlations by less than
-> 0.01": true of the four, not of gSSURGO at 0.012. Using CoGTF to argue that
-> measurement noise is excluded; the reliability is the argument that works.
+> 0.01": true of the four, not of gSSURGO at 0.017. Calling the quantity a
+> measurement-error variance: it is measurement plus lack of fit. Drawing the
+> residuals head by head, which is what produced the superseded 0.92. Using CoGTF
+> to argue that measurement noise is excluded; the reliability is the argument
+> that works.
 
 > **Allowed** "no detectable association" for the four; "weak inverse association"
 > for gSSURGO at −0.28; "of the five under test, none beat a constant prediction
@@ -647,8 +655,9 @@ distinguishable from zero by at most **0.003** and gSSURGO's by **0.012**.
 > −0.24 or the pre-screen Schaap bias row. Attributing the compression to
 > squared-error training or to ensembling: CoGTF is a squared-error tree ensemble
 > and holds 0.72 to 0.75 at every filter setting. Using CoGTF to argue that
-> measurement noise is excluded: the reliability of the reference D1 is **0.92**,
-> estimated by residual resampling, and that is the argument that works.
+> measurement noise is excluded: the reliability of the reference D1 is **0.89**,
+> estimated by resampling whole residual curves, and that is the argument that
+> works.
 
 ## Scoping rules added at revision 2
 

@@ -534,10 +534,13 @@ prediction, fitted out of fold over ten folds formed by mapped soil component.
 
 **Measurement noise, and the role of the in-domain benchmark.** A near-zero
 correlation would follow trivially if the reference *D*~1~ were dominated by
-measurement noise. Its reliability, estimated by resampling measured-minus-fitted
-residuals through the same integrator, is 0.92, and correcting each rank
-correlation for that attenuation moves no product under test by more than 0.012
-(Supplementary Table S9). Separately, and for a different purpose, CoGTF reaches
+measurement noise. Its reliability, estimated by resampling whole
+measured-minus-fitted residual curves through the same integrator, is 0.89. The
+residuals carry the fit of the van Genuchten model as well as the measurement, so
+this is an upper bound on the noise rather than a measurement-error variance, and
+it is resampled as complete curves because the residuals are correlated across
+heads. Correcting each rank correlation for that attenuation moves no product
+under test by more than 0.017 (Supplementary Table S9). Separately, and for a different purpose, CoGTF reaches
 a rank correlation of 0.72 through the same integrator, which bounds what is
 attainable on this population. Because its Florida layers lie inside its training
 data, that bound establishes only that an ordered prediction is possible here. It

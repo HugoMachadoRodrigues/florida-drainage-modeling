@@ -32,7 +32,7 @@ missing. Then:
 ```r
 source("run_all.R")
 run_all(dry = TRUE)   # see the plan, touch nothing
-run_all()             # 3.4 minutes end to end, measured, all 22 steps
+run_all()             # 5.4 minutes end to end, measured, all 22 steps
 ```
 
 `run_all()` takes `to =` to stop after a named step, `only =` to run one, and

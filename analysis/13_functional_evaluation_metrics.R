@@ -133,6 +133,10 @@ for (p in ORD) {
   P1 <- rbind(P1, data.frame(
     product = PR[[p]], layers = nrow(O),
     rmse = sqrt(mean(e^2, na.rm = TRUE)),
+    ## Squared PEARSON correlation, not 1 - SSE/SST. The two differ whenever the
+    ## prediction is biased, and here they differ a lot: Schaap 0.49 against 0.21.
+    ## The supplement column is headed r2 for that reason, because the same
+    ## supplement uses R2 for a genuine 1 - SSE/SST in the variogram table.
     r2   = suppressWarnings(cor(as.vector(O), as.vector(P), use = "complete.obs"))^2,
     mre  = 100 * mean(rel, na.rm = TRUE),
     imd_all = i_all, imd_wet = i_wet))
