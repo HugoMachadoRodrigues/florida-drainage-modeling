@@ -72,6 +72,30 @@ def check_docx(p):
     return ("<w:bookmark" not in x, "—" not in x)
 
 
+# R's png(res = 500) sets the pixel dimensions but writes no pHYs chunk, so the
+# file itself declares no resolution and a journal's checker reads it as unknown.
+# The manifest used to assert 500 dpi anyway. Stamp the copy the journal receives,
+# then read the value back out of it, so the manifest reports a measurement.
+DPI = 500
+
+def stamp_dpi(path):
+    """Write the resolution into the PNG and return (width_px, height_px, dpi_read)."""
+    try:
+        from PIL import Image
+    except ImportError:
+        with Image.open(path) as im:
+            pass
+        return None
+    with Image.open(path) as im:
+        w, h = im.size
+        im.save(path, "PNG", dpi=(DPI, DPI))
+    with Image.open(path) as im:
+        got = im.info.get("dpi")
+    if not got:
+        sys.exit(f"{path.name}: resolution was stamped but does not read back")
+    return w, h, f"{round(got[0])} dpi"
+
+
 def main():
     missing = [s for s, _, _ in DOCS if not (ROOT / s).exists()]
     for stem, _, _ in list(FIGS.values()) + list(SUPP_FIGS.values()):
@@ -85,6 +109,7 @@ def main():
     OUT.mkdir()
 
     rows = []
+    dpi_rows = []
     for src, dst, why in DOCS:
         shutil.copy2(ROOT / src, OUT / dst)
         nobm, noem = check_docx(OUT / dst)
@@ -94,19 +119,22 @@ def main():
     for n, (stem, why, script) in FIGS.items():
         dst = f"Figure{n}.png"
         shutil.copy2(ROOT / "figures" / (stem + ".png"), OUT / dst)
+        dpi_rows.append((dst, *stamp_dpi(OUT / dst)))
         rows.append((dst, f"{(OUT / dst).stat().st_size/1e6:.2f} MB",
-                     f"{why}. Drawn by `{script}`"))
+                     f"{why}. Drawn by `{script}`"))  # size read after stamping
 
     for n, (stem, why, script) in SUPP_FIGS.items():
         dst = f"Figure{n}.png"
         shutil.copy2(ROOT / "figures" / (stem + ".png"), OUT / dst)
+        dpi_rows.append((dst, *stamp_dpi(OUT / dst)))
         rows.append((dst, f"{(OUT / dst).stat().st_size/1e6:.2f} MB",
                      f"Supplemental. {why}. Drawn by `{script}`"))
 
     ga = ROOT / "figures" / "graphical_abstract.png"
     if ga.exists():
         shutil.copy2(ga, OUT / "GraphicalAbstract.png")
-        rows.append(("GraphicalAbstract.png", f"{ga.stat().st_size/1e6:.2f} MB",
+        dpi_rows.append(("GraphicalAbstract.png", *stamp_dpi(OUT / "GraphicalAbstract.png")))
+        rows.append(("GraphicalAbstract.png", f"{(OUT / 'GraphicalAbstract.png').stat().st_size/1e6:.2f} MB",
                      "Optional graphical abstract, not cited in the text. "
                      "Drawn by `analysis/16_figures.R`"))
 
@@ -128,25 +156,32 @@ def main():
         f.write("supplement is landscape and single-spaced, and its front page states\n")
         f.write("its own page count.\n\n")
         f.write("## Figures\n\n")
-        f.write("Every figure is PNG at 500 dpi and is supplied in no other format.\n")
-        f.write("PNG is lossless, so nothing is given up against TIFF, and it is the\n")
-        f.write("one format a reader can open straight from the repository. Fonts are\n")
-        f.write("restricted to Helvetica throughout.\n\n")
+        f.write("Every figure is PNG and is supplied in no other format. PNG is\n")
+        f.write("lossless, so nothing is given up against TIFF, and it is the one\n")
+        f.write("format a reader can open straight from the repository.\n\n")
+        f.write("Each file below carries its own resolution, stamped and then read\n")
+        f.write("back from the file rather than asserted:\n\n")
+        f.write("| File | Pixels | Resolution |\n|---|---|---|\n")
+        for name, wpx, hpx, dpi in dpi_rows:
+            f.write(f"| `{name}` | {wpx} x {hpx} | {dpi} |\n")
+        f.write("\nThe drawing scripts declare Helvetica in every device call. That\n")
+        f.write("is a property of the scripts, named for each figure in the table\n")
+        f.write("above, not something this manifest verifies.\n\n")
         f.write("Figure S1 belongs to the supplement rather than the manuscript. It\n")
         f.write("is listed here because it is uploaded as a figure file like the rest.\n\n")
         f.write("Each figure names the script that draws it in the table above, and\n")
         f.write("every one of those scripts is in the repository named in the Data\n")
-        f.write("Availability Statement. `run_all()` regenerates the whole set.\n\n")
+        f.write("Availability Statement.\n\n")
         f.write("If production asks for vector rather than raster, add `postscript()`\n")
         f.write("beside the `png()` call in the script named for that figure.\n\n")
         f.write("## What is NOT here, and why\n\n")
         f.write("The analysis code and the derived quantities are not supplemental\n")
         f.write("files. They are in the repository named in the Data Availability\n")
-        f.write("Statement, together with the harmonised GSHP Florida extract, which\n")
-        f.write("its authors publish under CC BY 4.0. If the journal requires code as\n")
-        f.write("a supplemental upload instead, archive `analysis/`, `docs/` and\n")
-        f.write("`data/` and add it here; nothing in those directories is licensed in\n")
-        f.write("a way that prevents it.\n")
+        f.write("Statement, together with the harmonised GSHP Florida extract. If the\n")
+        f.write("journal requires code as a supplemental upload instead, archive\n")
+        f.write("`analysis/`, `docs/` and `data/` and add it here. The licence terms\n")
+        f.write("of the redistributed measurements are stated in the Data Availability\n")
+        f.write("Statement, which is where that question belongs.\n")
 
     print(f"  written: {OUT}")
     for a, b, _ in rows:

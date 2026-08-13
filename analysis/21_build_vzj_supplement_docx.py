@@ -78,8 +78,15 @@ def count_pages(docx):
         if not pdfs:
             return None
         raw = pdfs[0].read_bytes()
-    n = len(re.findall(rb"/Type\s*/Page[^s]", raw))
-    return n or None
+    try:
+        from pypdf import PdfReader
+        import io
+        return len(PdfReader(io.BytesIO(raw)).pages) or None
+    except Exception:
+        # PDF is not a format worth parsing by regular expression, but the scan
+        # is a reasonable last resort when pypdf is absent.
+        n = len(re.findall(rb"/Type\s*/Page[^s]", raw))
+        return n or None
 
 
 def rewrite_placeholder(docx, pages):
@@ -125,6 +132,24 @@ def main():
     BUILD.mkdir(parents=True, exist_ok=True)
 
     text = SRC.read_text()
+
+    # The front page is filled from placeholders the generator leaves behind, and
+    # this build writes the resolved line back into the source so a reader of the
+    # markdown sees the same front page as a reader of the .docx. That write-back
+    # has one failure mode, and it is silent: run this builder twice without
+    # rerunning 15_vzj_supplement.R and the second run finds no placeholder to
+    # fill, so the front page keeps whatever the previous build wrote. Perturbing
+    # the source to "99 pages" and rebuilding shipped a 24-page supplement whose
+    # cover said 99, with every assert passing. Refuse the build instead.
+    missing = [ph for ph in (PLACEHOLDER, "TEXTCOUNTPLACEHOLDER",
+                             "TABLECOUNTPLACEHOLDER", "FIGURECOUNTPLACEHOLDER")
+               if ph not in text]
+    if missing:
+        sys.exit(f"{SRC.name} has no {', '.join(missing)}: it was already resolved by "
+                 f"an earlier build, so the front page cannot be recomputed and would "
+                 f"silently keep the old counts.\n"
+                 f"Run  Rscript analysis/15_vzj_supplement.R  first.")
+
     n_tables = len(re.findall(r"^## Supplementary Table (S\d+)", text, re.M))
     n_text = len(re.findall(r"^## Supplementary Text (S\d+)", text, re.M))
 
@@ -196,6 +221,11 @@ def main():
     # is only knowable after rendering. Render once, count, then write the number
     # into the placeholder the generator left.
     pages = count_pages(OUT)
+    if not pages:
+        sys.exit("cannot determine the supplement page count: LibreOffice is not "
+                 "installed, or it produced no PDF. The front page states that "
+                 "count, so the build stops here rather than shipping a cover "
+                 "with a placeholder on it.")
     if pages:
         rewrite_placeholder(OUT, pages)
         # Keep the markdown source in step, so someone reading it in the

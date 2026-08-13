@@ -1,3 +1,21 @@
+## SUPERSEDED. This script belongs to an earlier generation of the analysis and
+## its output describes a population the paper no longer evaluates.
+##
+## Two defects that the numbered chain fixed and this file still carries:
+##   1. the column assembler extends the nearest horizon below the profile and
+##      through zero-thickness horizons, which 02_screen_and_d1.R now refuses
+##   2. it works on the 579-profile population; the evaluated population is 578
+##
+## It is kept because it documents how the analysis got here, and because the
+## equivalence check it performs against the pre-vectorised integrator is worth
+## reading. It must not write an object any numbered script consumes.
+
+if (!nzchar(Sys.getenv("FDM_ALLOW_LEGACY")))
+  stop("Superseded script. Nothing in the manuscript comes from it.\n",
+       "  The current D1 is analysis/02_screen_and_d1.R -> data/d1_corrected.rds.\n",
+       "  To run it anyway, for the historical record: FDM_ALLOW_LEGACY=1 Rscript ",
+       "analysis/", "d1_full_and_dispersion.R\n")
+
 ## Two things the review asked for before the results are frozen.
 ##
 ## 1. AUDIT THE SAMPLE. The D1 analysis ran on 500 of 579 eligible profiles.

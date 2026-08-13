@@ -135,6 +135,29 @@ def main():
 
     text, figs = split_blocks(text, "## Figure captions", r"\*\*Fig\. (\d+)\.\*\*")
     text, tabs = split_blocks(text, "## Tables", r"\*\*Table (\d+)\.\*\*")
+
+    # Everything below assumes the captions and FIG_FILES agree. When they do not,
+    # say which one is wrong rather than raising KeyError from a dict lookup, or
+    # worse, dropping a figure without a word. All three checks are cheap and each
+    # has a distinct cause: a new caption nobody mapped, a mapping nobody cites,
+    # and a numbering gap that means a caption was lost in an edit.
+    if not figs:
+        sys.exit("no figure captions found under '## Figure captions'")
+    if not tabs:
+        sys.exit("no tables found under '## Tables'")
+    unmapped = sorted(set(figs) - set(FIG_FILES))
+    if unmapped:
+        sys.exit(f"figure {unmapped} has a caption but no FIG_FILES entry: add the "
+                 f"file it should embed")
+    orphan = sorted(set(FIG_FILES) - set(figs))
+    if orphan:
+        sys.exit(f"FIG_FILES maps figure {orphan} but the manuscript has no caption "
+                 f"for it: remove the entry or restore the caption")
+    if sorted(figs) != list(range(1, max(figs) + 1)):
+        sys.exit(f"figure captions are not a run from 1: found {sorted(figs)}")
+    if sorted(tabs) != list(range(1, max(tabs) + 1)):
+        sys.exit(f"table captions are not a run from 1: found {sorted(tabs)}")
+
     for n, cap in list(figs.items()):
         f = embed_copy(FIGDIR / FIG_FILES[n])
         if f is not None:

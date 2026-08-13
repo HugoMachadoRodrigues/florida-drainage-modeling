@@ -97,18 +97,25 @@ number because they are not on the path above: no figure in the manuscript
 depends on rerunning them.
 
 Three scripts in `analysis/` carry no number, and they are not all alike.
-`d1_distribution_shape.R` writes nothing: it is the diagnostic behind the
-statement that gSSURGO's matching standard deviation is carried by its tails.
-`d1_sensitivity.R` writes `data/d1_sensitivity.rds`, which only
-`checks/scale_coupling.R` reads, so it belongs with `checks/`.
 
-`d1_full_and_dispersion.R` writes `data/d1_all_eligible.rds`, and step `12` used
-to read that object. It no longer does, and the reason is worth keeping. Because
-the script sits outside `run_all()`, its output did not move when the
-zero-thickness guard changed the population: every other step held 578 profiles
-while that object still held 579, and step `12` was reading the stale one. Step
-`12` now reads `data/d1_corrected.rds`, the object of record from step `02`. The
-two agree on every profile except the one the guard corrected.
+`d1_distribution_shape.R` is live. It writes nothing; it is the diagnostic
+behind the statement that gSSURGO's matching standard deviation is carried by
+its tails, and it reads `data/d1_corrected.rds` like everything else.
+
+`d1_sensitivity.R` and `d1_full_and_dispersion.R` are **superseded and refuse to
+run**. Both carry the nearest-horizon extrapolation that `02` now rejects, and
+both work on the 579-profile population the zero-thickness guard retired. They
+are kept because they document how the analysis got here, and because
+`d1_full_and_dispersion.R` holds the equivalence check that pinned the
+vectorised integrator against the pre-vectorised one. To run either for the
+record, set `FDM_ALLOW_LEGACY=1`.
+
+That pair is the reason step `12` had to move. It read
+`data/d1_all_eligible.rds`, written by `d1_full_and_dispersion.R`, and because
+that script sits outside `run_all()` its output did not follow the guard: every
+other step held 578 profiles while that object still held 579. Step `12` now
+reads `data/d1_corrected.rds`, the object of record from step `02`. The two
+agree on every profile except the one the guard corrected.
 
 ## Layout
 

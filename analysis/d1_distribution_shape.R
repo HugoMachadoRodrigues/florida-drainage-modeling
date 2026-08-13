@@ -11,14 +11,22 @@
 ##   (c) the full quantile ladder, so "collapsed toward a constant" is a number
 
 suppressWarnings(suppressMessages(library(stats)))
-R <- readRDS("data/d1_all_eligible.rds")
+## The object of record from 02_screen_and_d1.R. This script used to read
+## data/d1_all_eligible.rds, written by a superseded script that still holds
+## the 579-profile population. raw_log is that object's name for the
+## reference D1, so it is mapped here rather than renamed throughout.
+R <- readRDS("data/d1_corrected.rds")
+R$raw_log <- R$obs
 PRD <- c(polaris = "POLARIS", ssurgo = "gSSURGO", rosetta = "ROSETTA 3",
          solus_rosetta = "SOLUS100+R3", schaap = "Schaap", cogtf = "CoGTF")
 COL <- c(raw_log = "MEASURED", PRD)
 QQ <- c(.01, .05, .10, .25, .50, .75, .90, .95, .99)
 
 cat("=== QUANTILE LADDER OF D1, cm ===\n")
-cat("paired within product, so each row uses that product's own profiles\n\n")
+cat("each product on its own coverage; the MEASURED row is the marginal\n")
+cat("distribution over all evaluated profiles, NOT paired to any product, so\n")
+cat("read a product against MEASURED as a shape comparison and not as a\n")
+cat("difference. The trimmed-SD block below is paired.\n\n")
 cat(sprintf("%-14s %5s", "", "n")); for (q in QQ) cat(sprintf("%7s", paste0("p", 100*q)))
 cat(sprintf("%8s\n", "p99-p1"))
 for (p in names(COL)) {
