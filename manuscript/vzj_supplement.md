@@ -473,7 +473,7 @@ Disattenuating each rank correlation by 1/sqrt(reliability):
 | gSSURGO | -0.280 | -0.297 | -0.017 |
 | CoGTF | +0.720 | +0.764 | +0.044 |
 
-The four correlations that are not distinguishable from zero move by at most 0.004, and gSSURGO by 0.017. Noise in the reference does not account for the near-zero correlations.
+The four correlations that are not distinguishable from zero move by at most 0.004, and gSSURGO by 0.017. Noise in the reference does not account for the near-zero correlations. The multiplier 1/sqrt(reliability) is the classical attenuation correction, which is derived for the Pearson coefficient under classical measurement error. It is applied here to the rank coefficient, where it is not a formal correction, and the column is read only as a bound on movement. That use is conservative: applying the same multiplier to the Pearson coefficients, where it is defensible, moves gSSURGO by 0.005 rather than by the value tabulated here, so the tabulated route overstates the movement it bounds.
 
 **(b) Structure by mapped soil series.** One-way intraclass correlation over series carrying at least two profiles.
 
@@ -597,7 +597,7 @@ The release depth D1 in cm, on the clamped saturation reference, over each produ
 | gSSURGO | 289 | -0.534 | -0.567 |
 | CoGTF | 553 | -0.313 | -0.219 |
 
-The coefficients are negative here and positive in Nasta et al. because the two functional targets respond in opposite directions to the same error. A product that is too dry stores less water, which lowers their target, and releases a given volume at a shallower water table, which lowers ours. The magnitudes, 0.31 to 0.55, are somewhat weaker than their 0.63 to 0.74. Either way the functional error is inherited from the retention error rather than produced by the propagation.
+The coefficients are negative here and positive in Nasta et al. because the two functional targets respond in opposite directions to the same error. A product that is too dry stores less water, which lowers their target, and releases a given volume at a shallower water table, which lowers ours. The magnitudes, 0.31 to 0.55, are somewhat weaker than their 0.63 to 0.74, so 10 to 30% of the variance in the functional error is shared with the parametric error. That is consistent with the functional error tracking the retention error rather than arising in the propagation step, and it is the direction of the association that carries the argument, not its strength: a correlation of this size cannot establish that the propagation contributes nothing. The deterministic statement in Section 4 does not rest on it.
 
 ## Supplementary Table S13. Spatial structure and ordinary kriging
 

@@ -77,7 +77,20 @@ bpc <- function(v, B = 2000) { b <- replicate(B, mean(sample(v, length(v), TRUE)
   100 * unname(quantile(b, c(.025, .975))) }
 
 ## ------------------------------------------------------- what the soils do
-x0 <- pairs_for("rosetta")
+## What the soils do cannot depend on which product happens to pass a screen, so
+## the measured contrast is taken on every profile with a measured Bh and a
+## measured E, with no product involved. It used to be read off
+## pairs_for("rosetta"), whose screen is very nearly transparent on this set: the
+## two definitions agree to 0.0000 cm3 cm-3 and to the same 279 profiles. The
+## point is provenance, not a correction.
+measured_pairs <- function() {
+  keep <- is.finite(meas3)
+  per <- function(hz) tapply(meas3[s$hz == hz & keep], s$profile_id[s$hz == hz & keep], median)
+  mb <- per("Bh"); me <- per("E")
+  cm <- intersect(names(mb), names(me))
+  data.frame(profile_id = cm, meas_bh = as.numeric(mb[cm]), meas_e = as.numeric(me[cm]))
+}
+x0 <- measured_pairs()
 cat("=== THE MEASURED CONTRAST, which fixes how everything below must be read ===\n\n")
 cat(sprintf("  over %d paired profiles the measurements place Bh wetter than E in %.0f%%\n",
             nrow(x0), 100*mean(x0$meas_bh > x0$meas_e)))

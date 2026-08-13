@@ -461,8 +461,11 @@ measured-minus-fitted residual curves through the same integrator, is 0.89. The
 residuals carry the fit of the van Genuchten model as well as the measurement, so
 this is an upper bound on the noise rather than a measurement-error variance, and
 it is resampled as complete curves because the residuals are correlated across
-heads. Correcting each rank correlation for that attenuation moves no product
-under test by more than 0.017 (Supplementary Table S9). Separately, and for a different purpose, CoGTF reaches
+heads. Correcting each rank correlation by the classical attenuation multiplier
+moves no product under test by more than 0.017 (Supplementary Table S9). That
+multiplier is derived for the Pearson coefficient, so on ranks it is read as a
+bound on movement rather than as a correction, and it is the conservative choice:
+applied to the Pearson coefficients it moves them less. Separately, and for a different purpose, CoGTF reaches
 a rank correlation of 0.72 through the same integrator, which bounds what is
 attainable on this population. Because its Florida layers lie inside its training
 data, that bound establishes only that an ordered prediction is possible here. It

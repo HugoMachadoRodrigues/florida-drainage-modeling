@@ -283,9 +283,10 @@ for (i in seq_len(nrow(LINK)))
   cat(sprintf("  %-15s %6d %+9.3f %+9.3f\n", LINK$product[i], LINK$n[i],
               LINK$r[i], LINK$rho[i]))
 cat("\n  Nasta et al. report Pearson r from 0.63 to 0.74 for the same relation on\n")
-cat("  water storage in a European transect. A comparable coupling here means the\n")
-cat("  functional error is inherited from the retention error and is not an\n")
-cat("  artefact of the propagation.\n\n")
+cat("  water storage in a European transect. The coupling here is weaker, 0.31 to\n")
+cat("  0.55, so 10 to 30% of the variance is shared. Read that as the functional\n")
+cat("  error tracking the retention error, not as proof that the propagation adds\n")
+cat("  nothing: a correlation cannot establish that negative in either direction.\n\n")
 
 saveRDS(list(parametric = P1, functional = P2, bins = BINS, link = LINK,
              heads = HD, wet = WET, bin_breaks = brk, bin_labels = lab),
