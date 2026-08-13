@@ -27,7 +27,8 @@ num <- function(x) suppressWarnings(as.numeric(x))
 for (k in c("alpha","npar","theta_r","theta_s","hzn_top","hzn_bot","sand"))
   m[[k]] <- num(m[[k]])
 
-DG <- 1:150; HG <- seq(0.5, 149.5, 1); HD <- c(3.5,20,30,45,60,80,100,150,200,345)
+source(file.path(D, "analysis/_shared.R"))
+G <- fdm_grid(150L); DG <- G$DG; HG <- G$HG; HD <- FDM_HD
 PR <- c(polaris = "POLARIS", ssurgo = "gSSURGO", rosetta = "ROSETTA 3",
         solus_rosetta = "SOLUS100 + R3", schaap = "Schaap et al.", cogtf = "CoGTF")
 vg <- function(h,a,n,tr,ts) tr + (ts - tr)/(1 + (a*h)^n)^(1 - 1/n)
@@ -37,16 +38,9 @@ gp <- function(p,w) num(m[[paste0(p,"_",w)]])
 ## Physical admissibility. Bounds are stated, not tuned: alpha between 1e-4 and
 ## 0.5 cm-1 spans every published sandy value with room to spare; theta_s must
 ## exceed theta_r and lie inside a possible porosity.
-ALPHA_LO <- 1e-4; ALPHA_HI <- 0.5; TS_LO <- 0.15; TS_HI <- 0.80
-admissible <- function(p) {
-  a <- gp(p,"alpha"); n <- gp(p,"npar"); tr <- gp(p,"theta_r"); ts <- gp(p,"theta_s")
-  ok <- is.finite(a) & is.finite(n) & is.finite(tr) & is.finite(ts) &
-        a >= ALPHA_LO & a <= ALPHA_HI & n > 1 & ts > tr & ts >= TS_LO & ts <= TS_HI
-  ## Schaap nodata sentinels carry schaap_status "ok", so the flag cannot filter
-  ## them. Detect the pattern itself.
-  if (p == "schaap") ok <- ok & !(a == 1 | n == 1 | ts == 0)
-  ok
-}
+## The bounds and the Schaap sentinel rule are in analysis/_shared.R, so the
+## screen this script applies is the same object every other script applies.
+admissible <- function(p) fdm_admissible(m, p)
 cat("=== STEP 1: what the physical guard removes, over all 6,008 layers ===\n\n")
 cat(sprintf("%-16s %8s %8s %10s %10s   %s\n", "product", "finite", "admissible",
             "dropped", "% dropped", "reason for the largest group"))
@@ -56,40 +50,26 @@ for (p in names(PR)) {
   fin <- is.finite(a) & is.finite(n)
   ok <- admissible(p); ADM[[p]] <- ok
   why <- if (p == "schaap") sprintf("%d nodata sentinels (n==1)", sum(fin & n == 1, na.rm = TRUE))
-         else if (p == "ssurgo") sprintf("%d with alpha > %.1f cm-1", sum(fin & a > ALPHA_HI, na.rm = TRUE), ALPHA_HI)
+         else if (p == "ssurgo") sprintf("%d with alpha > %.1f cm-1", sum(fin & a > FDM_ALPHA_HI, na.rm = TRUE), FDM_ALPHA_HI)
          else "-"
   cat(sprintf("%-16s %8d %10d %10d %9.1f%%   %s\n", PR[[p]], sum(fin), sum(ok),
               sum(fin) - sum(ok), 100*(sum(fin)-sum(ok))/max(1,sum(fin)), why))
 }
 
 ## ------------------------------------------------------------------- STEP 2
-Vd <- function(TS, TH) vapply(DG, function(dd) sum(TS[1:dd] - TH[cbind(1:dd, dd:1)]), numeric(1))
-d1 <- function(v) if (!any(is.finite(v)) || max(v, na.rm = TRUE) < 1) NA_real_ else
-  approx(v, DG, xout = 1, ties = "ordered")$y
-W <- as.matrix(m[, paste0("w.", HD)])
-raw_rows <- function(rows) t(vapply(rows, function(i) {
-  y <- W[i, ]; ok <- is.finite(y)
-  if (sum(ok) < 4) return(rep(NA_real_, length(HG)))
-  approx(log10(HD[ok]), y[ok], xout = log10(pmax(HG, HD[1])), rule = 2)$y
-}, numeric(length(HG))))
+Vd <- function(TS, TH) fdm_vd(TS, TH, DG)
+d1 <- function(v) fdm_dq(v, 1, DG)
+W  <- as.matrix(m[, paste0("w.", HD)])
+raw_rows <- function(rows) fdm_raw_rows(W, rows, HG, HD)
 
 tb <- table(m$profile_id)
 ps <- tapply(m$sand, m$profile_id, function(v) mean(v >= 85, na.rm = TRUE))
 elig <- names(tb)[tb >= 2 & ps[names(tb)] >= 0.7]; elig <- elig[!is.na(elig)]
 
 one <- function(q) {
-  ix <- which(m$profile_id == q); ix <- ix[order(m$hzn_top[ix])]
-  ## A horizon with bot <= top describes no soil, so it can never contain a grid
-  ## point and would only ever be reached by the nearest-horizon fallback below.
-  ## Dropping it keeps that fallback for genuine gaps instead of letting it build
-  ## a column out of nothing. Florida_dataset110 has four such horizons and no
-  ## others, so its whole column was synthetic.
-  ix <- ix[is.finite(m$hzn_top[ix]) & is.finite(m$hzn_bot[ix]) &
-           m$hzn_bot[ix] > m$hzn_top[ix]]
-  if (length(ix) < 2) return(NULL)
-  li <- vapply(HG, function(z) { j <- which(m$hzn_top[ix] <= z & m$hzn_bot[ix] > z)
-    if (length(j)) j[1] else which.min(ifelse(z < m$hzn_top[ix], m$hzn_top[ix]-z, z-m$hzn_bot[ix]))}, 1L)
-  rows <- ix[li]
+  col <- fdm_column(m, q, HG)
+  if (is.null(col)) return(NULL)
+  ix <- col$ix; rows <- col$rows
   r <- data.frame(profile_id = q, stringsAsFactors = FALSE)
   r$obs <- d1(Vd(W[rows, 1], raw_rows(rows)))
   for (p in names(PR)) {

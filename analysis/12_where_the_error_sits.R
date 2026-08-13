@@ -25,6 +25,7 @@ set.seed(20260728)
 ## held 579 profiles while every other step held 578. Its raw_log column is the
 ## same quantity as obs here, agreeing to 0 on every profile except the one the
 ## guard corrected.
+source(file.path(Sys.getenv("FDM_ROOT", unset = "."), "analysis/_shared.R"))
 m <- readRDS("data/final_sandy_set.rds"); D1 <- readRDS("data/d1_corrected.rds")
 D1$raw_log <- D1$obs
 num <- function(x) suppressWarnings(as.numeric(x))
@@ -34,7 +35,7 @@ HD <- c(3.5,20,30,45,60,80,100,150,200,345)
 PR <- c(polaris="POLARIS", ssurgo="gSSURGO", rosetta="ROSETTA 3",
         solus_rosetta="SOLUS100+R3", schaap="Schaap", cogtf="CoGTF*")
 BANDS <- list("0-10 cm"=c(0,10), "10-20"=c(10,20), "20-30"=c(20,30))
-ALPHA_LO <- 1e-4; ALPHA_HI <- 0.5; TS_LO <- 0.15; TS_HI <- 0.80
+ADM <- lapply(setNames(names(PR), names(PR)), function(p) fdm_admissible(m, p))
 DMIN <- 30          # common subset: profiles whose observed D1 reaches 30 cm,
                     # which is about the median, so roughly half are kept
 
@@ -63,10 +64,7 @@ for (p in names(PR)) {
     yy <- seq(0.5, min(d0,150)-0.5, 1)
     li <- vapply(yy, function(z){ j <- x[m$hzn_top[x]<=z & m$hzn_bot[x]>z]
       if(length(j)) j[1] else x[which.min(ifelse(z<m$hzn_top[x], m$hzn_top[x]-z, z-m$hzn_bot[x]))]}, 1L)
-    adm <- is.finite(a[li]) & is.finite(n[li]) & is.finite(tr[li]) & is.finite(ts[li]) &
-           a[li]>=ALPHA_LO & a[li]<=ALPHA_HI & n[li]>1 & ts[li]>tr[li] &
-           ts[li]>=TS_LO & ts[li]<=TS_HI
-    if (p=="schaap") adm <- adm & !(a[li]==1 | n[li]==1 | ts[li]==0)
+    adm <- ADM[[p]][li]        # the screen of Section 2.5, from analysis/_shared.R
     if (any(!adm)) next
     dv <- vapply(seq_along(yy), function(k){ i2 <- li[k]; hh <- d0-yy[k]
       ## CLAMPED: the product is referenced to its own theta at 3.5 cm suction,

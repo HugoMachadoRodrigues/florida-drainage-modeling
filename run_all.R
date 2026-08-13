@@ -13,6 +13,10 @@
 ##   target_family         ->  release_threshold, which reads its texture covariates
 ## and vzj_supplement must come after every script that writes an object it reads.
 ##
+## analysis/_shared.R is sourced by the steps that need it and is not a step
+## itself: the leading underscore marks a library. It carries the parameter
+## screen, the column assembly, V(d) and D_q, each written once.
+##
 ## Provenance sits outside this chain, in analysis/00_acquire_products.R, which
 ## names the endpoint of every product and checks the stored values against them.
 ## It is not a step here because a full fetch moves gigabytes and takes hours:

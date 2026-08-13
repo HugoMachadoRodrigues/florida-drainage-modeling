@@ -35,6 +35,7 @@
 suppressWarnings(suppressMessages(library(stats)))
 set.seed(20260728)
 D <- Sys.getenv("FDM_ROOT", unset = ".")
+source(file.path(Sys.getenv("FDM_ROOT", unset = "."), "analysis/_shared.R"))
 m <- readRDS(file.path(D, "data/final_sandy_set.rds"))
 num <- function(x) suppressWarnings(as.numeric(x))
 vg <- function(h,a,n,tr,ts) tr + (ts-tr)/(1+(a*h)^n)^(1-1/n)
@@ -44,21 +45,15 @@ PR <- c(polaris="POLARIS", ssurgo="gSSURGO", rosetta="ROSETTA 3",
         solus_rosetta="SOLUS100+R3", schaap="Schaap", cogtf="CoGTF*")
 ORD <- c("polaris","rosetta","solus_rosetta","schaap","ssurgo","cogtf")
 HH <- c(30, 45, 60)
-ALPHA_LO <- 1e-4; ALPHA_HI <- 0.5; TS_LO <- 0.15; TS_HI <- 0.80
 
 s <- m[which(m$sand >= 85), ]
 hd <- s$hzn_desgn
 s$hz <- ifelse(s$is_spodic, "Bh", ifelse(grepl("^E", hd), "E", "other"))
 meas3 <- rowMeans(sapply(HH, function(h) s[[paste0("w.", h)]]))
 
-admissible <- function(p) {
-  g <- function(w) num(s[[paste0(p,"_",w)]])
-  a <- g("alpha"); n <- g("npar"); tr <- g("theta_r"); ts <- g("theta_s")
-  ok <- is.finite(a) & is.finite(n) & is.finite(tr) & is.finite(ts) &
-        a >= ALPHA_LO & a <= ALPHA_HI & n > 1 & ts > tr & ts >= TS_LO & ts <= TS_HI
-  if (p == "schaap") ok <- ok & !(a == 1 | n == 1 | ts == 0)
-  ok
-}
+## The screen of Section 2.5, from analysis/_shared.R, at layer level because
+## this is a layer-level contrast.
+admissible <- function(p) fdm_admissible(s, p)
 
 pairs_for <- function(p) {
   g <- function(w) num(s[[paste0(p,"_",w)]])

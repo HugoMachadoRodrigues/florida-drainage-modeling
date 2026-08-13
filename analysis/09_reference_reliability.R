@@ -32,13 +32,13 @@ num <- function(x) suppressWarnings(as.numeric(x))
 for (k in c("alpha","npar","theta_r","theta_s","hzn_top","hzn_bot","sand"))
   m[[k]] <- num(m[[k]])
 
-DG <- 1:150; HG <- seq(0.5, 149.5, 1); HD <- c(3.5,20,30,45,60,80,100,150,200,345)
+source(file.path(D, "analysis/_shared.R"))
+G <- fdm_grid(150L); DG <- G$DG; HG <- G$HG; HD <- FDM_HD
 B <- 500
 NCORE <- max(1L, min(parallel::detectCores() - 1L, 9L))
-vg <- function(h,a,n,tr,ts) tr + (ts - tr)/(1 + (a*h)^n)^(1 - 1/n)
-Vd <- function(TS, TH) vapply(DG, function(dd) sum(TS[1:dd] - TH[cbind(1:dd, dd:1)]), numeric(1))
-d1 <- function(v) if (!any(is.finite(v)) || max(v, na.rm = TRUE) < 1) NA_real_ else
-  approx(v, DG, xout = 1, ties = "ordered")$y
+vg <- fdm_vg
+Vd <- function(TS, TH) fdm_vd(TS, TH, DG)
+d1 <- function(v) fdm_dq(v, 1, DG)
 W <- as.matrix(m[, paste0("w.", HD)])
 
 ## ------------------------------------------------- the residual pool, by head
@@ -57,18 +57,9 @@ for (j in seq_along(HD))
 
 ## ------------------------------------------------------------ the integrator
 prof_rows <- function(q) {
-  ix <- which(m$profile_id == q); ix <- ix[order(m$hzn_top[ix])]
-  ## A horizon with bot <= top describes no soil, so it can never contain a grid
-  ## point and would only ever be reached by the nearest-horizon fallback below.
-  ## Dropping it keeps that fallback for genuine gaps instead of letting it build
-  ## a column out of nothing. Florida_dataset110 has four such horizons and no
-  ## others, so its whole column was synthetic.
-  ix <- ix[is.finite(m$hzn_top[ix]) & is.finite(m$hzn_bot[ix]) &
-           m$hzn_bot[ix] > m$hzn_top[ix]]
-  if (length(ix) < 2) return(NULL)
-  li <- vapply(HG, function(z) { j <- which(m$hzn_top[ix] <= z & m$hzn_bot[ix] > z)
-    if (length(j)) j[1] else which.min(ifelse(z < m$hzn_top[ix], m$hzn_top[ix]-z, z-m$hzn_bot[ix]))}, 1L)
-  ix[li]
+  col <- fdm_column(m, q, HG)
+  if (is.null(col)) return(NULL)
+  col$rows
 }
 d1_from <- function(rows, WW) {
   th <- t(vapply(rows, function(i) { y <- WW[i, ]; ok <- is.finite(y)

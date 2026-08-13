@@ -24,34 +24,22 @@ num <- function(x) suppressWarnings(as.numeric(x))
 for (k in c("alpha","npar","theta_r","theta_s","hzn_top","hzn_bot","sand","clay"))
   m[[k]] <- num(m[[k]])
 
-DG <- 1:150; HG <- seq(0.5,149.5,1); HD <- c(3.5,20,30,45,60,80,100,150,200,345)
+source(file.path(D, "analysis/_shared.R"))
+G <- fdm_grid(150L); DG <- G$DG; HG <- G$HG; HD <- FDM_HD
 TG <- c(30, 60, 90, 120)
 PR <- c(polaris="POLARIS", ssurgo="gSSURGO", rosetta="ROSETTA 3",
         solus_rosetta="SOLUS100 + R3", schaap="Schaap et al.", cogtf="CoGTF")
 gp <- function(p,w) num(m[[paste0(p,"_",w)]])
-ADM <- lapply(names(PR), function(p){
-  a <- gp(p,"alpha"); n <- gp(p,"npar"); tr <- gp(p,"theta_r"); ts <- gp(p,"theta_s")
-  ok <- is.finite(a)&is.finite(n)&is.finite(tr)&is.finite(ts)&a>=1e-4&a<=0.5&n>1&ts>tr&ts>=.15&ts<=.80
-  if (p=="schaap") ok <- ok & !(a==1|n==1|ts==0); ok })
+ADM <- lapply(names(PR), function(p) fdm_admissible(m, p))
 names(ADM) <- names(PR)
-Vd <- function(TS,TH) vapply(DG, function(dd) sum(TS[1:dd]-TH[cbind(1:dd,dd:1)]), numeric(1))
+Vd <- function(TS,TH) fdm_vd(TS, TH, DG)
 W <- as.matrix(m[, paste0("w.",HD)])
 
 rows <- list()
 for (q in R$profile_id) {
-  ix <- which(m$profile_id==q); ix <- ix[order(m$hzn_top[ix])]
-  ## A horizon with bot <= top describes no soil, so it can never contain a grid
-  ## point and would only ever be reached by the nearest-horizon fallback below.
-  ## Dropping it keeps that fallback for genuine gaps instead of letting it build
-  ## a column out of nothing. Florida_dataset110 has four such horizons and no
-  ## others, so its whole column was synthetic.
-  ix <- ix[is.finite(m$hzn_top[ix]) & is.finite(m$hzn_bot[ix]) &
-           m$hzn_bot[ix] > m$hzn_top[ix]]
-  if (length(ix) < 2) return(NULL)
-  if (any(!is.finite(m$hzn_top[ix])|!is.finite(m$hzn_bot[ix]))) next
-  li <- vapply(HG, function(z){ j <- which(m$hzn_top[ix]<=z & m$hzn_bot[ix]>z)
-    if(length(j)) j[1] else which.min(ifelse(z<m$hzn_top[ix], m$hzn_top[ix]-z, z-m$hzn_bot[ix]))},1L)
-  rw <- ix[li]
+  col <- fdm_column(m, q, HG)
+  if (is.null(col)) next
+  ix <- col$ix; rw <- col$rows
   th <- t(vapply(rw, function(i){ y <- W[i,]; ok <- is.finite(y)
     if (sum(ok)<4) return(rep(NA_real_,length(HG)))
     approx(log10(HD[ok]), y[ok], xout=log10(pmax(HG,HD[1])), rule=2)$y }, numeric(length(HG))))

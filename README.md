@@ -96,6 +96,18 @@ cross-scale coupling test and the vertical compensation index. They carry no
 number because they are not on the path above: no figure in the manuscript
 depends on rerunning them.
 
+`analysis/_shared.R` is sourced, never run. Files whose name begins with an
+underscore are libraries, not steps, which is why it has no number and why
+`run_all()` does not list it. It holds the four pieces of arithmetic the
+manuscript describes once and the scripts used to implement eight times: the
+physical parameter screen of Section 2.5, the assembly of a profile into a 1 cm
+column, the drained volume *V*(*d*), and the level set *D*q. If the manuscript
+states a rule once, that file implements it once.
+
+It was introduced by replacing each copy in turn and requiring every object under
+`data/` to come back byte for byte identical. All thirty did, and so did every
+figure.
+
 Three scripts in `analysis/` carry no number, and they are not all alike.
 
 `d1_distribution_shape.R` is live. It writes nothing; it is the diagnostic

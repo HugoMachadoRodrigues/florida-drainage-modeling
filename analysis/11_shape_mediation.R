@@ -15,6 +15,7 @@
 
 suppressWarnings(suppressMessages(library(splines)))
 set.seed(20260728)
+source(file.path(Sys.getenv("FDM_ROOT", unset = "."), "analysis/_shared.R"))
 m <- readRDS("data/final_sandy_set.rds"); num <- function(x) suppressWarnings(as.numeric(x))
 vg <- function(h,a,n,tr,ts) tr+(ts-tr)/(1+(a*h)^n)^(1-1/n)
 for (k in c("alpha","npar","theta_r","theta_s","sand")) m[[k]] <- num(m[[k]])
@@ -34,15 +35,7 @@ PR <- c(polaris="POLARIS", ssurgo="gSSURGO", rosetta="ROSETTA 3",
 ## Without it this script was the one place in the chain that evaluated
 ## inadmissible parameters: 26% of the Schaap rows carrying a Bh designation
 ## were n == 1 nodata sentinels, evaluated where the exponent is 0.
-ALPHA_LO <- 1e-4; ALPHA_HI <- 0.5; TS_LO <- 0.15; TS_HI <- 0.80
-admissible <- function(p, df) {
-  a<-num(df[[paste0(p,"_alpha")]]); n<-num(df[[paste0(p,"_npar")]])
-  tr<-num(df[[paste0(p,"_theta_r")]]); ts<-num(df[[paste0(p,"_theta_s")]])
-  ok <- is.finite(a) & is.finite(n) & is.finite(tr) & is.finite(ts) &
-        a >= ALPHA_LO & a <= ALPHA_HI & n > 1 & ts > tr & ts >= TS_LO & ts <= TS_HI
-  if (p == "schaap") ok <- ok & !(a == 1 | n == 1 | ts == 0)
-  ok
-}
+admissible <- function(p, df) fdm_admissible(df, p)
 
 bias <- function(p, df) {
   a<-num(df[[paste0(p,"_alpha")]]); n<-num(df[[paste0(p,"_npar")]])

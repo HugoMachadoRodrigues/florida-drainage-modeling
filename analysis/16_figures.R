@@ -32,6 +32,7 @@ set.seed(20260728)
 ## without a converter, and png() needs neither cairo nor XQuartz, so the probe
 ## and the hard stop that used to guard the TIFF device are gone with it.
 D   <- Sys.getenv("FDM_ROOT", unset = ".")
+source(file.path(D, "analysis/_shared.R"))
 FIG <- file.path(D, "figures"); dir.create(FIG, showWarnings = FALSE, recursive = TRUE)
 
 m  <- readRDS(file.path(D, "data/final_sandy_set.rds"))
@@ -93,11 +94,7 @@ MET <- t(vapply(names(PR), function(p){
 ## curve drawn below is a screened curve. It was once defined lower down, and
 ## the two retention panels were drawn before it existed: that put the pre-screen
 ## Schaap row into a submitted figure, the row docs/14 lists as withdrawn.
-ADMIS <- function(p){ g <- function(w) num(S[[paste0(p,"_",w)]])
-  a <- g("alpha"); n <- g("npar"); tr <- g("theta_r"); ts <- g("theta_s")
-  ok <- is.finite(a)&is.finite(n)&is.finite(tr)&is.finite(ts)&a>=1e-4&a<=0.5&
-        n>1&ts>tr&ts>=0.15&ts<=0.80
-  if (p=="schaap") ok <- ok & !(a==1|n==1|ts==0); ok }
+ADMIS <- function(p) fdm_admissible(S, p)
 
 ## ======================================= MANUSCRIPT FIGURE 2  where on the curve
 render("fig1_retention_bias", 6.9, 3.6, oma=c(0,0,1.9,0), draw=function(){
