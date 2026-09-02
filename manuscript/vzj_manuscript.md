@@ -3,7 +3,7 @@ Running title: Water-release depth in Florida sandy soils
 ## Core Ideas
 
 - Six soil hydraulic products tested against 6,008 measured Florida retention curves.
-- Two products reproduced the regional median release depth to within 3.6 cm.
+- Two of the five products under test reproduced the regional median release depth to within 3.6 cm.
 - One placed 98% of profiles within 4.2 cm, against a 42.0 cm reference span.
 - Of the five under test none beat a constant here: efficiency -1.20 to -0.00.
 - Kriged patterns from all five products were negatively associated with the reference pattern.
@@ -38,8 +38,8 @@ and propagated under hydrostatic equilibrium to *D*~1~, the water-table depth
 releasing 1 cm of water, on 578 profiles with at least 70% of layers at 85% sand
 or more. The sixth, whose training data contain these records, is reported apart
 as an in-domain benchmark. Regional agreement, dispersion and discrimination were
-reported separately. Two products reproduced the reference median *D*~1~ to
-within 3.6 cm, and one placed 98% of profiles inside a 4.2 cm window where the
+reported separately. Two of the five products under test reproduced the
+reference median *D*~1~ to within 3.6 cm, and one placed 98% of profiles inside a 4.2 cm window where the
 reference spanned 42.0 cm. Of the five products under test, none preserved the
 reference dispersion, with trimmed standard-deviation ratios of 0.08 to 0.55,
 none preserved the ordering among profiles, with rank correlations of -0.28 to
@@ -239,8 +239,9 @@ Florida observations lie inside the CoGTF training block, so CoGTF is not treate
 as a product under test; it is reported separately as an in-domain benchmark and
 used for the single purpose given in Section 2.5.
 
-Coverage differs among products, from 577 of 578 eligible profiles for POLARIS to
-228 for Schaap et al. (Table 1). Every comparison is therefore paired within
+After parameter screening, coverage ranged from 573 of 578 eligible profiles for
+POLARIS to 228 for Schaap et al. (Table 3; Supplementary Table S1); before
+screening it is given in Table 1. Every comparison is therefore paired within
 product against the measurements at the same horizons, and every cross-product
 comparison is repeated on the profiles common to all six (Section 3.6).
 
@@ -501,7 +502,7 @@ population rests on.
 
 ### 2.7. Software and reproducibility
 
-All computation is in R 4.6.1 (R Core Team, 2025), using base packages only; the
+All computation is in R 4.6.1 (R Core Team, 2026), using base packages only; the
 platform of record is given with the code. Every derived quantity has a producing
 script, and a record of the population, filters, sampling unit and
 interval attaching to each reported number is held with the code. The
@@ -615,9 +616,11 @@ and that one is negative. Table 3 gives the four criteria in full.
 **On regional agreement**, ROSETTA 3 reproduces the reference median *D*~1~ to
 within 2.5 cm on its 554 paired profiles, CoGTF to 0.7 cm and SOLUS100 with
 ROSETTA 3 to 3.6 cm. POLARIS is 13.8 cm too shallow and gSSURGO 7.2 cm. Judged
-only by regional agreement, two of them would appear to perform well.
+only by regional agreement, two of the five under test would appear to perform
+well.
 
-**On dispersion**, none does. Trimmed standard-deviation ratios are 0.08 for
+**On dispersion**, none of the five under test does. Trimmed standard-deviation
+ratios are 0.08 for
 ROSETTA 3, 0.10 for SOLUS100 with ROSETTA 3, 0.12 for POLARIS, 0.27 for gSSURGO
 and 0.55 for Schaap et al. On the 554 profiles where the measurement and ROSETTA
 3 are both defined, the paired 1st to 99th percentile spans are 42.0 cm for the
@@ -645,7 +648,8 @@ detectable inverse association, which is worse than carrying no information.
 Fitted slopes are 0.01 or smaller in absolute value for the four, and −0.10 for
 gSSURGO.
 
-**On whether the product beats a constant at this target**, none does. Debiased
+**On whether the product beats a constant at this target**, none of the five under
+test does. Debiased
 Nash-Sutcliffe efficiency is −0.00 for ROSETTA 3, −0.02 for SOLUS100 with ROSETTA
 3, −0.03 for POLARIS, −0.31 for Schaap et al. and −1.20 for gSSURGO. Zero means
 the product is worth exactly as much as predicting the population mean at every
@@ -741,7 +745,7 @@ restricting to it discards 86% of the data.
 *D*~1~ fixes both arguments of *V*(*d*): the released volume at 1 cm and the
 level set that inverts it. Both were varied.
 
-**Holding the volume and moving the depth.** Evaluating the drained volume at
+**Varying the target depth.** Evaluating the drained volume at
 water-table depths of 30, 60, 90 and 120 cm shows the correlations rising with
 depth for the texture-driven products (Fig. 8, Supplementary Table S5): the Spearman coefficient of ROSETTA 3
 rises from 0.07 at *D*~1~ to 0.51 at *V*(120), POLARIS from 0.03 to 0.19 and
@@ -754,7 +758,7 @@ inherited from the deep increments: over non-overlapping intervals ROSETTA 3
 goes from 0.03 for 0 to 30 cm to 0.55 for 90 to 120 cm, and in the upper 30 cm no
 product under test has skill at any target while the benchmark holds 0.70.
 
-**Holding the depth and moving the volume.** Repeating the evaluation at release
+**Varying the release threshold.** Repeating the evaluation at release
 thresholds of 0.5, 2 and 5 cm moves the reference median from 23.2 cm to 41.3 and
 58.0 cm and reproduces the same pattern (Supplementary Table S6). At 0.5 cm every
 conclusion stated for *D*~1~ holds, and at 2 cm all but one: no product under test
@@ -831,7 +835,7 @@ all three pairings, and the ranking is unchanged for any trimming fraction from
 
 ## 4. Discussion
 
-### 4.1. A product can agree in the regional mean and fail as a map
+### 4.1. A product can agree in the regional median and fail as a map
 
 A squared-error criterion can favor a prediction shrunk toward the conditional
 mean wherever the covariates carry little discriminating information, so an
@@ -1031,15 +1035,18 @@ Six published soil hydraulic products, five of them machine-learning models, wer
 evaluated against 6,008 measured Florida water-retention curves and propagated to
 the water-table depth releasing 1 cm of water on 578 sandy profiles.
 
-Regional agreement, dispersion and discrimination separated. Two products
-reproduced the reference median release depth to within 3.6 cm, and one placed
+Regional agreement, dispersion and discrimination separated. Two of the five
+products under test reproduced the reference median release depth to within 3.6
+cm, and one placed
 98% of profiles inside a 4.2 cm window where the reference values spanned 42.0 cm
 on the same profiles. Of the five products under test none preserved the
 reference dispersion, none preserved the ordering among profiles, and none beat a
 constant prediction of the mean. No affine rescaling could have repaired this,
 and out-of-fold recalibration did not. The conclusions hold on the profiles
-common to all products, on both saturation references, and across the release
-thresholds tested.
+common to all products and on both saturation references; across the release
+thresholds they hold at 0.5 and 2 cm, while at 5 cm ROSETTA 3 reaches a rank
+correlation of 0.32 and an efficiency of 0.08, the target dependence Section 3.7
+traces to measured texture.
 
 The result is a property of the target as much as of the products. Correlation
 with the reference rises as the target deepens, but partialling out measured
@@ -1216,7 +1223,7 @@ Nemes, A., Schaap, M. G., & Wösten, J. H. M. (2003). Functional evaluation of
 pedotransfer functions derived from different scales of data collection. *Soil
 Science Society of America Journal*, *67*, 1093–1102.
 
-R Core Team. (2025). *R: A language and environment for statistical computing*. R
+R Core Team. (2026). *R: A language and environment for statistical computing*. R
 Foundation for Statistical Computing.
 
 Rabenhorst, M. C., & Hill, R. L. (1993). Strength characteristics of spodic

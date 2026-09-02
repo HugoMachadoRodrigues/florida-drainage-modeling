@@ -725,11 +725,27 @@ def build_main(front, refs):
         data = zt.read(item.filename)
         if item.filename == "word/document.xml":
             data = new_doc.encode("utf8")
+        if item.filename.startswith("word/header") or item.filename.startswith("word/footer") \
+                or item.filename == "word/document.xml":
+            # the template as downloaded is the 2025 one; the running head, footer
+            # and copyright line carry the current year and volume
+            x = data.decode("utf8")
+            # the running head is split across runs ("Remote Sens. " | "2025" |
+            # ", " | "17"), so the year and volume are replaced run by run
+            if item.filename != "word/document.xml":
+                x = re.sub(r"(<w:t[^>]*>)2025(</w:t>)", r"\g<1>2026\g<2>", x)
+                x = re.sub(r"(<w:t[^>]*>)(\s*)17(</w:t>)", r"\g<1>\g<2>18\g<3>", x)   # run reads " 17"
+            x = re.sub(r"(Remote Sens\.\s*)2025(\s*,\s*)17(\s*,)", r"\g<1>2026\g<2>18\g<3>", x)
+            x = x.replace("© 2025", "© 2026").replace("&#169; 2025", "&#169; 2026")
+            data = x.encode("utf8")
         elif item.filename == "word/_rels/document.xml.rels":
             x = data.decode("utf8")
             data = x.replace("</Relationships>", "".join(rels_add) + "</Relationships>").encode("utf8")
         elif item.filename == "[Content_Types].xml":
             x = data.decode("utf8")
+            # the journal ships its template as a .dot, whose main part is typed
+            # as a Word template. This is a document, and is typed as one.
+            x = x.replace("wordprocessingml.template.main+xml", "wordprocessingml.document.main+xml")
             if 'Extension="png"' not in x:
                 x = x.replace("</Types>", '<Default Extension="png" ContentType="image/png"/></Types>')
             data = x.encode("utf8")

@@ -1,207 +1,207 @@
 [
-  {
-    "key": "Bliss|2002",
-    "mdpi": "Bliss, C.M.; Comerford, N.B. Forest harvesting influence on water table dynamics in a Florida flatwoods landscape. *Soil Sci. Soc. Am. J.* 2002, 66, 1344–1349.",
-    "notes": ""
-  },
-  {
-    "key": "Bockheim|2011",
-    "mdpi": "Bockheim, J.G. Distribution and genesis of ortstein and placic horizons in soils of the USA: A review. *Soil Sci. Soc. Am. J.* 2011, 75, 994–1005.",
-    "notes": ""
-  },
-  {
-    "key": "Carlisle|1988",
-    "mdpi": "Carlisle, V.W.; Sodek, F.; Collins, M.E.; Hammond, L.C.; Harris, W.G. *Characterization Data for Selected Florida Soils*; Soil Science Research Report Nos. 88-1 and 89-1; University of Florida: Gainesville, FL, USA, 1988–1989.",
-    "notes": "Kept as one reference spanning two report numbers and two years, as in the source. Publisher location supplied from the publisher's known seat, not present in the APA entry; MDPI requires a city and country."
-  },
-  {
-    "key": "Chaney|2019",
-    "mdpi": "Chaney, N.W.; Minasny, B.; Herman, J.D.; Nauman, T.W.; Brungard, C.W.; Morgan, C.L.S.; McBratney, A.B.; Wood, E.F.; Yimam, Y. POLARIS soil properties: 30-m probabilistic maps of soil properties over the contiguous United States. *Water Resour. Res.* 2019, 55, 2916–2938.",
-    "notes": ""
-  },
-  {
-    "key": "Cressie|1980",
-    "mdpi": "Cressie, N.; Hawkins, D.M. Robust estimation of the variogram: I. *Math. Geol.* 1980, 12, 115–125.",
-    "notes": "Journal of the International Association for Mathematical Geology abbreviated as Math. Geol. per the task instruction."
-  },
-  {
-    "key": "Dhungel|2025",
-    "mdpi": "Dhungel, R.; Anderson, R.G.; French, A.N.; Skaggs, T.H.; Wang, G.E.; Li, N.; Scudiero, E. Impact of soil heterogeneity on evapotranspiration and irrigation modeling using POLARIS and SSURGO-based soil hydraulic properties. *Agric. Water Manag.* 2025, 319, 109806.",
-    "notes": "109806 is an article number, not a page."
-  },
-  {
-    "key": "Duke|1972",
-    "mdpi": "Duke, H.R. Capillary properties of soils: Influence upon specific yield. *Trans. ASAE* 1972, 15, 688–691.",
-    "notes": ""
-  },
-  {
-    "key": "Fatichi|2020",
-    "mdpi": "Fatichi, S.; Or, D.; Walko, R.; Vereecken, H.; Young, M.H.; Ghezzehei, T.A.; Hengl, T.; Kollet, S.; Agam, N.; Avissar, R. Soil structure is an important omission in Earth System Models. *Nat. Commun.* 2020, 11, 522.",
-    "notes": "522 is an article number, not a page."
-  },
-  {
-    "key": "Goovaerts|2001",
-    "mdpi": "Goovaerts, P. Geostatistical modelling of uncertainty in soil science. *Geoderma* 2001, 103, 3–26.",
-    "notes": ""
-  },
-  {
-    "key": "Gupta|2009",
-    "mdpi": "Gupta, H.V.; Kling, H.; Yilmaz, K.K.; Martinez, G.F. Decomposition of the mean squared error and NSE performance criteria: Implications for improving hydrological modelling. *J. Hydrol.* 2009, 377, 80–91.",
-    "notes": ""
-  },
-  {
-    "key": "Gupta|2022a",
-    "mdpi": "Gupta, S.; Papritz, A.; Lehmann, P.; Hengl, T.; Bonetti, S.; Or, D. Global soil hydraulic properties dataset based on legacy site observations and robust parameterization. *Sci. Data* 2022, 9, 444.",
-    "notes": "444 is an article number. The source entry carried the DOI 10.1038/s41597-022-01481-5; it was dropped because DOIs are not required and no other entry carries one. Re-append it if the journal asks for DOIs."
-  },
-  {
-    "key": "Gupta|2022b",
-    "mdpi": "Gupta, S.; Papritz, A.; Lehmann, P.; Hengl, T.; Bonetti, S.; Or, D. Global mapping of soil water characteristics parameters: Fusing curated data with machine learning and environmental covariates. *Remote Sens.* 2022, 14, 1947.",
-    "notes": "1947 is an article number, not a page."
-  },
-  {
-    "key": "Hernandez|2003",
-    "mdpi": "Hernandez, T.; Nachabe, M.; Ross, M.; Obeysekera, J. Modeling runoff from variable source areas in humid, shallow water table environments. *J. Am. Water Resour. Assoc.* 2003, 39, 75–85.",
-    "notes": ""
-  },
-  {
-    "key": "Kling|2012",
-    "mdpi": "Kling, H.; Fuchs, M.; Paulin, M. Runoff conditions in the upper Danube basin under an ensemble of climate change scenarios. *J. Hydrol.* 2012, 424–425, 264–277.",
-    "notes": "Volume is a double volume, 424–425, as in the source."
-  },
-  {
-    "key": "Lehmann|2020",
-    "mdpi": "Lehmann, P.; Bickel, S.; Wei, Z.; Or, D. Physical constraints for improved soil hydraulic parameter estimation by pedotransfer functions. *Water Resour. Res.* 2020, 56, e2019WR025963.",
-    "notes": "e2019WR025963 is an article number, not a page."
-  },
-  {
-    "key": "Lipiec|2018",
-    "mdpi": "Lipiec, J.; Świeboda, R.; Chodorowski, J.; Turski, M.; Hajnos, M. Pore size distribution and stability of ortstein and overlying horizons in podzolic soils under forest. *Geoderma* 2018, 310, 138–142.",
-    "notes": ""
-  },
-  {
-    "key": "Mualem|1976",
-    "mdpi": "Mualem, Y. A new model for predicting the hydraulic conductivity of unsaturated porous media. *Water Resour. Res.* 1976, 12, 513–522.",
-    "notes": ""
-  },
-  {
-    "key": "Murphy|1988",
-    "mdpi": "Murphy, A.H. Skill scores based on the mean square error and their relationships to the correlation coefficient. *Mon. Weather Rev.* 1988, 116, 2417–2424.",
-    "notes": ""
-  },
-  {
-    "key": "Nachabe|2002",
-    "mdpi": "Nachabe, M.H. Analytical expressions for transient specific yield and shallow water table drainage. *Water Resour. Res.* 2002, 38, 1193.",
-    "notes": "1193 is an article number, as given in the source; no page range."
-  },
-  {
-    "key": "Nasta|2021",
-    "mdpi": "Nasta, P.; Szabó, B.; Romano, N. Evaluation of pedotransfer functions for predicting soil hydraulic properties: A voyage from regional to field scales across Europe. *J. Hydrol. Reg. Stud.* 2021, 37, 100903.",
-    "notes": "100903 is an article number, not a page."
-  },
-  {
-    "key": "Nauman|2024",
-    "mdpi": "Nauman, T.W.; Kienast-Brown, S.; Roecker, S.M.; Brungard, C.; White, D.; Philippe, J.; Thompson, J.A. Soil landscapes of the United States (SOLUS): Developing predictive soil property maps of the conterminous United States using hybrid training sets. *Soil Sci. Soc. Am. J.* 2024, 88, 2046–2065.",
-    "notes": ""
-  },
-  {
-    "key": "Nemes|2003",
-    "mdpi": "Nemes, A.; Schaap, M.G.; Wösten, J.H.M. Functional evaluation of pedotransfer functions derived from different scales of data collection. *Soil Sci. Soc. Am. J.* 2003, 67, 1093–1102.",
-    "notes": ""
-  },
-  {
-    "key": "R Core Team|2025",
-    "mdpi": "R Core Team. *R: A Language and Environment for Statistical Computing*; R Foundation for Statistical Computing: Vienna, Austria, 2025.",
-    "notes": "Formatted exactly as the task's software template; Vienna, Austria is the Foundation's seat and is not in the APA entry."
-  },
-  {
-    "key": "Rabenhorst|1993",
-    "mdpi": "Rabenhorst, M.C.; Hill, R.L. Strength characteristics of spodic horizons in soils of the Atlantic Coastal Plain, U.S.A. In *Soil Micromorphology: Studies in Management and Genesis*; Ringrose-Voase, A.J., Humphreys, G.S., Eds.; Developments in Soil Science 22; Elsevier: Amsterdam, The Netherlands, 1993; pp. 855–863.",
-    "notes": "Publisher location supplied from the publisher's known seat, not present in the APA entry; MDPI requires a city and country."
-  },
-  {
-    "key": "Ramcharan|2018",
-    "mdpi": "Ramcharan, A.; Hengl, T.; Nauman, T.; Brungard, C.; Waltman, S.; Wills, S.; Thompson, J. Soil property and class maps of the conterminous United States at 100-meter spatial resolution. *Soil Sci. Soc. Am. J.* 2018, 82, 186–201.",
-    "notes": ""
-  },
-  {
-    "key": "Romano|2016",
-    "mdpi": "Romano, N.; Nasta, P. How effective is bimodal soil hydraulic characterization? Functional evaluations for predictions of soil water balance. *Eur. J. Soil Sci.* 2016, 67, 523–535.",
-    "notes": ""
-  },
-  {
-    "key": "Schaap|2001",
-    "mdpi": "Schaap, M.G.; Leij, F.J.; van Genuchten, M.T. ROSETTA: A computer program for estimating soil hydraulic parameters with hierarchical pedotransfer functions. *J. Hydrol.* 2001, 251, 163–176.",
-    "notes": ""
-  },
-  {
-    "key": "Schaap|2024",
-    "mdpi": "Schaap, M.G.; Zhang, Y.; Rasmussen, C. Soil hydraulic property maps for the contiguous United States at 100-m resolution and seven depths: Code design and preliminary results. *Vadose Zone J.* 2024, 23, e20377.",
-    "notes": "e20377 is an article number, not a page."
-  },
-  {
-    "key": "Skaggs|1980",
-    "mdpi": "Skaggs, R.W. *A Water Management Model for Artificially Drained Soils*; Technical Bulletin No. 267; North Carolina Agricultural Research Service: Raleigh, NC, USA, 1980.",
-    "notes": "Publisher location supplied from the publisher's known seat, not present in the APA entry; MDPI requires a city and country."
-  },
-  {
-    "key": "Sodek|1990",
-    "mdpi": "Sodek, F.; Carlisle, V.W.; Collins, M.E.; Hammond, L.C.; Harris, W.G. *Characterization Data for Selected Florida Soils*; Soil Science Research Report No. 90-1; University of Florida: Gainesville, FL, USA, 1990.",
-    "notes": "Publisher location supplied from the publisher's known seat, not present in the APA entry; MDPI requires a city and country."
-  },
-  {
-    "key": "Soil Science Division Staff|2017",
-    "mdpi": "Soil Science Division Staff. *Soil Survey Manual*; Ditzler, C., Scheffe, K., Monger, H.C., Eds.; USDA Handbook No. 18; U.S. Department of Agriculture: Washington, DC, USA, 2017.",
-    "notes": "Publisher location supplied from the publisher's known seat, not present in the APA entry; MDPI requires a city and country."
-  },
-  {
-    "key": "Soil Survey Staff|2022",
-    "mdpi": "Soil Survey Staff. *Keys to Soil Taxonomy*, 13th ed.; USDA Natural Resources Conservation Service: Washington, DC, USA, 2022.",
-    "notes": "Publisher location supplied from the publisher's known seat, not present in the APA entry; MDPI requires a city and country."
-  },
-  {
-    "key": "Soil Survey Staff|n.d.",
-    "mdpi": "Soil Survey Staff. Gridded Soil Survey Geographic (gSSURGO) Database for the Conterminous United States; USDA Natural Resources Conservation Service. Available online: https://sdmdataaccess.nrcs.usda.gov/ (accessed on 25 July 2026).",
-    "notes": "Web-database form per the task. The APA entry gives no URL. The URL is the Soil Data Access site, the access route named for gSSURGO in the manuscript's Data Availability Statement and recorded in analysis/00_acquire_products.R (which posts to the Soil Data Access REST endpoint sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest); the site root was checked live on 1 September 2026. No italics: the task reserves italics for journal and book titles. Access date 25 July 2026 as instructed; the Data Availability Statement gives the extraction window as 25 to 26 July 2026, inferred from file timestamps."
-  },
-  {
-    "key": "van Genuchten|1980",
-    "mdpi": "van Genuchten, M.T. A closed-form equation for predicting the hydraulic conductivity of unsaturated soils. *Soil Sci. Soc. Am. J.* 1980, 44, 892–898.",
-    "notes": "Surname particle kept lowercase as in the source; sorts under V in an alphabetical list, but MDPI numbers references by order of first citation, so sorting is moot."
-  },
-  {
-    "key": "Van Looy|2017",
-    "mdpi": "Van Looy, K.; Bouma, J.; Herbst, M.; Koestel, J.; Minasny, B.; Mishra, U.; Montzka, C.; Nemes, A.; Pachepsky, Y.A.; Padarian, J.; Schaap, M.G.; Tóth, B.; Verhoef, A.; Vanderborght, J.; van der Ploeg, M.J.; Weihermüller, L.; Zacharias, S.; Zhang, Y.; Vereecken, H. Pedotransfer functions in Earth system science: Challenges and perspectives. *Rev. Geophys.* 2017, 55, 1199–1256.",
-    "notes": ""
-  },
-  {
-    "key": "Vereecken|1992",
-    "mdpi": "Vereecken, H.; Diels, J.; van Orshoven, J.; Feyen, J.; Bouma, J. Functional evaluation of pedotransfer functions for the estimation of soil hydraulic properties. *Soil Sci. Soc. Am. J.* 1992, 56, 1371–1378.",
-    "notes": ""
-  },
-  {
-    "key": "Vereecken|2010",
-    "mdpi": "Vereecken, H.; Weynants, M.; Javaux, M.; Pachepsky, Y.; Schaap, M.G.; van Genuchten, M.T. Using pedotransfer functions to estimate the van Genuchten-Mualem soil hydraulic properties: A review. *Vadose Zone J.* 2010, 9, 795–820.",
-    "notes": ""
-  },
-  {
-    "key": "Weber|2024",
-    "mdpi": "Weber, T.K.D.; Weihermüller, L.; Nemes, A.; Bechtold, M.; Degré, A.; Diamantopoulos, E.; Fatichi, S.; Filipović, V.; Gupta, S.; Hohenbrink, T.L.; Hirmas, D.R.; Jackisch, C.; de Jong van Lier, Q.; Koestel, J.; Lehmann, P.; Marthews, T.R.; Minasny, B.; Pagel, H.; van der Ploeg, M.; Vereecken, H. Hydro-pedotransfer functions: A roadmap for future development. *Hydrol. Earth Syst. Sci.* 2024, 28, 3391–3433.",
-    "notes": ""
-  },
-  {
-    "key": "Xiao|2022",
-    "mdpi": "Xiao, X.; Xu, X.; Huang, G. Analytical expressions of drainable and fillable porosity for layered soils under shallow groundwater environments. *Water Resour. Res.* 2022, 58, e2021WR030682.",
-    "notes": "e2021WR030682 is an article number, not a page."
-  },
-  {
-    "key": "Zakizadeh Abkenar|2019",
-    "mdpi": "Zakizadeh Abkenar, F.; Rasoulzadeh, A. Functional evaluation of pedotransfer functions for simulation of soil profile drainage. *Irrig. Drain.* 2019, 68, 573–587.",
-    "notes": ""
-  },
-  {
-    "key": "Zhang|2017",
-    "mdpi": "Zhang, Y.; Schaap, M.G. Weighted recalibration of the Rosetta pedotransfer model with improved estimates of hydraulic parameter distributions and summary statistics (Rosetta3). *J. Hydrol.* 2017, 547, 39–53.",
-    "notes": ""
-  }
+ {
+  "key": "Bliss|2002",
+  "mdpi": "Bliss, C.M.; Comerford, N.B. Forest harvesting influence on water table dynamics in a Florida flatwoods landscape. *Soil Sci. Soc. Am. J.* 2002, 66, 1344–1349.",
+  "notes": ""
+ },
+ {
+  "key": "Bockheim|2011",
+  "mdpi": "Bockheim, J.G. Distribution and genesis of ortstein and placic horizons in soils of the USA: A review. *Soil Sci. Soc. Am. J.* 2011, 75, 994–1005.",
+  "notes": ""
+ },
+ {
+  "key": "Carlisle|1988",
+  "mdpi": "Carlisle, V.W.; Sodek, F.; Collins, M.E.; Hammond, L.C.; Harris, W.G. *Characterization Data for Selected Florida Soils*; Soil Science Research Report Nos. 88-1 and 89-1; University of Florida: Gainesville, FL, USA, 1988–1989.",
+  "notes": "Kept as one reference spanning two report numbers and two years, as in the source. Publisher location supplied from the publisher's known seat, not present in the APA entry; MDPI requires a city and country."
+ },
+ {
+  "key": "Chaney|2019",
+  "mdpi": "Chaney, N.W.; Minasny, B.; Herman, J.D.; Nauman, T.W.; Brungard, C.W.; Morgan, C.L.S.; McBratney, A.B.; Wood, E.F.; Yimam, Y. POLARIS soil properties: 30-m probabilistic maps of soil properties over the contiguous United States. *Water Resour. Res.* 2019, 55, 2916–2938.",
+  "notes": ""
+ },
+ {
+  "key": "Cressie|1980",
+  "mdpi": "Cressie, N.; Hawkins, D.M. Robust estimation of the variogram: I. *Math. Geol.* 1980, 12, 115–125.",
+  "notes": "Journal of the International Association for Mathematical Geology abbreviated as Math. Geol. per the task instruction."
+ },
+ {
+  "key": "Dhungel|2025",
+  "mdpi": "Dhungel, R.; Anderson, R.G.; French, A.N.; Skaggs, T.H.; Wang, G.E.; Li, N.; Scudiero, E. Impact of soil heterogeneity on evapotranspiration and irrigation modeling using POLARIS and SSURGO-based soil hydraulic properties. *Agric. Water Manag.* 2025, 319, 109806.",
+  "notes": "109806 is an article number, not a page."
+ },
+ {
+  "key": "Duke|1972",
+  "mdpi": "Duke, H.R. Capillary properties of soils: Influence upon specific yield. *Trans. ASAE* 1972, 15, 688–691.",
+  "notes": ""
+ },
+ {
+  "key": "Fatichi|2020",
+  "mdpi": "Fatichi, S.; Or, D.; Walko, R.; Vereecken, H.; Young, M.H.; Ghezzehei, T.A.; Hengl, T.; Kollet, S.; Agam, N.; Avissar, R. Soil structure is an important omission in Earth System Models. *Nat. Commun.* 2020, 11, 522.",
+  "notes": "522 is an article number, not a page."
+ },
+ {
+  "key": "Goovaerts|2001",
+  "mdpi": "Goovaerts, P. Geostatistical modelling of uncertainty in soil science. *Geoderma* 2001, 103, 3–26.",
+  "notes": ""
+ },
+ {
+  "key": "Gupta|2009",
+  "mdpi": "Gupta, H.V.; Kling, H.; Yilmaz, K.K.; Martinez, G.F. Decomposition of the mean squared error and NSE performance criteria: Implications for improving hydrological modelling. *J. Hydrol.* 2009, 377, 80–91.",
+  "notes": ""
+ },
+ {
+  "key": "Gupta|2022a",
+  "mdpi": "Gupta, S.; Papritz, A.; Lehmann, P.; Hengl, T.; Bonetti, S.; Or, D. Global soil hydraulic properties dataset based on legacy site observations and robust parameterization. *Sci. Data* 2022, 9, 444.",
+  "notes": "444 is an article number. The source entry carried the DOI 10.1038/s41597-022-01481-5; it was dropped because DOIs are not required and no other entry carries one. Re-append it if the journal asks for DOIs."
+ },
+ {
+  "key": "Gupta|2022b",
+  "mdpi": "Gupta, S.; Papritz, A.; Lehmann, P.; Hengl, T.; Bonetti, S.; Or, D. Global mapping of soil water characteristics parameters: Fusing curated data with machine learning and environmental covariates. *Remote Sens.* 2022, 14, 1947.",
+  "notes": "1947 is an article number, not a page."
+ },
+ {
+  "key": "Hernandez|2003",
+  "mdpi": "Hernandez, T.; Nachabe, M.; Ross, M.; Obeysekera, J. Modeling runoff from variable source areas in humid, shallow water table environments. *J. Am. Water Resour. Assoc.* 2003, 39, 75–85.",
+  "notes": ""
+ },
+ {
+  "key": "Kling|2012",
+  "mdpi": "Kling, H.; Fuchs, M.; Paulin, M. Runoff conditions in the upper Danube basin under an ensemble of climate change scenarios. *J. Hydrol.* 2012, 424–425, 264–277.",
+  "notes": "Volume is a double volume, 424–425, as in the source."
+ },
+ {
+  "key": "Lehmann|2020",
+  "mdpi": "Lehmann, P.; Bickel, S.; Wei, Z.; Or, D. Physical constraints for improved soil hydraulic parameter estimation by pedotransfer functions. *Water Resour. Res.* 2020, 56, e2019WR025963.",
+  "notes": "e2019WR025963 is an article number, not a page."
+ },
+ {
+  "key": "Lipiec|2018",
+  "mdpi": "Lipiec, J.; Świeboda, R.; Chodorowski, J.; Turski, M.; Hajnos, M. Pore size distribution and stability of ortstein and overlying horizons in podzolic soils under forest. *Geoderma* 2018, 310, 138–142.",
+  "notes": ""
+ },
+ {
+  "key": "Mualem|1976",
+  "mdpi": "Mualem, Y. A new model for predicting the hydraulic conductivity of unsaturated porous media. *Water Resour. Res.* 1976, 12, 513–522.",
+  "notes": ""
+ },
+ {
+  "key": "Murphy|1988",
+  "mdpi": "Murphy, A.H. Skill scores based on the mean square error and their relationships to the correlation coefficient. *Mon. Weather Rev.* 1988, 116, 2417–2424.",
+  "notes": ""
+ },
+ {
+  "key": "Nachabe|2002",
+  "mdpi": "Nachabe, M.H. Analytical expressions for transient specific yield and shallow water table drainage. *Water Resour. Res.* 2002, 38, 1193.",
+  "notes": "1193 is an article number, as given in the source; no page range."
+ },
+ {
+  "key": "Nasta|2021",
+  "mdpi": "Nasta, P.; Szabó, B.; Romano, N. Evaluation of pedotransfer functions for predicting soil hydraulic properties: A voyage from regional to field scales across Europe. *J. Hydrol. Reg. Stud.* 2021, 37, 100903.",
+  "notes": "100903 is an article number, not a page."
+ },
+ {
+  "key": "Nauman|2024",
+  "mdpi": "Nauman, T.W.; Kienast-Brown, S.; Roecker, S.M.; Brungard, C.; White, D.; Philippe, J.; Thompson, J.A. Soil landscapes of the United States (SOLUS): Developing predictive soil property maps of the conterminous United States using hybrid training sets. *Soil Sci. Soc. Am. J.* 2024, 88, 2046–2065.",
+  "notes": ""
+ },
+ {
+  "key": "Nemes|2003",
+  "mdpi": "Nemes, A.; Schaap, M.G.; Wösten, J.H.M. Functional evaluation of pedotransfer functions derived from different scales of data collection. *Soil Sci. Soc. Am. J.* 2003, 67, 1093–1102.",
+  "notes": ""
+ },
+ {
+  "key": "R Core Team|2026",
+  "mdpi": "R Core Team. *R: A Language and Environment for Statistical Computing*; R Foundation for Statistical Computing: Vienna, Austria, 2026.",
+  "notes": "Formatted exactly as the task's software template; Vienna, Austria is the Foundation's seat and is not in the APA entry. Year set to 2026, the release year of R 4.6.1 (24 June 2026), as citation() reports."
+ },
+ {
+  "key": "Rabenhorst|1993",
+  "mdpi": "Rabenhorst, M.C.; Hill, R.L. Strength characteristics of spodic horizons in soils of the Atlantic Coastal Plain, U.S.A. In *Soil Micromorphology: Studies in Management and Genesis*; Ringrose-Voase, A.J., Humphreys, G.S., Eds.; Developments in Soil Science 22; Elsevier: Amsterdam, The Netherlands, 1993; pp. 855–863.",
+  "notes": "Publisher location supplied from the publisher's known seat, not present in the APA entry; MDPI requires a city and country."
+ },
+ {
+  "key": "Ramcharan|2018",
+  "mdpi": "Ramcharan, A.; Hengl, T.; Nauman, T.; Brungard, C.; Waltman, S.; Wills, S.; Thompson, J. Soil property and class maps of the conterminous United States at 100-meter spatial resolution. *Soil Sci. Soc. Am. J.* 2018, 82, 186–201.",
+  "notes": ""
+ },
+ {
+  "key": "Romano|2016",
+  "mdpi": "Romano, N.; Nasta, P. How effective is bimodal soil hydraulic characterization? Functional evaluations for predictions of soil water balance. *Eur. J. Soil Sci.* 2016, 67, 523–535.",
+  "notes": ""
+ },
+ {
+  "key": "Schaap|2001",
+  "mdpi": "Schaap, M.G.; Leij, F.J.; van Genuchten, M.T. ROSETTA: A computer program for estimating soil hydraulic parameters with hierarchical pedotransfer functions. *J. Hydrol.* 2001, 251, 163–176.",
+  "notes": ""
+ },
+ {
+  "key": "Schaap|2024",
+  "mdpi": "Schaap, M.G.; Zhang, Y.; Rasmussen, C. Soil hydraulic property maps for the contiguous United States at 100-m resolution and seven depths: Code design and preliminary results. *Vadose Zone J.* 2024, 23, e20377.",
+  "notes": "e20377 is an article number, not a page."
+ },
+ {
+  "key": "Skaggs|1980",
+  "mdpi": "Skaggs, R.W. *A Water Management Model for Artificially Drained Soils*; Technical Bulletin No. 267; North Carolina Agricultural Research Service: Raleigh, NC, USA, 1980.",
+  "notes": "Publisher location supplied from the publisher's known seat, not present in the APA entry; MDPI requires a city and country."
+ },
+ {
+  "key": "Sodek|1990",
+  "mdpi": "Sodek, F.; Carlisle, V.W.; Collins, M.E.; Hammond, L.C.; Harris, W.G. *Characterization Data for Selected Florida Soils*; Soil Science Research Report No. 90-1; University of Florida: Gainesville, FL, USA, 1990.",
+  "notes": "Publisher location supplied from the publisher's known seat, not present in the APA entry; MDPI requires a city and country."
+ },
+ {
+  "key": "Soil Science Division Staff|2017",
+  "mdpi": "Soil Science Division Staff. *Soil Survey Manual*; Ditzler, C., Scheffe, K., Monger, H.C., Eds.; USDA Handbook No. 18; U.S. Department of Agriculture: Washington, DC, USA, 2017.",
+  "notes": "Publisher location supplied from the publisher's known seat, not present in the APA entry; MDPI requires a city and country."
+ },
+ {
+  "key": "Soil Survey Staff|2022",
+  "mdpi": "Soil Survey Staff. *Keys to Soil Taxonomy*, 13th ed.; USDA Natural Resources Conservation Service: Washington, DC, USA, 2022.",
+  "notes": "Publisher location supplied from the publisher's known seat, not present in the APA entry; MDPI requires a city and country."
+ },
+ {
+  "key": "Soil Survey Staff|n.d.",
+  "mdpi": "Soil Survey Staff. Gridded Soil Survey Geographic (gSSURGO) Database for the Conterminous United States; USDA Natural Resources Conservation Service. Available online: https://sdmdataaccess.nrcs.usda.gov/ (accessed on 25 July 2026).",
+  "notes": "Web-database form per the task. The APA entry gives no URL. The URL is the Soil Data Access site, the access route named for gSSURGO in the manuscript's Data Availability Statement and recorded in analysis/00_acquire_products.R (which posts to the Soil Data Access REST endpoint sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest); the site root was checked live on 1 September 2026. No italics: the task reserves italics for journal and book titles. Access date 25 July 2026 as instructed; the Data Availability Statement gives the extraction window as 25 to 26 July 2026, inferred from file timestamps."
+ },
+ {
+  "key": "van Genuchten|1980",
+  "mdpi": "van Genuchten, M.T. A closed-form equation for predicting the hydraulic conductivity of unsaturated soils. *Soil Sci. Soc. Am. J.* 1980, 44, 892–898.",
+  "notes": "Surname particle kept lowercase as in the source; sorts under V in an alphabetical list, but MDPI numbers references by order of first citation, so sorting is moot."
+ },
+ {
+  "key": "Van Looy|2017",
+  "mdpi": "Van Looy, K.; Bouma, J.; Herbst, M.; Koestel, J.; Minasny, B.; Mishra, U.; Montzka, C.; Nemes, A.; Pachepsky, Y.A.; Padarian, J.; Schaap, M.G.; Tóth, B.; Verhoef, A.; Vanderborght, J.; van der Ploeg, M.J.; Weihermüller, L.; Zacharias, S.; Zhang, Y.; Vereecken, H. Pedotransfer functions in Earth system science: Challenges and perspectives. *Rev. Geophys.* 2017, 55, 1199–1256.",
+  "notes": ""
+ },
+ {
+  "key": "Vereecken|1992",
+  "mdpi": "Vereecken, H.; Diels, J.; van Orshoven, J.; Feyen, J.; Bouma, J. Functional evaluation of pedotransfer functions for the estimation of soil hydraulic properties. *Soil Sci. Soc. Am. J.* 1992, 56, 1371–1378.",
+  "notes": ""
+ },
+ {
+  "key": "Vereecken|2010",
+  "mdpi": "Vereecken, H.; Weynants, M.; Javaux, M.; Pachepsky, Y.; Schaap, M.G.; van Genuchten, M.T. Using pedotransfer functions to estimate the van Genuchten-Mualem soil hydraulic properties: A review. *Vadose Zone J.* 2010, 9, 795–820.",
+  "notes": ""
+ },
+ {
+  "key": "Weber|2024",
+  "mdpi": "Weber, T.K.D.; Weihermüller, L.; Nemes, A.; Bechtold, M.; Degré, A.; Diamantopoulos, E.; Fatichi, S.; Filipović, V.; Gupta, S.; Hohenbrink, T.L.; Hirmas, D.R.; Jackisch, C.; de Jong van Lier, Q.; Koestel, J.; Lehmann, P.; Marthews, T.R.; Minasny, B.; Pagel, H.; van der Ploeg, M.; Vereecken, H. Hydro-pedotransfer functions: A roadmap for future development. *Hydrol. Earth Syst. Sci.* 2024, 28, 3391–3433.",
+  "notes": ""
+ },
+ {
+  "key": "Xiao|2022",
+  "mdpi": "Xiao, X.; Xu, X.; Huang, G. Analytical expressions of drainable and fillable porosity for layered soils under shallow groundwater environments. *Water Resour. Res.* 2022, 58, e2021WR030682.",
+  "notes": "e2021WR030682 is an article number, not a page."
+ },
+ {
+  "key": "Zakizadeh Abkenar|2019",
+  "mdpi": "Zakizadeh Abkenar, F.; Rasoulzadeh, A. Functional evaluation of pedotransfer functions for simulation of soil profile drainage. *Irrig. Drain.* 2019, 68, 573–587.",
+  "notes": ""
+ },
+ {
+  "key": "Zhang|2017",
+  "mdpi": "Zhang, Y.; Schaap, M.G. Weighted recalibration of the Rosetta pedotransfer model with improved estimates of hydraulic parameter distributions and summary statistics (Rosetta3). *J. Hydrol.* 2017, 547, 39–53.",
+  "notes": ""
+ }
 ]

@@ -409,13 +409,22 @@ for (target in c("screen", "file")) {
   if (target == "file")
     png(file.path(FIG, "kriged_maps.png"), width = 10, height = 10.8, units = "in",
         res = DPI, pointsize = PS, family = "Helvetica", bg = "white")
-  par(mfrow = c(3, 3), mar = c(0.5, 0.5, 3.6, 0.5), oma = c(5.5, 0.8, 3.6, 0.8),
+  par(mfrow = c(3, 3), mar = c(1.9, 2.1, 3.6, 0.5), oma = c(5.5, 0.8, 3.6, 0.8),
       xaxs = "i", yaxs = "i")
 
+  ## A map carries coordinates, a scale and a north arrow (journal requirement,
+  ## and Figure 1 already does). Coordinates on every panel; the scale bar and
+  ## the arrow once, on the reference panel, in the water off the south-west and
+  ## north-east corners of the extent so they cover no land.
+  lon_at <- seq(-87, -81, 2); lat_at <- seq(25, 31, 2)
   for (s in SER) {
     i <- which(SER == s)
     plot(NA, xlim = range(gx), ylim = range(gy), xlab = "", ylab = "",
          axes = FALSE, asp = ASP)
+    axis(1, at = lon_at, labels = paste0(abs(lon_at), "\u00b0W"), lwd = 0,
+         lwd.ticks = 0.8, cex.axis = 0.62, mgp = c(0, 0.35, 0), tck = -0.02)
+    axis(2, at = lat_at, labels = paste0(lat_at, "\u00b0N"), lwd = 0,
+         lwd.ticks = 0.8, cex.axis = 0.62, mgp = c(0, 0.45, 0), tck = -0.02, las = 1)
     rect(min(gx), min(gy), max(gx), max(gy), col = "#F4F8FB", border = NA)
     polygon(fl$x, fl$y, col = "white", border = NA)
     kk <- pmax(1, pmin(length(KEY),
@@ -423,6 +432,16 @@ for (target in c("screen", "file")) {
     rect(GRD$lon - CELL/2, GRD$lat - CELL/2, GRD$lon + CELL/2, GRD$lat + CELL/2,
          col = KEY[kk], border = NA)
     polygon(fl$x, fl$y, border = "grey30", lwd = 1.0)
+    if (s == "reference") {
+      dx <- 150 / (111.320 * cos(27.5 * pi / 180))   # 150 km in degrees of longitude
+      x0 <- min(gx) + 0.35; y0 <- min(gy) + 0.55
+      segments(x0, y0, x0 + dx, y0, lwd = 2.2)
+      segments(c(x0, x0 + dx), y0 - 0.12, c(x0, x0 + dx), y0 + 0.12, lwd = 2.2)
+      text(x0 + dx / 2, y0 + 0.38, "150 km", cex = 0.72)
+      xn <- max(gx) - 0.45; yn <- max(gy) - 1.55
+      arrows(xn, yn, xn, yn + 0.8, length = 0.07, lwd = 1.9)
+      text(xn, yn + 1.12, "N", cex = 0.9, font = 2)
+    }
     box(lwd = if (s == "reference") 2.6 else 1.0,
         col = if (s == "reference") "black" else "grey40")
     mtext(sprintf("(%s) %s", letters[i], NM[[s]]), 3, line = 1.85,
@@ -438,6 +457,7 @@ for (target in c("screen", "file")) {
           col = if (s != "reference" && MAP$map_r[i] < 0) "#8B1A1A" else "grey25")
   }
 
+  par(mar = c(0.5, 0.5, 3.6, 0.5))   # the note panel keeps the pre-axis margins
   plot.new()
   legend("center", bty = "n", cex = 0.85, adj = 0,
          legend = c(

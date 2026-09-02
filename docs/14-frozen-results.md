@@ -58,8 +58,11 @@ title. The **running title**, "Water-release depth in Florida sandy soils", is
 unchanged throughout.
 
 > **Forbidden** any title or running head that attributes a criterion to all six
-> products. Two of the six achieve regional agreement, one of the six achieves
-> discrimination, and that one is the in-domain benchmark.
+> products. Two of the five under test achieve regional agreement (three of the
+> six, counting the benchmark), one of the six achieves discrimination, and that
+> one is the in-domain benchmark. Every "two products" and every "none" in the
+> text is scoped to the five under test, because CoGTF agrees to 0.7 cm and
+> reaches dbNSE +0.51.
 
 ---
 
