@@ -16,6 +16,13 @@
 ## reporting default of the paper, and the native-reference column is printed
 ## beside it so the size of the change is visible. The full physical parameter
 ## screen is applied, where before only alpha > 0 and n > 1 were tested.
+##
+## Since 2 September 2026 this script also produces the first paragraph of
+## Section 3.3, the within-product Spearman coupling between signed net horizon
+## error and the D1 error. Those two ranges were read from
+## analysis/checks/scale_coupling.R, which ran on the retired 500-profile object
+## with the native reference; they are now computed here on data/d1_corrected.rds
+## with the clamped reference, and stored in data/scale_coupling.rds.
 
 suppressWarnings(suppressMessages(library(stats)))
 set.seed(20260728)
@@ -96,3 +103,39 @@ attr(BAND_MAT, "n_out") <- nrow(D1) - length(sel)
 saveRDS(BAND_MAT, "data/band_contributions.rds")
 cat("\nCheck: the band means sum to the total by construction. The 'share 0-10'\n")
 cat("column is the top band as a fraction of the total excess.\n")
+
+## ------------------------------------------------------- horizon to profile
+## Section 3.3, first paragraph. Horizon-scale error is the 30, 45 and 60 cm
+## bias, prediction minus measurement, of each layer; the net and the absolute
+## error are averaged over the column with thickness weights, capped at 150 cm,
+## over the layers the screen admits; each is then correlated within product,
+## across profiles, with the D1 error on the clamped reference.
+cat("\n\n=== HORIZON ERROR AGAINST D1 ERROR, within product, Spearman ===\n\n")
+HH3 <- c(30, 45, 60)
+mt <- m[is.finite(m$hzn_top) & is.finite(m$hzn_bot) & m$hzn_bot > m$hzn_top, ]
+mt$w <- pmax(0, pmin(mt$hzn_bot, 150) - pmin(mt$hzn_top, 150))
+COUP <- NULL
+for (p in names(PR)) {
+  a<-num(mt[[paste0(p,"_alpha")]]); n<-num(mt[[paste0(p,"_npar")]])
+  tr<-num(mt[[paste0(p,"_theta_r")]]); ts<-num(mt[[paste0(p,"_theta_s")]])
+  e <- rowMeans(sapply(HH3, function(hh) vg(hh,a,n,tr,ts) - mt[[paste0("w.",hh)]]))
+  e[!fdm_admissible(mt, p)] <- NA
+  H <- t(vapply(D1$profile_id, function(q) {
+    x <- which(mt$profile_id == q & mt$w > 0 & is.finite(e))
+    if (length(x) < 3 || sum(mt$w[x]) <= 0) return(c(NA_real_, NA_real_))
+    c(sum(mt$w[x]*abs(e[x]))/sum(mt$w[x]), sum(mt$w[x]*e[x])/sum(mt$w[x])) }, numeric(2)))
+  dd <- D1[[paste0(p, ".c")]] - D1$obs
+  ok <- is.finite(H[,1]) & is.finite(dd)
+  rn <- suppressWarnings(cor.test(H[ok,2], dd[ok], method="spearman"))
+  ra <- suppressWarnings(cor.test(H[ok,1], abs(dd[ok]), method="spearman"))
+  COUP <- rbind(COUP, data.frame(product = PR[[p]], n = sum(ok),
+    rho_net = unname(rn$estimate), p_net = rn$p.value,
+    rho_abs = unname(ra$estimate), p_abs = ra$p.value))
+  cat(sprintf("%-14s n=%3d   net error vs D1 error rho=%+.3f (p=%.1g)   |error| vs |D1 error| rho=%+.3f (p=%.1g)\n",
+              PR[[p]], sum(ok), rn$estimate, rn$p.value, ra$estimate, ra$p.value))
+}
+saveRDS(COUP, "data/scale_coupling.rds")
+ext <- COUP$product != PR[["cogtf"]]
+cat(sprintf("\nfive external products: net %.2f to %.2f (largest p = %.1g); absolute %.2f to %.2f\n",
+            min(COUP$rho_net[ext]), max(COUP$rho_net[ext]), max(COUP$p_net[ext]),
+            min(COUP$rho_abs[ext]), max(COUP$rho_abs[ext])))

@@ -1,5 +1,10 @@
 [
  {
+  "key": "Becker|2025",
+  "mdpi": "Becker, R.A.; Wilks, A.R.; Brownrigg, R.; Minka, T.P.; Deckmyn, A. *maps: Draw Geographical Maps*, R package version 3.4.3; 2025. Available online: https://CRAN.R-project.org/package=maps (accessed on 2 September 2026).",
+  "notes": "Contributed package used for the Florida outline and the land mask of the kriging grid; cited in Section 2.7 since 2 September 2026."
+ },
+ {
   "key": "Bliss|2002",
   "mdpi": "Bliss, C.M.; Comerford, N.B. Forest harvesting influence on water table dynamics in a Florida flatwoods landscape. *Soil Sci. Soc. Am. J.* 2002, 66, 1344–1349.",
   "notes": ""

@@ -8,18 +8,20 @@ manuscript rather than citing R by year alone.
 |---|---|
 | R version | R version 4.6.1 (2026-06-24) |
 | Platform | aarch64-apple-darwin23 |
-| Running under | macOS Tahoe 26.6.1 |
+| Running under | macOS Tahoe 26.6.2 |
 | BLAS | libRblas.0.dylib |
-| Recorded | 2026-08-12 |
+| Recorded | 2026-09-01 |
 
-Base and recommended packages only; the analysis loads no contributed package
-beyond those shipped with R. Attached and loaded namespaces at the time of
-writing:
+Base and recommended packages, plus one contributed package: `maps` supplies
+the Florida outline of Figs. 1, 6, 7 and S1 and the land mask of the kriging
+grid in `14_spatial_structure.R`. Its installed version, and the attached and
+loaded namespaces at the time of writing:
 
 | package | version |
 |---|---|
 | compiler (loaded) | 4.6.1 |
+| maps (contributed) | 3.4.3 |
 
-There is no `renv` lockfile. The analysis uses base R and the `stats` package
-only, so a lockfile would record nothing a version string does not, but that
-is a judgement and a reader is entitled to disagree with it.
+There is no `renv` lockfile. The analysis uses base R, the `stats` package and
+`maps`, so a lockfile would record little beyond these version strings, but
+that is a judgement and a reader is entitled to disagree with it.

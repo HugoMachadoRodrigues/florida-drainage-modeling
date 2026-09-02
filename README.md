@@ -33,7 +33,7 @@ missing. Then:
 ```r
 source("run_all.R")
 run_all(dry = TRUE)   # see the plan, touch nothing
-run_all()             # 5.4 minutes end to end, measured, all 22 steps
+run_all()             # about six minutes end to end, all 23 steps
 ```
 
 `run_all()` takes `to =` to stop after a named step, `only =` to run one, and
@@ -56,7 +56,7 @@ Rscript analysis/08_dispersion_and_reference.R      # robust scales, trimming, c
 Rscript analysis/09_reference_reliability.R         # reliability of the reference, ICC by series
 Rscript analysis/10_verify_bh_vs_e.R                # the Bh against E contrast
 Rscript analysis/11_shape_mediation.R               # the P60 shape adjustment
-Rscript analysis/12_where_the_error_sits.R          # depth-band attribution
+Rscript analysis/12_where_the_error_sits.R          # depth-band attribution and horizon-to-profile coupling
 Rscript analysis/13_functional_evaluation_metrics.R # IMD, MRE, class shares
 Rscript analysis/14_spatial_structure.R             # variograms, nested model, kriging
 Rscript analysis/15_vzj_supplement.R                # Text S1, Tables S1 to S13

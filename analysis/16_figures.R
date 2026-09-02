@@ -143,15 +143,21 @@ render("fig1_retention_bias", 6.9, 3.6, oma=c(0,0,1.9,0), draw=function(){
 h <- m$hzn_desgn
 m$hz <- ifelse(m$is_spodic, "Bh", ifelse(grepl("^E",h), "E", "other"))
 S$hz <- m$hz[which(m$sand >= 85)]
-b3 <- function(s,p) rowMeans(vapply(c(30,45,60), function(hh)
-  vg(hh, gp(s,p,"alpha"), gp(s,p,"npar"), gp(s,p,"theta_r"), gp(s,p,"theta_s")) -
-    s[[paste0("w.",hh)]], numeric(nrow(s))))
+## Aggregated exactly as analysis/10_verify_bh_vs_e.R aggregates: the per-profile
+## median prediction and median measurement are taken separately and then
+## differenced. Taking the median of the layer-level differences instead put
+## 87, 68 and 87% on the figure where Section 3.2 reports 86, 67 and 86%.
+p3 <- function(s,p) rowMeans(vapply(c(30,45,60), function(hh)
+  vg(hh, gp(s,p,"alpha"), gp(s,p,"npar"), gp(s,p,"theta_r"), gp(s,p,"theta_s")),
+  numeric(nrow(s))))
+m3 <- rowMeans(vapply(c(30,45,60), function(hh) S[[paste0("w.",hh)]], numeric(nrow(S))))
 PAIR <- lapply(names(PR), function(p){
-  b <- b3(S,p); k <- is.finite(b) & ADMIS(p)
-  d1 <- tapply(b[S$hz=="Bh"&k], S$profile_id[S$hz=="Bh"&k], median)
-  d2 <- tapply(b[S$hz=="E" &k], S$profile_id[S$hz=="E" &k], median)
-  cm <- intersect(names(d1), names(d2)); a <- as.numeric(d1[cm]); e <- as.numeric(d2[cm])
-  ok <- is.finite(a)&is.finite(e); list(bh=a[ok], e=e[ok]) })
+  pr <- p3(S,p); k <- is.finite(pr) & is.finite(m3) & ADMIS(p)
+  per <- function(hz, v) tapply(v[S$hz==hz&k], S$profile_id[S$hz==hz&k], median)
+  pb <- per("Bh", pr); pe <- per("E", pr); mb <- per("Bh", m3); me <- per("E", m3)
+  cm <- Reduce(intersect, list(names(pb), names(pe), names(mb), names(me)))
+  list(bh = as.numeric(pb[cm]) - as.numeric(mb[cm]),
+       e  = as.numeric(pe[cm]) - as.numeric(me[cm])) })
 names(PAIR) <- names(PR)
 
 render("fig2_bh_horizon", 6.9, 4.0, oma=c(0,0,0.3,0), draw=function(){

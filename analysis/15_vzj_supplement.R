@@ -698,7 +698,7 @@ wr("| Constant | Value | What it rests on |")
 wr("|---|---|---|")
 wr("| Layer sand content | 85% | External. The sand content at which the USDA sand class begins (Soil Survey Staff, 2022). The full class definition adds a condition on silt and clay, so this criterion also admits some loamy sands; Table S2 reports the strict class separately |")
 wr("| Fraction of layers meeting it | 0.70 | A convention with no external basis, and swept for that reason. Table S7 crosses six sand thresholds with three fractions and adds the unfiltered population, 19 definitions in all |")
-wr("| Minimum measured layers | 2 | Structural. The target integrates over a layered column, and one layer carries no vertical structure. Costs 14 of 1,003 profiles |")
+wr("| Minimum measured layers | 2 | Structural. The target integrates over a layered column, and one layer carries no vertical structure. Costs 11 of 1,003 profiles; the thickness rule then reduces the 992 to 989 |")
 wr("| Grid cell of Figure 1b | 0.50 degrees | Display only. Swept in (b) below |")
 wr("| Profiles required per cell | 5 | Display only. Swept in (b) below |")
 wr("")
@@ -765,7 +765,8 @@ wr("Predicted against measured water content over the layers containing at least
    "85% sand, after the parameter screen. RMSE and IMD are cm3 cm-3. A positive ",
    "MRE or a positive IMD means the product is systematically too dry, which is ",
    "the sign convention of their Eqs. 9 and 10. IMD integrates measured minus ",
-   "predicted water content over ln(h) and is given twice: over the full measured ",
+   "predicted water content over ln(h) for each layer, is reported as the median ",
+   "over layers, and is given twice: over the full measured ",
    "span from 3.5 to 345 cm, and over the wet end from 3.5 to 100 cm, which is ",
    "the interval a shallow water table traverses and therefore the one that ",
    "governs the release depth. *r*^2^ is the squared Pearson correlation between ",
@@ -873,9 +874,9 @@ for (i in seq_len(nrow(SP$distribution))) { z <- SP$distribution[i, ]
      z$n, z$skew, z$kurt, z$skew_log, z$kurt_log)) }
 wr("")
 wr("The reference is the one series already near-symmetric, and the logarithm ",
-   "makes it worse. The products stay strongly right-skewed after it. ",
-   "Transforming would damage the only well-behaved series, fail on the six ",
-   "others, and put the sills on a scale on which they are no longer variances ",
+   "makes it worse. The five products under test stay right-skewed after it. ",
+   "Transforming would damage the only well-behaved series, fail on those five, ",
+   "and put the sills on a scale on which they are no longer variances ",
    "of the quantity under study. The heavy tails are handled by the robust ",
    "estimator of Cressie and Hawkins (1980) instead.")
 wr("")

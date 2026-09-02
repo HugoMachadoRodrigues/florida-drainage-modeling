@@ -252,12 +252,16 @@ rows carrying a Bh designation were n = 1 sentinels. The printed range, 33 to
 
 ## 3. Cross-scale propagation
 
-- **script** `scale_coupling.R`, `12_where_the_error_sits.R`
+- **script** `12_where_the_error_sits.R`
 - **unit** profile · **statistic** Spearman ρ within product; band means
 
-Signed net horizon error against signed D1 error: ρ = 0.50–0.68 for the five
+Signed net horizon error against signed D1 error: ρ = 0.49–0.62 for the five
 external products (all p < 10⁻⁴), 0.18 for CoGTF. Mean absolute horizon error
-against |ΔD1|: ρ = 0.07–0.33, much weaker.
+against |ΔD1|: ρ = 0.10–0.35, much weaker. Recomputed 2 September 2026 on
+`data/d1_corrected.rds` (578 profiles, clamped reference) and stored in
+`data/scale_coupling.rds`; the earlier 0.50–0.68 and 0.07–0.33 came from
+`checks/scale_coupling.R` on the retired 500-profile object with the native
+reference, and must not be presented.
 
 Excess volume already released at each profile's **observed** D1, by the band it
 came from. The statistic is the band mean, so the bands add to the total exactly;
@@ -702,7 +706,7 @@ Claims tested and abandoned, with what killed each:
   65-80% for the four dry-biased products but 36% (Schaap) and 45% (CoGTF)
 - "Bh has the largest absolute bias in every stratum table row": four of six
 - "CoGTF gets D1 right by vertical compensation": compensation index median 0.21
-- "horizon error does not predict profile error": signed net error ρ 0.50–0.68
+- "horizon error does not predict profile error": signed net error ρ 0.49–0.62
 - "POLARIS concentrates its error in the top 20 cm": 39%, below ROSETTA's 56%
 - "ROSETTA errs uniformly over 0–150 cm": nothing measured below 30 cm
 - "the products compress observed variability": as first written it was false for
@@ -911,7 +915,7 @@ All paths are relative to the repository root and every script is run from there
 | `analysis/03_population_sensitivity.R` | filter sweep, unrestricted population, demeaning |
 | `analysis/10_verify_bh_vs_e.R` | the Bh against E contrast, direction and magnitude |
 | `analysis/11_shape_mediation.R` | the P60 shape adjustment |
-| `analysis/12_where_the_error_sits.R` | the 0 to 30 cm band attribution |
+| `analysis/12_where_the_error_sits.R` | the 0 to 30 cm band attribution; the horizon-to-profile coupling of Section 3.3 |
 | `analysis/d1_distribution_shape.R` | tail and discreteness diagnosis |
 | `analysis/d1_sensitivity.R` | threshold and interpolation sensitivity |
 | `analysis/d1_full_and_dispersion.R` | the sample audit and the pre-correction baseline |

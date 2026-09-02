@@ -8,7 +8,12 @@
 
 suppressWarnings(suppressMessages(library(stats)))
 set.seed(20260728)
-m <- readRDS("data/final_sandy_set.rds"); D1 <- readRDS("data/d1_sensitivity.rds")
+## Until 2 September 2026 this read data/d1_sensitivity.rds, the retired
+## 500-profile object, and its section 2 was the source of the two ranges in
+## Section 3.3. Those are now produced by analysis/12_where_the_error_sits.R on
+## the object of record; this check reads the same object so the two agree.
+m <- readRDS("data/final_sandy_set.rds"); D1 <- readRDS("data/d1_corrected.rds")
+D1$raw_log <- D1$obs
 num <- function(x) suppressWarnings(as.numeric(x))
 vg <- function(h,a,n,tr,ts) tr+(ts-tr)/(1+(a*h)^n)^(1-1/n)
 for (k in c("alpha","npar","theta_r","theta_s","sand","hzn_top","hzn_bot")) m[[k]] <- num(m[[k]])
@@ -58,7 +63,7 @@ for (p in names(PR)) {
     c(sum(x$w*abs(x$e))/sum(x$w), sum(x$w*x$e)/sum(x$w),
       if (den>0) 1-abs(sum(x$w*x$e))/den else NA)
   }, numeric(3)))
-  dd <- D1[[p]] - D1$raw_log
+  dd <- D1[[paste0(p, ".c")]] - D1$raw_log
   ok <- is.finite(H[,1]) & is.finite(dd)
   if (sum(ok) < 30) next
   ct <- function(a,b) { r <- suppressWarnings(cor.test(a,b,method="spearman"))

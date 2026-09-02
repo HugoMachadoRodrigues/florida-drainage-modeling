@@ -507,7 +507,7 @@ Five constants decide which profiles are evaluated and how Figure 1b is drawn. T
 |---|---|---|
 | Layer sand content | 85% | External. The sand content at which the USDA sand class begins [32]. The full class definition adds a condition on silt and clay, so this criterion also admits some loamy sands; Table S2 reports the strict class separately |
 | Fraction of layers meeting it | 0.70 | A convention with no external basis, and swept for that reason. Table S7 crosses six sand thresholds with three fractions and adds the unfiltered population, 19 definitions in all |
-| Minimum measured layers | 2 | Structural. The target integrates over a layered column, and one layer carries no vertical structure. Costs 14 of 1,003 profiles |
+| Minimum measured layers | 2 | Structural. The target integrates over a layered column, and one layer carries no vertical structure. Costs 11 of 1,003 profiles; the thickness rule then reduces the 992 to 989 |
 | Grid cell of Figure 1b | 0.50 degrees | Display only. Swept in (b) below |
 | Profiles required per cell | 5 | Display only. Swept in (b) below |
 
@@ -545,7 +545,7 @@ Figure S1 draws all nine grids so that the second check can be seen rather than 
 
 ## Supplementary Table S11. The parametric stage in the metrics of Nasta et al. [11]
 
-Predicted against measured water content over the layers containing at least 85% sand, after the parameter screen. RMSE and IMD are cm3 cm-3. A positive MRE or a positive IMD means the product is systematically too dry, which is the sign convention of their Eqs. 9 and 10. IMD integrates measured minus predicted water content over ln(h) and is given twice: over the full measured span from 3.5 to 345 cm, and over the wet end from 3.5 to 100 cm, which is the interval a shallow water table traverses and therefore the one that governs the release depth. *r*^2^ is the squared Pearson correlation between predicted and measured over the pooled layer-by-head cells, not 1 - SSE/SST: the two differ wherever the prediction is biased, and on these data they differ by up to 0.28. The variogram table below uses R2 for a genuine 1 - SSE/SST, so the two headings are deliberately different. Cells are pooled across heads within a layer, so their count is not a count of independent observations and no interval is placed on these columns. Produced by `analysis/13_functional_evaluation_metrics.R`.
+Predicted against measured water content over the layers containing at least 85% sand, after the parameter screen. RMSE and IMD are cm3 cm-3. A positive MRE or a positive IMD means the product is systematically too dry, which is the sign convention of their Eqs. 9 and 10. IMD integrates measured minus predicted water content over ln(h) for each layer, is reported as the median over layers, and is given twice: over the full measured span from 3.5 to 345 cm, and over the wet end from 3.5 to 100 cm, which is the interval a shallow water table traverses and therefore the one that governs the release depth. *r*^2^ is the squared Pearson correlation between predicted and measured over the pooled layer-by-head cells, not 1 - SSE/SST: the two differ wherever the prediction is biased, and on these data they differ by up to 0.28. The variogram table below uses R2 for a genuine 1 - SSE/SST, so the two headings are deliberately different. Cells are pooled across heads within a layer, so their count is not a count of independent observations and no interval is placed on these columns. Produced by `analysis/13_functional_evaluation_metrics.R`.
 
 | Product | Layers | RMSE | *r*^2^ | MRE % | IMD, full span | IMD, wet end |
 |---|---|---|---|---|---|---|
@@ -617,7 +617,7 @@ The second half of the functional evaluation of Nasta et al. asks whether a prod
 | gSSURGO | 289 | +6.27 | +43.56 | +3.26 | +19.52 |
 | CoGTF | 553 | +0.79 | +3.30 | -0.24 | +0.73 |
 
-The reference is the one series already near-symmetric, and the logarithm makes it worse. The products stay strongly right-skewed after it. Transforming would damage the only well-behaved series, fail on the six others, and put the sills on a scale on which they are no longer variances of the quantity under study. The heavy tails are handled by the robust estimator of Cressie and Hawkins [41] instead.
+The reference is the one series already near-symmetric, and the logarithm makes it worse. The five products under test stay right-skewed after it. Transforming would damage the only well-behaved series, fail on those five, and put the sills on a scale on which they are no longer variances of the quantity under study. The heavy tails are handled by the robust estimator of Cressie and Hawkins [42] instead.
 
 **(b) Fitted variograms.** One structure against two, the nested form taken only where AICc prefers it by more than two units. Lag classes are uneven, narrow near the origin, because 1,038 pairs lie closer than 10 km and uniform classes would discard that resolution. Weights are N(h)/gamma(h)^2.
 

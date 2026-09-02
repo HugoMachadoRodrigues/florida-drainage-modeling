@@ -1,7 +1,7 @@
 # Highlights
 ## What are the main findings?
 - Two of the five products under test matched the regional median release depth within 3.6 cm; none preserved reference dispersion or profile ordering.
-- Partialling out measured texture removes the correlation that texture-driven products show at deeper targets; none under test has skill in the upper 30 cm.
+- Partialling out measured texture removes most of the correlation that texture-driven products show at deeper targets; none under test has skill in the upper 30 cm.
 ## What are the implications of the main findings?
 - A robust dispersion ratio, a rank correlation and an efficiency against a constant, reported beside the error statistic, separate a collapsed product from a useful one.
 - Regional agreement alone does not qualify a product to rank sites for shallow drainage decisions; none of the five under test should be so used.
