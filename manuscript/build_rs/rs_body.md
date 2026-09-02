@@ -4,7 +4,8 @@ Machine learning has become a dominant approach for producing continuous soil pr
 surfaces at national and global scale. Artificial neural networks map particle
 size fractions to water-retention parameters [1,2], random forests disaggregate legacy soil surveys onto 30 m grids
 [3], and tree ensembles predict soil properties from
-environmental covariates across continents [4,5]. Those covariates are geospatial layers, most of them remotely sensed: 30 m
+environmental covariates across continents [4,5]. Those covariates are geospatial layers, many of which are remotely sensed or
+derived from remotely sensed data: 30 m
 elevation and airborne radiometric estimates of uranium, thorium and potassium
 for POLARIS [3]; terrain attributes, MODIS and Landsat
 layers, gridded climate, land cover, geology and legacy soil maps for the
@@ -526,6 +527,16 @@ measurements fall steeply between 30 and 60 cm, from a median water content of
 0.339 to 0.187 cm^3^ cm^-3^, which is the interval a shallow water table
 traverses.
 
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_rs/embed_fig1_retention_bias.png){width=5.46in}
+
+**Figure 2.** Water retention and prediction bias over the 4,077 measured layers
+containing at least 85% sand. (a) Median measured water content against matric
+suction on a logarithmic abscissa, heavy black with open symbols, with the median
+prediction of each product. (b) Median difference, prediction minus measurement,
+at each of the ten standardized heads. The shaded band marks 3.5 to 60 cm, the
+interval traversed by a shallow water table. Positive values indicate the
+prediction is too wet.
+
 Four of the six carry a bias of one sign at every head and two reverse. POLARIS and
 gSSURGO are too dry through the steep interval, by 0.088 and 0.080 cm^3^
 cm^-3^ at 30 cm, and too wet beyond it, by 0.033 and 0.044 at 100 cm, so their
@@ -566,6 +577,19 @@ per profile, each product under-predicts the rise in 67 to 89% of profiles: 86%
 of 279 for POLARIS, 83% of 145 for gSSURGO, 67% of 279 for ROSETTA 3, 81% of 278
 for SOLUS100 with ROSETTA 3, 86% of 176 for Schaap et al., and 89% of 269 for
 CoGTF.
+
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_rs/embed_fig2_bh_horizon.png){width=5.46in}
+
+**Figure 3.** Within-profile comparison of the spodic Bh horizon against the
+eluvial E horizon directly above it. Each arrow runs from the median bias at E to
+the median bias at Bh for the same product, and the percentage is the share of
+paired profiles in which the product under-predicts the measured rise in
+retention from E to Bh. Every arrow points down, which means every product falls
+further behind the measurement at Bh than at E; it does not mean the product
+places Bh drier than E, which happens in 7 to 31% of profiles. For the four
+products biased dry the shortfall compounds into a larger absolute error; for the
+two biased wet it moves the estimate toward the measurement, which is why
+direction and magnitude are reported separately.
 
 Under-predicting a rise is not the same as inverting it, and the products rarely
 invert it: they place Bh drier than its own E in 7% of profiles for ROSETTA 3,
@@ -618,6 +642,16 @@ unrelated. The median error spans 18 cm across the six products, while among the
 five under test only gSSURGO has a rank correlation distinguishable from zero,
 and that one is negative. Table 3 gives the four criteria in full.
 
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_rs/embed_fig3_agreement_vs_discrimination.png){width=5.46in}
+
+**Figure 4.** Regional agreement against discrimination for *D*~1~, the water-table
+depth releasing 1 cm of water, over the eligible profiles. Symbols are the median
+error on the like-for-like saturation reference and the Spearman rank correlation
+with the reference values; bars are 95% bootstrap intervals over profiles.
+Agreement spans 18 cm across the six products, while among the five under test
+only gSSURGO has a rank correlation distinguishable from zero and that one is
+negative. In the shaded region a product cannot order sites.
+
 **On regional agreement**, ROSETTA 3 reproduces the reference median *D*~1~ to
 within 2.5 cm on its 554 paired profiles, CoGTF to 0.7 cm and SOLUS100 with
 ROSETTA 3 to 3.6 cm. POLARIS is 13.8 cm too shallow and gSSURGO 7.2 cm. Judged
@@ -652,6 +686,17 @@ distinguishable from zero. gSSURGO is −0.28 (−0.39 to −0.16), a weak but
 detectable inverse association, which is worse than carrying no information.
 Fitted slopes are 0.01 or smaller in absolute value for the four, and −0.10 for
 gSSURGO.
+
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_rs/embed_fig4_discrimination.png){width=5.46in}
+
+**Figure 5.** Predicted against reference *D*~1~, one panel per product, over all
+eligible profiles for which that product supplies complete parameters after
+screening. Axes are equal, the solid line is 1:1 and the dashed line is the
+ordinary least squares fit. Marginal densities show the reference distribution
+along the abscissa in grey and the predicted distribution along the ordinate in
+the product color; the asymmetry between them is the compression of predicted
+variance. CoGTF is framed separately as an in-domain benchmark and gSSURGO as a
+survey-derived comparison whose curve was reconstructed from three anchors.
 
 **On whether the product beats a constant at this target**, none of the five under
 test does. Debiased
@@ -697,6 +742,22 @@ nearly the same two scales, 16 km and 366 km, over a nugget of only 7% of its si
 the third is SOLUS100 with ROSETTA 3, at 9 and 313 km. The other four products
 under test are each fitted by a single structure: they have nothing to nest.
 
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_rs/embed_variograms.png){width=5.46in}
+
+**Figure 6.** Semi-variograms of the water-release depth *D*~1~ over lags to
+400 km, on great-circle distances, with lag classes narrow near the origin
+because 1,038 pairs lie closer than 10 km. (a) All seven fitted models on one
+axis, which is how the sills are compared. (b) to (h) Each series on its own
+axis, which is how the nugget and the ranges are read, with (i) a note on how to
+read them; a series with a sill of
+0.5 cm^2^ drawn on an axis reaching 94 is a flat line whatever its structure.
+Symbols are the robust empirical variogram, the solid line the fitted model, the
+dashed line the nugget, the dotted line the sill and the vertical lines the
+practical ranges. Colours, line types and symbols are those used throughout. The
+reference and the in-domain benchmark are two of the three series for which the
+corrected Akaike criterion selects a nested model, and both resolve the same two
+scales, near 17 km and near 365 km.
+
 No product under test approaches the reference sill. It is 0.5% of it for
 ROSETTA 3, 1.0% for SOLUS100 with ROSETTA 3, 1.6% for POLARIS, 12.1% for gSSURGO
 and 20.8% for Schaap et al., against 54.9% for the benchmark. The spatial
@@ -714,6 +775,23 @@ improvement, because both correlate negatively with the kriged reference map, at
 -0.30. The benchmark reaches +0.82. A map that varies in the wrong places is
 worse than a flat one for a user choosing between two fields, because it
 substitutes confident misdirection for an honest absence of information.
+
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_rs/embed_kriged_maps.png){width=5.46in}
+
+**Figure 7.** Ordinary kriging of the water-release depth over Florida, each series
+interpolated on its own fitted variogram from the locations where that series is
+defined, 578 for the reference and 228 to 573 for the products, on one colour
+scale, with 40 neighbours per system on a 0.10° grid. Beneath each
+panel are the standard deviation of the map and its correlation with the kriged
+reference map, in red where that correlation is negative, and panel (h) is a note
+on how to read them. Three products return
+maps that are close to uniform across the state; two return maps that vary as
+much as the reference and disagree with it. The reference map is itself smooth
+because the reference carries 38% of its variance in the nugget, so part of the
+structure in the release depth lies below the shortest lag this sampling
+resolves. The correlation is the quantity to read first: kriging shrinks toward
+the local mean in proportion to the nugget, so map spread alone rewards a small
+nugget rather than a useful map.
 
 Two cautions belong with these maps. The reference itself carries 38% of its
 variance in the nugget, so part of the structure in the release depth lies below
@@ -734,6 +812,26 @@ agreement improves on this subset for ROSETTA 3, to 0.6 cm, and for SOLUS100 wit
 ROSETTA 3, to 0.6 cm, which sharpens rather than weakens the contrast: those two
 products then agree with the reference median almost exactly and still order the
 profiles no better than chance.
+
+**Table 4.** The same criteria on the 78 profiles for which every product supplies
+a complete parameter set after screening, so that all six are evaluated on one
+sample. The reference *D*~1~ on this subset has a median of 29.1 cm and a 1st to
+99th percentile span of 34.7 cm. Columns are as in Table 3.
+
+| Product | Median error (cm) | Trimmed γ | Spearman ρ (95% CI) | dbNSE |
+|---|---|---|---|---|
+| POLARIS | −10.8 | 0.14 | **−0.31 (−0.49, −0.11)** | −0.13 |
+| ROSETTA 3 | +0.6 | 0.09 | 0.03 (−0.21, 0.25) | −0.00 |
+| SOLUS100 + ROSETTA 3 | −0.6 | 0.13 | −0.06 (−0.29, 0.17) | −0.03 |
+| Schaap et al. | +6.6 | 0.54 | −0.02 (−0.26, 0.21) | −0.27 |
+| gSSURGO ‡ | −3.9 | 0.49 | **−0.37 (−0.53, −0.17)** | −0.68 |
+| CoGTF † | +1.9 | 0.74 | **0.72 (0.57, 0.83)** | **+0.48** |
+
+⟦TFOOT⟧The dispersion and efficiency conclusions of Section 3.4 hold unchanged: no
+product under test exceeds a trimmed dispersion ratio of 0.54 or reaches a
+positive efficiency, and the ordering by dispersion is the same. The one result
+that does change, POLARIS, is treated in Section 3.6. † In-domain benchmark.
+‡ Survey-derived comparison.
 
 One result does change. On its own 573 profiles POLARIS has a rank correlation of
 0.03 that is not distinguishable from zero; on the common set it is −0.31 (−0.49
@@ -761,6 +859,17 @@ leaves the rise significant for ROSETTA 3, SOLUS100 with ROSETTA 3 and gSSURGO. 
 inherited from the deep increments: over non-overlapping intervals ROSETTA 3
 goes from 0.03 for 0 to 30 cm to 0.55 for 90 to 120 cm, and in the upper 30 cm no
 product under test has skill at any target while the benchmark holds 0.70.
+
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_rs/embed_fig5_target_family.png){width=5.46in}
+
+**Figure 8.** Correlation with the reference values for the drained volume taken at
+four water-table depths. (a) Spearman rank correlation as computed. (b) Pearson
+correlation after partialling out depth-weighted measured sand and clay over 0 to
+120 cm together with maximum measured depth; the control is linear, so the
+partial is taken on the Pearson scale and the two panels are not the same
+statistic. The shaded band is where a correlation cannot order sites. The
+texture-driven products rise with depth in (a) and return to the band in (b),
+while the in-domain benchmark is unaffected.
 
 **Varying the release threshold.** Repeating the evaluation at release
 thresholds of 0.5, 2 and 5 cm moves the reference median from 23.2 cm to 41.3 and
@@ -816,6 +925,14 @@ range narrows; what the sweep establishes is that this is a property of the
 covariate set, since a product not driven by texture is unaffected by the same
 restriction. The sample changes with the setting by construction, from 989
 profiles to 312.
+
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_rs/embed_fig6_filter_sweep.png){width=5.46in}
+
+**Figure 9.** Trimmed dispersion ratio against the sand threshold defining the
+evaluated population, across the sweep of 19 settings. A texture-driven
+prediction narrows as the textural range narrows; the benchmark, predicting from
+environmental covariates, is unaffected by the same restriction and holds 0.70 to
+0.73 at every setting including no filter at all.
 
 **Relaxing the filter buys spread, and for four of the five products it buys no
 skill.** On the unrestricted population ROSETTA 3's trimmed dispersion ratio rises
@@ -1074,124 +1191,6 @@ aggregate error statistic would not have separated that case from a useful one.
 Where such products inform site-specific decisions, a robust dispersion ratio, a
 rank correlation and an efficiency against a constant should be reported
 alongside any error statistic.
-
-
-
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_rs/embed_fig1_retention_bias.png){width=5.46in}
-
-**Figure 2.** Water retention and prediction bias over the 4,077 measured layers
-containing at least 85% sand. (a) Median measured water content against matric
-suction on a logarithmic abscissa, heavy black with open symbols, with the median
-prediction of each product. (b) Median difference, prediction minus measurement,
-at each of the ten standardized heads. The shaded band marks 3.5 to 60 cm, the
-interval traversed by a shallow water table. Positive values indicate the
-prediction is too wet.
-
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_rs/embed_fig2_bh_horizon.png){width=5.46in}
-
-**Figure 3.** Within-profile comparison of the spodic Bh horizon against the
-eluvial E horizon directly above it. Each arrow runs from the median bias at E to
-the median bias at Bh for the same product, and the percentage is the share of
-paired profiles in which the product under-predicts the measured rise in
-retention from E to Bh. Every arrow points down, which means every product falls
-further behind the measurement at Bh than at E; it does not mean the product
-places Bh drier than E, which happens in 7 to 31% of profiles. For the four
-products biased dry the shortfall compounds into a larger absolute error; for the
-two biased wet it moves the estimate toward the measurement, which is why
-direction and magnitude are reported separately.
-
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_rs/embed_fig3_agreement_vs_discrimination.png){width=5.46in}
-
-**Figure 4.** Regional agreement against discrimination for *D*~1~, the water-table
-depth releasing 1 cm of water, over the eligible profiles. Symbols are the median
-error on the like-for-like saturation reference and the Spearman rank correlation
-with the reference values; bars are 95% bootstrap intervals over profiles.
-Agreement spans 18 cm across the six products, while among the five under test
-only gSSURGO has a rank correlation distinguishable from zero and that one is
-negative. In the shaded region a product cannot order sites.
-
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_rs/embed_fig4_discrimination.png){width=5.46in}
-
-**Figure 5.** Predicted against reference *D*~1~, one panel per product, over all
-eligible profiles for which that product supplies complete parameters after
-screening. Axes are equal, the solid line is 1:1 and the dashed line is the
-ordinary least squares fit. Marginal densities show the reference distribution
-along the abscissa in grey and the predicted distribution along the ordinate in
-the product color; the asymmetry between them is the compression of predicted
-variance. CoGTF is framed separately as an in-domain benchmark and gSSURGO as a
-survey-derived comparison whose curve was reconstructed from three anchors.
-
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_rs/embed_variograms.png){width=5.46in}
-
-**Figure 6.** Semi-variograms of the water-release depth *D*~1~ over lags to
-400 km, on great-circle distances, with lag classes narrow near the origin
-because 1,038 pairs lie closer than 10 km. (a) All seven fitted models on one
-axis, which is how the sills are compared. (b) to (h) Each series on its own
-axis, which is how the nugget and the ranges are read, with (i) a note on how to
-read them; a series with a sill of
-0.5 cm^2^ drawn on an axis reaching 94 is a flat line whatever its structure.
-Symbols are the robust empirical variogram, the solid line the fitted model, the
-dashed line the nugget, the dotted line the sill and the vertical lines the
-practical ranges. Colours, line types and symbols are those used throughout. The
-reference and the in-domain benchmark are two of the three series for which the
-corrected Akaike criterion selects a nested model, and both resolve the same two
-scales, near 17 km and near 365 km.
-
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_rs/embed_kriged_maps.png){width=5.46in}
-
-**Figure 7.** Ordinary kriging of the water-release depth over Florida, each series
-interpolated on its own fitted variogram from the locations where that series is
-defined, 578 for the reference and 228 to 573 for the products, on one colour
-scale, with 40 neighbours per system on a 0.10° grid. Beneath each
-panel are the standard deviation of the map and its correlation with the kriged
-reference map, in red where that correlation is negative, and panel (h) is a note
-on how to read them. Three products return
-maps that are close to uniform across the state; two return maps that vary as
-much as the reference and disagree with it. The reference map is itself smooth
-because the reference carries 38% of its variance in the nugget, so part of the
-structure in the release depth lies below the shortest lag this sampling
-resolves. The correlation is the quantity to read first: kriging shrinks toward
-the local mean in proportion to the nugget, so map spread alone rewards a small
-nugget rather than a useful map.
-
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_rs/embed_fig5_target_family.png){width=5.46in}
-
-**Figure 8.** Correlation with the reference values for the drained volume taken at
-four water-table depths. (a) Spearman rank correlation as computed. (b) Pearson
-correlation after partialling out depth-weighted measured sand and clay over 0 to
-120 cm together with maximum measured depth; the control is linear, so the
-partial is taken on the Pearson scale and the two panels are not the same
-statistic. The shaded band is where a correlation cannot order sites. The
-texture-driven products rise with depth in (a) and return to the band in (b),
-while the in-domain benchmark is unaffected.
-
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_rs/embed_fig6_filter_sweep.png){width=5.46in}
-
-**Figure 9.** Trimmed dispersion ratio against the sand threshold defining the
-evaluated population, across the sweep of 19 settings. A texture-driven
-prediction narrows as the textural range narrows; the benchmark, predicting from
-environmental covariates, is unaffected by the same restriction and holds 0.70 to
-0.73 at every setting including no filter at all.
-
-**Table 4.** The same criteria on the 78 profiles for which every product supplies
-a complete parameter set after screening, so that all six are evaluated on one
-sample. The reference *D*~1~ on this subset has a median of 29.1 cm and a 1st to
-99th percentile span of 34.7 cm. Columns are as in Table 3.
-
-| Product | Median error (cm) | Trimmed γ | Spearman ρ (95% CI) | dbNSE |
-|---|---|---|---|---|
-| POLARIS | −10.8 | 0.14 | **−0.31 (−0.49, −0.11)** | −0.13 |
-| ROSETTA 3 | +0.6 | 0.09 | 0.03 (−0.21, 0.25) | −0.00 |
-| SOLUS100 + ROSETTA 3 | −0.6 | 0.13 | −0.06 (−0.29, 0.17) | −0.03 |
-| Schaap et al. | +6.6 | 0.54 | −0.02 (−0.26, 0.21) | −0.27 |
-| gSSURGO ‡ | −3.9 | 0.49 | **−0.37 (−0.53, −0.17)** | −0.68 |
-| CoGTF † | +1.9 | 0.74 | **0.72 (0.57, 0.83)** | **+0.48** |
-
-⟦TFOOT⟧The dispersion and efficiency conclusions of Section 3.4 hold unchanged: no
-product under test exceeds a trimmed dispersion ratio of 0.54 or reaches a
-positive efficiency, and the ordering by dispersion is the same. The one result
-that does change, POLARIS, is treated in Section 3.6. † In-domain benchmark.
-‡ Survey-derived comparison.
 
 ⟦BACK⟧**Supplementary Materials:** The following supporting information can be downloaded at the article page: Text S1, derivation of the efficiency identity, the calibration condition and the per-product diagnostic; Figure S1, spodic occurrence of Figure 1b on nine grids; Tables S1 to S13, the parameter screen counts, the retention bias under five population definitions, the depth-band attribution, both saturation references with the robust-scale, trimming and discreteness sensitivity, the depth and release-threshold families with their texture controls, the sweep across 19 population definitions, the component-clustered band with the cross-validated recalibration, the reliability of the reference, the constants defining the evaluated population, and both evaluation stages restated in the metrics of the prior functional evaluations. The Materials and Methods section is self-contained; the supplement extends the sensitivity analyses.
 

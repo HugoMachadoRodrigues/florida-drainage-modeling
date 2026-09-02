@@ -105,7 +105,10 @@ def insert_at_first_mention(text, blocks, cite, label):
         for n in sorted(blocks):
             if n in placed or re.match(r"\*\*(Figure|Fig\.|Table) ?\d", para.strip()):
                 continue
-            if re.search(cite % n, para) and not marker.search(text.split(para)[0] + para) and \
+            # only an item that carries its own marker is exempt from the rule;
+            # an earlier version also skipped every item cited after any marker,
+            # which sent Figures 2 to 9 and Table 4 to the end of the document
+            if re.search(cite % n, para) and \
                     not re.search(rf"<!--\s*place:\s*{label[:3]}\w*\s+{n}\s*-->", text):
                 out.append(blocks[n]); placed.add(n)
     for n in sorted(blocks):

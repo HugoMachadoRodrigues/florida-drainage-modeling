@@ -159,7 +159,10 @@ def insert_at_first_mention(text, blocks, cite, label):
         for n in sorted(blocks):
             if n in placed or re.match(r"\*\*(Figure|Fig\.|Table) ?\d", para.strip()):
                 continue
-            if re.search(cite % n, para) and not marker.search(text.split(para)[0] + para) and \
+            # only an item that carries its own marker is exempt from the rule;
+            # an earlier version also skipped every item cited after any marker,
+            # which sent Figures 2 to 9 and Table 4 to the end of the document
+            if re.search(cite % n, para) and \
                     not re.search(rf"<!--\s*place:\s*{label[:3]}\w*\s+{n}\s*-->", text):
                 out.append(blocks[n]); placed.add(n)
     for n in sorted(blocks):
@@ -368,7 +371,8 @@ def derive_markdown():
     # terrain, climate, vegetation and soil covariates; SOLUS100 on covariate
     # stacks joined to soil survey data, which is as far as its paper goes.
     body = apat.sub(lambda m: m.group(0) + (
-        " Those covariates are geospatial layers, most of them remotely sensed: 30 m\n"
+        " Those covariates are geospatial layers, many of which are remotely sensed or\n"
+        "derived from remotely sensed data: 30 m\n"
         "elevation and airborne radiometric estimates of uranium, thorium and potassium\n"
         "for POLARIS (Chaney et al., 2019); terrain attributes, MODIS and Landsat\n"
         "layers, gridded climate, land cover, geology and legacy soil maps for the\n"
