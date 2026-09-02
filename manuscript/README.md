@@ -119,3 +119,13 @@ and not the next can be traced rather than guessed at.
 | 6 | The study-area map entered as Figure 1; the six previous figures became 2 to 7. Population constants defended. |
 | 7 | Every figure became PNG at 500 dpi. The grid sweep entered the supplement as Figure S1. |
 | 8 | Both evaluation stages restated in the metrics of Nasta et al. (2021) and Dhungel et al. (2025). Section 3.5, on spatial structure, is new. |
+
+## Remote Sensing (MDPI) version
+
+`Machado_RS_submission.docx` and `Machado_RS_supplement.docx` are built by
+`analysis/23_build_rs_docx.py` from `vzj_manuscript.md`, not from a second
+source. Author single, as instructed. What is authored for that version alone
+lives in `rs_frontmatter.md` and `rs_references.json`; both are checked at
+build time (abstract at most 200 words, one or two bullets per Highlights part,
+three to ten keywords, every citation matched to an entry, no em dash). The
+build refuses to run while either still holds a placeholder.
