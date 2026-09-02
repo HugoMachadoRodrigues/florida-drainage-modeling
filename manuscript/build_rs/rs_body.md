@@ -4,9 +4,13 @@ Machine learning has become a dominant approach for producing continuous soil pr
 surfaces at national and global scale. Artificial neural networks map particle
 size fractions to water-retention parameters [1,2], random forests disaggregate legacy soil surveys onto 30 m grids
 [3], and tree ensembles predict soil properties from
-environmental covariates across continents [4,5]. Those covariates are geospatial layers derived largely from remote sensing:
-terrain attributes from digital elevation models, satellite-derived land-surface
-and vegetation layers, gridded climate and land cover [3–6]. The outputs feed irrigation scheduling, drainage design, trafficability
+environmental covariates across continents [4,5]. Those covariates are geospatial layers, most of them remotely sensed: 30 m
+elevation and airborne radiometric estimates of uranium, thorium and potassium
+for POLARIS [3]; terrain attributes, MODIS and Landsat
+layers, gridded climate, land cover, geology and legacy soil maps for the
+SoilGrids+ maps behind Schaap et al. [6]; terrain,
+climate, vegetation and soil covariates at 1 km for CoGTF [4]; and environmental covariate stacks joined to soil survey data for
+SOLUS100 [5]. The outputs feed irrigation scheduling, drainage design, trafficability
 assessment and catchment water balance, often as the only available description
 of the subsurface [7–9].
 
