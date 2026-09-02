@@ -461,7 +461,8 @@ q = 5 on partialling out depth-weighted sand, clay and column depth; SOLUS 0.124
 0.002; CoGTF 0.782 → 0.784. The measured-texture ceiling on the reference D_q
 rises 0.091 → 0.160 → 0.235 → 0.327.
 
-> **Allowed** "every conclusion stated for D1 holds at 0.5 and 2 cm". / "at 5 cm
+> **Allowed** "every conclusion stated for D1 holds at 0.5 cm; at 2 cm all but
+> one, ROSETTA 3 reaching dbNSE +0.03 with ρ 0.19". / "at 5 cm
 > ROSETTA 3 reaches ρ = 0.32 and dbNSE +0.08, which is the depth rise arriving by
 > another route: a 5 cm release needs a median water table at 58 cm."
 >
@@ -574,7 +575,10 @@ ceiling at D1 and 97% at V(120).
 Non-overlapping increments, ROSETTA 3: +0.034 (0 to 30 cm), +0.372 (30 to 60),
 +0.370 (60 to 90), +0.548 (90 to 120). No product under test has skill in the upper 30 cm.
 
-> **Allowed** "the products do not improve with depth; the target becomes
+> **Allowed** "the apparent improvement as the target deepens largely reflects
+> the increasing predictability of the target from measured texture rather than
+> an increase in product-specific information". /
+> "the products do not improve with depth; the target becomes
 > texture-resolvable with depth". / "each texture-driven product carries the
 > textural component and nothing else at every target".
 >

@@ -140,13 +140,27 @@ def split_blocks(text, header, pattern):
 
 
 def insert_at_first_mention(text, blocks, cite, label):
+    """Each block goes at its first in-text mention, unless the source carries
+    an explicit marker such as <!-- place: Table 3 -->, in which case it goes
+    there and the mention rule is skipped for it. The marker exists because a
+    forward reference can pull a table above the section that defines its
+    columns: Table 3 was cited from Section 2.2 and landed before Table 2 and
+    before the criteria of Section 2.5 that its caption relies on."""
     placed, out = set(), []
+    marker = re.compile(r"<!--\s*place:\s*(Figure|Fig\.|Table)\s+(\d+)\s*-->")
     for para in text.split("\n\n"):
+        m = marker.fullmatch(para.strip())
+        if m and m.group(1).startswith(label[:3]) and int(m.group(2)) in blocks:
+            n = int(m.group(2))
+            if n not in placed:
+                out.append(blocks[n]); placed.add(n)
+            continue
         out.append(para)
         for n in sorted(blocks):
-            if n in placed or re.match(r"\*\*(Figure|Table) \d", para.strip()):
+            if n in placed or re.match(r"\*\*(Figure|Fig\.|Table) ?\d", para.strip()):
                 continue
-            if re.search(cite % n, para):
+            if re.search(cite % n, para) and not marker.search(text.split(para)[0] + para) and \
+                    not re.search(rf"<!--\s*place:\s*{label[:3]}\w*\s+{n}\s*-->", text):
                 out.append(blocks[n]); placed.add(n)
     for n in sorted(blocks):
         if n not in placed:

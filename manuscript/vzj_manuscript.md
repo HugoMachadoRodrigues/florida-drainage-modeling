@@ -481,6 +481,8 @@ all five evaluated targets jointly with 95% probability. The 578 profiles fall i
 with a median of 2 profiles each and the largest holding 3.3% of the sample.
 Construction and multipliers are in Supplementary Table S8.
 
+<!-- place: Table 3 -->
+
 ### 2.6. Sensitivity analyses
 
 Three sensitivities are reported in the main text because each could change the
@@ -780,7 +782,9 @@ is essentially unaffected on both families. Over the same range the correlation
 attainable from measured texture alone rises from *r* = 0.16 to 0.51 across the
 depth family and from 0.16 to 0.33 across the threshold family.
 
-The products therefore do not improve as the target moves. The target becomes
+The apparent improvement as the target deepens largely reflects the increasing
+predictability of the target from measured texture rather than an increase in
+product-specific information. The target becomes
 increasingly predictable from measured texture as it deepens, and for the two
 arms whose correlation the control removes, most of the recoverable between-site
 information is associated with that textural component: ROSETTA 3 captures 25% of
@@ -971,7 +975,7 @@ for the error statistic.
 
 These are diagnostics and not objectives. Where a product already emits more
 dispersion than its correlation justifies, which is the case for every product
-evaluated here, raising the dispersion ratio further by rescaling or by
+under test, raising the dispersion ratio further by rescaling or by
 conditional simulation lowers the efficiency, and a product tuned to any one of
 the three would misrepresent the other two. The percentile span is the least
 stable of the four spread statistics reported here, with a bootstrap standard
@@ -1044,9 +1048,11 @@ reference dispersion, none preserved the ordering among profiles, and none beat 
 constant prediction of the mean. No affine rescaling could have repaired this,
 and out-of-fold recalibration did not. The conclusions hold on the profiles
 common to all products and on both saturation references; across the release
-thresholds they hold at 0.5 and 2 cm, while at 5 cm ROSETTA 3 reaches a rank
-correlation of 0.32 and an efficiency of 0.08, the target dependence Section 3.7
-traces to measured texture.
+thresholds they hold unchanged at 0.5 cm; at 2 cm ROSETTA 3 marginally exceeds
+a constant prediction, with an efficiency of 0.03 while its rank correlation
+remains 0.19, and at 5 cm it reaches a rank correlation of 0.32 and an
+efficiency of 0.08. Section 3.7 traces this target dependence largely to
+measured texture.
 
 The result is a property of the target as much as of the products. Correlation
 with the reference rises as the target deepens, but partialling out measured
