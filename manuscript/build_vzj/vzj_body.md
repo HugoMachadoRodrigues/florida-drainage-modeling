@@ -386,7 +386,9 @@ arbitrary rather than merely inaccurate. Counts are in Supplementary Table S1.
 Four quantities are then computed across profiles for each product. Notation is
 fixed here and used without variation: α, *n*, θ~r~ and θ~s~ are van Genuchten
 parameters only; *r* denotes a Pearson correlation and ρ a Spearman rank
-correlation; γ denotes the ratio of predicted to reference scale.
+correlation; γ denotes the ratio of predicted to reference scale, whereas
+γ(*h*), always written with its argument, denotes the semi-variogram in the
+spatial-structure paragraphs below.
 
 **Regional agreement.** The difference between median predicted and median
 reference *D*~1~ on that product's own profiles. This is a location bias over the
@@ -1279,7 +1281,7 @@ separate the covariate set from the training domain, the spatial support or the
 hierarchical member each arm invokes.
 
 Regional agreement, dispersion and discrimination are separable properties of a
-learned spatial product. Two of the products evaluated here have the first and
+learned spatial product. Two of the five products under test have the first and
 lack the other two at the shallow targets that matter in these soils, and an
 acceptable aggregate error would not on its own have established that
 between-site information had been preserved.
