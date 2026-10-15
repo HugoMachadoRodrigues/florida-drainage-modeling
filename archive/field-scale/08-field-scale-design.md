@@ -2,7 +2,7 @@
 
 > **SUPERSEDED. Do not build from this document.**
 > The site population it rests on does not work. Two screens in
-> [`10-geometry-screen.md`](10-geometry-screen.md) established that (a) the
+> [`10-geometry-screen.md`](../../docs/10-geometry-screen.md) established that (a) the
 > `spacing_m` column used throughout below is drainage density inverted, not a
 > drain spacing, and the corrected median is 164 m rather than 1,369 m;
 > (b) the median well is 446 m from the nearest mapped ditch, so only 7 of 68
@@ -79,7 +79,7 @@ spacing is better used as a **continuous covariate** than as a binary: an
 undrained site is simply one where the equation is given a very wide spacing, and
 DRAINMOD handles that without a special case.
 
-Inventory: [`../data/florida_field_sites.csv`](../data/florida_field_sites.csv).
+Inventory: [`florida_field_sites.csv`](florida_field_sites.csv).
 
 ## Treatments
 

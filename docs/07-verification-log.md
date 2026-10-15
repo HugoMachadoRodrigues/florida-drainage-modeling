@@ -124,7 +124,7 @@ concedes it: *"Typical errors are missing files."*
 texture route Paper 1 measured at a concordance of 0.06 or below.
 
 **Version 6.1 ships `BatchRun.exe`; 7.0.6 Beta does not.** Its list format is
-recorded in [`03-drainmod-file-spec.md`](03-drainmod-file-spec.md) and is
+recorded in [`03-drainmod-file-spec.md`](../archive/field-scale/03-drainmod-file-spec.md) and is
 reproduced exactly by `drainmodR::write_batch_list()`, checked against a list the
 utility itself saved.
 

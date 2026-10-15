@@ -145,7 +145,7 @@ not comparable.
 
 **626 Florida surface-water stations with daily records. 121 have ten or more
 years of daily discharge and are still reporting.** Queried from USGS NWIS,
-July 2026. Full inventory in [`../data/florida_streamgages.csv`](../data/florida_streamgages.csv).
+July 2026. Full inventory in [`../archive/field-scale/florida_streamgages.csv`](../archive/field-scale/florida_streamgages.csv).
 
 | drainage area | count |
 |---|---|

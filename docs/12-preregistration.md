@@ -21,7 +21,7 @@ The third open item: whether the measured 23 cm/day laboratory Ksat or the mappe
 field measurement, not a design decision, and is not settled here.
 
 Script: [`../scripts/shape_vs_magnitude.R`](../scripts/shape_vs_magnitude.R).
-Output: `data/shape_vs_magnitude.csv`.
+Output: `archive/superseded-run/shape_vs_magnitude.csv`.
 
 ---
 

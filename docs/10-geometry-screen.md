@@ -7,13 +7,13 @@ it, but the study that survives is not the study that was written down.
 Scripts: [`../scripts/well_geometry.R`](../scripts/well_geometry.R),
 [`../scripts/hooghoudt_screen.R`](../scripts/hooghoudt_screen.R),
 [`../scripts/land_cover.R`](../scripts/land_cover.R).
-Outputs: `data/florida_well_geometry.csv`, `data/florida_well_landcover.csv`.
+Outputs: `archive/field-scale/florida_well_geometry.csv`, `archive/field-scale/florida_well_landcover.csv`.
 
 ---
 
 ## 1. The old spacing column was not a drain spacing
 
-`data/florida_field_sites.csv` carried `spacing_m`, computed as
+`archive/field-scale/florida_field_sites.csv` carried `spacing_m`, computed as
 
 ```
 spacing = box_area / total_NHD_line_length
@@ -28,7 +28,7 @@ category error.
 
 **The inventory is wrong.** The window is ~32 km², a box roughly 5.7 km on a
 side, not the "3 km box" recorded in
-[`08-field-scale-design.md`](08-field-scale-design.md), and it contains
+[`08-field-scale-design.md`](../archive/field-scale/08-field-scale-design.md), and it contains
 regional canals and natural streams as well as field ditches, while the smallest
 laterals are unmapped. Feeding the correct identity an inventory that is not the
 drains gives a number that is not the spacing.
@@ -255,7 +255,7 @@ are not in farmed, drained ground.
 ## 7. What this changes
 
 1. **`spacing_m` in `florida_field_sites.csv` must not be used.** Superseded by
-   `data/florida_well_geometry.csv`.
+   `archive/field-scale/florida_well_geometry.csv`.
 2. **The USGS well network cannot validate a field-scale drainage study.** Not
    at 68 sites, not at 7, and not with a Spodosol in the set. This is a property
    of why the network exists, so no better filter recovers it. The screen cost

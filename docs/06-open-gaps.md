@@ -17,10 +17,10 @@ No public code release located. The development paper, two applications, and a
 McGill thesis exist; nothing since 2017.
 
 **Route:** ask the developer, who is the supervising researcher. One conversation.
-Fallbacks in [`04-swatdrain.md`](04-swatdrain.md).
+Fallbacks in [`04-swatdrain.md`](../archive/field-scale/04-swatdrain.md).
 
 **Meanwhile:** everything in sections 1 to 5 of
-[`05-required-inputs.md`](05-required-inputs.md) is needed regardless of which
+[`05-required-inputs.md`](../archive/field-scale/05-required-inputs.md) is needed regardless of which
 watershed model consumes it, and the field-scale comparison against the 68 wells
 is a complete study on its own.
 

@@ -52,7 +52,7 @@ taken at the outlet point.
 **Validation.** Two independent targets: 68 surficial-aquifer wells with median
 34-year daily records for water table, and 121 gauged catchments for outflow.
 
-**Scale.** Watershed, using SWATDRAIN. See [`04-swatdrain.md`](04-swatdrain.md)
+**Scale.** Watershed, using SWATDRAIN. See [`04-swatdrain.md`](../archive/field-scale/04-swatdrain.md)
 for why, and for what is unresolved about obtaining it.
 
 ## What a negative result would mean

@@ -113,7 +113,7 @@ number of general goodness-of-fit metrics (e.g. R², RMSE) of individual soil
 parameters", which leaves performance "opaque".
 
 Code: [`../scripts/shape_vs_magnitude.R`](../scripts/shape_vs_magnitude.R).
-Data: `data/shape_vs_magnitude.csv`, `data/shape_three_way.csv`.
+Data: `archive/superseded-run/shape_vs_magnitude.csv`, `archive/superseded-run/shape_three_way.csv`.
 
 ## What is missing to be a manuscript
 

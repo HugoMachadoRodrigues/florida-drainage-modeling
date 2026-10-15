@@ -149,17 +149,27 @@ agree on every profile except the one the guard corrected.
 | `analysis/` | everything that produces a number in the manuscript | yes |
 | `manuscript/` | the current submission and its source | yes |
 | `figures/` | every figure as PNG at 500 dpi, with the script that draws it | yes |
-| `data/` | derived per-profile and per-layer results | yes |
+| `data/` | the measured extract and the derived per-profile and per-layer results | yes |
+| `data-raw/` | the per-point cache of product queries, rebuilt by `analysis/00` | no |
 | `docs/` | the contract, and the record of how the design was arrived at | yes |
-| `submission/` | the two Word files, eleven figures as PNG, and a manifest | no, derived |
-| `drainmod/` | the simulation arm, see its own [README](drainmod/README.md) | probes only |
-| `literature/` | publisher PDFs, cited in `REFERENCES.md` | no |
+| `archive/` | the closed arms: see its own [README](archive/README.md) | data and notes only |
+| `submission/` | the Vadose Zone Journal package | no, derived |
+| `submission_rs/` | the Remote Sensing package | no, derived |
 
-Superseded work is not carried in this repository. The version written for
-Artificial Intelligence in Agriculture, the earlier Vadose Zone Journal draft it
-replaced, the 68-well field design that the geometry screen in
-[`docs/10`](docs/10-geometry-screen.md) invalidated and the earlier proposals are
-recoverable from the history, not from a directory.
+Superseded **text and code** are not carried in this repository. The version
+written for Artificial Intelligence in Agriculture, the earlier Vadose Zone
+Journal draft it replaced, and the scripts of the field-scale arm were removed on
+6 August 2026 and are recoverable from the history rather than from a directory;
+`git show a748d76^:archive/` lists them. That is why the citations of
+`../scripts/*.R` in [`docs/10`](docs/10-geometry-screen.md),
+[`docs/12`](docs/12-preregistration.md) and
+[`docs/13`](docs/13-paper2-skeleton.md) do not resolve in the working tree.
+
+What the closed arms left behind as **data and design notes** is kept, under
+[`archive/`](archive/README.md), because the research log cites those files by
+path: the superseded run of this paper, the 68-well field design that the
+geometry screen in `docs/10` invalidated, and the DRAINMOD and SWATDRAIN
+specifications. Nothing under `archive/` is read by any step of `run_all()`.
 
 ## How the results were audited
 
