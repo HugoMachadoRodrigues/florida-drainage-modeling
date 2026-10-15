@@ -31,6 +31,16 @@ on.
 | `shape_three_way.csv` | its three-way breakdown | `docs/13` |
 | `partition_eligible.rds` | the eligibility partition of that run | nothing |
 
+The scripts that wrote them were deleted with the earlier `archive/` on 6 August
+2026 and are readable in the history: `paper2_analysis.R` lines 146 and 263 wrote
+the results and the tables, `paper2_figures.R:175` the shares,
+`paper2_allprofiles.R:110`, `supplemental_tables.R:233` the partition, and
+`shape_vs_magnitude.R` lines 130 and 243 the two CSV files. `git show
+a748d76^:archive/code/paper2_analysis.R` and the sibling paths under
+`archive/vzj/` reach them. The tables and the shares objects disagree on the same
+partition because two different scripts wrote them, not because one supersedes
+the other.
+
 The numbered chain in `analysis/` supersedes all of it. Where a quantity here
 and a quantity in `docs/14` disagree, `docs/14` is right by construction: it is
 the contract, and these files predate it.
@@ -54,10 +64,17 @@ never produced a paper.
 | `05-required-inputs.md` | what either model would have required | `docs/04`, `docs/06` |
 | `08-field-scale-design.md` | the statewide field-scale design | `docs/10` |
 
-The scripts that produced these four CSV files (`well_geometry.R`,
-`hooghoudt_screen.R`, `land_cover.R`, and five others) were removed from the
-working tree on 6 August 2026 under the policy in the main README. They are in
-the history: `git show a748d76^:archive/field-design/well_geometry.R`.
+The scripts that produced three of these four CSV files were removed from the
+working tree on 6 August 2026 under the policy in the main README, and are in the
+history: `well_geometry.R:210`, `land_cover.R:77` and `derive_field_sites.R:47`,
+reachable as `git show a748d76^:archive/field-design/well_geometry.R`.
+
+`florida_streamgages.csv` is the exception: no commit in this repository contains
+a script that writes it, and the same holds for `data/series_taxonomy.csv` and
+`data/rosetta3_model_codes.csv`. Those three are the real exceptions to the
+claim in Section 2.7 of the manuscript that every derived quantity has a
+producing script; all three are acquisition byproducts rather than results, and
+no number in the paper rests on the first two.
 
 DRAINMOD itself is licensed software of NC State University. No file from any
 installation is in this repository, here or anywhere else in it.

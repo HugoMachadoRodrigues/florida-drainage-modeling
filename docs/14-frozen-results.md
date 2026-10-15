@@ -949,5 +949,8 @@ Both builders remap, and both assert that no style is left undefined.
 > or in which `w:tblLayout` is `fixed`: fixed layout takes column widths from the
 > markdown source and breaks words one per line.
 
-Superseded scripts are in `archive/vzj/` and `archive/field-design/`. Nothing
-there produces a number in the current manuscript.
+Superseded scripts are in the history, not in the working tree: an earlier
+`archive/` holding them was deleted on 6 August 2026, and `git show
+a748d76^:archive/` lists it. The `archive/` that exists today holds data and
+design notes only, and nothing under it produces a number in the current
+manuscript.

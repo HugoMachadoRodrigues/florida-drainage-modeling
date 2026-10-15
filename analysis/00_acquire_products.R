@@ -119,7 +119,9 @@ DO_FETCH    <- "--fetch" %in% ARGS
 ## Three kinds of evidence, and they do not carry equal weight:
 ##
 ##   STUB     a cached single-point response left in the R user cache directory
-##            of the machine that ran the extraction. 54 survive, spanning
+##            of the machine that ran the extraction. 51 survive, being 30
+##            POLARIS and 20 Zenodo single-point .rds plus the SOLUS layer
+##            table, spanning
 ##            2026-07-25 12:13:02 to 2026-07-26 10:30:47. These are strong
 ##            evidence that the endpoint answered on that date, but they come
 ##            from the SINGLE-SITE path only: the statewide extraction runs
@@ -141,12 +143,12 @@ DO_FETCH    <- "--fetch" %in% ARGS
 
 ACCESS <- list(
   gshp    = list(date = "2026-07-25/26", basis = "MODULE 2026-07-25 13:20; capped by REPO 07-28 07:22"),
-  polaris = list(date = "2026-07-25",    basis = "STUB 30 files 12:13:02-12:14:47; MODULE 07-25 20:17"),
+  polaris = list(date = "2026-07-25",    basis = "STUB 30 files 12:13:02-12:13:22; MODULE 07-25 20:17"),
   ssurgo  = list(date = "2026-07-25/26", basis = "MODULE 2026-07-25 13:20; no stub, SDA is not cached"),
   rosetta = list(date = "2026-07-25/26", basis = "MODULE 2026-07-25 12:37; no stub, the API is not cached"),
   solus   = list(date = "2026-07-26",    basis = "STUB 1 file 10:30:47; MODULE 07-26 10:34"),
   schaap  = list(date = "2026-07-25/26", basis = "MODULE 2026-07-25 20:17; no stub for the statewide path"),
-  cogtf   = list(date = "2026-07-25",    basis = "STUB 20 files 12:13:58-12:14:47; MODULE 07-25 13:04"))
+  cogtf   = list(date = "2026-07-25",    basis = "STUB 20 files 12:13:25-12:14:47; MODULE 07-25 13:04"))
 
 ENDPOINTS <- list(
 
