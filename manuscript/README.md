@@ -120,12 +120,18 @@ and not the next can be traced rather than guessed at.
 | 7 | Every figure became PNG at 500 dpi. The grid sweep entered the supplement as Figure S1. |
 | 8 | Both evaluation stages restated in the metrics of Nasta et al. (2021) and Dhungel et al. (2025). Section 3.5, on spatial structure, is new. |
 
-## Remote Sensing (MDPI) version
+## Hydrology (MDPI) version
 
-`Machado_RS_submission.docx` and `Machado_RS_supplement.docx` are built by
-`analysis/23_build_rs_docx.py` from `vzj_manuscript.md`, not from a second
-source. Author single, as instructed. What is authored for that version alone
-lives in `rs_frontmatter.md` and `rs_references.json`; both are checked at
-build time (abstract at most 200 words, one or two bullets per Highlights part,
-three to ten keywords, every citation matched to an entry, no em dash). The
-build refuses to run while either still holds a placeholder.
+`Hydrology_manuscript_Hugo_Golmar.docx` and
+`Hydrology_supplement_Hugo_Golmar.docx` are built by
+`analysis/23_build_hydrology_docx.py` from `vzj_manuscript.md`, not from a
+second source. Two authors, Hugo Rodrigues and Golmar Golmohammadi, one shared
+affiliation, Golmohammadi corresponding. What is authored for that version
+alone lives in `hydrology_frontmatter.md` and `hydrology_references.json`; both
+are checked at build time (abstract at most 200 words, three to ten keywords,
+every citation matched to an entry, no em dash). The build refuses to run while
+either still holds a placeholder.
+
+The paper was fitted to *Remote Sensing* first, in September 2026, and moved
+here in October. That round is in the history: it required Highlights, which
+Hydrology does not, and it was single-authored.

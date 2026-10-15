@@ -20,7 +20,7 @@ no more information than predicting the population mean at every site.
 | [`docs/14-frozen-results.md`](docs/14-frozen-results.md) | **the contract.** Every number the manuscript may assert, with its script, population, sampling unit and interval, the sentence it licenses and the sentence it forbids |
 | [`manuscript/vzj_supplement.md`](manuscript/vzj_supplement.md) | the supplement, Text S1, Tables S1 to S13 and Figure S1, generated end to end by script |
 | `submission/` | everything the journal is given, with a manifest. Derived; rebuild rather than edit |
-| `submission_rs/` | the same paper fitted to the *Remote Sensing* (MDPI) template, single-authored, derived from the same source by `analysis/23_build_rs_docx.py`. Derived; rebuild rather than edit |
+| `submission_hydrology/` | the same paper fitted to the *Hydrology* (MDPI) template, derived from the same source by `analysis/23_build_hydrology_docx.py`. Derived; rebuild rather than edit |
 
 If a number in the manuscript disagrees with `docs/14`, the manuscript is wrong.
 
@@ -67,19 +67,24 @@ Rscript analysis/19_record_environment.R            # docs/environment.md
 python3 analysis/20_build_vzj_docx.py               # the manuscript .docx
 python3 analysis/21_build_vzj_supplement_docx.py    # the supplement .docx
 python3 analysis/22_assemble_submission.py          # submission/, with a manifest
-python3 analysis/23_build_rs_docx.py                # the Remote Sensing (MDPI) version, submission_rs/
+python3 analysis/23_build_hydrology_docx.py        # the Hydrology (MDPI) version, submission_hydrology/
 ```
 
 Step `23` is the only one that writes for a second journal. It reads the same
 `manuscript/vzj_manuscript.md`, so no number can differ between the two
-versions, and takes what MDPI asks for and VZJ does not from two small files:
-`manuscript/rs_frontmatter.md` (Highlights, the 200-word abstract, keywords)
-and `manuscript/rs_references.json` (the list in MDPI style, keyed so each
-entry matches its citations). Everything else, the numbered citations in order
-of appearance, the title case, the single-author back matter, the
-impersonal voice, the equation numbering and the template's own front-matter
-shell, is derived. `manuscript/remotesensing-template.dot` is the journal's
-template as downloaded.
+versions, and takes what MDPI asks for and the ACSESS template does not from
+two small files: `manuscript/hydrology_frontmatter.md` (the 200-word abstract
+and the keywords) and `manuscript/hydrology_references.json` (the list in MDPI
+style, keyed so each entry matches its citations). Everything else, the
+numbered citations in order of appearance, the title case, the MDPI back
+matter, the equation numbering and the template's own front-matter shell, is
+derived. `manuscript/hydrology-template.dot` is the journal's template as
+downloaded, on 14 October 2026; its running head already reads
+"Hydrology 2026, 13", and the build asserts that rather than patching it.
+
+Hydrology asks for no Highlights, so the four bullets the *Remote Sensing*
+build required are gone with it; `manuscript/remotesensing-template.dot` stays
+for the record of that round.
 
 `analysis/00_acquire_products.R` sits outside the chain and is numbered 00
 because it comes before all of it: it names the endpoint of every product and
@@ -154,7 +159,7 @@ agree on every profile except the one the guard corrected.
 | `docs/` | the contract, and the record of how the design was arrived at | yes |
 | `archive/` | the closed arms: see its own [README](archive/README.md) | data and notes only |
 | `submission/` | the Vadose Zone Journal package | no, derived |
-| `submission_rs/` | the Remote Sensing package | no, derived |
+| `submission_hydrology/` | the Hydrology package | no, derived |
 
 Superseded **text and code** are not carried in this repository. The version
 written for Artificial Intelligence in Agriculture, the earlier Vadose Zone

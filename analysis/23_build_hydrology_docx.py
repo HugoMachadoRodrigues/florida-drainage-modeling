@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
-"""Build the Remote Sensing (MDPI) submission from the same source as the VZJ one.
+"""Build the Hydrology (MDPI) submission from the same source as the VZJ one.
 
 The manuscript is written once, in manuscript/vzj_manuscript.md. This script
 derives the MDPI version from it deterministically, so the two never drift on a
 number or a sentence. Only what MDPI asks for and VZJ does not is authored
 separately, in two small files:
 
-  manuscript/rs_frontmatter.md    Highlights, the 200-word abstract, keywords
-  manuscript/rs_references.json   the reference list in MDPI style, keyed so
+  manuscript/hydrology_frontmatter.md  the 200-word abstract and the keywords
+  manuscript/hydrology_references.json  the reference list in MDPI style, keyed so
                                   each entry can be matched to its citations
 
 What the derivation does, in order:
   1. drops the VZJ-only elements: running title, Core Ideas, the abbreviation
      list at the top, the Plain Language Summary
-  2. single author, as instructed: Hugo Rodrigues Machado
+  2. two authors, Hugo Rodrigues and Golmar Golmohammadi, one shared
+     affiliation, Golmohammadi corresponding
   3. "Fig. N" becomes "Figure N", headings take title case, Materials and
      Methods gets the AI disclosure MDPI wants inside that section
   4. figures and tables are placed at first mention, then every author-year
@@ -26,7 +27,7 @@ What the derivation does, in order:
      equations wrapped in the template's numbered-equation table, tables reset
      to MDPI three-line form, images carried across, every bookmark removed
 
-Usage: python3 analysis/23_build_rs_docx.py
+Usage: python3 analysis/23_build_hydrology_docx.py
 """
 
 import json
@@ -41,21 +42,25 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "manuscript" / "vzj_manuscript.md"
 SUPP_SRC = ROOT / "manuscript" / "vzj_supplement.md"
-FRONT = ROOT / "manuscript" / "rs_frontmatter.md"
-REFS = ROOT / "manuscript" / "rs_references.json"
-TPL_DOT = ROOT / "manuscript" / "remotesensing-template.dot"
+FRONT = ROOT / "manuscript" / "hydrology_frontmatter.md"
+REFS = ROOT / "manuscript" / "hydrology_references.json"
+TPL_DOT = ROOT / "manuscript" / "hydrology-template.dot"
 FIGDIR = ROOT / "figures"
-BUILD = ROOT / "manuscript" / "build_rs"
-OUT = ROOT / "manuscript" / "Machado_RS_submission.docx"
-OUT_SUPP = ROOT / "manuscript" / "Machado_RS_supplement.docx"
-PKG = ROOT / "submission_rs"
+BUILD = ROOT / "manuscript" / "build_hydrology"
+OUT = ROOT / "manuscript" / "Hydrology_manuscript_Hugo_Golmar.docx"
+OUT_SUPP = ROOT / "manuscript" / "Hydrology_supplement_Hugo_Golmar.docx"
+PKG = ROOT / "submission_hydrology"
 
-AUTHOR = "Hugo Rodrigues Machado"
-AUTHOR_SHORT = "H.R.M."
+# Two authors sharing one affiliation; Golmohammadi corresponds, as in the VZJ
+# version. MDPI wants full first and last names, every author's e-mail in the
+# affiliation line, and the corresponding address repeated below it.
+AUTHORS = [("Hugo Rodrigues", "H.R.", "rodrigues.h@ufl.edu", False),
+           ("Golmar Golmohammadi", "G.G.", "g.golmohammadi@ufl.edu", True)]
+AUTHOR = " and ".join(a[0] for a in AUTHORS)
 AFFIL = ("Range Cattle Research and Education Center, Institute of Food and "
          "Agricultural Sciences, University of Florida, 3401 Experiment Station, "
          "Ona, FL 33865, USA")
-EMAIL = "rodrigues.machado.hugo@gmail.com"
+EMAIL = next(a[2] for a in AUTHORS if a[3])
 ARTICLE_TYPE = "Article"
 
 FIG_FILES = {
@@ -81,7 +86,7 @@ EM = "—"
 # ------------------------------------------------------------------ markdown
 
 def die(msg):
-    sys.exit(f"23_build_rs_docx: {msg}")
+    sys.exit(f"23_build_hydrology_docx: {msg}")
 
 
 def embed_copy(png):
@@ -291,20 +296,17 @@ class Numberer:
 
 def read_front():
     t = FRONT.read_text()
-    if "PLACEHOLDER" in t and not os.environ.get("FDM_RS_DRAFT"):
+    if "PLACEHOLDER" in t and not os.environ.get("FDM_HYDRO_DRAFT"):
         die(f"{FRONT.name} still holds placeholders")
     sec = {}
-    for name in ("Highlights", "Abstract", "Keywords"):
+    # Hydrology asks for no Highlights: the word appears nowhere in its
+    # instructions, its front matter is title, authors, affiliations, abstract
+    # and keywords, and its Word template carries no Highlights section. The
+    # four bullets the Remote Sensing build required were dropped with it.
+    for name in ("Abstract", "Keywords"):
         m = re.search(r"^# " + name + r"\n(.*?)(?=^# |\Z)", t, re.S | re.M)
         if not m: die(f"{FRONT.name} lacks '# {name}'")
         sec[name] = m.group(1).strip()
-    h = sec["Highlights"]
-    find = re.search(r"## What are the main findings\?\n(.*?)(?=^## |\Z)", h, re.S | re.M)
-    impl = re.search(r"## What are the implications of the main findings\?\n(.*?)\Z", h, re.S | re.M)
-    bullets = lambda s: [b.strip()[2:].strip() for b in s.strip().split("\n") if b.strip().startswith("- ")]
-    sec["findings"] = bullets(find.group(1)); sec["implications"] = bullets(impl.group(1))
-    if not (1 <= len(sec["findings"]) <= 2 and 1 <= len(sec["implications"]) <= 2):
-        die("Highlights: each part takes one or two bullets")
     words = len(sec["Abstract"].split())          # whitespace-delimited, as Word counts
     if words > 200: die(f"abstract is {words} words; MDPI allows 200")
     kw = [k.strip() for k in sec["Keywords"].split(";") if k.strip()]
@@ -335,7 +337,11 @@ def derive_markdown():
 
     # Single author. "We" is acceptable in MDPI single-author papers, but where it
     # names a decision it reads oddly in the singular. Numbers untouched.
-    VOICE = [
+    # The Remote Sensing build turned six first-person sentences impersonal
+    # because that version had one author. This one has two, so the source's own
+    # "we" and "our" are correct and the list is empty; it is kept so the
+    # mechanism is visible if a future single-author version needs it again.
+    SINGLE_AUTHOR_VOICE = [
         ("Our hypothesis was that agreement in regional central tendency would not",
          "The hypothesis was that agreement in regional central tendency would not"),
         ("We use *D*~1~ as a shallow-drainage diagnostic expressed directly in water-table depth,",
@@ -349,11 +355,13 @@ def derive_markdown():
         ("We report it as an exception rather than absorb it:",
          "It is reported as an exception rather than absorbed:"),
     ]
+    VOICE = []
     for a, b in VOICE:
         pat = re.compile(r"\s+".join(re.escape(w) for w in a.split()))
         if not pat.search(body):
             die(f"voice edit anchor not found: {a[:50]!r}")
         body = pat.sub(b.replace("\\", "\\\\"), body, count=1)
+    del SINGLE_AUTHOR_VOICE
 
     # What the covariates are. The body never says it, and this journal's
     # readers need to see it on the first page. One sentence, after the sentence
@@ -390,9 +398,9 @@ def derive_markdown():
     body = re.sub(r"\n+(\d+)\. (\*\*)", r"\n\n\1\\. \2", body)
 
     # the AI disclosure belongs inside Materials and Methods for MDPI
-    ai = ("During the preparation of this work the author used Grammarly to check "
+    ai = ("During the preparation of this work the authors used Grammarly to check "
           "grammar and improve the readability of the text. After using this tool "
-          "the author reviewed and edited the content as needed and takes full "
+          "the authors reviewed and edited the content as needed and take full "
           "responsibility for the content of the published article. No generative "
           "AI or AI-assisted tool was used to create or alter any figure, image, "
           "datum or result.")
@@ -431,16 +439,21 @@ def derive_markdown():
             "evaluation stages restated in the metrics of the prior functional "
             "evaluations. The Materials and Methods section is self-contained; the "
             "supplement extends the sensitivity analyses.")
-    contrib = (f"Conceptualization, methodology, software, formal analysis, "
-               f"investigation, data curation, visualization, writing, review and "
-               f"editing: {AUTHOR_SHORT} The author has read and agreed to the "
-               f"published version of the manuscript.")
+    # The split is the one the Vadose Zone Journal version states, in the
+    # initials form MDPI uses.
+    contrib = ("Conceptualization, H.R. and G.G.; methodology, H.R.; software, "
+               "H.R.; formal analysis, H.R.; investigation, H.R.; data curation, "
+               "H.R.; visualization, H.R.; writing, original draft, H.R.; "
+               "writing, review and editing, H.R. and G.G.; project "
+               "administration, G.G.; resources, G.G.; supervision, G.G. All "
+               "authors have read and agreed to the published version of the "
+               "manuscript.")
     backmd = "\n\n".join([
         f"{SENT_BACK}**Supplementary Materials:** {supp}",
         f"{SENT_BACK}**Author Contributions:** {contrib}",
         f"{SENT_BACK}**Funding:** This research received no external funding.",
         f"{SENT_BACK}**Data Availability Statement:** {das}",
-        f"{SENT_BACK}**Conflicts of Interest:** The author declares no conflicts of interest.",
+        f"{SENT_BACK}**Conflicts of Interest:** The authors declare no conflicts of interest.",
     ])
 
     # abbreviations, from the list VZJ carries at the top
@@ -664,22 +677,18 @@ def fill_front(tpl_xml, title, front):
 
     set_text(find("Type of the Paper"), ARTICLE_TYPE)
     set_text(find("Title", "MDPI12title"), title_case(title))
-    set_text(find("Firstname Lastname"), f"{AUTHOR} ^*^")
+    # Both authors carry the same affiliation marker, and the asterisk goes on
+    # the corresponding one only.
+    # The marker is one superscript token per author: "1" for a plain author,
+    # "1,*" for the corresponding one. Splitting it into ^1,^ then *^ loses the
+    # asterisk, because the inline parser reads the second ^ as a closing mark.
+    byline = " and ".join(f"{a[0]} ^1,*^" if a[3] else f"{a[0]} ^1^" for a in AUTHORS)
+    set_text(find("Firstname Lastname"), byline)
     i_aff1 = find("1Affiliation 1"); i_aff2 = find("2Affiliation 2"); i_corr = find("*Correspondence")
-    set_text(i_aff1, f"{AFFIL}; {EMAIL}")
+    mails = "; ".join(f"{a[2]} ({a[1]})" for a in AUTHORS)
+    set_text(i_aff1, f"^1^ {AFFIL}; {mails}")
     kids[i_aff2] = ("drop", "")
     set_text(i_corr, f"^*^ Correspondence: {EMAIL}")
-    # highlights
-    i_instr = find("This is an obligatory section")
-    kids[i_instr] = ("drop", "")
-    i_f = find("What are the main findings?")
-    i_i = find("What are the implications")
-    fb = [i for i in range(i_f + 1, i_i) if kids[i][0] == "p"]
-    ib = [i for i in range(i_i + 1, i_i + 3) if kids[i][0] == "p"]
-    for slot, items in ((fb, front["findings"]), (ib, front["implications"])):
-        for k, i in enumerate(slot):
-            if k < len(items): set_text(i, items[k])
-            else: kids[i] = ("drop", "")
     set_text(find("A single paragraph of about 200 words"), front["Abstract"])
     set_text(find("Keywords:"), "; ".join(front["kw"]), bold_label="Keywords: ")
     # the "Copyright: © 2025" sidebar cell stays; editorial staff fill the rest
@@ -699,8 +708,8 @@ def merge_images(pandoc_docx, tpl_zip_names, body_xml, pandoc_rels):
             continue
         rid = re.search(r'Id="([^"]+)"', rel).group(1)
         target = re.search(r'Target="([^"]+)"', rel).group(1)
-        newid = f"rIdRS{len(rels_add)+1}"
-        newname = f"media/rs_{Path(target).name}"
+        newid = f"rIdHY{len(rels_add)+1}"
+        newname = f"media/hy_{Path(target).name}"
         media["word/" + newname] = z.read("word/" + target)
         rels_add.append(f'<Relationship Id="{newid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="{newname}"/>')
         body_xml = body_xml.replace(f'r:embed="{rid}"', f'r:embed="{newid}"')
@@ -709,12 +718,12 @@ def merge_images(pandoc_docx, tpl_zip_names, body_xml, pandoc_rels):
 
 def build_main(front, refs):
     BUILD.mkdir(parents=True, exist_ok=True)
-    tpl = BUILD / "rs_template.docx"
+    tpl = BUILD / "hydrology_template.docx"
     shutil.copy2(TPL_DOT, tpl)
     title, md, num = build_markdown(front, refs)
-    (BUILD / "rs_body.md").write_text(md)
-    pan = BUILD / "rs_pandoc.docx"
-    subprocess.run(["pandoc", str(BUILD / "rs_body.md"), "-o", str(pan), "--from=markdown",
+    (BUILD / "hydrology_body.md").write_text(md)
+    pan = BUILD / "hydrology_pandoc.docx"
+    subprocess.run(["pandoc", str(BUILD / "hydrology_body.md"), "-o", str(pan), "--from=markdown",
                     "--reference-doc", str(tpl), "--resource-path", str(FIGDIR)], check=True)
 
     zp = zipfile.ZipFile(pan)
@@ -746,7 +755,7 @@ def build_main(front, refs):
             new_doc = new_doc.replace(root, root[:-1] + f' xmlns:{ns}="{uri}">', 1)
             root = re.search(r"<w:document[^>]*>", new_doc).group(0)
 
-    tmp = BUILD / "rs_out.docx"
+    tmp = BUILD / "hydrology_out.docx"
     zo = zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED)
     for item in zt.infolist():
         data = zt.read(item.filename)
@@ -754,16 +763,15 @@ def build_main(front, refs):
             data = new_doc.encode("utf8")
         if item.filename.startswith("word/header") or item.filename.startswith("word/footer") \
                 or item.filename == "word/document.xml":
-            # the template as downloaded is the 2025 one; the running head, footer
-            # and copyright line carry the current year and volume
+            # The Hydrology template as downloaded already reads "Hydrology
+            # 2026, 13, x" in the running head and footer and "© 2026" in the
+            # sidebar, so the year and volume patch the Remote Sensing build
+            # needed does not apply and must not run: it would move a correct
+            # year. Asserted rather than assumed.
             x = data.decode("utf8")
-            # the running head is split across runs ("Remote Sens. " | "2025" |
-            # ", " | "17"), so the year and volume are replaced run by run
-            if item.filename != "word/document.xml":
-                x = re.sub(r"(<w:t[^>]*>)2025(</w:t>)", r"\g<1>2026\g<2>", x)
-                x = re.sub(r"(<w:t[^>]*>)(\s*)17(</w:t>)", r"\g<1>\g<2>18\g<3>", x)   # run reads " 17"
-            x = re.sub(r"(Remote Sens\.\s*)2025(\s*,\s*)17(\s*,)", r"\g<1>2026\g<2>18\g<3>", x)
-            x = x.replace("© 2025", "© 2026").replace("&#169; 2025", "&#169; 2026")
+            if item.filename.startswith("word/header") and "FOR PEER REVIEW" in x:
+                if "Hydrology 2026" not in re.sub(r"<[^>]+>", "", x).replace("  ", " "):
+                    die("running head is not 'Hydrology 2026': check the template vintage")
             data = x.encode("utf8")
         elif item.filename == "word/_rels/document.xml.rels":
             x = data.decode("utf8")
@@ -799,10 +807,10 @@ def build_main(front, refs):
 def build_supplement(num, refs):
     """The supplement on the same template styles, landscape, with citations
     renumbered against the main list."""
-    tpl = BUILD / "rs_template.docx"
+    tpl = BUILD / "hydrology_template.docx"
     t = SUPP_SRC.read_text()
-    t = t.replace("H. R. Machado and G. Golmohammadi", AUTHOR)
-    t = t.replace("Vadose Zone Journal", "Remote Sensing")
+    t = t.replace("Hugo Rodrigues and Golmar Golmohammadi", AUTHOR)
+    t = t.replace("Vadose Zone Journal", "Hydrology")
     t = re.sub(r"\bFigs\.\s*", "Figures ", t); t = re.sub(r"\bFig\.\s*", "Figure ", t)
     t = num.apply(t)
     if num.unmatched:
@@ -812,12 +820,12 @@ def build_supplement(num, refs):
         t = t.replace(marker, f"![]({f.as_posix()}){{width=9in}}")
     note = ("Reference numbers refer to the reference list of the main article.\n\n")
     t = re.sub(r"(\n\n)", r"\1" + note, t, count=1)
-    (BUILD / "rs_supplement.md").write_text(t)
-    pan = BUILD / "rs_supp_pandoc.docx"
-    subprocess.run(["pandoc", str(BUILD / "rs_supplement.md"), "-o", str(pan), "--from=markdown",
+    (BUILD / "hydrology_supplement.md").write_text(t)
+    pan = BUILD / "hydrology_supp_pandoc.docx"
+    subprocess.run(["pandoc", str(BUILD / "hydrology_supplement.md"), "-o", str(pan), "--from=markdown",
                     "--reference-doc", str(tpl), "--resource-path", str(FIGDIR)], check=True)
     # keep pandoc's package (it carries the template styles); restyle, landscape, no indent
-    tmp = BUILD / "rs_supp_out.docx"
+    tmp = BUILD / "hydrology_supp_out.docx"
     zin = zipfile.ZipFile(pan); zo = zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED)
     for item in zin.infolist():
         data = zin.read(item.filename)
@@ -890,7 +898,7 @@ def stamp_dpi(path, dpi=600):
     return w, h, round(got[0]) if got else None
 
 
-COVER = ROOT / "manuscript" / "rs_cover_letter.md"
+COVER = ROOT / "manuscript" / "hydrology_cover_letter.md"
 
 
 def build_cover():
@@ -900,7 +908,7 @@ def build_cover():
         print("  no cover letter source; skipped"); return None
     txt = COVER.read_text()
     if EM in txt: die("em dash in the cover letter")
-    out = BUILD / "Machado_RS_cover_letter.docx"
+    out = BUILD / "Hydrology_cover_letter_Hugo_Golmar.docx"
     subprocess.run(["pandoc", str(COVER), "-o", str(out), "--from=markdown"], check=True)
     x = zipfile.ZipFile(out).read("word/document.xml").decode()
     assert EM not in x
@@ -921,13 +929,20 @@ def package():
         dst = PKG / "FigureS1.png"; shutil.copy2(FIGDIR / stem, dst)
         rows.append((dst.name, *stamp_dpi(dst)))
     shutil.copy2(OUT, PKG / OUT.name); shutil.copy2(OUT_SUPP, PKG / OUT_SUPP.name)
+    # "File for Figures and Schemes must be provided during submission in a
+    # single zip archive": the loose PNGs stay for our own record, the zip is
+    # what the submission form takes.
+    figzip = PKG / "Figures_Hugo_Golmar.zip"
+    with zipfile.ZipFile(figzip, "w", zipfile.ZIP_DEFLATED) as z:
+        for name, *_ in rows: z.write(PKG / name, name)
     with (PKG / "MANIFEST.md").open("w") as f:
-        f.write("# Submission manifest, Remote Sensing (MDPI)\n\n")
-        f.write(f"{AUTHOR}. Generated by `analysis/23_build_rs_docx.py` from the same source as the "
+        f.write("# Submission manifest, Hydrology (MDPI)\n\n")
+        f.write(f"{AUTHOR}. Generated by `analysis/23_build_hydrology_docx.py` from the same source as the "
                 "Vadose Zone Journal build; do not edit any file here, rebuild instead.\n\n")
         f.write("| File | Size | What it is |\n|---|---|---|\n")
         what = {OUT.name: "the manuscript on the journal template", OUT_SUPP.name: "the supplement",
-                "Machado_RS_cover_letter.docx": "the cover letter"}
+                "Hydrology_cover_letter_Hugo_Golmar.docx": "the cover letter",
+                "Figures_Hugo_Golmar.zip": "every figure in one archive, which is how the form takes them"}
         for p in sorted(PKG.iterdir()):
             if p.name != "MANIFEST.md":
                 f.write(f"| `{p.name}` | {p.stat().st_size/1e6:.2f} MB | {what.get(p.name, 'figure, full resolution')} |\n")

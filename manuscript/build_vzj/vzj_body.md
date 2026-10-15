@@ -10,12 +10,13 @@ Running title: Water-release depth in Florida sandy soils
 
 # Evaluation of six soil hydraulic products against water-release depth in Florida sands
 
-H. R. Machado, G. Golmohammadi\*
+Hugo Rodrigues, Golmar Golmohammadi\*
 
 Range Cattle Research and Education Center, Institute of Food and Agricultural
 Sciences, University of Florida, 3401 Experiment Station, Ona, FL 33865, USA
 
-\* Corresponding author. E-mail address: g.golmohammadi@ufl.edu (G. Golmohammadi)
+\* Corresponding author. E-mail address: g.golmohammadi@ufl.edu (G. Golmohammadi).
+H. Rodrigues: rodrigues.h@ufl.edu
 
 ## Abbreviations
 
@@ -1337,9 +1338,9 @@ documented as inferred in the same script.
 
 ## Author Contributions
 
-**H. R. Machado:** Conceptualization; data curation; formal analysis;
+**Hugo Rodrigues:** Conceptualization; data curation; formal analysis;
 investigation; methodology; software; visualization; writing, original draft;
-writing, review and editing. **G. Golmohammadi:** Conceptualization; project
+writing, review and editing. **Golmar Golmohammadi:** Conceptualization; project
 administration; resources; supervision; writing, review and editing.
 
 ## Conflict of Interest Statement

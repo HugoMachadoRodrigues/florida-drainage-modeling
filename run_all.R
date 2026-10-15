@@ -78,8 +78,8 @@ STEPS <- list(
        what = "the supplement .docx, landscape, with its page count"),
   list(id = "submission",   cmd = "analysis/22_assemble_submission.py", doc = TRUE,
        what = "submission/, the two documents, the figures and a manifest"),
-  list(id = "docx_rs",      cmd = "analysis/23_build_rs_docx.py",       doc = TRUE,
-       what = "the Remote Sensing (MDPI) version, derived from the same source, in submission_rs/")
+  list(id = "docx_hydro",   cmd = "analysis/23_build_hydrology_docx.py", doc = TRUE,
+       what = "the Hydrology (MDPI) version, from the same source, in submission_hydrology/")
 )
 
 run_all <- function(dry = FALSE, to = NULL, only = NULL, docs = TRUE, quiet = FALSE) {

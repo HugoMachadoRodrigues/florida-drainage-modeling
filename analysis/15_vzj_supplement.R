@@ -63,7 +63,7 @@ wr("# Supplementary material")
 wr("")
 wr("**Evaluation of six soil hydraulic products against water-release depth in Florida sands**")
 wr("")
-wr("H. R. Machado and G. Golmohammadi")
+wr("Hugo Rodrigues and Golmar Golmohammadi")
 wr("")
 ## Every count on this line is a placeholder filled by
 ## analysis/21_build_vzj_supplement_docx.py from what it actually finds in the

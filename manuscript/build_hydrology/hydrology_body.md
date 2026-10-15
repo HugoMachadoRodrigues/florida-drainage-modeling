@@ -84,7 +84,8 @@ Properties database [24].
 
 This study evaluates six published products against that archive, propagates each
 to a shallow-drainage diagnostic expressed directly in water-table depth, and
-reports regional agreement, dispersion and discrimination separately. The hypothesis was that agreement in regional central tendency would not imply
+reports regional agreement, dispersion and discrimination separately. Our
+hypothesis was that agreement in regional central tendency would not imply
 preservation of between-site information. The aim is not to rank the products. It
 is to determine whether the criterion under which such products are commonly
 accepted is sufficient to establish that they are useful.
@@ -128,7 +129,7 @@ than defended, and Section 3.8 reports the result across 19 definitions of the
 evaluated population. Figure 1 shows the profiles, the spodic horizons within them,
 and the textural range of the archive.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_rs/embed_studyarea_map.png){width=5.46in}
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_hydrology/embed_studyarea_map.png){width=5.46in}
 
 **Figure 1.** The evaluated population. (a) The 1,003 Florida profiles carrying a
 complete measured retention curve, with the 578 eligible profiles marked; the
@@ -232,7 +233,8 @@ The evaluated target is
 
 $$D_{q}=\min\{d:\;V(d)\ge q\},\qquad D_{1}\equiv D_{q=1\,\mathrm{cm}}$$
 
-the water-table depth at which the profile has released *q* cm of water. *D*~1~ is used as a shallow-drainage diagnostic expressed directly in water-table depth,
+the water-table depth at which the profile has released *q* cm of water. We use
+*D*~1~ as a shallow-drainage diagnostic expressed directly in water-table depth,
 because it converts a retention error into a consequence in centimeters of
 water-table position. The 1 cm threshold places the target at a reference median
 water-table depth of 31.7 cm, inside the range a flatwoods water table occupies
@@ -242,9 +244,9 @@ evaluating *V*(*d*) itself at fixed depths.
 
 The quantity on the measured side is derived and not observed. The chain is:
 measured water contents at ten heads, linear interpolation in log *h*, assembly
-of the layers into a column, hydrostatic integration, and the level set above. The
-quantity is therefore referred to throughout as the **reference** *D*~1~, or as
-measurement-derived *D*~1~, and never as an observed *D*~1~. The relation is an
+of the layers into a column, hydrostatic integration, and the level set above. We
+therefore refer throughout to the **reference** *D*~1~, or to
+measurement-derived *D*~1~, and never to an observed *D*~1~. The relation is an
 equilibrium construct and therefore an upper bound on what a falling water table
 releases in finite time [30,31]. Applying the identical
 construct to measurements and to predictions makes the comparison internally
@@ -523,7 +525,7 @@ Supplemental Material accompanying this article comprises Supplementary Text S1,
 Tables S1 to S13 and Figure S1; the code and the derived quantities are in the repository
 named in the Data Availability Statement, not in the supplemental files.
 
-During the preparation of this work the author used Grammarly to check grammar and improve the readability of the text. After using this tool the author reviewed and edited the content as needed and takes full responsibility for the content of the published article. No generative AI or AI-assisted tool was used to create or alter any figure, image, datum or result.
+During the preparation of this work the authors used Grammarly to check grammar and improve the readability of the text. After using this tool the authors reviewed and edited the content as needed and take full responsibility for the content of the published article. No generative AI or AI-assisted tool was used to create or alter any figure, image, datum or result.
 
 ## 3. Results
 
@@ -535,7 +537,7 @@ measurements fall steeply between 30 and 60 cm, from a median water content of
 0.339 to 0.187 cm^3^ cm^-3^, which is the interval a shallow water table
 traverses.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_rs/embed_fig1_retention_bias.png){width=5.46in}
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_hydrology/embed_fig1_retention_bias.png){width=5.46in}
 
 **Figure 2.** Water retention and prediction bias over the 4,077 measured layers
 containing at least 85% sand, each product on its own layers after the parameter
@@ -589,7 +591,7 @@ of 279 for POLARIS, 83% of 145 for gSSURGO, 67% of 279 for ROSETTA 3, 81% of 278
 for SOLUS100 with ROSETTA 3, 86% of 176 for Schaap et al., and 89% of 269 for
 CoGTF.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_rs/embed_fig2_bh_horizon.png){width=5.46in}
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_hydrology/embed_fig2_bh_horizon.png){width=5.46in}
 
 **Figure 3.** Within-profile comparison of the spodic Bh horizon against the
 eluvial E horizon directly above it. Each arrow runs from the median bias at E to
@@ -657,7 +659,7 @@ imply the other. The median error spans 18 cm across the six products, while amo
 five under test only gSSURGO has a rank correlation distinguishable from zero,
 and that one is negative. Table 3 gives the four criteria in full.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_rs/embed_fig3_agreement_vs_discrimination.png){width=5.46in}
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_hydrology/embed_fig3_agreement_vs_discrimination.png){width=5.46in}
 
 **Figure 4.** Regional agreement against discrimination for *D*~1~, the water-table
 depth releasing 1 cm of water, over the eligible profiles. Symbols are the median
@@ -685,7 +687,7 @@ reference span differs slightly among products. Rounded to 0.1 cm, ROSETTA 3
 returns 44 distinct values of *D*~1~ across those profiles, with 41% receiving
 one of five values, whereas the reference takes 282 distinct values over the 578
 eligible profiles, with 5% in the five commonest (Supplementary Table S4).
-This discretization is reported as observed and is not attributed to a mechanism.
+We report this discretization as observed and do not attribute it to a mechanism.
 
 gSSURGO shows why a standard deviation alone misleads. Its untrimmed ratio of
 1.00 would suggest it reproduces the reference variability exactly. Its trimmed
@@ -703,7 +705,7 @@ detectable inverse association, which is worse than carrying no information.
 Fitted slopes are 0.01 or smaller in absolute value for the four, and −0.10 for
 gSSURGO.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_rs/embed_fig4_discrimination.png){width=5.46in}
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_hydrology/embed_fig4_discrimination.png){width=5.46in}
 
 **Figure 5.** Predicted against reference *D*~1~, one panel per product, over all
 eligible profiles for which that product supplies complete parameters after
@@ -758,7 +760,7 @@ nearly the same two scales, 16 km and 366 km, over a nugget of only 7% of its si
 the third is SOLUS100 with ROSETTA 3, at 9 and 313 km. The other four products
 under test are each fitted by a single structure: they have nothing to nest.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_rs/embed_variograms.png){width=5.46in}
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_hydrology/embed_variograms.png){width=5.46in}
 
 **Figure 6.** Semi-variograms of the water-release depth *D*~1~ over lags to
 400 km, on great-circle distances, with lag classes narrow near the origin
@@ -792,7 +794,7 @@ improvement, because both correlate negatively with the kriged reference map, at
 worse than a flat one for a user choosing between two fields, because it
 substitutes confident misdirection for an honest absence of information.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_rs/embed_kriged_maps.png){width=5.46in}
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_hydrology/embed_kriged_maps.png){width=5.46in}
 
 **Figure 7.** Ordinary kriging of the water-release depth over Florida, each series
 interpolated on its own fitted variogram from the locations where that series is
@@ -854,7 +856,8 @@ One result does change. On its own 573 profiles POLARIS has a rank correlation o
 0.03 that is not distinguishable from zero; on the common set it is −0.31 (−0.49
 to −0.11), so two products, not one, carry a detectable inverse association here.
 The common set is about one seventh of the size and is drawn toward profiles that every
-product can parameterize, so the change is reported without treating either estimate as superseding the other. It does not affect the dispersion or
+product can parameterize, so we report the change without treating either
+estimate as superseding the other. It does not affect the dispersion or
 efficiency conclusions, and it does not soften the discrimination conclusion. The
 common set is reported as a confirmation and not as the primary result, because
 restricting to it discards 86% of the data.
@@ -877,7 +880,7 @@ inherited from the deep increments: over non-overlapping intervals ROSETTA 3
 goes from 0.03 for 0 to 30 cm to 0.55 for 90 to 120 cm, and in the upper 30 cm no
 product under test has skill at any target while the benchmark holds 0.70.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_rs/embed_fig5_target_family.png){width=5.46in}
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_hydrology/embed_fig5_target_family.png){width=5.46in}
 
 **Figure 8.** Correlation with the reference values for the drained volume taken at
 four water-table depths. (a) Spearman rank correlation as computed. (b) Pearson
@@ -943,7 +946,7 @@ covariate set, since a product not driven by texture is unaffected by the same
 restriction. The sample changes with the setting by construction, from 989
 profiles to 312.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_rs/embed_fig6_filter_sweep.png){width=5.46in}
+![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_hydrology/embed_fig6_filter_sweep.png){width=5.46in}
 
 **Figure 9.** Trimmed dispersion ratio against the sand threshold defining the
 evaluated population, for the unfiltered population and for each threshold at the
@@ -958,7 +961,8 @@ skill.** On the unrestricted population ROSETTA 3's trimmed dispersion ratio ris
 from 0.08 to 0.40 while its root-mean-square error rises from 9.6 to 12.9 cm and
 its efficiency falls from −0.00 to −0.09, on the 915 profiles it covers there. The
 exception is POLARIS, whose efficiency crosses from −0.03 to +0.01 and whose rank
-correlation rises from 0.03 to 0.11 once the restriction is lifted. It is reported as an exception rather than absorbed: on the wider population POLARIS is
+correlation rises from 0.03 to 0.11 once the restriction is lifted. We report it
+as an exception rather than absorb it: on the wider population POLARIS is
 marginally better than a constant, and on the evaluated population it is not.
 
 **The pooled rank correlation that de-restriction appears to recover is a
@@ -1219,7 +1223,7 @@ alongside any error statistic.
 
 ⟦BACK⟧**Supplementary Materials:** The following supporting information can be downloaded at the article page: Text S1, derivation of the efficiency identity, the calibration condition and the per-product diagnostic; Figure S1, spodic occurrence of Figure 1b on nine grids; Tables S1 to S13, the parameter screen counts, the retention bias under five population definitions, the depth-band attribution, both saturation references with the robust-scale, trimming and discreteness sensitivity, the depth and release-threshold families with their texture controls, the sweep across 19 population definitions, the component-clustered band with the cross-validated recalibration, the reliability of the reference, the constants defining the evaluated population, and both evaluation stages restated in the metrics of the prior functional evaluations. The Materials and Methods section is self-contained; the supplement extends the sensitivity analyses.
 
-⟦BACK⟧**Author Contributions:** Conceptualization, methodology, software, formal analysis, investigation, data curation, visualization, writing, review and editing: H.R.M. The author has read and agreed to the published version of the manuscript.
+⟦BACK⟧**Author Contributions:** Conceptualization, H.R. and G.G.; methodology, H.R.; software, H.R.; formal analysis, H.R.; investigation, H.R.; data curation, H.R.; visualization, H.R.; writing, original draft, H.R.; writing, review and editing, H.R. and G.G.; project administration, G.G.; resources, G.G.; supervision, G.G. All authors have read and agreed to the published version of the manuscript.
 
 ⟦BACK⟧**Funding:** This research received no external funding.
 
@@ -1245,7 +1249,7 @@ The extraction was performed between 25 and 26 July 2026; no retrieval date was
 recorded at the time, so that window is inferred from file timestamps and is
 documented as inferred in the same script.
 
-⟦BACK⟧**Conflicts of Interest:** The author declares no conflicts of interest.
+⟦BACK⟧**Conflicts of Interest:** The authors declare no conflicts of interest.
 
 ## Abbreviations
 

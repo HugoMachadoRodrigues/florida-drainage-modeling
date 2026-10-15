@@ -77,10 +77,10 @@ literature/
 # derived: rebuilt by analysis/22_assemble_submission.py
 submission/
 
-# derived: rebuilt by analysis/23_build_rs_docx.py
-submission_rs/
-manuscript/build_rs/embed_*.png
-manuscript/build_rs/*.docx
+# derived: rebuilt by analysis/23_build_hydrology_docx.py
+submission_hydrology/
+manuscript/build_hydrology/embed_*.png
+manuscript/build_hydrology/*.docx
 
 # python bytecode, written by py_compile checks
 __pycache__/
