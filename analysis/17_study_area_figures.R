@@ -1,7 +1,7 @@
 ## ============================================================================
 ##  STUDY AREA, SAMPLE INVENTORY, AND WHERE THE SPODIC HORIZONS ARE
 ##
-##  Three figures, written to figures/ as PNG at 500 dpi and
+##  Three figures, written to figures/ as PNG at 600 dpi and
 ##  nothing else. Run inside RStudio and each figure is drawn to the Plots pane
 ##  first, so you see it before it is written to disk.
 ##
@@ -46,7 +46,7 @@ MIN_LAYERS  <- 2      # and has at least this many measured layers
 CELL        <- 0.50   # side of the Bh-occurrence grid cell, in degrees
 MIN_IN_CELL <- 5      # a cell is shaded only once this many profiles fall in it
 
-DPI <- 500            # every figure is written at this resolution
+DPI <- 600            # every figure is written at this resolution
 PS  <- 12             # base font size in points; raise it to enlarge every label
 
 ## products, in the order used throughout the paper
@@ -62,7 +62,7 @@ PCH <- c(polaris = 21, rosetta = 24, solus_rosetta = 25,
 ALPHA_LO <- 1e-4; ALPHA_HI <- 0.5; TS_LO <- 0.15; TS_HI <- 0.80
 
 ## ------------------------------------------------- HOW THE FILE IS WRITTEN
-## PNG at 500 dpi and nothing else. png() needs neither cairo nor XQuartz, so
+## PNG at 600 dpi and nothing else. png() needs neither cairo nor XQuartz, so
 ## this is the whole of it: the cairo probe, the two device routes and the Pillow
 ## conversion that used to sit here existed only to get a compressed TIFF out of
 ## a machine that could not write one.

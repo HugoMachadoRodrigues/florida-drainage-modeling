@@ -70,7 +70,7 @@ AMAX  <- 400 / sqrt(3)    # no component may range beyond the study area
 DAICC <- -2               # the nested model is taken only if it wins by more than this
 KN    <- 40               # neighbours entering each kriging system
 CELL  <- 0.10             # grid spacing of the maps, degrees
-DPI   <- 500
+DPI   <- 600
 ## Both figures carry eight panels. Drawn 12 inches wide and printed at the
 ## journal's 180 mm they were reduced by a factor of 1.7, which took 12 pt type
 ## down to about 7 pt on the page. They are now drawn three panels across on a

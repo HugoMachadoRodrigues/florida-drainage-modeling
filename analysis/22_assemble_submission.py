@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "submission"
 
-# Every figure is PNG at 500 dpi and nothing else. PNG is lossless, so nothing is
+# Every figure is PNG at 600 dpi and nothing else. PNG is lossless, so nothing is
 # given up against TIFF, and it is the one format a reader can open straight from
 # the repository. Each entry names the script that draws it, because a figure
 # nobody can regenerate is not reproducible whatever format it ships in.
@@ -72,11 +72,11 @@ def check_docx(p):
     return ("<w:bookmark" not in x, "—" not in x)
 
 
-# R's png(res = 500) sets the pixel dimensions but writes no pHYs chunk, so the
+# R's png(res = 600) sets the pixel dimensions but writes no pHYs chunk, so the
 # file itself declares no resolution and a journal's checker reads it as unknown.
-# The manifest used to assert 500 dpi anyway. Stamp the copy the journal receives,
+# The manifest used to assert the figure for it anyway. Stamp the copy the journal receives,
 # then read the value back out of it, so the manifest reports a measurement.
-DPI = 500
+DPI = 600
 
 def stamp_dpi(path):
     """Write the resolution into the PNG and return (width_px, height_px, dpi_read)."""

@@ -1,6 +1,6 @@
 # Figures
 
-Every figure here is **PNG at 500 dpi** and is written in no other format. PNG is
+Every figure here is **PNG at 600 dpi** and is written in no other format. PNG is
 lossless, so nothing is given up against TIFF, and it is the one format that
 opens from a repository page without a converter. EPS and TIFF were dropped at
 revision 7; the scripts delete any stale copy they find, so a leftover file in
@@ -60,10 +60,12 @@ without opening the files.
 
 ## Resolution
 
-500 dpi is set once per script, in the constant `DPI` in the two study-area
-scripts and in the `dpi` argument of `render()` in `analysis/16_figures.R`.
+600 dpi is set once per script, in the constant `DPI` in the two study-area
+scripts and in `14_spatial_structure.R`, and in the `dpi` argument of `render()`
+in `analysis/16_figures.R`. It was 500 until 14 October 2026, which met the
+ACSESS requirement; MDPI asks for 600.
 
-The `.docx` builders do **not** embed these files directly: at 500 dpi the nine
+The `.docx` builders do **not** embed these files directly: at 600 dpi the nine
 manuscript figures alone would carry the document past the journal's 10 MB
 limit. Each builder downsamples a copy into `manuscript/build_vzj/` and embeds
 that. The files here are the archival copies and the ones the journal is given.

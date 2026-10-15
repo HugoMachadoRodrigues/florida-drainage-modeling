@@ -54,14 +54,14 @@ XL  <- c(-88.0, -79.6)
 YL  <- c( 24.2,  31.3)
 ASP <- 1 / cos(27.5 * pi / 180)
 
-DPI <- 500
+DPI <- 600
 PS  <- 13
 
 KEYCOL <- colorRampPalette(c("#FFF5F0", "#67000D"))(5)   # 5 classes of 0.2
 BRK    <- seq(0, 1, by = 0.2)
 
 ## ------------------------------------------------- HOW THE FILE IS WRITTEN
-## Identical to 17_study_area_figures.R: PNG at 500 dpi, and png() needs neither
+## Identical to 17_study_area_figures.R: PNG at 600 dpi, and png() needs neither
 ## cairo nor XQuartz, so there is nothing to probe and nothing to fall back to.
 open_png  <- function(f, w, h) png(f, width = w, height = h, units = "in",
                                    res = DPI, pointsize = PS,

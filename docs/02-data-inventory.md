@@ -35,6 +35,18 @@ application. Organic carbon and bulk density are absent outright, not merely
 sparse, which constrains any pedotransfer work on this set: a product needing
 either has to supply it from a map.
 
+**Where the source file is.** The 68 MB release this extract was cut from,
+`WRC_dataset_surya_et_al_2021_final.csv`, md5 `b4589bab3de3645e54bf82ea043a828b`,
+is pinned by that checksum in `analysis/00_acquire_products.R`. Until 14 October
+2026 it existed on this machine only inside the R user cache of the package that
+performed the harmonisation,
+`~/Library/Caches/org.R-project.R/R/hydroPed/`, which no file in this repository
+points at and which a cache cleanup would remove without warning. A copy now sits
+in `data-raw/source/`, beside the SOLUS100 layer table and the OpenLandMap Ksat
+release, verified against the same checksum. `data-raw/` is gitignored, so that
+copy is local: the repository still carries only the harmonised extract, which is
+what every number rests on.
+
 **Provenance and its limits.** The measurements are the University of Florida's
 own characterization data, reaching us through GSHP (Gupta et al., 2022,
 *Scientific Data* **9**:444). The data predates that compilation by decades: GSHP

@@ -1,7 +1,7 @@
 ## Figures for the Vadose Zone Journal submission.
 ##
-## Format: PNG at 500 dpi and nothing else, which meets the journal's 500 dpi
-## requirement for combination art. Fonts are limited to Arial, Courier, Times
+## Format: PNG at 600 dpi and nothing else, which meets the 600 dpi MDPI asks
+## for and the 500 dpi the ACSESS template required. Fonts are limited to Arial, Courier, Times
 ## and Symbol, so Helvetica throughout. Transparency is avoided anywhere it would
 ## change the printed colour, a habit kept from the EPS era that costs nothing
 ## and keeps every fill predictable.
@@ -27,7 +27,7 @@
 suppressWarnings(suppressMessages(library(stats)))
 set.seed(20260728)
 
-## Every figure is written once, as PNG at 500 dpi, and in no other format. PNG
+## Every figure is written once, as PNG at 600 dpi, and in no other format. PNG
 ## is lossless, it is the one raster format a reader can open from the repository
 ## without a converter, and png() needs neither cairo nor XQuartz, so the probe
 ## and the hard stop that used to guard the TIFF device are gone with it.
@@ -58,7 +58,7 @@ vg <- function(h,a,n,tr,ts) tr + (ts-tr)/(1+(a*h)^n)^(1-1/n)
 gp <- function(s,p,w) num(s[[paste0(p,"_",w)]])
 S <- m[which(m$sand >= 85), ]
 
-render <- function(name, w, h, draw, oma = c(0,0,0,0), dpi = 500) {
+render <- function(name, w, h, draw, oma = c(0,0,0,0), dpi = 600) {
   png(file.path(FIG, paste0(name,".png")), width=w, height=h,
       units="in", res=dpi, pointsize=9, family="Helvetica", bg="white")
   par(mgp=c(2.2,0.55,0), tcl=-0.28, las=1, oma=oma, xaxs="i", yaxs="i")
@@ -321,7 +321,7 @@ render("fig6_filter_sweep", 6.9, 4.2, oma=c(0,0,2.1,0), draw=function(){
 })
 
 ## ============================================ GRAPHICAL ABSTRACT
-render("graphical_abstract", 5.9, 3.4, oma=c(0,0,0,0), dpi=500, draw=function(){
+render("graphical_abstract", 5.9, 3.4, oma=c(0,0,0,0), dpi=600, draw=function(){
   par(mar=c(3.4,0.7,5.0,0.7))
   ## Paired, and the pairing is not optional. The spans compared here are the
   ## reference against ROSETTA 3, so both must be read on the profiles where both

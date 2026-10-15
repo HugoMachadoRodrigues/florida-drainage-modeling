@@ -881,7 +881,7 @@ def count_pages(docx):
             return len(re.findall(rb"/Type\s*/Page[^s]", pdfs[0].read_bytes())) or None
 
 
-def stamp_dpi(path, dpi=500):
+def stamp_dpi(path, dpi=600):
     from PIL import Image
     with Image.open(path) as im:
         w, h = im.size; im.save(path, "PNG", dpi=(dpi, dpi))
