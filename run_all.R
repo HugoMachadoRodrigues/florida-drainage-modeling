@@ -4,15 +4,15 @@
 ##   run_all()                      runs everything
 ##   run_all(dry = TRUE)            prints the plan and touches nothing
 ##   run_all(to = "figures")        stops after the named step
-##   run_all(only = "supplement")   runs one step
+##   run_all(only = "tables")       runs one step
 ##   run_all(docs = FALSE)          skips the document build, running R only
 ##
 ## The order matters in four places and nowhere else:
 ##   final_sandy_analysis  ->  everything, it defines the population
 ##   screen_and_d1         ->  everything propagated, it writes d1_corrected.rds
 ##   target_family         ->  release_threshold, which reads its texture covariates
-##   study_area_sensitivity -> supplement, which reads its cell sweep
-## and supplement must come after every script that writes an object it
+##   study_area_sensitivity -> the computed tables, which read its cell sweep
+## and the table step must come after every script that writes an object it
 ## reads. It sat fourteenth until 14 October 2026, three places ahead of the
 ## cell sweep it reads, so every run until then built the supplement from the
 ## previous run's object. No number moved, because that object was stable, but
@@ -68,12 +68,12 @@ STEPS <- list(
        what = "Figure 1, plus the inventory and the sample cascade"),
   list(id = "cellsweep",    cmd = "analysis/18_study_area_sensitivity.R",
        what = "Figure S1: whether Fig. 1b depends on CELL and MIN_IN_CELL"),
-  list(id = "supplement",   cmd = "analysis/15_supplement.R",
-       what = "Text S1 and Supplementary Tables S1 to S13"),
+  list(id = "tables",       cmd = "analysis/15_tables.R",
+       what = "the fourteen computed tables of the article"),
   list(id = "environment",  cmd = "analysis/19_record_environment.R",
        what = "docs/environment.md, the R version and platform of record"),
   list(id = "docx",         cmd = "analysis/20_build_hydrology_docx.py", doc = TRUE,
-       what = "the manuscript, the supplement, the cover letter and submission_hydrology/")
+       what = "the manuscript and the cover letter, into submission_hydrology/")
 )
 
 run_all <- function(dry = FALSE, to = NULL, only = NULL, docs = TRUE, quiet = FALSE) {
@@ -96,24 +96,18 @@ run_all <- function(dry = FALSE, to = NULL, only = NULL, docs = TRUE, quiet = FA
   cat("\n")
   t0 <- proc.time()[3]; failed <- character(0); skipped <- character(0)
   for (s in sel) {
-    ## The document step needs more than pandoc: it downsamples the embedded
-    ## figures and stamps their dpi with PIL, and counts the supplement's pages
-    ## with pypdf. Testing pandoc alone made a clone without those two report
-    ## FAIL with a Python traceback where a SKIP was intended.
-    ## The document step needs more than pandoc: PIL to downsample the embedded
-    ## figures and stamp their dpi, pypdf and LibreOffice to count the
-    ## supplement's pages, which its front page states. Testing pandoc alone
-    ## made a clone without any of the others report FAIL with a traceback
-    ## where a SKIP was intended; testing the Python packages only when python3
-    ## exists did the same when python3 itself was absent.
+    ## The document step needs pandoc and PIL, which downsamples the embedded
+    ## figures and stamps their dpi. It needed pypdf and LibreOffice too while
+    ## there was a supplement whose front page stated its own page count; that
+    ## went when the tables moved into the article on 15 October 2026. Testing
+    ## pandoc alone, or testing the Python side only when python3 exists, made a
+    ## clone report FAIL with a traceback where a SKIP was intended.
     miss <- if (!is.null(s$doc)) {
       have_py <- nzchar(Sys.which("python3"))
       want <- c(pandoc = !nzchar(Sys.which("pandoc")),
-                python3 = !have_py,
-                LibreOffice = !nzchar(Sys.which("soffice")) &&
-                              !nzchar(Sys.which("libreoffice")))
+                python3 = !have_py)
       if (have_py)
-        for (m in c("PIL", "pypdf"))
+        for (m in c("PIL"))
           want[m] <- system2("python3", c("-I", "-c", shQuote(paste0("import ", m))),
                              stdout = FALSE, stderr = FALSE) != 0L
       if (any(want)) paste(names(want)[want], collapse = ", ") else NULL

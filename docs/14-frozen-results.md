@@ -830,7 +830,7 @@ same standing, and the difference matters when the choices are questioned.
 
 | constant | value | basis |
 |---|---|---|
-| `SAND_LAYER` | 85 % sand | external. The USDA sand class boundary, `sand >= 85 & silt + 1.5 clay < 15`, coded in `analysis/15_supplement.R`. Our filter uses only the first half of the rule, so it admits some loamy sands, and Table S2 therefore also reports the strict USDA class |
+| `SAND_LAYER` | 85 % sand | external. The USDA sand class boundary, `sand >= 85 & silt + 1.5 clay < 15`, coded in `analysis/15_tables.R`. Our filter uses only the first half of the rule, so it admits some loamy sands, and Table S2 therefore also reports the strict USDA class |
 | `SAND_FRAC` | 0.70 of layers | convention, but swept. `analysis/03_population_sensitivity.R` crosses six sand thresholds with three fractions and adds the unfiltered population, 19 definitions in all. CoGTF holds trimmed gamma 0.696 to 0.728 and rho 0.718 to 0.746 at every one; ROSETTA 3 falls 0.396 to 0.056 and 0.211 to 0.043 |
 | `MIN_LAYERS` | 2 | structural. A one-layer profile has no vertical structure for a layered hydrostatic integral. Costs 11 of 1,003 profiles |
 | `CELL` | 0.50 degrees | display only, swept below |
@@ -935,7 +935,7 @@ All paths are relative to the repository root and every script is run from there
 | `analysis/07_efficiency_ceiling.R` | the identity, the per-product ceiling and the calibration diagnostic |
 | `analysis/04_target_family.R` | V(30/60/90/120) with the texture control |
 | `analysis/06_band_and_recalibration.R` | component-clustered sup-t band, cross-validated recalibration |
-| `analysis/15_supplement.R` | Text S1 and supplementary tables S1 to S8 |
+| `analysis/15_tables.R` | Text S1 and supplementary tables S1 to S8 |
 | `analysis/16_figures.R` | the six figures |
 | `analysis/17_study_area_figures.R` | the study area map, the sample inventory and the cascade |
 | `analysis/18_study_area_sensitivity.R` | whether the occurrence panel depends on CELL and MIN_IN_CELL |

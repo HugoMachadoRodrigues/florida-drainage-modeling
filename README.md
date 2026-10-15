@@ -18,7 +18,7 @@ no more information than predicting the population mean at every site.
 | [`manuscript/manuscript.md`](manuscript/manuscript.md) | the manuscript. Edit this, never the .docx |
 | `submission_hydrology/Hydrology_manuscript_Hugo_Golmar.docx` | the submission file, generated from the Hydrology template |
 | [`docs/14-frozen-results.md`](docs/14-frozen-results.md) | **the contract.** Every number the manuscript may assert, with its script, population, sampling unit and interval, the sentence it licenses and the sentence it forbids |
-| [`manuscript/supplement.md`](manuscript/supplement.md) | the supplement, Text S1, Tables S1 to S13 and Figure S1, generated end to end by script |
+| [`manuscript/tables.md`](manuscript/tables.md) | the fourteen computed tables of the article, generated end to end by script |
 | `submission_hydrology/` | the same paper fitted to the *Hydrology* (MDPI) template, derived from the same source by `analysis/20_build_hydrology_docx.py`. Derived; rebuild rather than edit |
 
 If a number in the manuscript disagrees with `docs/14`, the manuscript is wrong.
@@ -63,7 +63,7 @@ Rscript analysis/14_spatial_structure.R             # variograms, nested model, 
 Rscript analysis/16_figures.R                       # Figures 2 to 5, 8, 9
 Rscript analysis/17_study_area_figures.R            # Figure 1, inventory, sample cascade
 Rscript analysis/18_study_area_sensitivity.R        # Figure S1, the CELL sweep
-Rscript analysis/15_supplement.R                    # Text S1, Tables S1 to S13; after 18
+Rscript analysis/15_tables.R                        # the fourteen computed tables; after 18
 Rscript analysis/19_record_environment.R            # docs/environment.md
 python3 analysis/20_build_hydrology_docx.py        # every document, into submission_hydrology/
 ```
@@ -104,7 +104,7 @@ Every script resolves paths from `FDM_ROOT`, defaulting to the working
 directory, so the sequence runs in any clone provided you start at its root.
 Set `FDM_ROOT` if you need to run from elsewhere.
 
-The last one builds the manuscript, the supplement and the cover letter on the
+The last one builds the manuscript and the cover letter on the
 Hydrology template and gathers them with the figures into
 `submission_hydrology/`, which is what the journal is given. That directory is
 derived: never edit anything in it, rebuild instead.

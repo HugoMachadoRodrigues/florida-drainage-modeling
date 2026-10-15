@@ -41,14 +41,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "manuscript" / "manuscript.md"
-SUPP_SRC = ROOT / "manuscript" / "supplement.md"
+GEN_TABLES = ROOT / "manuscript" / "tables.md"   # written by 15_tables.R
 FRONT = ROOT / "manuscript" / "hydrology_frontmatter.md"
 REFS = ROOT / "manuscript" / "hydrology_references.json"
 TPL_DOT = ROOT / "manuscript" / "hydrology-template.dot"
 FIGDIR = ROOT / "figures"
 BUILD = ROOT / "manuscript" / "build_hydrology"
 OUT = ROOT / "manuscript" / "Hydrology_manuscript_Hugo_Golmar.docx"
-OUT_SUPP = ROOT / "manuscript" / "Hydrology_supplement_Hugo_Golmar.docx"
 PKG = ROOT / "submission_hydrology"
 
 # Two authors sharing one affiliation; Golmohammadi corresponds, as in the VZJ
@@ -68,8 +67,9 @@ FIG_FILES = {
     4: "fig3_agreement_vs_discrimination.png", 5: "fig4_discrimination.png",
     6: "variograms.png", 7: "kriged_maps.png", 8: "fig5_target_family.png",
     9: "fig6_filter_sweep.png",
+    10: "studyarea_cellsweep.png",
 }
-SUPP_FIGS = {"FIGURES1IMAGE": "studyarea_cellsweep.png"}
+
 
 # MDPI body column: A4, 720 twips margins, 2608 twips indent for the sidebar
 # column, which leaves 7858 twips = 5.46 in for text, tables and figures.
@@ -130,9 +130,12 @@ def title_case(s):
 
 
 def split_blocks(text, header, pattern):
-    if header not in text:
+    if header is None:          # the whole text is blocks, as in tables.md
+        head, tail = "", text
+    elif header not in text:
         return text, {}
-    head, tail = text.split(header, 1)
+    else:
+        head, tail = text.split(header, 1)
     rest = ""
     if "\n---\n" in tail:
         tail, rest = tail.split("\n---\n", 1)
@@ -338,8 +341,12 @@ def derive_markdown():
     t = SRC.read_text()
     title = re.search(r"^# (.+)$", t, re.M).group(1).strip()
 
-    body = t[t.index("## 1. Introduction"):t.index("## Supplemental Material")]
-    back = t[t.index("## Supplemental Material"):t.index("## References")]
+    # The back matter used to open with "## Supplemental Material"; that section
+    # went when the supplement was folded into the article on 15 October 2026,
+    # so the boundary is the first back-matter heading that remains.
+    bm = t.index("## Data Availability Statement")
+    body = t[t.index("## 1. Introduction"):bm]
+    back = t[bm:t.index("## References")]
     tail = t[t.index("## Figure captions"):]
 
     # Fig. -> Figure, everywhere the journal will see it
@@ -429,6 +436,18 @@ def derive_markdown():
     # figures and tables, placed at first mention
     _, figblocks = split_blocks(tail, "## Figure captions", r"\*\*Figure (\d+)\.\*\*")
     _, tabblocks = split_blocks(tail, "## Tables", r"\*\*Table (\d+)\.\*\*")
+    # The fourteen tables 15_tables.R computes join the four written by hand.
+    # They used to be a separate supplement; the author folded them into the
+    # article on 15 October 2026, so every table the argument uses is numbered in
+    # one sequence and placed at its first mention like any other.
+    _, genblocks = split_blocks(GEN_TABLES.read_text() + "\n\n## end\n", None,
+                                r"\*\*Table (\d+)\.\*\*")
+    clash = sorted(set(genblocks) & set(tabblocks))
+    if clash: die(f"table number written both by hand and by script: {clash}")
+    tabblocks.update(genblocks)
+    want = list(range(1, len(tabblocks) + 1))
+    if sorted(tabblocks) != want:
+        die(f"tables found {sorted(tabblocks)}, expected {want}")
     if sorted(figblocks) != list(range(1, len(FIG_FILES) + 1)):
         die(f"figure captions found: {sorted(figblocks)}")
     for n, cap in list(figblocks.items()):
@@ -444,20 +463,6 @@ def derive_markdown():
     # supplement description is compressed to the MDPI list form.
     das = re.search(r"## Data Availability Statement\n\n(.*?)(?=\n## )", back, re.S).group(1).strip()
     das = das.replace("corresponding author", "author")
-    supp = ("The following supporting information can be downloaded at the "
-            "article page: Text S1, derivation of the efficiency identity, the "
-            "calibration condition and the per-product diagnostic; Figure S1, "
-            "spodic occurrence of Figure 1b on nine grids; Tables S1 to S13, the "
-            "parameter screen counts, the retention bias under five population "
-            "definitions, the depth-band attribution, both saturation references "
-            "with the robust-scale, trimming and discreteness sensitivity, the "
-            "depth and release-threshold families with their texture controls, "
-            "the sweep across 19 population definitions, the component-clustered "
-            "band with the cross-validated recalibration, the reliability of the "
-            "reference, the constants defining the evaluated population, and both "
-            "evaluation stages restated in the metrics of the prior functional "
-            "evaluations. The Materials and Methods section is self-contained; the "
-            "supplement extends the sensitivity analyses.")
     # The split is the one the Vadose Zone Journal version states, in the
     # initials form MDPI uses.
     contrib = ("Conceptualization, H.R. and G.G.; methodology, H.R.; software, "
@@ -468,7 +473,6 @@ def derive_markdown():
                "authors have read and agreed to the published version of the "
                "manuscript.")
     backmd = "\n\n".join([
-        f"{SENT_BACK}**Supplementary Materials:** {supp}",
         f"{SENT_BACK}**Author Contributions:** {contrib}",
         f"{SENT_BACK}**Funding:** This research received no external funding.",
         f"{SENT_BACK}**Data Availability Statement:** {das}",
@@ -607,7 +611,7 @@ EQ_TABLE = ('<w:tbl><w:tblPr><w:tblW w:w="7859" w:type="dxa"/><w:tblInd w:w="260
 MDPI_TBLPR = ('<w:tblPr><w:tblW w:w="7857" w:type="dxa"/><w:tblInd w:w="2608" w:type="dxa"/><w:bidiVisual w:val="0"/>'
               '<w:tblBorders><w:top w:val="single" w:sz="8" w:space="0" w:color="auto"/>'
               '<w:bottom w:val="single" w:sz="8" w:space="0" w:color="auto"/></w:tblBorders>'
-              '<w:tblLayout w:type="autofit"/>'
+              '<w:tblLayout w:type="fixed"/>'
               '<w:tblCellMar><w:left w:w="40" w:type="dxa"/><w:right w:w="40" w:type="dxa"/></w:tblCellMar>'
               '<w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="1" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/>'
               '</w:tblPr>')
@@ -629,7 +633,50 @@ def mdpi_table(txml, plain=False):
             r = re.sub(r"<w:r>(<w:rPr>)?", lambda m: "<w:r><w:rPr><w:b/>" + ("" if m.group(1) else "</w:rPr>"), r)
             r = r.replace("<w:rPr><w:b/></w:rPr><w:rPr>", "<w:rPr><w:b/>")
         new_rows.append(r)
+    # Column widths from the content, not an even split. Pandoc's even grid
+    # wrapped "SOLUS100 + ROSETTA 3" over four lines while the numeric columns
+    # sat half empty; a fixed extra share for the label column then broke the
+    # numbers of a twelve-column table instead. Each column gets a share of the
+    # text width proportional to its widest cell, with a floor so a one-letter
+    # column still fits its header.
     head = txml[:txml.index("<w:tr")]
+    cols = re.findall(r"<w:gridCol[^/]*/>", head)
+    if len(cols) > 1:
+        widest = [0] * len(cols)
+        for r in new_rows:
+            for ci, cell in enumerate(re.findall(r"<w:tc\b.*?</w:tc>", r, re.S)):
+                if ci < len(cols):
+                    txt = re.sub(r"<[^>]+>", "", cell)
+                    widest[ci] = max(widest[ci], len(txt.strip()))
+        if sum(widest):
+            # What a column needs in twips: the widest cell at roughly 120 twips
+            # a character for 9 pt, plus the cell padding. Counting characters
+            # alone left "4077" breaking across two lines in a twelve-column
+            # table, because the share each column got did not depend on what a
+            # glyph actually measures.
+            total = 7857
+            need = [w * 120 + 240 for w in widest]
+            if sum(need) <= total:            # slack: give it out in proportion
+                extra = total - sum(need)
+                widths = [round(nd + extra * nd / sum(need)) for nd in need]
+            else:
+                # Twelve numeric columns do not fit the 5.46 in text column at
+                # 9 pt: they need 11,520 twips against 7,857. The supplement
+                # solved this by being landscape. Here the table keeps its
+                # width and drops type size instead, down to 6 pt, which is
+                # what the shrink factor buys and is still a legible table.
+                scale = total / sum(need)
+                widths = [round(nd * scale) for nd in need]
+                pt = max(6.0, 9.0 * scale)
+                half = str(int(round(pt * 2)))
+                new_rows = [re.sub(r"<w:rPr>", f'<w:rPr><w:sz w:val="{half}"/><w:szCs w:val="{half}"/>', r)
+                            for r in new_rows]
+                new_rows = [r.replace("<w:r><w:t", f'<w:r><w:rPr><w:sz w:val="{half}"/></w:rPr><w:t')
+                            for r in new_rows]
+            widths[-1] += total - sum(widths)
+            grid = "".join(f'<w:gridCol w:w="{w}"/>' for w in widths)
+            head = re.sub(r"<w:tblGrid>.*?</w:tblGrid>", f"<w:tblGrid>{grid}</w:tblGrid>",
+                          head, count=1, flags=re.S)
     return head + "".join(new_rows) + "</w:tbl>"
 
 
@@ -824,149 +871,6 @@ def build_main(front, refs):
     return num
 
 
-def build_supplement(num, refs):
-    """The supplement on the same template styles, landscape, with citations
-    renumbered against the main list."""
-    tpl = BUILD / "hydrology_template.docx"
-    t = SUPP_SRC.read_text()
-    t = t.replace("Hugo Rodrigues and Golmar Golmohammadi", AUTHOR)
-    t = t.replace("Vadose Zone Journal", "Hydrology")
-    t = re.sub(r"\bFigs\.\s*", "Figures ", t); t = re.sub(r"\bFig\.\s*", "Figure ", t)
-    t = num.apply(t)
-    if num.unmatched:
-        die("supplement cites something not in the main list: " + ", ".join(set(num.unmatched)))
-
-    # The front page states what the supplement contains, and those counts are
-    # filled from what is actually in it. They were written by hand until
-    # revision 7, by which point the line claimed nine tables and no figures
-    # against a document holding ten and one. Until 14 October 2026 the filling
-    # lived in 21_build_vzj_supplement_docx.py; retiring that script took the
-    # substitution with it and left the four placeholders to ship verbatim, so
-    # it is here now.
-    #
-    # Refuse rather than rebuild when the placeholders are already resolved. The
-    # failure mode is silent: a second run finds nothing to fill and the front
-    # page keeps whatever the previous build wrote. Perturbing the source to
-    # "99 pages" and rebuilding once shipped a 24-page supplement whose cover
-    # said 99, with every assert passing.
-    n_figs = 0
-    for marker, stem in SUPP_FIGS.items():
-        f = embed_copy(FIGDIR / stem)
-        t = t.replace(marker, f"![]({f.relative_to(ROOT).as_posix()}){{width=9in}}")
-        n_figs += 1
-
-    # The front page states what the supplement contains, and those counts come
-    # from what is actually in it. They were written by hand until revision 7,
-    # by which point the line claimed nine tables and no figures against a
-    # document holding ten and one.
-    #
-    # The figure count is the number of markers substituted just above, not a
-    # count of captions. Reading the captions put the count behind a cosmetic
-    # rewrite: "Fig." becomes "Figure " for MDPI style eight lines earlier, and
-    # the caption 15_supplement.R writes is "**Fig. S1.**", so a regex on
-    # "**Figure Sn.**" matched only as a side effect of that rewrite. Changing
-    # the caption's full stop to a colon, or moving the style rewrite, silently
-    # gave nought figures, which is the revision-7 claim reproduced by machine.
-    def plural(n, word):
-        return f"{n} {word}" if n == 1 else f"{n} {word}s"
-    n_text = len(re.findall(r"^## Supplementary Text (S\d+)", t, re.M))
-    n_tabs = len(re.findall(r"^## Supplementary Table (S\d+)", t, re.M))
-    for n, what in ((n_text, "text section"), (n_tabs, "table"), (n_figs, "figure")):
-        if n == 0:
-            die(f"the supplement counted no {what}: the count is wrong, or the "
-                f"supplement is. Neither ships.")
-    counts = {"TEXTCOUNTPLACEHOLDER": plural(n_text, "text section"),
-              "TABLECOUNTPLACEHOLDER": plural(n_tabs, "table"),
-              "FIGURECOUNTPLACEHOLDER": plural(n_figs, "figure")}
-    for ph, val in counts.items():
-        t = t.replace(ph, val)
-    print("  supplement contents: " + ", ".join(counts.values()))
-    note = ("Reference numbers refer to the reference list of the main article.\n\n")
-    t = re.sub(r"(\n\n)", r"\1" + note, t, count=1)
-    (BUILD / "hydrology_supplement.md").write_text(t)
-    pan = BUILD / "hydrology_supp_pandoc.docx"
-    subprocess.run(["pandoc", str(BUILD / "hydrology_supplement.md"), "-o", str(pan), "--from=markdown",
-                    "--reference-doc", str(tpl), "--resource-path",
-                    f"{FIGDIR}:{ROOT}"], check=True)
-    # keep pandoc's package (it carries the template styles); restyle, landscape, no indent
-    tmp = BUILD / "hydrology_supp_out.docx"
-    zin = zipfile.ZipFile(pan); zo = zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED)
-    for item in zin.infolist():
-        data = zin.read(item.filename)
-        if item.filename == "word/document.xml":
-            x = data.decode("utf8")
-            # pandoc writes 'w:val="Compact" />' with a space; match either form,
-            # or 2,500 table cells fall back to body-text spacing and the
-            # supplement runs to 137 pages instead of 24
-            for a, b in {"Heading1": "MDPI21heading1", "Heading2": "MDPI22heading2",
-                         "Heading3": "MDPI23heading3", "Compact": "MDPI42tablebody",
-                         "BodyText": "Normal", "FirstParagraph": "Normal"}.items():
-                x = re.sub(rf'<w:pStyle w:val="{a}"\s*/>', f'<w:pStyle w:val="{b}"/>', x)
-            x = re.sub(r"<w:bidi\s*/>", "", x)
-            x = x.replace("<w:tblPr>", '<w:tblPr><w:bidiVisual w:val="0"/>')
-            x = re.sub(r"<w:bookmark(?:Start|End)[^>]*/>", "", x)
-            x = re.sub(r'<w:pgSz[^/]*/>', '<w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/>', x)
-            x = re.sub(r'<w:pgMar[^/]*/>', '<w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/>', x)
-            x = re.sub(r'<w:tblLayout w:type="fixed"\s*/>', '<w:tblLayout w:type="autofit"/>', x)
-            data = x.encode("utf8")
-        if item.filename == "word/styles.xml":
-            # the MDPI heading styles carry the 2608 sidebar indent; not wanted here
-            x = data.decode("utf8")
-            x = re.sub(r'(<w:style [^>]*w:styleId="MDPI2[123]heading[123]".*?)<w:ind w:left="2608"/>', r"\1", x, flags=re.S)
-            data = x.encode("utf8")
-        if item.filename.startswith("word/header") or item.filename.startswith("word/footer"):
-            data = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-                    f'<w:{"hdr" if "header" in item.filename else "ftr"} xmlns:w="{W}"><w:p/></w:{"hdr" if "header" in item.filename else "ftr"}>').encode("utf8")
-        zo.writestr(item, data)
-    zo.close(); zin.close()
-    shutil.move(tmp, OUT_SUPP)
-    # The page count is the one count that cannot be known before rendering, so
-    # it is filled in the rendered document and written back into the tracked
-    # markdown, which is what a reader of the repository sees.
-    # The page count is the one count that cannot be known before the render, so
-    # it is filled in the rendered document. It is NOT written back into
-    # manuscript/supplement.md: that file is a generated source and keeping the
-    # placeholders in it is what lets a clean checkout rebuild. Writing the
-    # resolved line back, as this did between the two commits of 14 October
-    # 2026, made the committed source already-resolved, so the build refused on
-    # a fresh clone and a tracked file was mutated by every build.
-    pages = count_pages(OUT_SUPP)          # preflight guarantees LibreOffice
-    pages = f"{pages} page" if pages == 1 else f"{pages} pages"
-    z = zipfile.ZipFile(OUT_SUPP); items = {i.filename: z.read(i.filename) for i in z.infolist()}; z.close()
-    for k in list(items):
-        if k.startswith("word/") and k.endswith(".xml"):
-            items[k] = items[k].decode("utf8").replace("PAGECOUNTPLACEHOLDER pages", str(pages)).encode("utf8")
-    zo = zipfile.ZipFile(OUT_SUPP, "w", zipfile.ZIP_DEFLATED)
-    for k, v in items.items(): zo.writestr(k, v)
-    zo.close()
-    print(f"  supplement: {pages}")
-    # Every part, not only the body: a placeholder in a footnote escaped a check
-    # that read word/document.xml alone.
-    z = zipfile.ZipFile(OUT_SUPP)
-    for k in z.namelist():
-        if k.startswith("word/") and k.endswith(".xml") and "PLACEHOLDER" in z.read(k).decode("utf8", "replace"):
-            die(f"the supplement shipped an unfilled placeholder in {k}")
-    x = z.read("word/document.xml").decode()
-    assert EM not in x and "<w:bookmark" not in x
-    print(f"  written: {OUT_SUPP.name}  ({OUT_SUPP.stat().st_size/1e6:.2f} MB)")
-
-
-def count_pages(docx):
-    # main() has already refused the build if neither is present.
-    soffice = shutil.which("soffice") or shutil.which("libreoffice")
-    import tempfile
-    with tempfile.TemporaryDirectory() as td:
-        subprocess.run([soffice, "--headless", "--convert-to", "pdf", "--outdir", td, str(docx)],
-                       check=True, capture_output=True, timeout=300)
-        pdfs = list(Path(td).glob("*.pdf"))
-        if not pdfs: return None
-        try:
-            from pypdf import PdfReader
-            return len(PdfReader(str(pdfs[0])).pages) or None
-        except Exception:
-            return len(re.findall(rb"/Type\s*/Page[^s]", pdfs[0].read_bytes())) or None
-
-
 def stamp_dpi(path, dpi=600):
     from PIL import Image
     with Image.open(path) as im:
@@ -1003,10 +907,7 @@ def package():
     for n, stem in FIG_FILES.items():
         dst = PKG / f"Figure{n}.png"; shutil.copy2(FIGDIR / stem, dst)
         rows.append((dst.name, *stamp_dpi(dst)))
-    for stem in SUPP_FIGS.values():
-        dst = PKG / "FigureS1.png"; shutil.copy2(FIGDIR / stem, dst)
-        rows.append((dst.name, *stamp_dpi(dst)))
-    shutil.copy2(OUT, PKG / OUT.name); shutil.copy2(OUT_SUPP, PKG / OUT_SUPP.name)
+    shutil.copy2(OUT, PKG / OUT.name)
     # "File for Figures and Schemes must be provided during submission in a
     # single zip archive": the loose PNGs stay for our own record, the zip is
     # what the submission form takes.
@@ -1025,7 +926,7 @@ def package():
         f.write(f"{AUTHOR}. Generated by `analysis/20_build_hydrology_docx.py` from "
                 "`manuscript/manuscript.md`; do not edit any file here, rebuild instead.\n\n")
         f.write("| File | Size | What it is |\n|---|---|---|\n")
-        what = {OUT.name: "the manuscript on the journal template", OUT_SUPP.name: "the supplement",
+        what = {OUT.name: "the manuscript on the journal template",
                 "Hydrology_cover_letter_Hugo_Golmar.docx": "the cover letter",
                 "Figures_Hugo_Golmar.zip": "every numbered figure in one archive, which is how the form takes them",
                 "GraphicalAbstract.png": "the graphical abstract, optional for this journal"}
@@ -1059,36 +960,21 @@ def check_citation_order():
 
 
 def main():
-    for f in (SRC, SUPP_SRC, FRONT, REFS, TPL_DOT):
+    for f in (SRC, GEN_TABLES, FRONT, REFS, TPL_DOT):
         if not f.exists(): die(f"missing {f}")
     if shutil.which("pandoc") is None: die("pandoc not found")
-    # LibreOffice is as required as pandoc: the supplement's front page states
-    # its own page count and that is only knowable from a render. Without it the
-    # build used to run to the end, fail the placeholder check and leave a
-    # placeholder-bearing supplement at its delivery path.
-    if shutil.which("soffice") is None and shutil.which("libreoffice") is None:
-        die("LibreOffice not found: the supplement's page count cannot be rendered")
-    for m in ("PIL", "pypdf"):
-        try: __import__(m)
-        except ImportError: die(f"the Python package {m} is not installed")
-    # The supplement's four counts are filled from the markers and headings the
-    # generator writes. If they are already resolved, something has rewritten
-    # the generated source and the counts cannot be recomputed.
-    missing = [p for p in ("PAGECOUNTPLACEHOLDER", "TEXTCOUNTPLACEHOLDER",
-                           "TABLECOUNTPLACEHOLDER", "FIGURECOUNTPLACEHOLDER")
-               if p not in SUPP_SRC.read_text()]
-    if missing:
-        die(f"{SUPP_SRC.name} has no {', '.join(missing)}: it is a generated "
-            f"source and should still carry them.\n"
-            f"Run  Rscript analysis/15_supplement.R  to regenerate it.")
+    # PIL downsamples the embedded figures and stamps their dpi. There is no
+    # supplement any more, so LibreOffice and pypdf, which existed only to count
+    # its pages, are no longer required to build.
+    try: __import__("PIL")
+    except ImportError: die("the Python package PIL is not installed")
     front = read_front()
     refs = json.loads(REFS.read_text())
     if any("FALLBACK" in (r.get("notes") or "") for r in refs):
         print("  WARNING: reference list is the APA fallback, not MDPI style")
     for r in refs:
         if EM in r["mdpi"]: die(f"em dash in reference {r['key']}")
-    num = build_main(front, refs)
-    build_supplement(Numberer(refs) if False else num, refs)
+    build_main(front, refs)
     check_citation_order()
     package()
 

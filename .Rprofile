@@ -16,9 +16,9 @@ local({
   miss_r  <- need_r[!vapply(need_r, requireNamespace, logical(1), quietly = TRUE)]
   need_x  <- c(pandoc = "the document builder",
                python3 = "the document builder",
-               soffice = "the document builder, for the supplement page count")
+               soffice = "rendering a .docx to PDF, for page counts")
   need_py <- c(PIL = "downsampling the embedded figures and stamping their dpi",
-               pypdf = "counting the supplement's pages")
+               pypdf = "reading page counts from a rendered PDF")
   miss_py <- if (nzchar(Sys.which("python3")))
     need_py[vapply(names(need_py), function(m)
       system2("python3", c("-I", "-c", shQuote(paste0("import ", m))),
