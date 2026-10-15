@@ -16,10 +16,9 @@ no more information than predicting the population mean at every site.
 | file | what it is |
 |---|---|
 | [`manuscript/vzj_manuscript.md`](manuscript/vzj_manuscript.md) | the manuscript. Edit this, never the .docx |
-| `manuscript/Machado_Golmohammadi_VZJ_submission.docx` | the submission file, generated from the ACSESS template |
+| `submission_hydrology/Hydrology_manuscript_Hugo_Golmar.docx` | the submission file, generated from the Hydrology template |
 | [`docs/14-frozen-results.md`](docs/14-frozen-results.md) | **the contract.** Every number the manuscript may assert, with its script, population, sampling unit and interval, the sentence it licenses and the sentence it forbids |
 | [`manuscript/vzj_supplement.md`](manuscript/vzj_supplement.md) | the supplement, Text S1, Tables S1 to S13 and Figure S1, generated end to end by script |
-| `submission/` | everything the journal is given, with a manifest. Derived; rebuild rather than edit |
 | `submission_hydrology/` | the same paper fitted to the *Hydrology* (MDPI) template, derived from the same source by `analysis/23_build_hydrology_docx.py`. Derived; rebuild rather than edit |
 
 If a number in the manuscript disagrees with `docs/14`, the manuscript is wrong.
@@ -64,10 +63,7 @@ Rscript analysis/16_figures.R                       # Figures 2 to 5, 8, 9
 Rscript analysis/17_study_area_figures.R            # Figure 1, inventory, sample cascade
 Rscript analysis/18_study_area_sensitivity.R        # Figure S1, the CELL sweep
 Rscript analysis/19_record_environment.R            # docs/environment.md
-python3 analysis/20_build_vzj_docx.py               # the manuscript .docx
-python3 analysis/21_build_vzj_supplement_docx.py    # the supplement .docx
-python3 analysis/22_assemble_submission.py          # submission/, with a manifest
-python3 analysis/23_build_hydrology_docx.py        # the Hydrology (MDPI) version, submission_hydrology/
+python3 analysis/20_build_hydrology_docx.py        # every document, into submission_hydrology/
 ```
 
 Step `23` is the only one that writes for a second journal. It reads the same
@@ -104,9 +100,10 @@ Every script resolves paths from `FDM_ROOT`, defaulting to the working
 directory, so the sequence runs in any clone provided you start at its root.
 Set `FDM_ROOT` if you need to run from elsewhere.
 
-The last three build the two Word files on the ACSESS template and gather them
-with the figures into `submission/`, which is what the journal is given. That
-directory is derived: never edit anything in it, rebuild instead.
+The last one builds the manuscript, the supplement and the cover letter on the
+Hydrology template and gathers them with the figures into
+`submission_hydrology/`, which is what the journal is given. That directory is
+derived: never edit anything in it, rebuild instead.
 
 `analysis/checks/` holds the supporting verification cited in `docs/14`:
 comparability controls for the spodic stratum, the horizon-effect test, the
@@ -158,7 +155,6 @@ agree on every profile except the one the guard corrected.
 | `data-raw/` | the per-point cache of product queries, rebuilt by `analysis/00` | no |
 | `docs/` | the contract, and the record of how the design was arrived at | yes |
 | `archive/` | the closed arms: see its own [README](archive/README.md) | data and notes only |
-| `submission/` | the Vadose Zone Journal package | no, derived |
 | `submission_hydrology/` | the Hydrology package | no, derived |
 
 Superseded **text and code** are not carried in this repository. The version
@@ -224,9 +220,12 @@ the derived quantities are available from the corresponding author until then,
 and public at this URL on acceptance. A reviewer suggested depositing with a DOI
 instead; that was declined. Do not raise either again.
 
-Target journal is **Vadose Zone Journal**, formatted to the ACSESS template. The
-paper moved there from Artificial Intelligence in Agriculture after two audit
-rounds and a five-reviewer panel left it substantially a soil physics paper: the
+Target journal is **Hydrology** (MDPI), two authors, Golmohammadi
+corresponding. The paper moved to Artificial Intelligence in Agriculture first,
+then to Vadose Zone Journal after two audit rounds and a five-reviewer panel
+left it substantially a soil physics paper, then to Remote Sensing in September
+2026 and to Hydrology in October. The Vadose Zone Journal build was retired on
+14 October 2026 and is in the history. What made it a soil physics paper: the
 efficiency decomposition is Murphy (1988) and Gupta et al. (2009), the target
 family and texture control are soil physics, and one of the six products
 evaluated was itself published in VZJ. Soil science is absent from the AIIA

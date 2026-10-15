@@ -866,14 +866,14 @@ constant; they are legibility choices for one panel and are defended as such.
 Every figure is **PNG at 500 dpi** and is written in no other format. EPS and
 TIFF are gone, and each figure script deletes any stale copy of its own outputs
 in those formats on every run. The sensitivity sweep became **Supplementary
-Figure S1**, placed by marker substitution in `21_build_vzj_supplement_docx.py`
+Figure S1**, placed by marker substitution in `20_build_hydrology_docx.py`
 rather than by the first-mention search the manuscript builder uses.
 
 `figures/README.md` maps every file to the script that draws it.
 
 > **Forbidden** embedding the 500 dpi files directly in either `.docx`: the nine
 > manuscript figures alone carry the document past the journal's 10 MB limit.
-> Both builders downsample a copy into `manuscript/build_vzj/` at 2,600 px and
+> The builder downsamples a copy into `manuscript/build_hydrology/` at 2,600 px and
 > embed that. The files in `figures/` are the archival copies and the ones the
 > journal is given, and nothing may overwrite them at a lower resolution.
 
@@ -898,7 +898,7 @@ to Fig. 7**. The mapping is retention bias 1 → 2, Bh against E 2 → 3, agreem
 against discrimination 3 → 4, predicted against reference 4 → 5, target family
 5 → 6, filter sweep 6 → 7. `analysis/16_figures.R` still writes them under their
 original stems, `fig1_` to `fig6_`; the renumbering lives in the `FIG_FILES` map
-of `20_build_vzj_docx.py` and the `FIGS` map of `22_assemble_submission.py`.
+of `20_build_hydrology_docx.py`, which the package reuses.
 
 > **Forbidden** citing a figure by its file stem, and changing the stems: the
 > stems are what the two builders key on, and renaming them silently breaks the
@@ -930,9 +930,7 @@ All paths are relative to the repository root and every script is run from there
 | `analysis/17_study_area_figures.R` | the study area map, the sample inventory and the cascade |
 | `analysis/18_study_area_sensitivity.R` | whether the occurrence panel depends on CELL and MIN_IN_CELL |
 | `analysis/checks/*` | comparability controls, horizon effect, cross-scale coupling, vertical compensation |
-| `analysis/20_build_vzj_docx.py` | the manuscript .docx on the ACSESS template |
-| `analysis/21_build_vzj_supplement_docx.py` | the supplement .docx on the same template |
-| `analysis/22_assemble_submission.py` | gathers both, the nine main-text figures, Figure S1, the graphical abstract and a manifest into `submission/` |
+| `analysis/20_build_hydrology_docx.py` | the manuscript, the supplement and the cover letter on the Hydrology template, and the package |
 | `analysis/19_record_environment.R` | `docs/environment.md`, the R version and platform of record |
 
 **How the .docx is built, and the one thing that had been silently broken.**

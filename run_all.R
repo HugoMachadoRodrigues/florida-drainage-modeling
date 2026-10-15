@@ -5,7 +5,7 @@
 ##   run_all(dry = TRUE)            prints the plan and touches nothing
 ##   run_all(to = "figures")        stops after the named step
 ##   run_all(only = "supplement")   runs one step
-##   run_all(docs = FALSE)          skips the two Word builds and the assembly
+##   run_all(docs = FALSE)          skips the document build, running R only
 ##
 ## The order matters in four places and nowhere else:
 ##   final_sandy_analysis  ->  everything, it defines the population
@@ -28,7 +28,7 @@
 ##   Rscript analysis/00_acquire_products.R --urls     every endpoint, no network
 ##   Rscript analysis/00_acquire_products.R --verify   check the cache
 ##
-## Timings on a 2026 laptop: the whole chain is about five and a half minutes,
+## Timings on a 2026 laptop: the whole chain is about five minutes,
 ## of which reference_reliability is about three, because it integrates the
 ## reference 500 times over 578 profiles. It parallelises over replicates, so
 ## that step is core-bound. No other step takes longer than half a minute.
@@ -72,14 +72,8 @@ STEPS <- list(
        what = "Text S1 and Supplementary Tables S1 to S13"),
   list(id = "environment",  cmd = "analysis/19_record_environment.R",
        what = "docs/environment.md, the R version and platform of record"),
-  list(id = "docx",         cmd = "analysis/20_build_vzj_docx.py",     doc = TRUE,
-       what = "the manuscript .docx on the ACSESS template"),
-  list(id = "docx_supp",    cmd = "analysis/21_build_vzj_supplement_docx.py", doc = TRUE,
-       what = "the supplement .docx, landscape, with its page count"),
-  list(id = "submission",   cmd = "analysis/22_assemble_submission.py", doc = TRUE,
-       what = "submission/, the two documents, the figures and a manifest"),
-  list(id = "docx_hydro",   cmd = "analysis/23_build_hydrology_docx.py", doc = TRUE,
-       what = "the Hydrology (MDPI) version, from the same source, in submission_hydrology/")
+  list(id = "docx",         cmd = "analysis/20_build_hydrology_docx.py", doc = TRUE,
+       what = "the manuscript, the supplement, the cover letter and submission_hydrology/")
 )
 
 run_all <- function(dry = FALSE, to = NULL, only = NULL, docs = TRUE, quiet = FALSE) {

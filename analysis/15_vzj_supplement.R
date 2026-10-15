@@ -66,7 +66,7 @@ wr("")
 wr("Hugo Rodrigues and Golmar Golmohammadi")
 wr("")
 ## Every count on this line is a placeholder filled by
-## analysis/21_build_vzj_supplement_docx.py from what it actually finds in the
+## analysis/20_build_hydrology_docx.py from what it actually finds in the
 ## document. They were written out by hand until revision 7 and were wrong by
 ## then: the line still said nine tables and no figures after Table S10 and
 ## Figure S1 had been added.

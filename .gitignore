@@ -31,7 +31,6 @@ manuscript/*.pdf
 # build from figures/, so versioning them added 5.5 MB of new blobs per rebuild
 # for nothing. The markdown beside them stays tracked: it is what pandoc was
 # actually given, and it is small and diffable.
-manuscript/build_vzj/embed_*.png
 
 # --- DRAINMOD arm -------------------------------------------------------
 # Extends the rule above. The model is licensed software: its inputs, its
@@ -65,7 +64,7 @@ literature/
 # Documents and high-resolution rasters are rebuilt from the sources in
 # analysis/ by a single command, and every rebuild was adding a new
 # multi-megabyte blob to history. They are deliverables, not sources.
-#   .docx   analysis/20_build_vzj_docx.py, analysis/21_build_vzj_supplement_docx.py
+#   .docx   analysis/20_build_hydrology_docx.py
 # Figures stay tracked as PNG at 500 dpi: that is the submission format and the
 # thing you look at on the web. .tif and .eps are no longer produced at all and
 # are ignored so a stale local copy cannot be committed by accident.
@@ -74,10 +73,7 @@ literature/
 *.eps
 *.pdf
 
-# derived: rebuilt by analysis/22_assemble_submission.py
-submission/
-
-# derived: rebuilt by analysis/23_build_hydrology_docx.py
+# derived: rebuilt by analysis/20_build_hydrology_docx.py
 submission_hydrology/
 manuscript/build_hydrology/embed_*.png
 manuscript/build_hydrology/*.docx

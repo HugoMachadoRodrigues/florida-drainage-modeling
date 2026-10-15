@@ -25,8 +25,8 @@ set in about five and a half minutes.
 | 9 | `fig6_filter_sweep.png` | `analysis/16_figures.R` |
 
 The file stems are the names the figures had before they were renumbered, and
-they are deliberately unchanged. `analysis/20_build_vzj_docx.py` and
-`analysis/22_assemble_submission.py` both key on them, and renaming a stem breaks
+they are deliberately unchanged. `analysis/20_build_hydrology_docx.py` keys on
+them twice, for the embedded copies and for the package, and renaming a stem breaks
 figure placement without failing the build.
 
 ## Supplement
@@ -67,5 +67,5 @@ ACSESS requirement; MDPI asks for 600.
 
 The `.docx` builders do **not** embed these files directly: at 600 dpi the nine
 manuscript figures alone would carry the document past the journal's 10 MB
-limit. Each builder downsamples a copy into `manuscript/build_vzj/` and embeds
+limit. The builder downsamples a copy into `manuscript/build_hydrology/` and embeds
 that. The files here are the archival copies and the ones the journal is given.

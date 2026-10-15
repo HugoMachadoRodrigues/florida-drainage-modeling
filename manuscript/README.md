@@ -1,10 +1,10 @@
 # Manuscript
 
-`vzj_manuscript.md`: complete draft for *Vadose Zone Journal*, Original Article.
-Element order follows the ACSESS Style Manual ch. 1 and the current VZJ article
-requirements, both verified July 2026. The style template is Schaap et al.
-(2024), VZJ 23(6):e20377, which is also one of the six products evaluated, a fact
-the draft states plainly.
+`vzj_manuscript.md`: the complete draft, and the single source every built
+document comes from. The file keeps its name from the Vadose Zone Journal round
+it was written for; the live target is *Hydrology* (MDPI), an Article, and the
+Vadose Zone Journal build was retired on 14 October 2026. Element order now
+follows the MDPI template, whose own front and back matter the builder fills.
 
 Every number comes from the twenty scripts driven by `../run_all.R`; see
 `../docs/14-frozen-results.md`, which has authority over this text.
@@ -62,12 +62,12 @@ and the exact placeholders to fill.
 
 ## Word export
 
-`Machado_Golmohammadi_VZJ_submission.docx`: built by
-`../analysis/20_build_vzj_docx.py`, and the supplement by
-`../analysis/21_build_vzj_supplement_docx.py`. Both are a rebuild rather than a hand
-edit: change the markdown, re-run the script, or run `run_all()` and get the
-whole chain. `../analysis/22_assemble_submission.py` then gathers both documents,
-the thirteen figure files and a manifest into `../submission/`.
+`Hydrology_manuscript_Hugo_Golmar.docx`, its supplement and the cover letter are
+built by `../analysis/20_build_hydrology_docx.py`, which then gathers them with
+the thirteen figure files, a zip of the figures and a manifest into
+`../submission_hydrology/`. Every one is a rebuild rather than a hand edit:
+change the markdown, re-run the script, or run `run_all()` and get the whole
+chain.
 
 What the script does beyond format conversion:
 
@@ -124,7 +124,7 @@ and not the next can be traced rather than guessed at.
 
 `Hydrology_manuscript_Hugo_Golmar.docx` and
 `Hydrology_supplement_Hugo_Golmar.docx` are built by
-`analysis/23_build_hydrology_docx.py` from `vzj_manuscript.md`, not from a
+`analysis/20_build_hydrology_docx.py` from `vzj_manuscript.md`, not from a
 second source. Two authors, Hugo Rodrigues and Golmar Golmohammadi, one shared
 affiliation, Golmohammadi corresponding. What is authored for that version
 alone lives in `hydrology_frontmatter.md` and `hydrology_references.json`; both
