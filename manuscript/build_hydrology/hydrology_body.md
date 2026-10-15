@@ -129,7 +129,7 @@ than defended, and Section 3.8 reports the result across 19 definitions of the
 evaluated population. Figure 1 shows the profiles, the spodic horizons within them,
 and the textural range of the archive.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_hydrology/embed_studyarea_map.png){width=5.46in}
+![](manuscript/build_hydrology/embed_studyarea_map.png){width=5.46in}
 
 **Figure 1.** The evaluated population. (a) The 1,003 Florida profiles carrying a
 complete measured retention curve, with the 578 eligible profiles marked; the
@@ -164,7 +164,7 @@ benchmark.
 | POLARIS | Random forest (DSMART-HPC) | environmental covariates, SSURGO | 30 m | 577 |
 | ROSETTA 3 | Neural network, 1,000 bootstrap replicas | measured sand, silt, clay (R3H2) | point | 554 |
 | SOLUS100 + ROSETTA 3 | Tree ensemble feeding a neural network | covariates to particle size and bulk density, then R3H3 | 100 m | 459 |
-| Schaap et al. [40] | Neural network on machine-learned maps | SoilGrids+ property maps (R3H3) | 100 m, 7 depths | 552 |
+| Schaap et al. [26] | Neural network on machine-learned maps | SoilGrids+ property maps (R3H3) | 100 m, 7 depths | 552 |
 | gSSURGO ‡ | Not learned; curve reconstructed here | expert-delineated map unit components | polygon | 309 |
 | CoGTF † | Random forest | environmental covariates, global | 1 km | 553 |
 
@@ -175,7 +175,7 @@ after screening are in Supplementary Table S1 and in Table 3.
 
 **Artificial neural network ensembles.** ROSETTA 3 [2] is a
 neural network calibrated on 1,000 bootstrap replicas, applied here to measured
-sand, silt and clay. Schaap et al. [40] apply the same network to the
+sand, silt and clay. Schaap et al. [26] apply the same network to the
 machine-learned property maps of Ramcharan et al. [6].
 
 **Tree ensembles.** POLARIS [3] applies random forests within
@@ -185,7 +185,7 @@ from environmental covariates with tree-based learners, which are then passed to
 ROSETTA 3. CoGTF [4] predicts retention parameters directly
 from environmental covariates with random forests.
 
-**Survey-derived, curve reconstructed.** gSSURGO [26]
+**Survey-derived, curve reconstructed.** gSSURGO [27]
 supplies expert-delineated map unit components with no hydraulic parameters. Its
 curve was solved here from the saturated water content together with water contents at
 33 and 1500 kPa. No anchor lies between saturation and 336 cm, which is the
@@ -200,7 +200,7 @@ hierarchy selects its member from the covariates available, and re-querying the
 interface and recording the returned model code shows that the standalone arm ran
 as R3H2, the particle-size-only member, on 5,883 of 5,951 layers, because measured
 bulk density is finite in 0 of 6,008 records. The SOLUS100 arm supplies bulk
-density and so ran as R3H3, the member on which the Schaap et al. [40] maps are
+density and so ran as R3H3, the member on which the Schaap et al. [26] maps are
 also built (Table 1). What is supplied therefore also fixes which member responds, and
 the two cannot be separated in this design. And the
 Florida observations lie inside the CoGTF training block, so CoGTF is not treated
@@ -223,11 +223,11 @@ above the datum under hydrostatic equilibrium is θ evaluated at suction *h* = *
 $$V(d)=\int_{0}^{d}\left[\theta_{s}(y)-\theta\!\left(y,\;h=d-y\right)\right]\mathrm{d}y$$
 
 This is the hydrostatic, drained-to-equilibrium relation used by field-scale
-drainage models [27] and treated analytically for layered profiles by
-Xiao et al. [41]. Because suction above a hydrostatic water table equals height
+drainage models [28] and treated analytically for layered profiles by
+Xiao et al. [29]. Because suction above a hydrostatic water table equals height
 above it, an error in the retention curve appears directly as an error in depth.
 It was evaluated on a 1 cm grid with water contents following the Mualem
-constraint *m* = 1 − 1/*n* [28,29].
+constraint *m* = 1 − 1/*n* [30,31].
 
 The evaluated target is
 
@@ -248,7 +248,7 @@ of the layers into a column, hydrostatic integration, and the level set above. W
 therefore refer throughout to the **reference** *D*~1~, or to
 measurement-derived *D*~1~, and never to an observed *D*~1~. The relation is an
 equilibrium construct and therefore an upper bound on what a falling water table
-releases in finite time [30,31]. Applying the identical
+releases in finite time [32,33]. Applying the identical
 construct to measurements and to predictions makes the comparison internally
 consistent; it does not make either side a field observation.
 
@@ -285,7 +285,7 @@ and no product under test reaches a debiased efficiency of zero on either.
 
 Horizon-scale error is the bias in water content, prediction minus measurement,
 averaged over the 30, 45 and 60 cm heads, the interval a shallow water table traverses. Horizons are
-stratified by USDA designation [32].
+stratified by USDA designation [34].
 
 The spodic comparison is made within profiles, against the eluvial E horizon
 immediately above, which controls for site, parent material, climate and
@@ -402,7 +402,7 @@ transformed before a variogram is estimated. That would be the wrong repair here
 the reference is the one series already close to symmetric, and a logarithm makes
 it worse, while the five products under test stay right-skewed after one
 (Supplementary Table S13). The heavy tails are handled instead by the robust
-estimator of Cressie and Hawkins [42], which replaces the mean square
+estimator of Cressie and Hawkins [35], which replaces the mean square
 difference by
 
 $$\bar{\gamma}(h)=\frac{1}{2}\left[\frac{1}{N(h)}\sum_{i=1}^{N(h)}
@@ -422,7 +422,7 @@ site? Zero means it does not.
 **The three criteria are linked, and the link sets a ceiling.** For a prediction
 from which the mean offset has been removed, the Nash-Sutcliffe efficiency can be
 written as a function of the Pearson correlation *r* and the untrimmed
-dispersion ratio γ alone. This follows established decompositions of model efficiency [33–35] and is used here as a diagnostic rather
+dispersion ratio γ alone. This follows established decompositions of model efficiency [36–38] and is used here as a diagnostic rather
 than offered as a result. Maximizing over the affine rescalings available to a
 user, which have non-negative slope and therefore γ ≥ 0, gives the largest
 efficiency any such rescaling could attain:
@@ -515,9 +515,9 @@ population rests on.
 
 ### 2.7. Software and Reproducibility
 
-All computation is in R 4.6.1 [36], using base packages and, for
+All computation is in R 4.6.1 [39], using base packages and, for
 the Florida outline and the land mask of the kriging grid, the contributed
-package maps 3.4.3 [37]; the platform of record is given with
+package maps 3.4.3 [40]; the platform of record is given with
 the code. Every derived quantity has a producing
 script, and a record of the population, filters, sampling unit and
 interval attaching to each reported number is held with the code. The
@@ -537,7 +537,7 @@ measurements fall steeply between 30 and 60 cm, from a median water content of
 0.339 to 0.187 cm^3^ cm^-3^, which is the interval a shallow water table
 traverses.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_hydrology/embed_fig1_retention_bias.png){width=5.46in}
+![](manuscript/build_hydrology/embed_fig1_retention_bias.png){width=5.46in}
 
 **Figure 2.** Water retention and prediction bias over the 4,077 measured layers
 containing at least 85% sand, each product on its own layers after the parameter
@@ -591,7 +591,7 @@ of 279 for POLARIS, 83% of 145 for gSSURGO, 67% of 279 for ROSETTA 3, 81% of 278
 for SOLUS100 with ROSETTA 3, 86% of 176 for Schaap et al., and 89% of 269 for
 CoGTF.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_hydrology/embed_fig2_bh_horizon.png){width=5.46in}
+![](manuscript/build_hydrology/embed_fig2_bh_horizon.png){width=5.46in}
 
 **Figure 3.** Within-profile comparison of the spodic Bh horizon against the
 eluvial E horizon directly above it. Each arrow runs from the median bias at E to
@@ -659,7 +659,7 @@ imply the other. The median error spans 18 cm across the six products, while amo
 five under test only gSSURGO has a rank correlation distinguishable from zero,
 and that one is negative. Table 3 gives the four criteria in full.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_hydrology/embed_fig3_agreement_vs_discrimination.png){width=5.46in}
+![](manuscript/build_hydrology/embed_fig3_agreement_vs_discrimination.png){width=5.46in}
 
 **Figure 4.** Regional agreement against discrimination for *D*~1~, the water-table
 depth releasing 1 cm of water, over the eligible profiles. Symbols are the median
@@ -705,7 +705,7 @@ detectable inverse association, which is worse than carrying no information.
 Fitted slopes are 0.01 or smaller in absolute value for the four, and −0.10 for
 gSSURGO.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_hydrology/embed_fig4_discrimination.png){width=5.46in}
+![](manuscript/build_hydrology/embed_fig4_discrimination.png){width=5.46in}
 
 **Figure 5.** Predicted against reference *D*~1~, one panel per product, over all
 eligible profiles for which that product supplies complete parameters after
@@ -760,7 +760,7 @@ nearly the same two scales, 16 km and 366 km, over a nugget of only 7% of its si
 the third is SOLUS100 with ROSETTA 3, at 9 and 313 km. The other four products
 under test are each fitted by a single structure: they have nothing to nest.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_hydrology/embed_variograms.png){width=5.46in}
+![](manuscript/build_hydrology/embed_variograms.png){width=5.46in}
 
 **Figure 6.** Semi-variograms of the water-release depth *D*~1~ over lags to
 400 km, on great-circle distances, with lag classes narrow near the origin
@@ -794,7 +794,7 @@ improvement, because both correlate negatively with the kriged reference map, at
 worse than a flat one for a user choosing between two fields, because it
 substitutes confident misdirection for an honest absence of information.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_hydrology/embed_kriged_maps.png){width=5.46in}
+![](manuscript/build_hydrology/embed_kriged_maps.png){width=5.46in}
 
 **Figure 7.** Ordinary kriging of the water-release depth over Florida, each series
 interpolated on its own fitted variogram from the locations where that series is
@@ -880,7 +880,7 @@ inherited from the deep increments: over non-overlapping intervals ROSETTA 3
 goes from 0.03 for 0 to 30 cm to 0.55 for 90 to 120 cm, and in the upper 30 cm no
 product under test has skill at any target while the benchmark holds 0.70.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_hydrology/embed_fig5_target_family.png){width=5.46in}
+![](manuscript/build_hydrology/embed_fig5_target_family.png){width=5.46in}
 
 **Figure 8.** Correlation with the reference values for the drained volume taken at
 four water-table depths. (a) Spearman rank correlation as computed. (b) Pearson
@@ -946,7 +946,7 @@ covariate set, since a product not driven by texture is unaffected by the same
 restriction. The sample changes with the setting by construction, from 989
 profiles to 312.
 
-![](/Users/rodrigues.h/Documents/florida-drainage-modeling/manuscript/build_hydrology/embed_fig6_filter_sweep.png){width=5.46in}
+![](manuscript/build_hydrology/embed_fig6_filter_sweep.png){width=5.46in}
 
 **Figure 9.** Trimmed dispersion ratio against the sand threshold defining the
 evaluated population, for the unfiltered population and for each threshold at the
@@ -1134,7 +1134,7 @@ than replace them.
 
 **The reference is laboratory retention, not field behavior.** Determinations on
 small or repacked cores are known to misstate near-saturated behavior in
-structured field soils [38,39], and *D*~1~
+structured field soils [41,42], and *D*~1~
 as computed is an equilibrium quantity describing the drying branch only. No
 field validation was performed and none is claimed: the state monitoring network
 was screened and 2 of 68 candidate wells met the geometric and land-cover
@@ -1235,7 +1235,7 @@ https://github.com/HugoMachadoRodrigues/florida-drainage-modeling on acceptance,
 and are available from the author before then; the GSHP extract is
 redistributed there under that license with attribution to its authors. Product
 extractions rely on POLARIS v1.0, gSSURGO via Soil Data Access, the ROSETTA 3
-interface, SOLUS100, CoGTF and the maps of Schaap et al. [40]. The endpoint of
+interface, SOLUS100, CoGTF and the maps of Schaap et al. [26]. The endpoint of
 each, the unit conversion it requires and the rule matching a measured horizon to
 its native depth interval are given in `analysis/00_acquire_products.R`. That
 script also re-fetches from the endpoints and compares what it retrieves against
@@ -1320,9 +1320,13 @@ The following abbreviations are used in this manuscript:
 
 ⟦REF⟧Soil Science Division Staff. *Soil Survey Manual*; Ditzler, C., Scheffe, K., Monger, H.C., Eds.; USDA Handbook No. 18; U.S. Department of Agriculture: Washington, DC, USA, 2017.
 
+⟦REF⟧Schaap, M.G.; Zhang, Y.; Rasmussen, C. Soil hydraulic property maps for the contiguous United States at 100-m resolution and seven depths: Code design and preliminary results. *Vadose Zone J.* 2024, 23, e20377.
+
 ⟦REF⟧Soil Survey Staff. Gridded Soil Survey Geographic (gSSURGO) Database for the Conterminous United States; USDA Natural Resources Conservation Service. Available online: https://sdmdataaccess.nrcs.usda.gov/ (accessed on 25 July 2026).
 
 ⟦REF⟧Skaggs, R.W. *A Water Management Model for Artificially Drained Soils*; Technical Bulletin No. 267; North Carolina Agricultural Research Service: Raleigh, NC, USA, 1980.
+
+⟦REF⟧Xiao, X.; Xu, X.; Huang, G. Analytical expressions of drainable and fillable porosity for layered soils under shallow groundwater environments. *Water Resour. Res.* 2022, 58, e2021WR030682.
 
 ⟦REF⟧Mualem, Y. A new model for predicting the hydraulic conductivity of unsaturated porous media. *Water Resour. Res.* 1976, 12, 513–522.
 
@@ -1333,6 +1337,8 @@ The following abbreviations are used in this manuscript:
 ⟦REF⟧Nachabe, M.H. Analytical expressions for transient specific yield and shallow water table drainage. *Water Resour. Res.* 2002, 38, 1193.
 
 ⟦REF⟧Soil Survey Staff. *Keys to Soil Taxonomy*, 13th ed.; USDA Natural Resources Conservation Service: Washington, DC, USA, 2022.
+
+⟦REF⟧Cressie, N.; Hawkins, D.M. Robust estimation of the variogram: I. *Math. Geol.* 1980, 12, 115–125.
 
 ⟦REF⟧Gupta, H.V.; Kling, H.; Yilmaz, K.K.; Martinez, G.F. Decomposition of the mean squared error and NSE performance criteria: Implications for improving hydrological modelling. *J. Hydrol.* 2009, 377, 80–91.
 
@@ -1347,9 +1353,3 @@ The following abbreviations are used in this manuscript:
 ⟦REF⟧Fatichi, S.; Or, D.; Walko, R.; Vereecken, H.; Young, M.H.; Ghezzehei, T.A.; Hengl, T.; Kollet, S.; Agam, N.; Avissar, R. Soil structure is an important omission in Earth System Models. *Nat. Commun.* 2020, 11, 522.
 
 ⟦REF⟧Lehmann, P.; Bickel, S.; Wei, Z.; Or, D. Physical constraints for improved soil hydraulic parameter estimation by pedotransfer functions. *Water Resour. Res.* 2020, 56, e2019WR025963.
-
-⟦REF⟧Schaap, M.G.; Zhang, Y.; Rasmussen, C. Soil hydraulic property maps for the contiguous United States at 100-m resolution and seven depths: Code design and preliminary results. *Vadose Zone J.* 2024, 23, e20377.
-
-⟦REF⟧Xiao, X.; Xu, X.; Huang, G. Analytical expressions of drainable and fillable porosity for layered soils under shallow groundwater environments. *Water Resour. Res.* 2022, 58, e2021WR030682.
-
-⟦REF⟧Cressie, N.; Hawkins, D.M. Robust estimation of the variogram: I. *Math. Geol.* 1980, 12, 115–125.

@@ -8,9 +8,9 @@ manuscript rather than citing R by year alone.
 |---|---|
 | R version | R version 4.6.1 (2026-06-24) |
 | Platform | aarch64-apple-darwin23 |
-| Running under | macOS Tahoe 26.6.2 |
+| Running under | macOS Golden Gate 27.0.1 |
 | BLAS | libRblas.0.dylib |
-| Recorded | 2026-09-01 |
+| Recorded | 2026-10-14 |
 
 Base and recommended packages, plus one contributed package: `maps` supplies
 the Florida outline of Figs. 1, 6, 7 and S1 and the land mask of the kriging

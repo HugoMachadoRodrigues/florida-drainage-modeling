@@ -15,11 +15,11 @@ no more information than predicting the population mean at every site.
 
 | file | what it is |
 |---|---|
-| [`manuscript/vzj_manuscript.md`](manuscript/vzj_manuscript.md) | the manuscript. Edit this, never the .docx |
+| [`manuscript/manuscript.md`](manuscript/manuscript.md) | the manuscript. Edit this, never the .docx |
 | `submission_hydrology/Hydrology_manuscript_Hugo_Golmar.docx` | the submission file, generated from the Hydrology template |
 | [`docs/14-frozen-results.md`](docs/14-frozen-results.md) | **the contract.** Every number the manuscript may assert, with its script, population, sampling unit and interval, the sentence it licenses and the sentence it forbids |
-| [`manuscript/vzj_supplement.md`](manuscript/vzj_supplement.md) | the supplement, Text S1, Tables S1 to S13 and Figure S1, generated end to end by script |
-| `submission_hydrology/` | the same paper fitted to the *Hydrology* (MDPI) template, derived from the same source by `analysis/23_build_hydrology_docx.py`. Derived; rebuild rather than edit |
+| [`manuscript/supplement.md`](manuscript/supplement.md) | the supplement, Text S1, Tables S1 to S13 and Figure S1, generated end to end by script |
+| `submission_hydrology/` | the same paper fitted to the *Hydrology* (MDPI) template, derived from the same source by `analysis/20_build_hydrology_docx.py`. Derived; rebuild rather than edit |
 
 If a number in the manuscript disagrees with `docs/14`, the manuscript is wrong.
 
@@ -32,16 +32,18 @@ missing. Then:
 ```r
 source("run_all.R")
 run_all(dry = TRUE)   # see the plan, touch nothing
-run_all()             # about six minutes end to end, all 23 steps
+run_all()             # about five minutes end to end, all 20 steps
 ```
 
 `run_all()` takes `to =` to stop after a named step, `only =` to run one, and
-`docs = FALSE` to skip the two Word builds. It reports which step failed and how
+`docs = FALSE` to skip the document build. It reports which step failed and how
 to rerun it alone.
 
 To drive it by hand instead, run from the repository root. **The number in front
-of each script is its position in the chain.** Run them in ascending order and
-the dependencies are satisfied by construction:
+of each script is its position in the chain**, with one exception written out
+below: `15` is numbered where it belongs in the argument and must run after
+`18`, which is the order `run_all()` uses. Run them as listed and the
+dependencies are satisfied:
 
 ```bash
 Rscript analysis/01_final_sandy_analysis.R          # the population, retention bias per head
@@ -58,16 +60,16 @@ Rscript analysis/11_shape_mediation.R               # the P60 shape adjustment
 Rscript analysis/12_where_the_error_sits.R          # depth-band attribution and horizon-to-profile coupling
 Rscript analysis/13_functional_evaluation_metrics.R # IMD, MRE, class shares
 Rscript analysis/14_spatial_structure.R             # variograms, nested model, kriging
-Rscript analysis/15_vzj_supplement.R                # Text S1, Tables S1 to S13
 Rscript analysis/16_figures.R                       # Figures 2 to 5, 8, 9
 Rscript analysis/17_study_area_figures.R            # Figure 1, inventory, sample cascade
 Rscript analysis/18_study_area_sensitivity.R        # Figure S1, the CELL sweep
+Rscript analysis/15_supplement.R                    # Text S1, Tables S1 to S13; after 18
 Rscript analysis/19_record_environment.R            # docs/environment.md
 python3 analysis/20_build_hydrology_docx.py        # every document, into submission_hydrology/
 ```
 
-Step `23` is the only one that writes for a second journal. It reads the same
-`manuscript/vzj_manuscript.md`, so no number can differ between the two
+Step `20` is the only one that writes a document. It reads the same
+`manuscript/manuscript.md`, so no number can differ between the two
 versions, and takes what MDPI asks for and the ACSESS template does not from
 two small files: `manuscript/hydrology_frontmatter.md` (the 200-word abstract
 and the keywords) and `manuscript/hydrology_references.json` (the list in MDPI
@@ -91,9 +93,11 @@ fetch moves gigabytes.
 `01` defines the population, so everything follows it; `02` writes
 `data/d1_corrected.rds`, which everything downstream propagates; `04` must
 precede `05`, which reads its measured texture covariates; and `15` must follow
-every script whose object it tabulates. Scripts `16` to `18` only read stored
-objects and write figures, so they can be run at any time, in any order. Run one
-of them inside RStudio and each figure appears in the Plots pane before it is
+every script whose object it tabulates, which includes `18`: it reads
+`data/study_area_sensitivity.rds`, so `15` runs after `18` and not at its
+numbered position. Scripts `16` to `18` only read stored objects and write
+figures, so those three can be run in any order among themselves. Run one of
+them inside RStudio and each figure appears in the Plots pane before it is
 written.
 
 Every script resolves paths from `FDM_ROOT`, defaulting to the working
@@ -150,7 +154,7 @@ agree on every profile except the one the guard corrected.
 |---|---|---|
 | `analysis/` | everything that produces a number in the manuscript | yes |
 | `manuscript/` | the current submission and its source | yes |
-| `figures/` | every figure as PNG at 500 dpi, with the script that draws it | yes |
+| `figures/` | every figure as PNG at 600 dpi, with the script that draws it | yes |
 | `data/` | the measured extract and the derived per-profile and per-layer results | yes |
 | `data-raw/` | the per-point cache of product queries, rebuilt by `analysis/00` | no |
 | `docs/` | the contract, and the record of how the design was arrived at | yes |

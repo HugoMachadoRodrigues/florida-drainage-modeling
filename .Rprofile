@@ -14,15 +14,21 @@ local({
 
   need_r  <- c("maps")                       # everything else is base R
   miss_r  <- need_r[!vapply(need_r, requireNamespace, logical(1), quietly = TRUE)]
-  need_x  <- c(pandoc = "the two Word builders",
-               python3 = "the TIFF conversion",
+  need_x  <- c(pandoc = "the document builder",
+               python3 = "the document builder",
                soffice = "the supplement page count")
+  need_py <- c(PIL = "downsampling the embedded figures and stamping their dpi",
+               pypdf = "counting the supplement's pages")
+  miss_py <- if (nzchar(Sys.which("python3")))
+    need_py[vapply(names(need_py), function(m)
+      system2("python3", c("-I", "-c", shQuote(paste0("import ", m))),
+              stdout = FALSE, stderr = FALSE) != 0L, logical(1))] else character()
   miss_x  <- need_x[!nzchar(Sys.which(names(need_x)))]
 
   hdr <- function(s) cat("\n", s, "\n", strrep("-", nchar(s)), "\n", sep = "")
   hdr("florida-drainage-modeling")
   cat("Evaluation of six soil hydraulic products against water-release depth\n")
-  cat("in Florida sands. Machado and Golmohammadi, Vadose Zone Journal.\n")
+  cat("in Florida sands. Rodrigues and Golmohammadi, Hydrology (MDPI).\n")
   cat("\nroot   ", root, "\n", sep = "")
   cat("R      ", R.version.string, "\n", sep = "")
 
@@ -32,7 +38,11 @@ local({
   if (length(miss_x))
     cat("\nMISSING COMMAND LINE TOOLS, only needed for the listed step:\n",
         paste0("  ", names(miss_x), "  ", miss_x, collapse = "\n"), "\n", sep = "")
-  if (!length(miss_r) && !length(miss_x))
+  if (length(miss_py))
+    cat("\nMISSING PYTHON PACKAGES, only needed by the document builder:\n",
+        paste0("  ", names(miss_py), "  ", miss_py, collapse = "\n"),
+        "\n  python3 -m pip install ", paste(names(miss_py), collapse = " "), "\n", sep = "")
+  if (!length(miss_r) && !length(miss_x) && !length(miss_py))
     cat("\nall dependencies present\n")
 
   cat("\nto reproduce everything:  source(\"run_all.R\")")

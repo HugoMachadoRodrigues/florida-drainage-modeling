@@ -37,8 +37,10 @@
 ##  with gamma(0) = 0. The practical range of a component is sqrt(3) a.
 ##
 ##  The nested form matters. Fitted with one structure the reference reads as
-##  74% nugget; fitted with two it is 38%, because half of what the single
-##  structure called nugget is a real component with a range near 17 km.
+##  48% nugget; fitted with two it is 38%, because a seventh of what the single
+##  structure called nugget is a real component with a range near 17 km. The
+##  figures printed below are computed, not copied from this header, which said
+##  74% and a half until 14 October 2026.
 ##
 ##  ---------------------------------------------------------------------------
 ##  HOW TO READ THE MAPS
@@ -248,10 +250,12 @@ for (i in seq_len(nrow(VG))) { z <- VG[i, ]
               z$series, z$model, z$nugget, z$sill, z$nugget_ratio, z$range1,
               ifelse(is.na(z$range2), "-", sprintf("%.0fkm", z$range2)),
               z$r2, z$sill_ratio)) }
-cat("\n  The nested form is selected for exactly two series, and they are the two\n")
-cat("  that carry real structure: the reference and the in-domain benchmark. Both\n")
-cat("  resolve a short component near 17 km and a long one near 370 km. The five\n")
-cat("  products under test have nothing to nest.\n")
+cat(sprintf("\n  The nested form is selected for %d of the seven series: %s.\n",
+            sum(VG$model == "nested"), paste(VG$series[VG$model == "nested"], collapse = ", ")))
+cat("  The reference and the in-domain benchmark both resolve a short component\n")
+cat("  near 17 km and a long one near 370 km; SOLUS100 with ROSETTA 3 nests at 9\n")
+cat("  and 313 km in a sill that is 1.0% of the reference, which is structure\n")
+cat("  without magnitude. The other four under test have nothing to nest.\n")
 cat(sprintf("\n  Fitted with one structure the reference reads as %.0f%% nugget; fitted with\n",
             100 * VE$reference$single$p[1] / sill_of(VE$reference$single$p)))
 cat(sprintf("  two it is %.0f%%. Half of what the single structure called nugget is a\n",

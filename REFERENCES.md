@@ -258,7 +258,7 @@ geoscience applications. *Earth System Science Data*, **13**(4), 1593–1612.
 ## Self-citation
 
 This work is downstream of Paper 1, the benchmark held in this repository as
-[`manuscript/vzj_manuscript.md`](manuscript/vzj_manuscript.md), which established
+[`manuscript/manuscript.md`](manuscript/manuscript.md), which established
 that six published soil hydraulic products reproduce the regional median
 water-release depth in Florida sands without preserving either the dispersion
 among sites or their ordering, and that at that target none beats a constant

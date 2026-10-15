@@ -27,7 +27,7 @@ DRAINMOD*EULA*.rtf
 manuscript/build/
 manuscript/*.pdf
 
-# The downsampled copies the two .docx builders embed. Regenerated on every
+# The downsampled copies the .docx builder embeds. Regenerated on every
 # build from figures/, so versioning them added 5.5 MB of new blobs per rebuild
 # for nothing. The markdown beside them stays tracked: it is what pandoc was
 # actually given, and it is small and diffable.
@@ -65,7 +65,7 @@ literature/
 # analysis/ by a single command, and every rebuild was adding a new
 # multi-megabyte blob to history. They are deliverables, not sources.
 #   .docx   analysis/20_build_hydrology_docx.py
-# Figures stay tracked as PNG at 500 dpi: that is the submission format and the
+# Figures stay tracked as PNG at 600 dpi: that is the submission format and the
 # thing you look at on the web. .tif and .eps are no longer produced at all and
 # are ignored so a stale local copy cannot be committed by accident.
 *.docx

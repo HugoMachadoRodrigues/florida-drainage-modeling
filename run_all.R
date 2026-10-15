@@ -11,8 +11,8 @@
 ##   final_sandy_analysis  ->  everything, it defines the population
 ##   screen_and_d1         ->  everything propagated, it writes d1_corrected.rds
 ##   target_family         ->  release_threshold, which reads its texture covariates
-##   study_area_sensitivity -> vzj_supplement, which reads its cell sweep
-## and vzj_supplement must come after every script that writes an object it
+##   study_area_sensitivity -> supplement, which reads its cell sweep
+## and supplement must come after every script that writes an object it
 ## reads. It sat fourteenth until 14 October 2026, three places ahead of the
 ## cell sweep it reads, so every run until then built the supplement from the
 ## previous run's object. No number moved, because that object was stable, but
@@ -68,7 +68,7 @@ STEPS <- list(
        what = "Figure 1, plus the inventory and the sample cascade"),
   list(id = "cellsweep",    cmd = "analysis/18_study_area_sensitivity.R",
        what = "Figure S1: whether Fig. 1b depends on CELL and MIN_IN_CELL"),
-  list(id = "supplement",   cmd = "analysis/15_vzj_supplement.R",
+  list(id = "supplement",   cmd = "analysis/15_supplement.R",
        what = "Text S1 and Supplementary Tables S1 to S13"),
   list(id = "environment",  cmd = "analysis/19_record_environment.R",
        what = "docs/environment.md, the R version and platform of record"),
@@ -96,8 +96,19 @@ run_all <- function(dry = FALSE, to = NULL, only = NULL, docs = TRUE, quiet = FA
   cat("\n")
   t0 <- proc.time()[3]; failed <- character(0)
   for (s in sel) {
-    miss <- if (!is.null(s$doc) && !nzchar(Sys.which("pandoc")))
-              "pandoc is not installed" else NULL
+    ## The document step needs more than pandoc: it downsamples the embedded
+    ## figures and stamps their dpi with PIL, and counts the supplement's pages
+    ## with pypdf. Testing pandoc alone made a clone without those two report
+    ## FAIL with a Python traceback where a SKIP was intended.
+    miss <- if (!is.null(s$doc)) {
+      want <- c(pandoc = !nzchar(Sys.which("pandoc")))
+      if (nzchar(Sys.which("python3")))
+        for (m in c("PIL", "pypdf"))
+          want[m] <- system2("python3", c("-I", "-c", shQuote(paste0("import ", m))),
+                             stdout = FALSE, stderr = FALSE) != 0L
+      if (any(want)) paste(names(want)[want], collapse = ", ") else NULL
+    } else NULL
+    if (!is.null(miss)) miss <- paste(miss, "not installed")
     if (!is.null(miss)) {
       cat(sprintf("  SKIP  %-13s %s\n", s$id, miss)); next
     }

@@ -90,8 +90,10 @@ Subsets, each used only where required:
 | common to all six | 78 after the screen, 84 before | main-text Table 4, a confirmation and never the headline |
 | per product | 228–577 | coverage differs; comparisons paired within product |
 
-Product coverage: POLARIS 577, ROSETTA 3 554, CoGTF 553, SOLUS100+R3 459,
-gSSURGO 309, Schaap 228.
+Product coverage, **before** the screen, as Table 1 reports it: POLARIS 577,
+ROSETTA 3 554, CoGTF 553, SOLUS100+R3 459, gSSURGO 309, Schaap 552. After the
+screen: 573, 554, 553, 459, 289, 228. The pre-screen list carried Schaap's
+post-screen 228 until 14 October 2026.
 
 > **Allowed** "578 profiles in which at least 70% of measured layers contained
 > ≥85% sand." / "Coverage differed among products, so every comparison was
@@ -341,7 +343,8 @@ in Supplementary Table S4, nowhere else.
 0.5 cm⁻¹, maximum 4.09e10) and 1,154 Schaap nodata sentinels. An earlier audit
 quoted 33 for gSSURGO; that counted α above 1 cm⁻¹, not the screen's 0.5 bound.
 Profiles common to all six products **after** the screen: 78; before it, 84.
-Table 1 reports pre-screen coverage, Table 5 post-screen, and the text says so.
+Table 1 reports pre-screen coverage, Table 3 and Supplementary Table S1 the
+post-screen counts, and the text says so. There is no Table 5.
 
 **ROSETTA member.** `model_code` is 2, the texture-only member, in 5,883 of 5,951
 layers; 3 in 29 and −1 in 39. Measured bulk density is finite in **0 of 6,008**
@@ -768,9 +771,12 @@ descriptive block and the percentage-bin analysis.
 >
 > **Forbidden** reporting a variogram fitted without a nugget. Forced through the
 > origin the reference reads as a 14 km range; with a nugget and a nested model
-> it is 38% nugget over components at 17 km and 363 km, and half of what the
-> single structure called nugget is the short component. Both earlier numbers
-> were artefacts of the model form.
+> it is 38% nugget over components at 17 km and 363 km, and a seventh of what
+> the single structure called nugget is the short component. Both earlier
+> numbers were artefacts of the model form. Corrected 14 October 2026: this
+> clause said "half", and the single-structure fit said "74% nugget", against a
+> stored fit of 48.3% single and 37.8% nested, so the short component is
+> 15.0% of the single nugget. The manuscript always said a seventh.
 >
 > **Forbidden** reading the spread of a kriged map as a merit on its own. Kriging
 > shrinks toward the local mean in proportion to the nugget, so spread rewards a
@@ -820,8 +826,8 @@ same standing, and the difference matters when the choices are questioned.
 
 | constant | value | basis |
 |---|---|---|
-| `SAND_LAYER` | 85 % sand | external. The USDA sand class boundary, `sand >= 85 & silt + 1.5 clay < 15`, coded in `analysis/15_vzj_supplement.R`. Our filter uses only the first half of the rule, so it admits some loamy sands, and Table S2 therefore also reports the strict USDA class |
-| `SAND_FRAC` | 0.70 of layers | convention, but swept. `analysis/03_population_sensitivity.R` crosses seven sand thresholds with three fractions, 19 population definitions. CoGTF holds trimmed gamma 0.696 to 0.728 and rho 0.718 to 0.746 at every one; ROSETTA 3 falls 0.396 to 0.056 and 0.211 to 0.043 |
+| `SAND_LAYER` | 85 % sand | external. The USDA sand class boundary, `sand >= 85 & silt + 1.5 clay < 15`, coded in `analysis/15_supplement.R`. Our filter uses only the first half of the rule, so it admits some loamy sands, and Table S2 therefore also reports the strict USDA class |
+| `SAND_FRAC` | 0.70 of layers | convention, but swept. `analysis/03_population_sensitivity.R` crosses six sand thresholds with three fractions and adds the unfiltered population, 19 definitions in all. CoGTF holds trimmed gamma 0.696 to 0.728 and rho 0.718 to 0.746 at every one; ROSETTA 3 falls 0.396 to 0.056 and 0.211 to 0.043 |
 | `MIN_LAYERS` | 2 | structural. A one-layer profile has no vertical structure for a layered hydrostatic integral. Costs 11 of 1,003 profiles |
 | `CELL` | 0.50 degrees | display only, swept below |
 | `MIN_IN_CELL` | 5 profiles | display only, swept below |
@@ -863,7 +869,7 @@ constant; they are legibility choices for one panel and are defended as such.
 
 ### Figure format, changed at revision 7
 
-Every figure is **PNG at 500 dpi** and is written in no other format. EPS and
+Every figure is **PNG at 600 dpi** and is written in no other format. EPS and
 TIFF are gone, and each figure script deletes any stale copy of its own outputs
 in those formats on every run. The sensitivity sweep became **Supplementary
 Figure S1**, placed by marker substitution in `20_build_hydrology_docx.py`
@@ -871,7 +877,7 @@ rather than by the first-mention search the manuscript builder uses.
 
 `figures/README.md` maps every file to the script that draws it.
 
-> **Forbidden** embedding the 500 dpi files directly in either `.docx`: the nine
+> **Forbidden** embedding the 600 dpi files directly in the `.docx`: the nine
 > manuscript figures alone carry the document past the journal's 10 MB limit.
 > The builder downsamples a copy into `manuscript/build_hydrology/` at 2,600 px and
 > embed that. The files in `figures/` are the archival copies and the ones the
@@ -889,7 +895,7 @@ three scripts: `16_figures.R` draws 2 to 5, 8 and 9; `17_study_area_figures.R` d
 > **Forbidden** citing a figure by its file stem. `fig5_target_family.png` is
 > Figure 8 and `fig6_filter_sweep.png` is Figure 9; the stems are the names those
 > figures had before two renumberings and are deliberately unchanged, because
-> both builders key on them.
+> the builder keys on them.
 
 ### Figure numbering, changed at revision 6
 
@@ -901,7 +907,7 @@ original stems, `fig1_` to `fig6_`; the renumbering lives in the `FIG_FILES` map
 of `20_build_hydrology_docx.py`, which the package reuses.
 
 > **Forbidden** citing a figure by its file stem, and changing the stems: the
-> stems are what the two builders key on, and renaming them silently breaks the
+> stems are what the builder keys on, and renaming them silently breaks the
 > placement without failing the build.
 
 ## Scripts
@@ -925,7 +931,7 @@ All paths are relative to the repository root and every script is run from there
 | `analysis/07_efficiency_ceiling.R` | the identity, the per-product ceiling and the calibration diagnostic |
 | `analysis/04_target_family.R` | V(30/60/90/120) with the texture control |
 | `analysis/06_band_and_recalibration.R` | component-clustered sup-t band, cross-validated recalibration |
-| `analysis/15_vzj_supplement.R` | Text S1 and supplementary tables S1 to S8 |
+| `analysis/15_supplement.R` | Text S1 and supplementary tables S1 to S8 |
 | `analysis/16_figures.R` | the six figures |
 | `analysis/17_study_area_figures.R` | the study area map, the sample inventory and the cascade |
 | `analysis/18_study_area_sensitivity.R` | whether the occurrence panel depends on CELL and MIN_IN_CELL |

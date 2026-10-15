@@ -1,6 +1,6 @@
 # Manuscript
 
-`vzj_manuscript.md`: the complete draft, and the single source every built
+`manuscript.md`: the complete draft, and the single source every built
 document comes from. The file keeps its name from the Vadose Zone Journal round
 it was written for; the live target is *Hydrology* (MDPI), an Article, and the
 Vadose Zone Journal build was retired on 14 October 2026. Element order now
@@ -124,7 +124,7 @@ and not the next can be traced rather than guessed at.
 
 `Hydrology_manuscript_Hugo_Golmar.docx` and
 `Hydrology_supplement_Hugo_Golmar.docx` are built by
-`analysis/20_build_hydrology_docx.py` from `vzj_manuscript.md`, not from a
+`analysis/20_build_hydrology_docx.py` from `manuscript.md`, not from a
 second source. Two authors, Hugo Rodrigues and Golmar Golmohammadi, one shared
 affiliation, Golmohammadi corresponding. What is authored for that version
 alone lives in `hydrology_frontmatter.md` and `hydrology_references.json`; both

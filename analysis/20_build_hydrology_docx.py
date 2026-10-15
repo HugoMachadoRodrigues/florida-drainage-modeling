@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the Hydrology (MDPI) submission from the same source as the VZJ one.
 
-The manuscript is written once, in manuscript/vzj_manuscript.md. This script
+The manuscript is written once, in manuscript/manuscript.md. This script
 derives the MDPI version from it deterministically, so the two never drift on a
 number or a sentence. Only what MDPI asks for and VZJ does not is authored
 separately, in two small files:
@@ -40,8 +40,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "manuscript" / "vzj_manuscript.md"
-SUPP_SRC = ROOT / "manuscript" / "vzj_supplement.md"
+SRC = ROOT / "manuscript" / "manuscript.md"
+SUPP_SRC = ROOT / "manuscript" / "supplement.md"
 FRONT = ROOT / "manuscript" / "hydrology_frontmatter.md"
 REFS = ROOT / "manuscript" / "hydrology_references.json"
 TPL_DOT = ROOT / "manuscript" / "hydrology-template.dot"
@@ -204,6 +204,9 @@ CITE_PART = re.compile(
     r",?\s+(?P<year>(?:19|20)\d\d[a-z]?|n\.d\.)"
     r"(?:,\s*(?:19|20)\d\d)?$", re.S)
 
+PAREN_CITE = re.compile(
+    r"\(([^()]*?\b(?:(?:19|20)\d\d[a-z]?|n\.d\.)[^()]*?)\)", re.S)
+
 NARRATIVE = re.compile(
     r"(?P<auth>[A-Z][\w\-']+(?:\s+[A-Za-z][\w\-']+){0,3}?)"
     r"(?P<tail>\s+et\s+al\.|\s+and\s+[A-Z][\w\-']+)?"
@@ -283,10 +286,29 @@ class Numberer:
         return f"{m.group('auth')}{m.group('tail') or ''} [{n}]"
 
     def apply(self, text):
-        # parentheticals that contain a year, possibly wrapped across lines
-        text = re.sub(r"\(([^()]*?\b(?:(?:19|20)\d\d[a-z]?|n\.d\.)[^()]*?)\)",
-                      self.paren, text, flags=re.S)
-        text = NARRATIVE.sub(self.narrative, text)
+        # MDPI numbers the list in order of first appearance, so the two citation
+        # forms must be numbered in ONE left-to-right pass. Substituting every
+        # parenthetical first and the narrative ones after, which is what this
+        # did until 14 October 2026, pushed every narrative-only citation to the
+        # end of the list: Schaap et al., Xiao et al. and Cressie and Hawkins
+        # came out 40, 41 and 42 while appearing before 25 other references, and
+        # 17 of 42 entries carried a number that did not match their rank.
+        #
+        # At each position take whichever form matches first. A narrative match
+        # starts at its author and therefore before the parenthetical match on
+        # the same year, so it wins any overlap and consumes the whole citation.
+        out, pos = [], 0
+        while True:
+            mp = PAREN_CITE.search(text, pos)
+            mn = NARRATIVE.search(text, pos)
+            if mp is None and mn is None:
+                out.append(text[pos:]); break
+            if mn is not None and (mp is None or mn.start() <= mp.start()):
+                m, handler = mn, self.narrative
+            else:
+                m, handler = mp, self.paren
+            out.append(text[pos:m.start()]); out.append(handler(m)); pos = m.end()
+        text = "".join(out)
         # "[12] " followed by punctuation: MDPI places the bracket before the stop
         text = re.sub(r" (\[[\d,–]+\])([.,;:])", r" \1\2", text)
         return text
@@ -415,7 +437,7 @@ def derive_markdown():
     for n, cap in list(figblocks.items()):
         f = embed_copy(FIGDIR / FIG_FILES[n])
         if f is None: die(f"figure {n}: {FIG_FILES[n]} missing")
-        figblocks[n] = f"![]({f.as_posix()}){{width={TEXT_W_IN}in}}\n\n{cap}"
+        figblocks[n] = f"![]({f.relative_to(ROOT).as_posix()}){{width={TEXT_W_IN}in}}\n\n{cap}"
     for n, blk in list(tabblocks.items()):
         tabblocks[n] = tag_table_block(blk)
     body = insert_at_first_mention(body, figblocks, r"Figure\s*%d(?!\d)", "Figure")
@@ -724,7 +746,8 @@ def build_main(front, refs):
     (BUILD / "hydrology_body.md").write_text(md)
     pan = BUILD / "hydrology_pandoc.docx"
     subprocess.run(["pandoc", str(BUILD / "hydrology_body.md"), "-o", str(pan), "--from=markdown",
-                    "--reference-doc", str(tpl), "--resource-path", str(FIGDIR)], check=True)
+                    "--reference-doc", str(tpl), "--resource-path",
+                    f"{FIGDIR}:{ROOT}"], check=True)
 
     zp = zipfile.ZipFile(pan)
     pdoc = zp.read("word/document.xml").decode("utf8")
@@ -794,7 +817,7 @@ def build_main(front, refs):
     t = para_text(x)
     assert "<w:bookmark" not in x, "bookmarks survived"
     assert EM not in x, "em dash in the document"
-    assert "PLACEHOLDER" not in x or os.environ.get("FDM_RS_DRAFT")
+    assert "PLACEHOLDER" not in x or os.environ.get("FDM_HYDRO_DRAFT")
     leftover = re.findall(r"\((?:[A-Z][a-z]+ et al\.|[A-Z][a-z]+(?: (?:&|and) [A-Z][a-z]+)?), (?:19|20)\d\d[a-z]?", t)
     assert not leftover, f"author-year citations survived: {leftover[:5]}"
     assert "Fig." not in t, "'Fig.' survived"
@@ -815,15 +838,50 @@ def build_supplement(num, refs):
     t = num.apply(t)
     if num.unmatched:
         die("supplement cites something not in the main list: " + ", ".join(set(num.unmatched)))
+
+    # The front page states what the supplement contains, and those counts are
+    # filled from what is actually in it. They were written by hand until
+    # revision 7, by which point the line claimed nine tables and no figures
+    # against a document holding ten and one. Until 14 October 2026 the filling
+    # lived in 21_build_vzj_supplement_docx.py; retiring that script took the
+    # substitution with it and left the four placeholders to ship verbatim, so
+    # it is here now.
+    #
+    # Refuse rather than rebuild when the placeholders are already resolved. The
+    # failure mode is silent: a second run finds nothing to fill and the front
+    # page keeps whatever the previous build wrote. Perturbing the source to
+    # "99 pages" and rebuilding once shipped a 24-page supplement whose cover
+    # said 99, with every assert passing.
+    PHS = ("PAGECOUNTPLACEHOLDER", "TEXTCOUNTPLACEHOLDER",
+           "TABLECOUNTPLACEHOLDER", "FIGURECOUNTPLACEHOLDER")
+    missing = [p for p in PHS if p not in t]
+    if missing and not os.environ.get("FDM_HYDRO_DRAFT"):
+        die(f"{SUPP_SRC.name} has no {', '.join(missing)}: an earlier build already "
+            f"resolved them, so the front page cannot be recomputed and would "
+            f"silently keep the old counts.\n"
+            f"Run  Rscript analysis/15_supplement.R  first.")
+
     for marker, stem in SUPP_FIGS.items():
         f = embed_copy(FIGDIR / stem)
-        t = t.replace(marker, f"![]({f.as_posix()}){{width=9in}}")
+        t = t.replace(marker, f"![]({f.relative_to(ROOT).as_posix()}){{width=9in}}")
+
+    def plural(n, word):
+        return f"{n} {word}" if n == 1 else f"{n} {word}s"
+    counts = {
+        "TEXTCOUNTPLACEHOLDER": plural(len(re.findall(r"^## Supplementary Text (S\d+)", t, re.M)), "text section"),
+        "TABLECOUNTPLACEHOLDER": plural(len(re.findall(r"^## Supplementary Table (S\d+)", t, re.M)), "table"),
+        "FIGURECOUNTPLACEHOLDER": plural(len(re.findall(r"^\*\*Figure (S\d+)\.\*\*", t, re.M)), "figure"),
+    }
+    for ph, val in counts.items():
+        t = t.replace(ph, val)
+    print("  supplement contents: " + ", ".join(counts.values()))
     note = ("Reference numbers refer to the reference list of the main article.\n\n")
     t = re.sub(r"(\n\n)", r"\1" + note, t, count=1)
     (BUILD / "hydrology_supplement.md").write_text(t)
     pan = BUILD / "hydrology_supp_pandoc.docx"
     subprocess.run(["pandoc", str(BUILD / "hydrology_supplement.md"), "-o", str(pan), "--from=markdown",
-                    "--reference-doc", str(tpl), "--resource-path", str(FIGDIR)], check=True)
+                    "--reference-doc", str(tpl), "--resource-path",
+                    f"{FIGDIR}:{ROOT}"], check=True)
     # keep pandoc's package (it carries the template styles); restyle, landscape, no indent
     tmp = BUILD / "hydrology_supp_out.docx"
     zin = zipfile.ZipFile(pan); zo = zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED)
@@ -856,19 +914,27 @@ def build_supplement(num, refs):
         zo.writestr(item, data)
     zo.close(); zin.close()
     shutil.move(tmp, OUT_SUPP)
-    # the front line inherited the VZJ page count; state this document's own
+    # The page count is the one count that cannot be known before rendering, so
+    # it is filled in the rendered document and written back into the tracked
+    # markdown, which is what a reader of the repository sees.
     pages = count_pages(OUT_SUPP)
     if pages:
         z = zipfile.ZipFile(OUT_SUPP); items = {i.filename: z.read(i.filename) for i in z.infolist()}; z.close()
         x = items["word/document.xml"].decode("utf8")
-        x = re.sub(r"(\d+) pages\. Generated by", f"{pages} pages. Generated by", x, count=1)
+        x = x.replace("PAGECOUNTPLACEHOLDER", str(pages))
         items["word/document.xml"] = x.encode("utf8")
         zo = zipfile.ZipFile(OUT_SUPP, "w", zipfile.ZIP_DEFLATED)
         for k, v in items.items(): zo.writestr(k, v)
         zo.close()
-        print(f"  supplement pages: {pages}")
+        src = SUPP_SRC.read_text()
+        for ph, val in list(counts.items()) + [("PAGECOUNTPLACEHOLDER", str(pages))]:
+            src = src.replace(ph, val)
+        SUPP_SRC.write_text(src)
+        print(f"  supplement pages: {pages}, written back to {SUPP_SRC.name}")
     x = zipfile.ZipFile(OUT_SUPP).read("word/document.xml").decode()
     assert EM not in x and "<w:bookmark" not in x
+    if "PLACEHOLDER" in re.sub(r"<[^>]+>", "", x):
+        die("the supplement shipped with an unfilled placeholder on its front page")
     print(f"  written: {OUT_SUPP.name}  ({OUT_SUPP.stat().st_size/1e6:.2f} MB)")
 
 
@@ -932,17 +998,25 @@ def package():
     # "File for Figures and Schemes must be provided during submission in a
     # single zip archive": the loose PNGs stay for our own record, the zip is
     # what the submission form takes.
+    # Rendered by 16_figures.R and optional for Hydrology, but it was being
+    # rendered and then silently dropped, so it travels with the package and the
+    # manifest says it is optional. It is not in the figure zip, which is the
+    # numbered figures the form takes.
+    ga = FIGDIR / "graphical_abstract.png"
+    if ga.exists():
+        dst = PKG / "GraphicalAbstract.png"; shutil.copy2(ga, dst); stamp_dpi(dst)
     figzip = PKG / "Figures_Hugo_Golmar.zip"
     with zipfile.ZipFile(figzip, "w", zipfile.ZIP_DEFLATED) as z:
         for name, *_ in rows: z.write(PKG / name, name)
     with (PKG / "MANIFEST.md").open("w") as f:
         f.write("# Submission manifest, Hydrology (MDPI)\n\n")
-        f.write(f"{AUTHOR}. Generated by `analysis/20_build_hydrology_docx.py` from the same source as the "
-                "Vadose Zone Journal build; do not edit any file here, rebuild instead.\n\n")
+        f.write(f"{AUTHOR}. Generated by `analysis/20_build_hydrology_docx.py` from "
+                "`manuscript/manuscript.md`; do not edit any file here, rebuild instead.\n\n")
         f.write("| File | Size | What it is |\n|---|---|---|\n")
         what = {OUT.name: "the manuscript on the journal template", OUT_SUPP.name: "the supplement",
                 "Hydrology_cover_letter_Hugo_Golmar.docx": "the cover letter",
-                "Figures_Hugo_Golmar.zip": "every figure in one archive, which is how the form takes them"}
+                "Figures_Hugo_Golmar.zip": "every numbered figure in one archive, which is how the form takes them",
+                "GraphicalAbstract.png": "the graphical abstract, optional for this journal"}
         for p in sorted(PKG.iterdir()):
             if p.name != "MANIFEST.md":
                 f.write(f"| `{p.name}` | {p.stat().st_size/1e6:.2f} MB | {what.get(p.name, 'figure, full resolution')} |\n")
