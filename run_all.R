@@ -7,11 +7,16 @@
 ##   run_all(only = "supplement")   runs one step
 ##   run_all(docs = FALSE)          skips the two Word builds and the assembly
 ##
-## The order matters in three places and nowhere else:
+## The order matters in four places and nowhere else:
 ##   final_sandy_analysis  ->  everything, it defines the population
 ##   screen_and_d1         ->  everything propagated, it writes d1_corrected.rds
 ##   target_family         ->  release_threshold, which reads its texture covariates
-## and vzj_supplement must come after every script that writes an object it reads.
+##   study_area_sensitivity -> vzj_supplement, which reads its cell sweep
+## and vzj_supplement must come after every script that writes an object it
+## reads. It sat fourteenth until 14 October 2026, three places ahead of the
+## cell sweep it reads, so every run until then built the supplement from the
+## previous run's object. No number moved, because that object was stable, but
+## the promise on the line above was not being kept.
 ##
 ## analysis/_shared.R is sourced by the steps that need it and is not a step
 ## itself: the leading underscore marks a library. It carries the parameter
@@ -57,14 +62,14 @@ STEPS <- list(
        what = "IMD, MRE, class shares and the variogram, as the prior studies"),
   list(id = "spatial",      cmd = "analysis/14_spatial_structure.R",
        what = "Figures 6 and 7: variograms, nested model, ordinary kriging"),
-  list(id = "supplement",   cmd = "analysis/15_vzj_supplement.R",
-       what = "Text S1 and Supplementary Tables S1 to S13"),
   list(id = "figures",      cmd = "analysis/16_figures.R",
        what = "figures 2 to 5, 8 and 9, plus the graphical abstract"),
   list(id = "studyarea",    cmd = "analysis/17_study_area_figures.R",
        what = "Figure 1, plus the inventory and the sample cascade"),
   list(id = "cellsweep",    cmd = "analysis/18_study_area_sensitivity.R",
        what = "Figure S1: whether Fig. 1b depends on CELL and MIN_IN_CELL"),
+  list(id = "supplement",   cmd = "analysis/15_vzj_supplement.R",
+       what = "Text S1 and Supplementary Tables S1 to S13"),
   list(id = "environment",  cmd = "analysis/19_record_environment.R",
        what = "docs/environment.md, the R version and platform of record"),
   list(id = "docx",         cmd = "analysis/20_build_vzj_docx.py",     doc = TRUE,
