@@ -308,10 +308,7 @@ class Numberer:
             else:
                 m, handler = mp, self.paren
             out.append(text[pos:m.start()]); out.append(handler(m)); pos = m.end()
-        text = "".join(out)
-        # "[12] " followed by punctuation: MDPI places the bracket before the stop
-        text = re.sub(r" (\[[\d,–]+\])([.,;:])", r" \1\2", text)
-        return text
+        return "".join(out)
 
 
 # ------------------------------------------------------------------ assembly
@@ -852,26 +849,35 @@ def build_supplement(num, refs):
     # page keeps whatever the previous build wrote. Perturbing the source to
     # "99 pages" and rebuilding once shipped a 24-page supplement whose cover
     # said 99, with every assert passing.
-    PHS = ("PAGECOUNTPLACEHOLDER", "TEXTCOUNTPLACEHOLDER",
-           "TABLECOUNTPLACEHOLDER", "FIGURECOUNTPLACEHOLDER")
-    missing = [p for p in PHS if p not in t]
-    if missing and not os.environ.get("FDM_HYDRO_DRAFT"):
-        die(f"{SUPP_SRC.name} has no {', '.join(missing)}: an earlier build already "
-            f"resolved them, so the front page cannot be recomputed and would "
-            f"silently keep the old counts.\n"
-            f"Run  Rscript analysis/15_supplement.R  first.")
-
+    n_figs = 0
     for marker, stem in SUPP_FIGS.items():
         f = embed_copy(FIGDIR / stem)
         t = t.replace(marker, f"![]({f.relative_to(ROOT).as_posix()}){{width=9in}}")
+        n_figs += 1
 
+    # The front page states what the supplement contains, and those counts come
+    # from what is actually in it. They were written by hand until revision 7,
+    # by which point the line claimed nine tables and no figures against a
+    # document holding ten and one.
+    #
+    # The figure count is the number of markers substituted just above, not a
+    # count of captions. Reading the captions put the count behind a cosmetic
+    # rewrite: "Fig." becomes "Figure " for MDPI style eight lines earlier, and
+    # the caption 15_supplement.R writes is "**Fig. S1.**", so a regex on
+    # "**Figure Sn.**" matched only as a side effect of that rewrite. Changing
+    # the caption's full stop to a colon, or moving the style rewrite, silently
+    # gave nought figures, which is the revision-7 claim reproduced by machine.
     def plural(n, word):
         return f"{n} {word}" if n == 1 else f"{n} {word}s"
-    counts = {
-        "TEXTCOUNTPLACEHOLDER": plural(len(re.findall(r"^## Supplementary Text (S\d+)", t, re.M)), "text section"),
-        "TABLECOUNTPLACEHOLDER": plural(len(re.findall(r"^## Supplementary Table (S\d+)", t, re.M)), "table"),
-        "FIGURECOUNTPLACEHOLDER": plural(len(re.findall(r"^\*\*Figure (S\d+)\.\*\*", t, re.M)), "figure"),
-    }
+    n_text = len(re.findall(r"^## Supplementary Text (S\d+)", t, re.M))
+    n_tabs = len(re.findall(r"^## Supplementary Table (S\d+)", t, re.M))
+    for n, what in ((n_text, "text section"), (n_tabs, "table"), (n_figs, "figure")):
+        if n == 0:
+            die(f"the supplement counted no {what}: the count is wrong, or the "
+                f"supplement is. Neither ships.")
+    counts = {"TEXTCOUNTPLACEHOLDER": plural(n_text, "text section"),
+              "TABLECOUNTPLACEHOLDER": plural(n_tabs, "table"),
+              "FIGURECOUNTPLACEHOLDER": plural(n_figs, "figure")}
     for ph, val in counts.items():
         t = t.replace(ph, val)
     print("  supplement contents: " + ", ".join(counts.values()))
@@ -917,31 +923,37 @@ def build_supplement(num, refs):
     # The page count is the one count that cannot be known before rendering, so
     # it is filled in the rendered document and written back into the tracked
     # markdown, which is what a reader of the repository sees.
-    pages = count_pages(OUT_SUPP)
-    if pages:
-        z = zipfile.ZipFile(OUT_SUPP); items = {i.filename: z.read(i.filename) for i in z.infolist()}; z.close()
-        x = items["word/document.xml"].decode("utf8")
-        x = x.replace("PAGECOUNTPLACEHOLDER", str(pages))
-        items["word/document.xml"] = x.encode("utf8")
-        zo = zipfile.ZipFile(OUT_SUPP, "w", zipfile.ZIP_DEFLATED)
-        for k, v in items.items(): zo.writestr(k, v)
-        zo.close()
-        src = SUPP_SRC.read_text()
-        for ph, val in list(counts.items()) + [("PAGECOUNTPLACEHOLDER", str(pages))]:
-            src = src.replace(ph, val)
-        SUPP_SRC.write_text(src)
-        print(f"  supplement pages: {pages}, written back to {SUPP_SRC.name}")
-    x = zipfile.ZipFile(OUT_SUPP).read("word/document.xml").decode()
+    # The page count is the one count that cannot be known before the render, so
+    # it is filled in the rendered document. It is NOT written back into
+    # manuscript/supplement.md: that file is a generated source and keeping the
+    # placeholders in it is what lets a clean checkout rebuild. Writing the
+    # resolved line back, as this did between the two commits of 14 October
+    # 2026, made the committed source already-resolved, so the build refused on
+    # a fresh clone and a tracked file was mutated by every build.
+    pages = count_pages(OUT_SUPP)          # preflight guarantees LibreOffice
+    pages = f"{pages} page" if pages == 1 else f"{pages} pages"
+    z = zipfile.ZipFile(OUT_SUPP); items = {i.filename: z.read(i.filename) for i in z.infolist()}; z.close()
+    for k in list(items):
+        if k.startswith("word/") and k.endswith(".xml"):
+            items[k] = items[k].decode("utf8").replace("PAGECOUNTPLACEHOLDER pages", str(pages)).encode("utf8")
+    zo = zipfile.ZipFile(OUT_SUPP, "w", zipfile.ZIP_DEFLATED)
+    for k, v in items.items(): zo.writestr(k, v)
+    zo.close()
+    print(f"  supplement: {pages}")
+    # Every part, not only the body: a placeholder in a footnote escaped a check
+    # that read word/document.xml alone.
+    z = zipfile.ZipFile(OUT_SUPP)
+    for k in z.namelist():
+        if k.startswith("word/") and k.endswith(".xml") and "PLACEHOLDER" in z.read(k).decode("utf8", "replace"):
+            die(f"the supplement shipped an unfilled placeholder in {k}")
+    x = z.read("word/document.xml").decode()
     assert EM not in x and "<w:bookmark" not in x
-    if "PLACEHOLDER" in re.sub(r"<[^>]+>", "", x):
-        die("the supplement shipped with an unfilled placeholder on its front page")
     print(f"  written: {OUT_SUPP.name}  ({OUT_SUPP.stat().st_size/1e6:.2f} MB)")
 
 
 def count_pages(docx):
+    # main() has already refused the build if neither is present.
     soffice = shutil.which("soffice") or shutil.which("libreoffice")
-    if soffice is None:
-        print("  LibreOffice not found; supplement page count left as inherited"); return None
     import tempfile
     with tempfile.TemporaryDirectory() as td:
         subprocess.run([soffice, "--headless", "--convert-to", "pdf", "--outdir", td, str(docx)],
@@ -1028,10 +1040,47 @@ def package():
     print(f"  package: {PKG}  ({sum(p.stat().st_size for p in PKG.iterdir())/1e6:.1f} MB)")
 
 
+def check_citation_order():
+    """MDPI numbers the list in order of first appearance. Numbering ran in two
+    global passes until 14 October 2026, which put every narrative-only citation
+    at the end of the list and left 17 of 42 entries misnumbered. Nothing
+    asserted the property, so the build shipped it. This asserts it."""
+    body = (BUILD / "hydrology_body.md").read_text().split(SENT_REF)[0]
+    seen = []
+    for m in re.finditer(r"\[(\d+)(?:[–,](\d+))?\]", body):
+        lo = int(m.group(1)); hi = int(m.group(2)) if m.group(2) else lo
+        for n in range(lo, hi + 1):
+            if n not in seen: seen.append(n)
+    bad = [(i + 1, n) for i, n in enumerate(seen) if n != i + 1]
+    if bad:
+        die("the reference list is not in order of first appearance: "
+            + ", ".join(f"rank {i} is [{n}]" for i, n in bad[:6]))
+    print(f"  citation order: 1 to {len(seen)}, in order of first appearance")
+
+
 def main():
     for f in (SRC, SUPP_SRC, FRONT, REFS, TPL_DOT):
         if not f.exists(): die(f"missing {f}")
     if shutil.which("pandoc") is None: die("pandoc not found")
+    # LibreOffice is as required as pandoc: the supplement's front page states
+    # its own page count and that is only knowable from a render. Without it the
+    # build used to run to the end, fail the placeholder check and leave a
+    # placeholder-bearing supplement at its delivery path.
+    if shutil.which("soffice") is None and shutil.which("libreoffice") is None:
+        die("LibreOffice not found: the supplement's page count cannot be rendered")
+    for m in ("PIL", "pypdf"):
+        try: __import__(m)
+        except ImportError: die(f"the Python package {m} is not installed")
+    # The supplement's four counts are filled from the markers and headings the
+    # generator writes. If they are already resolved, something has rewritten
+    # the generated source and the counts cannot be recomputed.
+    missing = [p for p in ("PAGECOUNTPLACEHOLDER", "TEXTCOUNTPLACEHOLDER",
+                           "TABLECOUNTPLACEHOLDER", "FIGURECOUNTPLACEHOLDER")
+               if p not in SUPP_SRC.read_text()]
+    if missing:
+        die(f"{SUPP_SRC.name} has no {', '.join(missing)}: it is a generated "
+            f"source and should still carry them.\n"
+            f"Run  Rscript analysis/15_supplement.R  to regenerate it.")
     front = read_front()
     refs = json.loads(REFS.read_text())
     if any("FALLBACK" in (r.get("notes") or "") for r in refs):
@@ -1040,6 +1089,7 @@ def main():
         if EM in r["mdpi"]: die(f"em dash in reference {r['key']}")
     num = build_main(front, refs)
     build_supplement(Numberer(refs) if False else num, refs)
+    check_citation_order()
     package()
 
 

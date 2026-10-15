@@ -94,15 +94,25 @@ run_all <- function(dry = FALSE, to = NULL, only = NULL, docs = TRUE, quiet = FA
   if (dry) { cat("\ndry run, nothing was executed\n"); return(invisible(sel)) }
 
   cat("\n")
-  t0 <- proc.time()[3]; failed <- character(0)
+  t0 <- proc.time()[3]; failed <- character(0); skipped <- character(0)
   for (s in sel) {
     ## The document step needs more than pandoc: it downsamples the embedded
     ## figures and stamps their dpi with PIL, and counts the supplement's pages
     ## with pypdf. Testing pandoc alone made a clone without those two report
     ## FAIL with a Python traceback where a SKIP was intended.
+    ## The document step needs more than pandoc: PIL to downsample the embedded
+    ## figures and stamp their dpi, pypdf and LibreOffice to count the
+    ## supplement's pages, which its front page states. Testing pandoc alone
+    ## made a clone without any of the others report FAIL with a traceback
+    ## where a SKIP was intended; testing the Python packages only when python3
+    ## exists did the same when python3 itself was absent.
     miss <- if (!is.null(s$doc)) {
-      want <- c(pandoc = !nzchar(Sys.which("pandoc")))
-      if (nzchar(Sys.which("python3")))
+      have_py <- nzchar(Sys.which("python3"))
+      want <- c(pandoc = !nzchar(Sys.which("pandoc")),
+                python3 = !have_py,
+                LibreOffice = !nzchar(Sys.which("soffice")) &&
+                              !nzchar(Sys.which("libreoffice")))
+      if (have_py)
         for (m in c("PIL", "pypdf"))
           want[m] <- system2("python3", c("-I", "-c", shQuote(paste0("import ", m))),
                              stdout = FALSE, stderr = FALSE) != 0L
@@ -110,7 +120,8 @@ run_all <- function(dry = FALSE, to = NULL, only = NULL, docs = TRUE, quiet = FA
     } else NULL
     if (!is.null(miss)) miss <- paste(miss, "not installed")
     if (!is.null(miss)) {
-      cat(sprintf("  SKIP  %-13s %s\n", s$id, miss)); next
+      cat(sprintf("  SKIP  %-13s %s\n", s$id, miss))
+      skipped <- c(skipped, s$id); next
     }
     t1 <- proc.time()[3]
     cmd <- if (grepl("[.]py$", s$cmd)) "python3" else "Rscript"
@@ -129,10 +140,20 @@ run_all <- function(dry = FALSE, to = NULL, only = NULL, docs = TRUE, quiet = FA
     }
   }
   cat(sprintf("\n%d of %d steps ran, %.1f min total\n",
-              length(sel) - length(failed), length(sel), (proc.time()[3]-t0)/60))
+              length(sel) - length(failed) - length(skipped), length(sel),
+              (proc.time()[3]-t0)/60))
   if (length(failed)) {
     cat("FAILED: ", paste(failed, collapse = ", "), "\n")
-    cat("rerun one with run_all(only = \"", failed[1], "\")\n", sep = "")
+    ## Not "rerun one with run_all(only = ...)": a step usually fails because
+    ## something it reads is not there yet, and rerunning it alone reproduces
+    ## the failure. The step's own message says what to run.
+    cat("read the step's message above: it names what to run first.\n")
+    ## A failed chain must be a failed command. This exited 0 until 14 October
+    ## 2026, so nothing calling it could tell.
+    if (!interactive()) quit(save = "no", status = 1L)
+  } else if (length(skipped)) {
+    cat("SKIPPED: ", paste(skipped, collapse = ", "), "\n")
+    cat("the R chain is complete; the document was not built.\n")
   } else {
     cat("every number in the manuscript is now reproduced from the stored data.\n")
     cat("check it against docs/14-frozen-results.md, which has authority over the text.\n")
@@ -142,10 +163,17 @@ run_all <- function(dry = FALSE, to = NULL, only = NULL, docs = TRUE, quiet = FA
 
 if (!interactive()) {
   a <- commandArgs(trailingOnly = TRUE)
-  if (length(a)) run_all(dry = "--dry" %in% a || "--list" %in% a)
+  ## `Rscript run_all.R` with no argument printed nothing, ran nothing and
+  ## exited 0, which reads as success. It now says what it takes.
+  if (!length(a))
+    cat("usage:  Rscript run_all.R --run | --dry\n",
+        "        Rscript -e 'source(\"run_all.R\"); run_all()'\n", sep = "")
+  else if ("--dry" %in% a || "--list" %in% a) run_all(dry = TRUE)
+  else if ("--run" %in% a) run_all()
+  else { cat("unknown argument: ", paste(a, collapse = " "), "\n", sep = ""); quit(save = "no", status = 2L) }
 } else {
   cat("run_all() is defined.",
       "\n  run_all(dry = TRUE)   see the plan",
-      "\n  run_all()             run everything, about five and a half minutes",
+      "\n  run_all()             run everything, about five minutes",
       "\n  run_all(only = \"figures\")\n")
 }

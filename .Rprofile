@@ -16,7 +16,7 @@ local({
   miss_r  <- need_r[!vapply(need_r, requireNamespace, logical(1), quietly = TRUE)]
   need_x  <- c(pandoc = "the document builder",
                python3 = "the document builder",
-               soffice = "the supplement page count")
+               soffice = "the document builder, for the supplement page count")
   need_py <- c(PIL = "downsampling the embedded figures and stamping their dpi",
                pypdf = "counting the supplement's pages")
   miss_py <- if (nzchar(Sys.which("python3")))
@@ -41,7 +41,10 @@ local({
   if (length(miss_py))
     cat("\nMISSING PYTHON PACKAGES, only needed by the document builder:\n",
         paste0("  ", names(miss_py), "  ", miss_py, collapse = "\n"),
-        "\n  python3 -m pip install ", paste(names(miss_py), collapse = " "), "\n", sep = "")
+        ## PIL is the import name; the distribution is pillow.
+        "\n  python3 -m pip install ",
+        paste(ifelse(names(miss_py) == "PIL", "pillow", names(miss_py)), collapse = " "),
+        "\n", sep = "")
   if (!length(miss_r) && !length(miss_x) && !length(miss_py))
     cat("\nall dependencies present\n")
 

@@ -258,8 +258,12 @@ cat("  and 313 km in a sill that is 1.0% of the reference, which is structure\n"
 cat("  without magnitude. The other four under test have nothing to nest.\n")
 cat(sprintf("\n  Fitted with one structure the reference reads as %.0f%% nugget; fitted with\n",
             100 * VE$reference$single$p[1] / sill_of(VE$reference$single$p)))
-cat(sprintf("  two it is %.0f%%. Half of what the single structure called nugget is a\n",
-            100 * VG$nugget_ratio[1]))
+cat(sprintf("  two it is %.0f%%. A %s of what the single structure called nugget is a\n",
+            100 * VG$nugget_ratio[1],
+            {f <- (VE$reference$single$p[1] - VG$nugget[1]) / VE$reference$single$p[1]
+             if (f > 0.4) "half" else if (f > 0.28) "third" else
+             if (f > 0.22) "quarter" else if (f > 0.18) "fifth" else
+             if (f > 0.155) "sixth" else "seventh"}))
 cat("  component with a range near 17 km, so the single-structure fit overstates\n")
 cat("  how unstructured the reference is.\n")
 

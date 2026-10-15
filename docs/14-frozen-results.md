@@ -87,7 +87,7 @@ Subsets, each used only where required:
 |---|---|---|
 | eligible | 578 | headline D1 analysis, all products |
 | reaching 30 cm | 320 | the 0–30 cm fixed-depth band decomposition needs D1_obs ≥ 30 |
-| common to all six | 78 after the screen, 84 before | main-text Table 4, a confirmation and never the headline |
+| common to all six | 78 after the screen, 213 before | main-text Table 4, a confirmation and never the headline |
 | per product | 228–577 | coverage differs; comparisons paired within product |
 
 Product coverage, **before** the screen, as Table 1 reports it: POLARIS 577,
@@ -342,7 +342,11 @@ in Supplementary Table S4, nowhere else.
 **Screen counts.** The physical screen removes **70** gSSURGO layers (α above
 0.5 cm⁻¹, maximum 4.09e10) and 1,154 Schaap nodata sentinels. An earlier audit
 quoted 33 for gSSURGO; that counted α above 1 cm⁻¹, not the screen's 0.5 bound.
-Profiles common to all six products **after** the screen: 78; before it, 84.
+Profiles common to all six products **after** the screen: 78; before it, 213.
+This said 84 until 14 October 2026, which was consistent only with the old
+pre-screen list that carried Schaap's post-screen 228. Both are now computed
+from `data/study_area.rds`: `sum(rowSums(pre) == 6)` is 213 and
+`sum(rowSums(coverage) == 6)` is 78.
 Table 1 reports pre-screen coverage, Table 3 and Supplementary Table S1 the
 post-screen counts, and the text says so. There is no Table 5.
 
@@ -411,7 +415,7 @@ gSSURGO changes rank, and only when the trimming is switched off or nearly so.
 
 ### Profiles common to all six products, CLAMPED
 
-- **script** `08_dispersion_and_reference.R` · **n = 78** after the screen, 84 before
+- **script** `08_dispersion_and_reference.R` · **n = 78** after the screen, 213 before
 
 Reference on the common set: median 29.1 cm, SD 8.48, p1–p99 span 34.7 cm.
 
@@ -947,7 +951,7 @@ first build until revision 5 **not one journal style was applied**: headings
 rendered as body text, and `Compact`, used once per table cell, fell back to the
 document default of 1.15 spacing with 10 pt after. Two thousand of those turned
 the supplement into **148 pages**; remapping the identifiers brought it to **16**.
-Both builders remap, and both assert that no style is left undefined.
+The builder remaps, and asserts that no style is left undefined.
 
 > **Forbidden** shipping a `.docx` in which `used - defined` styles is non-empty,
 > or in which `w:tblLayout` is `fixed`: fixed layout takes column widths from the

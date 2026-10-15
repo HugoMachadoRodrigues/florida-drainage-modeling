@@ -9,11 +9,27 @@ follows the MDPI template, whose own front and back matter the builder fills.
 Every number comes from the twenty scripts driven by `../run_all.R`; see
 `../docs/14-frozen-results.md`, which has authority over this text.
 
-There are seven figures in the manuscript and one in the supplement, all PNG at
-500 dpi and in no other format. `../figures/README.md` maps each file to the
+There are nine figures in the manuscript and one in the supplement, all PNG at
+600 dpi and in no other format. `../figures/README.md` maps each file to the
 script that draws it.
 
-## House rules already applied
+## What the Hydrology build applies
+
+Verified on the journal's instructions page on 14 October 2026: abstract about
+200 words maximum in a single paragraph, three to ten keywords, **no
+Highlights** (Hydrology asks for none, unlike Remote Sensing), graphics in the
+main text after the paragraph of first citation, figures at preferably no less
+than 600 dpi supplied in one zip archive, and two sentences required verbatim in
+the cover letter. The builder checks the first three and the em-dash rule at
+build time and refuses rather than warns.
+
+## House rules of the retired Vadose Zone Journal build
+
+Kept for the record. The build they describe was retired on 14 October 2026 and
+the ACSESS element order, the Core Ideas block and the Plain Language Summary
+are all dropped from the Hydrology version; the source still carries them
+because it is shared.
+
 
 - Title 11 words (VZJ limit is 12).
 - Abstract a single unstructured paragraph, ~235 words (limit 250), **with no
@@ -79,13 +95,9 @@ What the script does beyond format conversion:
   the figure is appended to the end instead of placed.
 - **Rewrites HTML sub/superscripts** as pandoc markup so they become real Word
   sub/superscripts rather than literal tags.
-- **Patches the package** for the three things pandoc does not emit: double
-  spacing, continuous line numbering, and a centred page-number footer. All three
-  are VZJ submission requirements.
-- **Sets US Letter with 1-inch margins** explicitly rather than inheriting.
 - **Remaps pandoc's style names onto the template's.** Pandoc emits `Heading1`,
-  `BodyText` and `Compact`; the ACSESS template defines `H1`, `ParaText` and
-  `TableBody`. Until this was fixed no journal style was ever applied, and
+  `BodyText` and `Compact`; the MDPI template defines `MDPI21heading1`,
+  `MDPI31text` and `MDPI42tablebody`. Until this was fixed no journal style was ever applied, and
   `Compact` fell back to the document default, which is what turned the
   supplement into 148 pages. Table cells keep the template's single spacing: at
   double-spaced 11 pt every numeric column in these four tables wraps.
@@ -94,10 +106,10 @@ What the script does beyond format conversion:
   values in `numbering.xml`, and images declared only by `Override` with no
   `Default` extension in `[Content_Types].xml`.
 
-Verified at the last build: manuscript **46 pages, 3.95 MB**; supplement **23
-pages, 1.47 MB**. Both are well inside the 10 MB limit, both carry zero bookmarks
-and zero em dashes, the manuscript embeds all seven figures and the supplement
-one. Page counts come from a LibreOffice render, not from `docProps/app.xml`,
+Verified at the last build: manuscript **27 pages, 6.02 MB**; supplement **22
+pages, 1.52 MB**, and the whole package 28.7 MB against MDPI's 120 MB ceiling.
+Both carry zero bookmarks and zero em dashes, the manuscript embeds all nine
+figures and the supplement one. Page counts come from a LibreOffice render, not from `docProps/app.xml`,
 which pandoc leaves at the template's stale values.
 
 Equations convert to native Word equation objects, so they are editable in Word

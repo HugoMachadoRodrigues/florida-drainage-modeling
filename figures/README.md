@@ -65,7 +65,7 @@ scripts and in `14_spatial_structure.R`, and in the `dpi` argument of `render()`
 in `analysis/16_figures.R`. It was 500 until 14 October 2026, which met the
 ACSESS requirement; MDPI asks for 600.
 
-The `.docx` builders do **not** embed these files directly: at 600 dpi the nine
+The `.docx` builder does **not** embed these files directly: at 600 dpi the nine
 manuscript figures alone would carry the document past the journal's 10 MB
 limit. The builder downsamples a copy into `manuscript/build_hydrology/` and embeds
 that. The files here are the archival copies and the ones the journal is given.
