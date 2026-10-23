@@ -3,8 +3,11 @@
 Everything here produces a number, a table or a figure in the current manuscript.
 Run from the repository root.
 
-**The leading number is the position in the chain.** `01` to `22` run in
-ascending order and every dependency is satisfied. `00_acquire_products.R` is
+**The leading number roughly follows the chain; `run_all.R` is the order of
+record.** It is ascending with two exceptions: `21_reference_construction.R` and
+`22_out_of_sample_benchmarks.R`, added on 23 October 2026 at the co-author's
+review, run after `14` and before the figures, and `15_tables.R` runs after
+`18`, whose cell sweep it reads. `00_acquire_products.R` is
 numbered for what it documents rather than for a rebuild: it comes before all of
 it logically, but a full fetch moves gigabytes, so it is not part of a rerun.
 A script with no number is off the reproduction path, which is what the absence
@@ -25,6 +28,7 @@ Two conventions worth knowing before editing:
   holds fourteen of the article's eighteen tables, so a table cannot drift from
   the analysis that produced it.
 - Parameters are screened against physical bounds before any integration. The
-  screen lives in `02_screen_and_d1.R` and `03_population_sensitivity.R` and must stay
-  identical in both; it is what removes the divergent gSSURGO fits and the
-  Schaap nodata sentinels.
+  screen lives in `_shared.R` as `fdm_admissible()`, which every script applies
+  except `13_functional_evaluation_metrics.R`, which carries an identical copy; it is what removes the divergent gSSURGO fits and the
+  Schaap nodata sentinels. `_shared.R` also holds the integrator, the component
+  folds of the cross-validation, and the variogram and kriging code.

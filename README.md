@@ -32,18 +32,19 @@ missing. Then:
 ```r
 source("run_all.R")
 run_all(dry = TRUE)   # see the plan, touch nothing
-run_all()             # about five minutes end to end, all 20 steps
+run_all()             # about six and a half minutes end to end, all 22 steps
 ```
 
 `run_all()` takes `to =` to stop after a named step, `only =` to run one, and
 `docs = FALSE` to skip the document build. It reports which step failed and how
 to rerun it alone.
 
-To drive it by hand instead, run from the repository root. **The number in front
-of each script is its position in the chain**, with one exception written out
-below: `15` is numbered where it belongs in the argument and must run after
-`18`, which is the order `run_all()` uses. Run them as listed and the
-dependencies are satisfied:
+To drive it by hand instead, run from the repository root, in the order below,
+which is the order `run_all()` uses. The number in front of each script roughly
+follows the chain, with two exceptions written out here: `21` and `22`, added on
+23 October 2026 at the co-author's review, run after `14` and before the figures,
+and `15` is numbered where it belongs in the argument and must run after `18`.
+Run them as listed and the dependencies are satisfied:
 
 ```bash
 Rscript analysis/01_final_sandy_analysis.R          # the population, retention bias per head
@@ -59,10 +60,12 @@ Rscript analysis/10_verify_bh_vs_e.R                # the Bh against E contrast
 Rscript analysis/11_shape_mediation.R               # the P60 shape adjustment
 Rscript analysis/12_where_the_error_sits.R          # depth-band attribution and horizon-to-profile coupling
 Rscript analysis/13_functional_evaluation_metrics.R # IMD, MRE, class shares
-Rscript analysis/14_spatial_structure.R             # variograms, nested model, kriging
-Rscript analysis/16_figures.R                       # Figures 2 to 5, 8, 9
+Rscript analysis/14_spatial_structure.R             # variograms and nested model (Figure 6)
+Rscript analysis/21_reference_construction.R        # D1 against a reference from fitted curves
+Rscript analysis/22_out_of_sample_benchmarks.R      # kriging, texture and series benchmarks
+Rscript analysis/16_figures.R                       # Figures 2 to 5, 7, 8
 Rscript analysis/17_study_area_figures.R            # Figure 1, inventory, sample cascade
-Rscript analysis/18_study_area_sensitivity.R        # Figure S1, the CELL sweep
+Rscript analysis/18_study_area_sensitivity.R        # Figure 9, the CELL sweep
 Rscript analysis/15_tables.R                        # the fourteen computed tables; after 18
 Rscript analysis/19_record_environment.R            # docs/environment.md
 python3 analysis/20_build_hydrology_docx.py        # every document, into submission_hydrology/
@@ -192,8 +195,9 @@ status field, and a missing test of whether any product beats a constant.
 Two alarming allegations did **not** survive refutation and are recorded in the
 withdrawal list of `docs/14`: that the whole result is an artefact of restricting
 the population by texture, and that the gSSURGO fit is unidentified. The first is
-answered by a 19-setting filter sweep in which the covariate-driven benchmark is
-flat while the texture-driven arms collapse; the second rested on a false premise
+answered by a 19-setting filter sweep in which the out-of-sample map benchmark
+holds a trimmed dispersion ratio of 0.48 to 0.59 while the texture-driven arms
+collapse; the second rested on a false premise
 about storage precision.
 
 ## Companion repositories

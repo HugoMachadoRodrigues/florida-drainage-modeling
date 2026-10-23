@@ -45,14 +45,11 @@ TGT <- c(30, 60, 90, 120)
 NB  <- 2000
 K   <- 10
 
-## dominant mapped component per profile, the clustering unit
-cn <- as.character(unlist(lapply(m$ssurgo_compname,
-        function(z) if (length(z)) as.character(z)[1] else NA)))
-comp <- vapply(split(cn, m$profile_id), function(v) { v <- v[!is.na(v)]
-  if (!length(v)) NA_character_ else names(sort(table(v), decreasing = TRUE))[1] },
-  character(1))
-TF$comp <- unname(comp[as.character(TF$profile_id)])
-TF$comp[is.na(TF$comp)] <- paste0("_unresolved_", seq_len(sum(is.na(TF$comp))))
+## dominant mapped component per profile, the clustering unit; the rule and
+## the fold draw below live in analysis/_shared.R since 23 October 2026, because
+## the out-of-sample benchmarks of 22 must be tested on the same partition
+source(file.path(D, "analysis/_shared.R"))
+TF$comp <- fdm_component(m, TF$profile_id)
 cl <- split(seq_len(nrow(TF)), TF$comp)
 
 cat("=== CLUSTERING UNIT ===\n\n")
@@ -122,10 +119,7 @@ cat("that the zero ceiling depended on a non-negative dispersion ratio.\n\n")
 nse_db <- function(o, p) { p <- p - (mean(p) - mean(o)); 1 - sum((p-o)^2)/sum((o-mean(o))^2) }
 nse_raw <- function(o, p) 1 - sum((p-o)^2)/sum((o-mean(o))^2)
 
-set.seed(20260728)
-folds <- sample(rep_len(seq_len(K), length(cl)))
-fold_of <- setNames(folds, names(cl))
-TF$fold <- fold_of[TF$comp]
+TF$fold <- fdm_folds(TF$comp, K)
 
 cv_recal <- function(oc, pc) {
   k <- is.finite(TF[[oc]]) & is.finite(TF[[pc]]) & !is.na(TF$fold)

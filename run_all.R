@@ -7,10 +7,16 @@
 ##   run_all(only = "tables")       runs one step
 ##   run_all(docs = FALSE)          skips the document build, running R only
 ##
-## The order matters in four places and nowhere else:
+## The order matters in seven places and nowhere else:
 ##   final_sandy_analysis  ->  everything, it defines the population
 ##   screen_and_d1         ->  everything propagated, it writes d1_corrected.rds
-##   target_family         ->  release_threshold, which reads its texture covariates
+##   target_family         ->  release_threshold, which reads its texture covariates,
+##                             and the benchmarks, which read the same covariates
+##   population_sensitivity -> the benchmarks, which check their sweep against it,
+##                             and the figures, which draw the sweep
+##   benchmarks            ->  the figures and the computed tables, which draw and
+##                             tabulate the benchmarks (Figures 4 and 8, Tables 4 and 18)
+##   reference_construction -> the computed tables (Table 12f)
 ##   study_area_sensitivity -> the computed tables, which read its cell sweep
 ## and the table step must come after every script that writes an object it
 ## reads. It sat fourteenth until 14 October 2026, three places ahead of the
@@ -31,7 +37,9 @@
 ## Timings on a 2026 laptop: the whole chain is about five minutes,
 ## of which reference_reliability is about three, because it integrates the
 ## reference 500 times over 578 profiles. It parallelises over replicates, so
-## that step is core-bound. No other step takes longer than half a minute.
+## that step is core-bound. The benchmarks take about forty seconds, most of it
+## the kriging repeated across the 19 population definitions; no other step
+## takes longer than half a minute.
 
 STEPS <- list(
   list(id = "population",   cmd = "analysis/01_final_sandy_analysis.R",
@@ -61,13 +69,17 @@ STEPS <- list(
   list(id = "twostage",     cmd = "analysis/13_functional_evaluation_metrics.R",
        what = "IMD, MRE, class shares and the variogram, as the prior studies"),
   list(id = "spatial",      cmd = "analysis/14_spatial_structure.R",
-       what = "Figures 6 and 7: variograms, nested model, ordinary kriging"),
+       what = "Figure 6: variograms and the nested model"),
+  list(id = "reference",    cmd = "analysis/21_reference_construction.R",
+       what = "D1 against a reference built from fitted van Genuchten curves"),
+  list(id = "benchmarks",   cmd = "analysis/22_out_of_sample_benchmarks.R",
+       what = "cross-validated kriging, texture and series benchmarks"),
   list(id = "figures",      cmd = "analysis/16_figures.R",
-       what = "figures 2 to 5, 8 and 9, plus the graphical abstract"),
+       what = "figures 2 to 5, 7 and 8, plus the graphical abstract"),
   list(id = "studyarea",    cmd = "analysis/17_study_area_figures.R",
        what = "Figure 1, plus the inventory and the sample cascade"),
   list(id = "cellsweep",    cmd = "analysis/18_study_area_sensitivity.R",
-       what = "Figure S1: whether Fig. 1b depends on CELL and MIN_IN_CELL"),
+       what = "Figure 9: whether Fig. 1b depends on CELL and MIN_IN_CELL"),
   list(id = "tables",       cmd = "analysis/15_tables.R",
        what = "the fourteen computed tables of the article"),
   list(id = "environment",  cmd = "analysis/19_record_environment.R",

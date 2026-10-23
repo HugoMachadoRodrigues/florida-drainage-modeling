@@ -8,7 +8,7 @@ the working tree cannot be mistaken for a current one.
 
 Nothing in this directory is edited by hand. Each file is written by the script
 named beside it, and `run_all()` from the repository root regenerates the whole
-set in about five and a half minutes.
+set in about six minutes.
 
 ## Manuscript
 
@@ -20,20 +20,18 @@ set in about five and a half minutes.
 | 4 | `fig3_agreement_vs_discrimination.png` | `analysis/16_figures.R` |
 | 5 | `fig4_discrimination.png` | `analysis/16_figures.R` |
 | 6 | `variograms.png` | `analysis/14_spatial_structure.R` |
-| 7 | `kriged_maps.png` | `analysis/14_spatial_structure.R` |
-| 8 | `fig5_target_family.png` | `analysis/16_figures.R` |
-| 9 | `fig6_filter_sweep.png` | `analysis/16_figures.R` |
+| 7 | `fig5_target_family.png` | `analysis/16_figures.R` |
+| 8 | `fig6_filter_sweep.png` | `analysis/16_figures.R` |
+| 9 | `studyarea_cellsweep.png` | `analysis/18_study_area_sensitivity.R` |
+
+The kriged maps that were Figure 7 were removed on 23 October 2026 at the
+co-author's review, and the figures after them moved up one. Figures 4 and 8
+read the out-of-sample benchmarks of `analysis/22_out_of_sample_benchmarks.R`.
 
 The file stems are the names the figures had before they were renumbered, and
 they are deliberately unchanged. `analysis/20_build_hydrology_docx.py` keys on
 them twice, for the embedded copies and for the package, and renaming a stem breaks
 figure placement without failing the build.
-
-## Supplement
-
-| Figure | File | Drawn by |
-|---|---|---|
-| S1 | `studyarea_cellsweep.png` | `analysis/18_study_area_sensitivity.R` |
 
 ## Not submitted
 
@@ -45,7 +43,7 @@ figure placement without failing the build.
 
 The last two are working figures. They are kept because they answer the two
 questions a reader of Figure 1 asks next, and either could be promoted into the
-supplement without regenerating anything.
+article without regenerating anything.
 
 ## Regenerating one figure
 
@@ -53,8 +51,8 @@ supplement without regenerating anything.
 Rscript -e 'source("run_all.R"); run_all(only = "figures")'
 ```
 
-`figures` draws 2 to 5, 8 and 9 plus the graphical abstract, `studyarea` draws 1
-and the two working figures, `spatial` draws 6 and 7, and `cellsweep` draws S1. Each script also prints its
+`figures` draws 2 to 5, 7 and 8 plus the graphical abstract, `studyarea` draws 1
+and the two working figures, `spatial` draws 6, and `cellsweep` draws 9. Each script also prints its
 figures to the RStudio Plots pane before writing them, so they can be inspected
 without opening the files.
 

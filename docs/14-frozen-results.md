@@ -58,11 +58,146 @@ title. The **running title**, "Water-release depth in Florida sandy soils", is
 unchanged throughout.
 
 > **Forbidden** any title or running head that attributes a criterion to all six
-> products. Two of the five under test achieve regional agreement (three of the
-> six, counting the benchmark), one of the six achieves discrimination, and that
-> one is the in-domain benchmark. Every "two products" and every "none" in the
-> text is scoped to the five under test, because CoGTF agrees to 0.7 cm and
-> reaches dbNSE +0.51.
+> products. Two of the four under test achieve regional agreement, one of the
+> six achieves discrimination, and that one is the in-domain comparison, CoGTF,
+> which is in sample. Every "two products" and every "none" in the text is
+> scoped to the four under test (revision of 23 October 2026, item 1).
+
+---
+
+## Revision of 23 October 2026: the co-author's review
+
+Golmar Golmohammadi read the 15 October build and left seven comments
+(`archive/revisions/oct-23-golmohammadi/GG_comments_2026-10-23.docx`). Every
+one was acted on. **This section supersedes any entry below that it
+contradicts**; the entries below were corrected where they would otherwise
+license a sentence this section forbids.
+
+**1. The count.** Six products are evaluated. **Four are under test**: POLARIS,
+ROSETTA 3, SOLUS100 + ROSETTA 3, Schaap et al. gSSURGO is the **survey-derived
+comparison**, reported beside them and never counted among them, because its
+curve was reconstructed here. CoGTF is the **in-domain comparison** (no longer
+"benchmark", a word now reserved for the out-of-sample benchmarks below).
+
+> **Allowed** "two of the four products under test", "none of the four",
+> "the four products under test and gSSURGO".
+>
+> **Forbidden** "five under test", "five external products", any range that
+> pools gSSURGO with the four without saying so.
+
+Ranges over the four, clamped reference: median error −13.8 (POLARIS) to +4.4
+(Schaap); trimmed γ 0.08 to 0.55; ρ −0.03 to +0.07, no interval excluding zero;
+dbNSE −0.31 to −0.00; ceiling 0.0017 or less, zero for SOLUS. gSSURGO apart:
+−7.2 cm, 0.27, −0.28 (−0.39, −0.16), −1.20. Scale coupling (Section 3.3):
+signed ρ 0.49 to 0.56 for the four, 0.62 for gSSURGO; absolute 0.10 to 0.35 for
+the four, 0.22 for gSSURGO. Disattenuation moves the four by at most 0.004.
+Unrestricted run: three of the four gain no skill; POLARIS crosses to +0.01;
+gSSURGO falls to −2.50.
+
+**2. CoGTF is never evidence.** It was trained on these records. Its values
+stay, for completeness, in every table and figure that carries a CoGTF row, and
+wherever it is drawn it is labelled as in sample (Figures 4 and 7 since the audit
+of 23 October 2026).
+
+> **Forbidden** using CoGTF for any of what it used to carry: that the target
+> admits an ordered prediction, that noise is excluded, that the population
+> restriction does not compress mechanically, that the texture control leaves a
+> site-informed prediction intact, that squared-error ensembles need not
+> collapse (the "refutes sufficiency" argument of the old Section 4.2 is
+> withdrawn), or as the comparator for recalibration.
+
+**3. The out-of-sample benchmarks**, `analysis/22_out_of_sample_benchmarks.R` →
+`data/out_of_sample_benchmarks.rds`. Folds are the recalibration's, built by
+`fdm_folds()` in `_shared.R` and asserted identical to 06's.
+
+| benchmark | n | median error | trimmed γ | r | ρ (95% CI) | dbNSE |
+|---|---|---|---|---|---|---|
+| map, kriged, no exclusion | 578 | −0.3 | 0.545 | 0.483 | 0.479 (0.41, 0.55) | +0.227 |
+| **map, kriged, none within 1 km (reported)** | 578 | −0.2 | 0.526 | 0.437 | **0.432 (0.35, 0.50)** | **+0.180** |
+| map, none within 5 km | 578 | +0.4 | 0.454 | 0.345 | 0.363 (0.29, 0.44) | +0.109 |
+| map, none within 10 km | 578 | +0.5 | 0.365 | 0.278 | 0.286 (0.21, 0.36) | +0.069 |
+| series mean, other profiles in the component | 578 | −0.3 | 0.477 | 0.263 | 0.249 (0.17, 0.32) | −0.027 |
+| texture, out of fold | 578 | −0.5 | 0.147 | 0.093 | 0.063 (−0.02, 0.14) | +0.002 |
+
+On each product's own profiles the map benchmark reaches 0.440, 0.442, 0.424
+and 0.289 for POLARIS, ROSETTA 3, SOLUS and Schaap, 0.453 for gSSURGO. On the 78
+common profiles: map 0.306 (0.08, 0.52), dbNSE −0.024; texture −0.063. Across
+the 19 sweep definitions: trimmed γ 0.48 to 0.59, ρ 0.41 to 0.50; the reference
+trimmed SD moves only 8.50 → 7.35 cm while ROSETTA 3 falls 0.40 → 0.06.
+
+> **Allowed** "a map kriged from other profiles, tested at profiles it never
+> saw, orders them with ρ = 0.43"; "the mapped products under test carry no
+> detectable part of it at *D*₁"; "measured texture, out of fold, reaches 0.06,
+> where ROSETTA 3 also sits".
+>
+> **Forbidden** presenting the benchmark as what a product *should* reach: it
+> uses reference values from neighbouring profiles, which no product has. Say
+> "how much between-site information is attainable at this sampling density".
+> Claiming the map benchmark beats a constant on the 78 common profiles: it
+> does not (−0.02).
+
+**4. Maps against single profiles.** ICC by mapped series 0.16; nugget 38% of
+the reference sill. Part of the shortfall in discrimination is expected and the
+text says so in the Introduction, Section 2.2 and Section 4.1. ROSETTA 3 runs
+on each profile's measured texture and is **not a map**.
+
+> **Forbidden** "fails as a map", "fail as a map", calling ROSETTA 3 a map.
+
+**5. The kriged maps are withdrawn**, with Figure 7 and Table 14(c): no
+uncertainty on the map correlations, two near-uniform maps, and colour where
+south Florida has few profiles.
+
+> **Forbidden** every map correlation (−0.16 to −0.30, +0.82), every map SD
+> share, "confident misdirection", "more dangerous", "two failures", "varies in
+> the wrong places" said of a map.
+
+**6. How the reference is drawn**, `analysis/21_reference_construction.R` →
+`data/reference_construction.rds`. *D*_q is located by linear interpolation of
+V(d) between whole-centimetre depths, so it is not a whole number (0 of 578
+are). van Genuchten fitted here to every layer, bounded as the products are
+screened: 5,953 of 6,008 layers; the 55 unfitted are all wetter than 0.80.
+
+| reference | n | median | trimmed SD | ρ with default | paired shift |
+|---|---|---|---|---|---|
+| interpolated, linear in log h | 578 | 31.7 | 7.52 | 1 | 0 |
+| vG fitted here | 571 | 33.7 | 6.96 | 0.961 | +2.51 (+0.77 to +3.76) |
+| vG supplied with GSHP | 565 | 32.1 | 6.82 | 0.907 | +1.09 |
+
+Against the fitted reference the four have trimmed γ 0.09 to 0.61, ρ −0.02 to
++0.07 with every interval spanning zero, dbNSE −0.31 to −0.00; gSSURGO −0.30
+(−0.41, −0.18). Against the GSHP fit: γ 0.09 to 0.60, ρ −0.08 to +0.05, no
+positive dbNSE. Regional agreement moves: ROSETTA 3 −4.3, SOLUS −5.6.
+
+> **Allowed** "the construction shifts the location of the reference by about
+> 2 cm and leaves dispersion, discrimination and efficiency unchanged".
+>
+> **Forbidden** "two of the four within 3.6 cm" without the interpolated
+> reference being the one meant; on the fitted reference it is 4.3 and 5.6.
+
+**7. Measured heads at *D*₁.** Those at or below *D*₁ plus the next: 2 heads
+in 66 profiles, 3 in 192, 4 in 279, 5 in 39, 6 in 2; median 4, which for the
+median profile are 3.5, 20, 30 and 45 cm.
+
+**8. The reliability is a partial estimate.** 0.89 stands, but an error that
+displaces a whole curve leaves no residual. The best product would reach
+ρ = 0.2 under the attenuation multiplier only at a reliability of 0.11 or lower
+((0.066/0.2)² = 0.109).
+
+> **Forbidden** "an upper bound on the noise", "cannot be attributed to noise".
+> **Allowed** "a partial estimate"; "the true reliability could be lower".
+
+**9. Section 4.3 is not a protocol.** The three statistics are the components
+of the Gupta et al. (2009) decomposition and the Kling-Gupta efficiency
+(modified by Kling et al., 2012); compression by a pedotransfer function was
+reported by Nasta et al. (2021). The Introduction and Conclusions are built
+around *D*₁ for Florida sands and the E-to-Bh result.
+
+> **Forbidden** "a minimal addition to the evaluation protocol", presenting the
+> three statistics as new.
+
+**10. Figures.** Figure 7 (kriged maps) removed; the target family is now
+**Figure 7**, the population sweep **Figure 8**, the cell sweep **Figure 9**.
+Figure 4 and Figure 8 carry the benchmarks in black.
 
 ---
 
@@ -307,8 +442,8 @@ V_prod = 5.354; median excess 4.09 cm (IQR 3.24–5.03).
 - **object** `data/d1_corrected.rds`, `data/corrected_metrics.rds`,
   `data/d1_all992.rds`, `data/filter_sweep.rds`
 - **unit** profile · **interval** 2,000 bootstrap resamples of profiles
-- **CoGTF** separated, and used as the control that the population restriction
-  does not compress mechanically
+- **CoGTF** separated. It was the control for the population restriction until
+  23 October 2026; the out-of-sample map benchmark is the control now
 
 **Parameters are screened before integration.** α in [1e-4, 0.5] cm⁻¹, n > 1,
 θs > θr, θs in a possible porosity. The old guard tested only α > 0 and n > 1.
@@ -327,7 +462,7 @@ Free-reference values in parentheses.
 
 **All values below are on the CLAMPED reference**, which is what Table 3 of the
 manuscript reports. Free-reference values live in the comparison block above and
-in Supplementary Table S4, nowhere else.
+in Table 12(a), nowhere else.
 
 | product | n | agreement (cm) | SD ratio | trimmed | IQR | Spearman (95% CI) | slope | **dbNSE** | **ceiling** | p99−p1 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -347,7 +482,7 @@ This said 84 until 14 October 2026, which was consistent only with the old
 pre-screen list that carried Schaap's post-screen 228. Both are now computed
 from `data/study_area.rds`: `sum(rowSums(pre) == 6)` is 213 and
 `sum(rowSums(coverage) == 6)` is 78.
-Table 1 reports pre-screen coverage, Table 3 and Supplementary Table S1 the
+Table 1 reports pre-screen coverage, Tables 3 and 7 the
 post-screen counts, and the text says so. There is no Table 5.
 
 **ROSETTA member.** `model_code` is 2, the texture-only member, in 5,883 of 5,951
@@ -370,7 +505,7 @@ Every quantity in Table 3 and every figure is on the **clamped** reference, with
 the measurement and each product both referenced to 3.5 cm suction. An earlier
 version reported accuracy clamped and every other column free, within the same
 row, which the contract already forbade. Free-reference values go to
-Supplementary Table S4 only.
+Table 12(a) only.
 
 | product | trimSD free | trimSD clamped | span free | span clamped | dbNSE free | dbNSE clamped |
 |---|---|---|---|---|---|---|
@@ -434,7 +569,8 @@ interval excluding zero. Two products, not one, carry a detectable inverse
 association on this subset.
 
 > **Allowed** "no product under test exceeds a trimmed dispersion ratio of 0.54,
-> none reaches a positive efficiency, and the benchmark keeps ρ = 0.72". /
+> none reaches a positive efficiency". (The clause "and the benchmark keeps
+> ρ = 0.72" was withdrawn on 23 October 2026: CoGTF is not evidence.) /
 > "regional agreement improves for ROSETTA 3 and SOLUS on this subset, to 0.6 and
 > 0.6 cm, and they still order the profiles no better than chance."
 >
@@ -641,7 +777,7 @@ reproducibility statement forbids. They now do, and two of them moved.
 
 | quantity | value | note |
 |---|---|---|
-| reliability of the reference D1 | **0.89** | 500 replicates, whole residual curves resampled through the same integrator. Was 0.92 at revision 8, when residuals were drawn head by head: that destroyed the correlation across heads, which reaches \|r\| = 0.62, and understated Var(error) at 7.30 cm² against 9.88 here. It is an upper bound on the noise, since the residuals carry van Genuchten lack of fit as well as measurement |
+| reliability of the reference D1 | **0.89** | 500 replicates, whole residual curves resampled through the same integrator. Was 0.92 at revision 8, when residuals were drawn head by head: that destroyed the correlation across heads, which reaches \|r\| = 0.62, and understated Var(error) at 7.30 cm² against 9.88 here. It was called an upper bound on the noise until 23 October 2026; it is a **partial estimate**, because an error that displaces a whole curve leaves no residual |
 | ICC of D1 by mapped soil series | 0.155 | 525 profiles, 100 series; reproduces |
 | ICC of profile sand by the same labels | 0.589 | reproduces |
 | within-series variance that is reference error | **14%** | 9.88 of 73.16 cm²; was 10% under the head-by-head resampling |
@@ -650,9 +786,9 @@ reproducibility statement forbids. They now do, and two of them moved.
 Leon spans 46.2 cm on 19 profiles. Disattenuation moves the four correlations not
 distinguishable from zero by at most **0.004** and gSSURGO's by **0.017**.
 
-> **Allowed** "noise in the reference does not account for the near-zero
-> correlations; its reliability is 0.89." / "an upper bound on the noise, since
-> the residuals carry model lack of fit as well as measurement."
+> **Allowed** "its reliability is 0.89, a partial estimate". The two forms
+> allowed here until 23 October 2026, "noise ... does not account for" and "an
+> upper bound on the noise", are withdrawn (revision item 8).
 >
 > **Forbidden** "disattenuation moves the external correlations by less than
 > 0.01": true of the four, not of gSSURGO at 0.017. Calling the quantity a
@@ -662,7 +798,7 @@ distinguishable from zero by at most **0.004** and gSSURGO's by **0.017**.
 > that works.
 
 > **Allowed** "no detectable association" for the four; "weak inverse association"
-> for gSSURGO at −0.28; "of the five under test, none beat a constant prediction
+> for gSSURGO at −0.28; "of the four under test, none beat a constant prediction
 > of the population mean at this target"; "42.0 cm for the reference against
 > 4.2 cm predicted **on the same 554 profiles**";
 > "the compression tracks the covariate set, not the sampling".
@@ -680,12 +816,14 @@ distinguishable from zero by at most **0.004** and gSSURGO's by **0.017**.
 ## Scoping rules added at revision 2
 
 Six sentences were found asserting over the six products what is true only of the
-five under test, or over all targets what is true only at *D*₁.
+products under test, or over all targets what is true only at *D*₁. Since 23
+October 2026 the products under test are four, and the licensed forms below read
+"four" where they said "five".
 
 | the trap | why it is false | the licensed form |
 |---|---|---|
-| "no product preserved the dispersion / ordering / beat a constant" | CoGTF is one of the six and does all three: γ 0.704, ρ +0.720, dbNSE +0.509 | "of the five under test, none ..." |
-| "the rank correlation does not move from zero for any of the five" | gSSURGO is −0.280 (−0.39, −0.16), which excludes zero | "among the five, only gSSURGO is distinguishable from zero, and that one is negative" |
+| "no product preserved the dispersion / ordering / beat a constant" | CoGTF is one of the six and does all three: γ 0.704, ρ +0.720, dbNSE +0.509 | "of the four under test, none ..." |
+| "the rank correlation does not move from zero for any of the five" | gSSURGO is −0.280 (−0.39, −0.16), which excludes zero | "none of the four under test is distinguishable from zero; gSSURGO's is negative" |
 | "no efficiency reaches zero on either reference" | CoGTF is +0.507 and +0.509 | "no product under test reaches zero on either" |
 | "no skill in the upper 30 cm at any target" | CoGTF is +0.704 at V(30) and on the 0–30 cm increment | "no product under test has skill in the upper 30 cm" |
 | "no external product carries usable information" | gSSURGO carries a detectable inverse association, which is worse than none | "no product under test orders the profiles usefully at this target" |
@@ -757,8 +895,7 @@ descriptive block and the percentage-bin analysis.
 | Distribution of *D*₁ | Reference skew +0.28, excess kurtosis −0.02, already symmetric; log makes it **worse** (−0.52). Products skew +0.79 to +6.27. **No transform**; heavy tails take a robust estimator |
 | Variogram, nested where AICc prefers it | Reference c₀ 35.65, sill 94.44, nugget 38%, ranges **17 km and 363 km**, R² 0.95. CoGTF nested too: c₀ 3.51, sill 51.82, nugget **7%**, ranges 16 km and 366 km, R² 0.99. SOLUS+R3 is nested as well; the other four under test are single-structure |
 | Sill ratio | ROSETTA 3 0.005, SOLUS+R3 0.010, POLARIS 0.016, gSSURGO 0.121, Schaap 0.208, CoGTF 0.549 |
-| Kriged map SD, share of reference | POLARIS 0.12, ROSETTA 3 0.09, SOLUS+R3 0.14, Schaap 0.67, gSSURGO 1.03, CoGTF 1.10 |
-| Kriged map correlation with the reference map | POLARIS −0.30, ROSETTA 3 −0.16, SOLUS+R3 −0.30, Schaap −0.23, gSSURGO −0.22, **CoGTF +0.82**. All five under test are negative |
+| Kriged maps | **Withdrawn 23 October 2026** with Figure 7; no map statistic may be quoted (revision item 5) |
 | Stage coupling, Pearson | −0.31 to −0.55, against +0.63 to +0.74 in Nasta et al. |
 
 > **Allowed** "ROSETTA 3 returns no profile below 20 cm or above 40 cm".
@@ -812,7 +949,7 @@ accurate, which had not been true of earlier rounds.
 | Claim | Bound now in force |
 |---|---|
 | Covariates | **Forbidden** "the available covariates were the primary limitation". The design confounds covariate set with training domain, spatial support and hierarchical member. **Allowed** "the results do not support the class of learner alone as an explanation" |
-| Kriged maps | **Forbidden** presenting the map correlations as independent validation. Both surfaces pass through the same sampling, variogram and smoothing. **Allowed** "comparisons between two reconstructed surfaces" |
+| Kriged maps | Withdrawn on 23 October 2026 with Figure 7; nothing about them may be asserted |
 | Aggregate error | **Forbidden** "a mean or root-mean-square criterion rewards a collapsed prediction" as a general claim. The property is of squared-error loss and the conditional mean. **Allowed** "an acceptable aggregate error does not on its own establish that between-site information has been preserved" |
 | Ranking | **Forbidden** "none ranked fields better than chance": four products are indistinguishable from zero but gSSURGO is detectably worse, at ρ = −0.28 (−0.39 to −0.16). **Allowed** "no useful positive ranking" |
 | Bh mechanism | **Forbidden** "which is what illuviation of organic matter and aluminium does to retention". No organic carbon or extractable aluminium is available on these profiles. **Allowed** "consistent with the greater retention expected from" |
@@ -830,8 +967,8 @@ same standing, and the difference matters when the choices are questioned.
 
 | constant | value | basis |
 |---|---|---|
-| `SAND_LAYER` | 85 % sand | external. The USDA sand class boundary, `sand >= 85 & silt + 1.5 clay < 15`, coded in `analysis/15_tables.R`. Our filter uses only the first half of the rule, so it admits some loamy sands, and Table S2 therefore also reports the strict USDA class |
-| `SAND_FRAC` | 0.70 of layers | convention, but swept. `analysis/03_population_sensitivity.R` crosses six sand thresholds with three fractions and adds the unfiltered population, 19 definitions in all. CoGTF holds trimmed gamma 0.696 to 0.728 and rho 0.718 to 0.746 at every one; ROSETTA 3 falls 0.396 to 0.056 and 0.211 to 0.043 |
+| `SAND_LAYER` | 85 % sand | external. The USDA sand class boundary, `sand >= 85 & silt + 1.5 clay < 15`, coded in `analysis/15_tables.R`. Our filter uses only the first half of the rule, so it admits some loamy sands, and Table 10 therefore also reports the strict USDA class |
+| `SAND_FRAC` | 0.70 of layers | convention, but swept. `analysis/03_population_sensitivity.R` crosses six sand thresholds with three fractions and adds the unfiltered population, 19 definitions in all. The out-of-sample map benchmark holds trimmed gamma 0.48 to 0.59 and rho 0.41 to 0.50 at every one; ROSETTA 3 falls 0.396 to 0.056 and 0.211 to 0.043 |
 | `MIN_LAYERS` | 2 | structural. A one-layer profile has no vertical structure for a layered hydrostatic integral. Costs 11 of 1,003 profiles |
 | `CELL` | 0.50 degrees | display only, swept below |
 | `MIN_IN_CELL` | 5 profiles | display only, swept below |
@@ -887,6 +1024,13 @@ rather than by the first-mention search the manuscript builder uses.
 > embed that. The files in `figures/` are the archival copies and the ones the
 > journal is given, and nothing may overwrite them at a lower resolution.
 
+### Figure numbering, changed again on 23 October 2026
+
+The kriged maps (Figure 7) were removed at the co-author's review. The target
+family became **Figure 7**, the population sweep **Figure 8**, and the cell
+sweep, which had become Figure 10 when the supplement was folded in, **Figure
+9**. `14_spatial_structure.R` now draws only Figure 6.
+
 ### Figure numbering, changed again at revision 9
 
 The variograms and the kriged maps were promoted from the supplement into the
@@ -897,9 +1041,9 @@ three scripts: `16_figures.R` draws 2 to 5, 8 and 9; `17_study_area_figures.R` d
 `14_spatial_structure.R` draws 6 and 7.
 
 > **Forbidden** citing a figure by its file stem. `fig5_target_family.png` is
-> Figure 8 and `fig6_filter_sweep.png` is Figure 9; the stems are the names those
-> figures had before two renumberings and are deliberately unchanged, because
-> the builder keys on them.
+> Figure 7 and `fig6_filter_sweep.png` is Figure 8 since 23 October 2026; the
+> stems are the names those figures had before three renumberings and are
+> deliberately unchanged, because the builder keys on them.
 
 ### Figure numbering, changed at revision 6
 
@@ -935,12 +1079,14 @@ All paths are relative to the repository root and every script is run from there
 | `analysis/07_efficiency_ceiling.R` | the identity, the per-product ceiling and the calibration diagnostic |
 | `analysis/04_target_family.R` | V(30/60/90/120) with the texture control |
 | `analysis/06_band_and_recalibration.R` | component-clustered sup-t band, cross-validated recalibration |
-| `analysis/15_tables.R` | Text S1 and supplementary tables S1 to S8 |
+| `analysis/15_tables.R` | the fourteen computed tables, numbered with the four written by hand |
+| `analysis/21_reference_construction.R` | the reference from fitted van Genuchten curves; the heads that set *D*₁ |
+| `analysis/22_out_of_sample_benchmarks.R` | the map, series and texture benchmarks, and the map benchmark across the sweep |
 | `analysis/16_figures.R` | the six figures |
 | `analysis/17_study_area_figures.R` | the study area map, the sample inventory and the cascade |
 | `analysis/18_study_area_sensitivity.R` | whether the occurrence panel depends on CELL and MIN_IN_CELL |
 | `analysis/checks/*` | comparability controls, horizon effect, cross-scale coupling, vertical compensation |
-| `analysis/20_build_hydrology_docx.py` | the manuscript, the supplement and the cover letter on the Hydrology template, and the package |
+| `analysis/20_build_hydrology_docx.py` | the manuscript and the cover letter on the Hydrology template, and the package |
 | `analysis/19_record_environment.R` | `docs/environment.md`, the R version and platform of record |
 
 **How the .docx is built, and the one thing that had been silently broken.**

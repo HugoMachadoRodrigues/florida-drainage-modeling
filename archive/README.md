@@ -100,3 +100,20 @@ Later critiques, including the four rounds on the Remote Sensing build between
 `applsci-13-09252.pdf`, the one publisher PDF kept on disk. Ignored by git:
 publisher PDFs are not redistributed from this repository, they are cited in
 `REFERENCES.md`.
+
+## `revisions/oct-23-golmohammadi/`
+
+The co-author's review of the 15 October 2026 build, and what went back to her.
+
+| file | what it is |
+|---|---|
+| `GG_comments_2026-10-23.docx` | her annotated copy, seven comments, exactly as received |
+| `Hydrology_manuscript_as_reviewed_2026-10-15.docx` | the build she annotated, without her comments |
+| `Hydrology_manuscript_tracked_changes_2026-10-23.docx` | the revised build as tracked changes against her copy, author Hugo Rodrigues, with a reply under each of her comments |
+| `replies_to_comments.json` | the text of those replies |
+
+The tracked file was made by Word's own Compare Documents (her copy as the
+original, the rebuilt manuscript as the revised one) and then given the replies,
+so nothing in it was edited by hand. Rejecting every change reproduces her copy
+word for word; accepting every change in Word reproduces the rebuilt manuscript.
+The decisions the review produced open `docs/14-frozen-results.md`.

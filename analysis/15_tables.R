@@ -1,31 +1,31 @@
-## Supplementary material for the Vadose Zone Journal submission, written end to
-## end by this script so that nothing here can drift from the analysis that
-## produced it.
+## The fourteen computed tables of the article, written end to end by this
+## script so that nothing in them can drift from the analysis that produced
+## them. They were a separate supplement until 15 October 2026 and are now
+## numbered with the four written by hand in manuscript/manuscript.md, in order
+## of first mention:
 ##
-##   Text S1  the efficiency identity, the attainable ceiling, and the
-##            calibration condition, moved out of the main text at review
-##   S1  parameter screen: what each product loses to physical bounds and why
-##   S2  retention bias at ten heads under five population definitions
-##   S3  depth-band attribution of excess release, moved out of the main text
-##   S4  the two saturation references in full, and the robust-scale and
-##       trimming sensitivity of every dispersion ratio
-##   S5  the depth family of targets and its texture control
-##   S6  the release-threshold family and its texture control
-##   S7  the 19-setting filter sweep, the unrestricted run, and the stratum
-##       demeaning, which together answer the population objection
-##   S8  the component-clustered simultaneous band and the cross-validated
-##       recalibration
-##   S9  reliability of the reference and its structure by mapped soil series
-##  S10  what every constant defining the population rests on, and the sweep of
-##       the two that decide only how Figure 1b is drawn
-##  S11  the parametric stage in the metrics of Nasta et al. (2021)
-##  S12  the functional stage in the format of Dhungel et al. (2025), and the
-##       link between the two stages
-##  S13  spatial structure: variograms, the nested model, and ordinary kriging
+##   Table 3   the parameter screen
+##   Table 4   reliability of the reference, its structure by mapped soil
+##             series, and the out-of-sample benchmarks
+##   Table 5   the component-clustered band and the cross-validated recalibration
+##   Table 6   the efficiency identity per product
+##   Table 8   the constants defining the population, and the Figure 1b grid sweep
+##   Table 9   the parametric stage in the metrics of Nasta et al. (2021)
+##   Table 10  retention bias under five population definitions
+##   Table 11  the 0 to 30 cm depth-band attribution
+##   Table 12  the choices that could drive the result: saturation reference,
+##             scale statistic, trimming fraction, and the construction of the
+##             measured curve
+##   Table 13  the functional stage in the format of Dhungel et al. (2025)
+##   Table 14  the variograms behind Figure 6
+##   Table 16  the depth family of targets and its texture control
+##   Table 17  the release-threshold family and its texture control
+##   Table 18  the population sweep with its out-of-sample control
 ##
-## The profiles common to all six products moved the other way, from the
-## supplement into main-text Table 6, because coverage differs by a factor of 2.5
-## and a reader should not have to leave the paper to see that it does not matter.
+## Tables 1, 2, 7 and 15 are written by hand in the manuscript source.
+## Changed 23 October 2026 at the co-author's review: Table 4 gained the
+## benchmarks, Table 12 the fitted reference, Table 14 lost the kriged maps, and
+## Table 18 takes the out-of-sample benchmark as its control in place of CoGTF.
 
 suppressWarnings(suppressMessages(library(stats)))
 set.seed(20260728)
@@ -44,6 +44,8 @@ BC  <- readRDS(file.path(D, "data/band_contributions.rds"))
 SA  <- readRDS(file.path(D, "data/study_area_sensitivity.rds"))
 FE  <- readRDS(file.path(D, "data/functional_evaluation_metrics.rds"))
 SP  <- readRDS(file.path(D, "data/spatial_structure.rds"))
+RCN <- readRDS(file.path(D, "data/reference_construction.rds"))
+BM  <- readRDS(file.path(D, "data/out_of_sample_benchmarks.rds"))
 num <- function(x) suppressWarnings(as.numeric(x))
 vg <- function(h,a,n,tr,ts) tr + (ts-tr)/(1+(a*h)^n)^(1-1/n)
 for (k in c("alpha","npar","theta_r","theta_s","sand","silt","clay")) m[[k]] <- num(m[[k]])
@@ -62,9 +64,9 @@ con <- file(OUT, "w"); wr <- function(...) cat(..., "\n", sep="", file=con)
 wr("**Table 6.** The efficiency identity evaluated per product: the dispersion ",
    "ratio, the Pearson correlation, the achieved debiased efficiency, the ",
    "attainable ceiling with its 95% interval, and the calibration diagnostic ",
-   "gamma - max(*r*, 0).")
+   "γ − max(*r*, 0).")
 wr("")
-wr("| Product | *n* | gamma | *r* (Pearson) | Achieved dbNSE | Ceiling | 95% CI on the ceiling | gamma - max(*r*, 0) |")
+wr("| Product | *n* | γ | *r* (Pearson) | Achieved dbNSE | Ceiling | 95% CI on the ceiling | γ − max(*r*, 0) |")
 wr("|---|---|---|---|---|---|---|---|")
 rowof <- function(p) IC[IC$product == c(PR[p], "SOLUS100 + R3")[1 + (p=="solus_rosetta")], ]
 for (p in ORD) { z <- rowof(p)
@@ -146,15 +148,17 @@ for (p in ORD) { z <- BC[p, ]
 wr("")
 
 ## ------------------------------------------------------------------- S4
-wr("**Table 12.** Three choices that could each be argued to drive the ",
-   "dispersion result, varied in turn: the saturation reference, the scale ",
-   "statistic and the trimming fraction. The clamped reference is the ",
-   "like-for-like comparison and the reporting default of the main text.")
+wr("**Table 12.** Four choices that could each be argued to drive the ",
+   "result, varied in turn: the saturation reference, the scale statistic, ",
+   "the trimming fraction, and how the measured curve is drawn between the ",
+   "measured heads. The defaults of the main text are the clamped reference, ",
+   "the trimmed standard deviation, 5% trimming and linear interpolation in ",
+   "log *h*.")
 wr("")
 wr("")
 wr("**(a) The two saturation references.**")
 wr("")
-wr("| Product | Profiles | Median error, native (cm) | Median error, clamped (cm) | trimmed gamma, native | trimmed gamma, clamped | Spearman, native | Spearman, clamped | dbNSE, native | dbNSE, clamped |")
+wr("| Product | Profiles | Median error, native (cm) | Median error, clamped (cm) | trimmed γ, native | trimmed γ, clamped | Spearman, native | Spearman, clamped | dbNSE, native | dbNSE, clamped |")
 wr("|---|---|---|---|---|---|---|---|---|---|")
 RF <- DR$reference
 for (p in ORD) { z <- RF[p, ]
@@ -201,6 +205,35 @@ wr("| Reference | ", sprintf("%.0f | %.0f | %.0f%% |", DC["MEASURED","n"], DC["M
    100*DC["MEASURED","share"]))
 for (p in ORD) { z <- DC[p, ]
   wr("| ", PR[[p]], " | ", sprintf("%.0f | %.0f | %.0f%% |", z["n"], z["k"], 100*z["share"])) }
+wr("")
+wr("")
+wr("**(f) The measured curve interpolated, or fitted with the van Genuchten function the products use.**")
+wr("")
+CMP <- RCN$compare
+wr("| Reference built by | Profiles | Median (cm) | Trimmed SD (cm) | Spearman with the default | Median shift (cm) |")
+wr("|---|---|---|---|---|---|")
+for (i in seq_len(nrow(CMP))) { z <- CMP[i, ]
+  wr("| ", c(interpolated = "Linear interpolation in log *h* (default)",
+            fitted_here = "van Genuchten fitted here",
+            fitted_gshp = "van Genuchten supplied with GSHP")[[z$reference]], " | ",
+     sprintf("%d | %.1f | %.2f | %.3f | %+.1f |",
+     z$n, z$median, z$trim_sd, z$rho_with_default, z$shift_median)) }
+wr("")
+HT <- RCN$heads_table
+wr("Measured heads that set the interpolated reference between saturation and *D*~1~, ",
+   "those at or below *D*~1~ and the next one above it: ",
+   paste(sprintf("%s heads in %d profiles (%s)", names(HT), as.integer(HT),
+                 ifelse(100 * as.integer(HT) / sum(HT) < 1, "<1%",
+                        sprintf("%.0f%%", 100 * as.integer(HT) / sum(HT)))), collapse = "; "), ".")
+wr("")
+wr("| Product | Reference | Profiles | Median error (cm) | Trimmed γ | Spearman ρ (95% CI) | dbNSE |")
+wr("|---|---|---|---|---|---|---|")
+for (p in ORD) for (rf in names(RCN$labels)) { z <- RCN$metrics[[rf]][p, ]
+  wr("| ", if (rf == names(RCN$labels)[1]) PR[[p]] else "", " | ",
+     c(interpolated = "interpolated", fitted_here = "fitted here",
+       fitted_gshp = "fitted, GSHP")[[rf]], " | ",
+     sprintf("%.0f | %+.1f | %.3f | %+.3f (%+.2f, %+.2f) | %+.3f |",
+             z["n"], z["err"], z["sdt"], z["rho"], z["lo"], z["hi"], z["nse"])) }
 wr("")
 wr("")
 
@@ -272,7 +305,7 @@ for (qq in as.character(QS)) {
      sprintf("%.1f", median(o)), " cm, 1st to 99th percentile span ",
      sprintf("%.1f", diff(quantile(o, c(.01,.99)))), " cm.*")
   wr("")
-  wr("| Product | Profiles | Median error (cm) | Trimmed gamma | Spearman (95% CI) | dbNSE |")
+  wr("| Product | Profiles | Median error (cm) | Trimmed γ | Spearman ρ (95% CI) | dbNSE |")
   wr("|---|---|---|---|---|---|")
   for (p in ORD) { if (!p %in% rownames(M)) next; z <- M[p, ]
     wr("| ", PR[[p]], " | ", sprintf("%.0f | %.1f | %.3f | %+.3f (%+.2f, %+.2f) | %+.3f |",
@@ -304,45 +337,46 @@ st <- function(d,p){ ok <- is.finite(d$obs)&is.finite(d[[p]]); if (sum(ok)<25) r
   c(sum(ok), tsd(y)/tsd(x), suppressWarnings(cor(x,y,method="spearman")),
     sqrt(mean((y-x)^2)), nse_db(x,y)) }
 E <- RA[RA$elig %in% TRUE, ]
+SWB <- BM$sweep
 wr("**Table 18.** The restriction objection answered three ways, every ",
-   "quantity on the clamped reference. CoGTF, which predicts from ",
-   "environmental covariates rather than from texture, is the control: if ",
-   "restriction compressed predictions mechanically, every column would ",
-   "fall together. The number of profiles changes with the setting by ",
-   "construction, from 989 to 312, so these are not the same profiles ",
+   "quantity on the clamped reference. The control is the out-of-sample map ",
+   "benchmark of Table 4, refitted and cross-validated within each ",
+   "population: if restriction compressed predictions mechanically, it would ",
+   "fall with the products. The number of profiles changes with the setting ",
+   "by construction, from 989 to 312, so these are not the same profiles ",
    "throughout.")
 wr("")
 wr("")
 wr("")
-wr("**(a) A sweep across 19 population definitions.**")
+stopifnot(identical(as.numeric(SWB$n), as.numeric(SW$n)))
+wr("**(a) A sweep across 19 population definitions: trimmed dispersion ratio, with the reference's own trimmed standard deviation.**")
 wr("")
-wr("| Sand threshold | Fraction of layers | n profiles | ",
+wr("| Sand threshold | Fraction of layers | n profiles | Reference trimmed SD (cm) | Benchmark | ",
    paste(PR[ORD], collapse=" | "), " |")
-wr("|---|---|---|", paste(rep("---", length(PR)), collapse="|"), "|")
+wr("|---|---|---|---|---|", paste(rep("---", length(PR)), collapse="|"), "|")
 for (i in seq_len(nrow(SW))) {
   r <- SW[i,]
   lab <- if (r$t == 0) c("none", "n/a") else c(sprintf("%g%%", r$t), sprintf("%g%%", 100*r$f))
-  wr("| ", lab[1], " | ", lab[2], " | ", r$n, " | ",
+  wr("| ", lab[1], " | ", lab[2], " | ", r$n, " | ", sprintf("%.2f | %.3f | ", SWB$ref_tsd[i], SWB$sdt[i]),
      paste(sprintf("%.3f", as.numeric(r[ORD])), collapse=" | "), " |")
 }
 wr("")
 wr("")
+wr("**The same sweep: Spearman rank correlation.**")
 wr("")
-wr("| Sand threshold | Fraction of layers | n profiles | ",
+wr("| Sand threshold | Fraction of layers | n profiles | Benchmark | ",
    paste(PR[ORD], collapse=" | "), " |")
-wr("|---|---|---|", paste(rep("---", length(PR)), collapse="|"), "|")
+wr("|---|---|---|---|", paste(rep("---", length(PR)), collapse="|"), "|")
 for (i in seq_len(nrow(SW))) {
   r <- SW[i,]
   lab <- if (r$t == 0) c("none", "n/a") else c(sprintf("%g%%", r$t), sprintf("%g%%", 100*r$f))
-  wr("| ", lab[1], " | ", lab[2], " | ", r$n, " | ",
+  wr("| ", lab[1], " | ", lab[2], " | ", r$n, " | ", sprintf("%+.3f | ", SWB$rho[i]),
      paste(sprintf("%+.3f", as.numeric(r[paste0("rho_", ORD)])), collapse=" | "), " |")
 }
 wr("")
-for (p in ORD)
-wr("")
 wr("**(b) The unrestricted population**")
 wr("")
-wr("| Product | n eligible | trimmed gamma | Spearman | RMSE (cm) | dbNSE | n all | trimmed gamma | Spearman | RMSE (cm) | dbNSE |")
+wr("| Product | n eligible | trimmed γ | Spearman | RMSE (cm) | dbNSE | n all | trimmed γ | Spearman | RMSE (cm) | dbNSE |")
 wr("|---|---|---|---|---|---|---|---|---|---|---|")
 for (p in ORD) { a <- st(E,paste0(p,".c")); b <- st(RA,paste0(p,".c"))
   wr("| ", PR[[p]], " | ", sprintf("%.0f | %.3f | %+.3f | %.2f | %+.2f | ", a[1],a[2],a[3],a[4],a[5]),
@@ -388,20 +422,25 @@ for (p in ORD) { b <- BAND[[p]]
 wr("")
 wr("")
 wr("")
+## rows in the order of every other table: the four under test, then gSSURGO,
+## then CoGTF; 06 stores them in its own loop order
+CVLAB <- c("POLARIS", "ROSETTA 3", "SOLUS100 + R3", "Schaap et al.", "gSSURGO", "CoGTF")
+stopifnot(all(CV$product %in% CVLAB))
+CV <- CV[order(match(CV$target, unique(CV$target)), match(CV$product, CVLAB)), ]
 wr("| Product | Target | *n* | As issued | Best in-sample | Out-of-fold | Fitted slope |")
 wr("|---|---|---|---|---|---|---|")
 for (i in seq_len(nrow(CV))) { z <- CV[i,]
-  wr("| ", z$product, " | ", z$target, " | ", z$n, " | ",
+  wr("| ", sub("SOLUS100 + R3", "SOLUS100 + ROSETTA 3", z$product, fixed = TRUE), " | ", z$target, " | ", z$n, " | ",
      sprintf("%+.3f | %+.3f | %+.3f | %+.3f |", z$raw, z$insample, z$oof, z$slope)) }
 wr("")
 wr("")
 
 ## ------------------------------------------------------------------- S9
-wr("**Table 4.** Reliability of the reference *D*~1~ and its structure by ",
-   "mapped soil series. The reference was recomputed 500 times per profile ",
-   "with the measured-minus-fitted residual curves resampled, so that a ",
-   "near-zero rank correlation cannot be attributed to noise in the ",
-   "reference.")
+wr("**Table 4.** The reference *D*~1~: its reliability, its structure by ",
+   "mapped soil series, and what a prediction reaches at profiles it has not ",
+   "seen. The reliability recomputes the reference 500 times per profile with ",
+   "whole measured-minus-fitted residual curves resampled; an error that ",
+   "displaces a whole curve leaves no residual, so it is a partial estimate.")
 wr("")
 wr("")
 wr("**(a) Reliability.**")
@@ -435,6 +474,32 @@ for (p in ORD) { z <- RR$between_series[p, ]
   wr("| ", PR[[p]], " | ", sprintf("%.0f | %.2f | %.2f | %.3f |",
      z["groups"], z["sd_obs"], z["sd_pred"], z["ratio"])) }
 wr("")
+wr("")
+wr("**(d) Out-of-sample benchmarks over the ", BM$map["km1","n"], " eligible profiles, ",
+   "each profile predicted without its own value.**")
+wr("")
+bmrow <- function(lab, z) wr("| ", lab, " | ", sprintf("%.0f | %+.1f | %.3f | %+.3f | %+.3f (%+.2f, %+.2f) | %+.3f |",
+  z["n"], z["err"], z["sdt"], z["r"], z["rho"], z["lo"], z["hi"], z["nse"]))
+wr("| Benchmark | Profiles | Median error (cm) | Trimmed γ | *r* | Spearman ρ (95% CI) | dbNSE |")
+wr("|---|---|---|---|---|---|---|")
+for (k in BM$exclusion_km)
+  bmrow(if (k == 0) "Map: kriged from other profiles, no exclusion"
+        else sprintf("Map: kriged from other profiles, none within %g km%s", k,
+                     if (k == 1) " (reported)" else ""), BM$map[paste0("km", k), ])
+bmrow("Series: mean of the other profiles in the same mapped component", BM$series)
+bmrow("Texture: measured texture, out of fold", BM$texture)
+wr("")
+wr("")
+wr("**(e) The map benchmark on each product's own profiles, beside the product.**")
+wr("")
+wr("| Product | Profiles | Benchmark ρ (95% CI) | Benchmark dbNSE | Product ρ | Product dbNSE |")
+wr("|---|---|---|---|---|---|")
+for (p in ORD) { z <- BM$on_products[c(polaris="polaris", rosetta="rosetta", solus_rosetta="solus_rosetta",
+                                       schaap="schaap", ssurgo="ssurgo", cogtf="cogtf")[[p]], ]
+  q <- MET$clamped[p, ]
+  wr("| ", PR[[p]], " | ", sprintf("%.0f | %+.3f (%+.2f, %+.2f) | %+.3f | %+.3f | %+.3f |",
+     z["n"], z["rho"], z["lo"], z["hi"], z["nse"], q["rho"], q["nse"])) }
+wr("")
 
 ## ------------------------------------------------------------------ S10
 wr("**Table 8.** The five constants that decide which profiles are ",
@@ -447,8 +512,8 @@ wr("**(a) Standing of each constant.**")
 wr("")
 wr("| Constant | Value | What it rests on |")
 wr("|---|---|---|")
-wr("| Layer sand content | 85% | External. The sand content at which the USDA sand class begins (Soil Survey Staff, 2022). The full class definition adds a condition on silt and clay, so this criterion also admits some loamy sands; Table S2 reports the strict class separately |")
-wr("| Fraction of layers meeting it | 0.70 | A convention with no external basis, and swept for that reason. Table S7 crosses six sand thresholds with three fractions and adds the unfiltered population, 19 definitions in all |")
+wr("| Layer sand content | 85% | External. The sand content at which the USDA sand class begins (Soil Science Division Staff, 2017). The full class definition adds a condition on silt and clay, so this criterion also admits some loamy sands; Table 10 reports the strict class separately |")
+wr("| Fraction of layers meeting it | 0.70 | A convention with no external basis, and swept for that reason. Table 18 crosses six sand thresholds with three fractions and adds the unfiltered population, 19 definitions in all |")
 wr("| Minimum measured layers | 2 | Structural. The target integrates over a layered column, and one layer carries no vertical structure. Costs 11 of 1,003 profiles; the thickness rule then reduces the 992 to 989 |")
 wr("| Grid cell of Figure 1b | 0.50 degrees | Display only. Swept in (b) below |")
 wr("| Profiles required per cell | 5 | Display only. Swept in (b) below |")
@@ -544,9 +609,8 @@ wr("")
 
 ## ------------------------------------------------------------------ S13
 wr("**Table 14.** The spatial half of the functional evaluation: the fitted ",
-   "semi-variograms, the ordinary kriging and the distribution checks ",
-   "behind Figures 6 and 7. Whether to transform the target was tested ",
-   "rather than assumed.")
+   "semi-variograms and the distribution checks behind Figure 6. Whether to ",
+   "transform the target was tested rather than assumed.")
 wr("")
 wr("")
 wr("**(a) Is a transformation needed?**")
@@ -568,20 +632,9 @@ for (i in seq_len(nrow(SP$variogram))) { z <- SP$variogram[i, ]
      ifelse(is.na(z$range2), "-", sprintf("%.0f", z$range2)), z$r2, z$sill_ratio)) }
 wr("")
 wr("")
-wr("**(c) Ordinary kriging.**")
-wr("")
-wr("| Series | Map min | Map max | Map SD | Kriging SD | Map SD / reference | r with reference map | rho |")
-wr("|---|---|---|---|---|---|---|---|")
-for (i in seq_len(nrow(SP$maps))) { z <- SP$maps[i, ]
-  wr("| ", z$series, " | ", sprintf("%.1f | %.1f | %.2f | %.2f | %.3f | %+.3f | %+.3f |",
-     z$map_min, z$map_max, z$map_sd, z$krige_sd, z$map_sd_ratio, z$map_r, z$map_rho)) }
-wr("")
-wr("")
-
-## ----------------------------------------------------------- FIGURES S2, S3
-wr("FIGURE10IMAGE")
-wr("")
-wr("")
-wr("")
+## A placeholder line, FIGURE10IMAGE, was written here from the supplement era
+## until 23 October 2026. Nothing consumed it once the supplement was folded
+## into the article, so it reached the manuscript as a stray paragraph after
+## Table 14. The figure it stood for is placed by its own marker in the source.
 close(con)
 cat("written:", OUT, "\n")

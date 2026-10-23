@@ -11,8 +11,10 @@ separately, in two small files:
                                   each entry can be matched to its citations
 
 What the derivation does, in order:
-  1. drops the VZJ-only elements: running title, Core Ideas, the abbreviation
-     list at the top, the Plain Language Summary
+  1. takes the body from the Introduction to the back matter, and the
+     abbreviation list from the top of the source; the VZJ-only front matter,
+     running title, Core Ideas, abstract and Plain Language Summary, left the
+     source on 23 October 2026, two weeks after that journal was retired
   2. two authors, Hugo Rodrigues and Golmar Golmohammadi, one shared
      affiliation, Golmohammadi corresponding
   3. "Fig. N" becomes "Figure N", headings take title case, Materials and
@@ -20,8 +22,8 @@ What the derivation does, in order:
   4. figures and tables are placed at first mention, then every author-year
      citation is replaced by [n] in order of first appearance, tables and
      captions included, and the reference list is emitted in that order
-  5. MDPI back matter: Supplementary Materials, Author Contributions, Funding,
-     Data Availability Statement, Conflicts of Interest, Abbreviations
+  5. MDPI back matter: Author Contributions, Funding, Data Availability
+     Statement, Conflicts of Interest, Abbreviations
   6. pandoc renders the body against the journal template for its styles, and
      the result is spliced into the template's own front-matter shell, with
      equations wrapped in the template's numbered-equation table, tables reset
@@ -62,12 +64,13 @@ AFFIL = ("Range Cattle Research and Education Center, Institute of Food and "
 EMAIL = next(a[2] for a in AUTHORS if a[3])
 ARTICLE_TYPE = "Article"
 
+# The kriged maps were Figure 7 until 23 October 2026, when the co-author's review
+# removed them; the figures after them moved up one.
 FIG_FILES = {
     1: "studyarea_map.png", 2: "fig1_retention_bias.png", 3: "fig2_bh_horizon.png",
     4: "fig3_agreement_vs_discrimination.png", 5: "fig4_discrimination.png",
-    6: "variograms.png", 7: "kriged_maps.png", 8: "fig5_target_family.png",
-    9: "fig6_filter_sweep.png",
-    10: "studyarea_cellsweep.png",
+    6: "variograms.png", 7: "fig5_target_family.png", 8: "fig6_filter_sweep.png",
+    9: "studyarea_cellsweep.png",
 }
 
 
@@ -389,31 +392,10 @@ def derive_markdown():
         body = pat.sub(b.replace("\\", "\\\\"), body, count=1)
     del SINGLE_AUTHOR_VOICE
 
-    # What the covariates are. The body never says it, and this journal's
-    # readers need to see it on the first page. One sentence, after the sentence
-    # that introduces the covariate-driven products; every citation is already in
-    # the list, and the covariate families named are those the four source
-    # products document: terrain from digital elevation models, satellite-derived
-    # land-surface layers, gridded climate and land cover.
-    anchor = "environmental covariates across continents (Gupta et al., 2022b; Nauman et al., 2024)."
-    apat = re.compile(r"\s+".join(re.escape(w) for w in anchor.split()))
-    if not apat.search(body):
-        die("Introduction anchor for the covariate sentence not found")
-    # Product by product, and only what each source states: POLARIS rests on 30 m
-    # elevation and airborne radiometrics; SoilGrids+ on terrain, MODIS and Landsat
-    # layers, climate, land cover, geology and legacy soil maps; CoGTF on 1 km
-    # terrain, climate, vegetation and soil covariates; SOLUS100 on covariate
-    # stacks joined to soil survey data, which is as far as its paper goes.
-    body = apat.sub(lambda m: m.group(0) + (
-        " Those covariates are geospatial layers, many of which are remotely sensed or\n"
-        "derived from remotely sensed data: 30 m\n"
-        "elevation and airborne radiometric estimates of uranium, thorium and potassium\n"
-        "for POLARIS (Chaney et al., 2019); terrain attributes, MODIS and Landsat\n"
-        "layers, gridded climate, land cover, geology and legacy soil maps for the\n"
-        "SoilGrids+ maps behind Schaap et al. (Ramcharan et al., 2018); terrain,\n"
-        "climate, vegetation and soil covariates at 1 km for CoGTF (Gupta et al.,\n"
-        "2022b); and environmental covariate stacks joined to soil survey data for\n"
-        "SOLUS100 (Nauman et al., 2024)."), body, count=1)
+    # The covariate sentence that used to be spliced into the Introduction here
+    # has lived in manuscript/manuscript.md since 23 October 2026, when the
+    # Introduction was rebuilt and the retired VZJ version no longer needed a
+    # source without it.
 
     # Ordered lists in the body (the three criteria, the three additions to the
     # protocol) become numbered paragraphs. Pandoc would set them as list items
@@ -440,7 +422,10 @@ def derive_markdown():
     # They used to be a separate supplement; the author folded them into the
     # article on 15 October 2026, so every table the argument uses is numbered in
     # one sequence and placed at its first mention like any other.
-    _, genblocks = split_blocks(GEN_TABLES.read_text() + "\n\n## end\n", None,
+    # No sentinel is appended any more: "## end" used to be, and it reached the
+    # manuscript as a stray heading after the last computed table until the
+    # audit of 23 October 2026 found it.
+    _, genblocks = split_blocks(GEN_TABLES.read_text(), None,
                                 r"\*\*Table (\d+)\.\*\*")
     clash = sorted(set(genblocks) & set(tabblocks))
     if clash: die(f"table number written both by hand and by script: {clash}")
@@ -899,8 +884,16 @@ def build_cover():
 
 
 def package():
-    if PKG.exists(): shutil.rmtree(PKG)
-    PKG.mkdir()
+    # Only what this function writes is removed. It used to delete the whole
+    # folder, which would have taken with it the co-author's annotated copy of
+    # the manuscript, saved there on 23 October 2026; anything else a person
+    # puts in this folder now survives a rebuild.
+    PKG.mkdir(exist_ok=True)
+    numbered = [p for p in PKG.glob("Figure*.png") if re.fullmatch(r"Figure\d+\.png", p.name)]
+    for old in numbered + [PKG / "Figures_Hugo_Golmar.zip",
+            PKG / "GraphicalAbstract.png", PKG / "MANIFEST.md", PKG / OUT.name,
+            PKG / "Hydrology_cover_letter_Hugo_Golmar.docx"]:
+        if old.exists(): old.unlink()
     rows = []
     cover = build_cover()
     if cover: shutil.copy2(cover, PKG / cover.name)
@@ -930,15 +923,19 @@ def package():
                 "Hydrology_cover_letter_Hugo_Golmar.docx": "the cover letter",
                 "Figures_Hugo_Golmar.zip": "every numbered figure in one archive, which is how the form takes them",
                 "GraphicalAbstract.png": "the graphical abstract, optional for this journal"}
+        ours = {n for n, *_ in rows} | {OUT.name, "Figures_Hugo_Golmar.zip",
+                "GraphicalAbstract.png", "Hydrology_cover_letter_Hugo_Golmar.docx"}
         for p in sorted(PKG.iterdir()):
-            if p.name != "MANIFEST.md":
+            if p.name in ours:
                 f.write(f"| `{p.name}` | {p.stat().st_size/1e6:.2f} MB | {what.get(p.name, 'figure, full resolution')} |\n")
         f.write("\n## Figures\n\n| File | Pixels | Resolution |\n|---|---|---|\n")
         for name, w, h, dpi in rows:
             f.write(f"| `{name}` | {w} x {h} | {dpi} dpi |\n")
         f.write("\nFigures are embedded in the manuscript at reduced size for review and "
                 "supplied here at full resolution for production.\n")
-    print(f"  package: {PKG}  ({sum(p.stat().st_size for p in PKG.iterdir())/1e6:.1f} MB)")
+    others = sorted(p.name for p in PKG.iterdir() if p.name not in ours | {"MANIFEST.md"})
+    if others: print(f"  package: left untouched, not written by this build: {', '.join(others)}")
+    print(f"  package: {PKG}  ({sum((PKG / n).stat().st_size for n in ours if (PKG / n).exists())/1e6:.1f} MB)")
 
 
 def check_citation_order():

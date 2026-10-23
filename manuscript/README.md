@@ -6,10 +6,10 @@ it was written for; the live target is *Hydrology* (MDPI), an Article, and the
 Vadose Zone Journal build was retired on 14 October 2026. Element order now
 follows the MDPI template, whose own front and back matter the builder fills.
 
-Every number comes from the twenty scripts driven by `../run_all.R`; see
+Every number comes from the twenty-two scripts driven by `../run_all.R`; see
 `../docs/14-frozen-results.md`, which has authority over this text.
 
-There are nine figures in the manuscript and one in the supplement, all PNG at
+There are nine figures, all in the manuscript and all PNG at
 600 dpi and in no other format. `../figures/README.md` maps each file to the
 script that draws it.
 
@@ -78,7 +78,7 @@ and the exact placeholders to fill.
 
 ## Word export
 
-`Hydrology_manuscript_Hugo_Golmar.docx`, its supplement and the cover letter are
+`Hydrology_manuscript_Hugo_Golmar.docx` and the cover letter are
 built by `../analysis/20_build_hydrology_docx.py`, which then gathers them with
 the thirteen figure files, a zip of the figures and a manifest into
 `../submission_hydrology/`. Every one is a rebuild rather than a hand edit:
@@ -131,6 +131,7 @@ and not the next can be traced rather than guessed at.
 | 6 | The study-area map entered as Figure 1; the six previous figures became 2 to 7. Population constants defended. |
 | 7 | Every figure became PNG at 500 dpi. The grid sweep entered the supplement as Figure S1. |
 | 8 | Both evaluation stages restated in the metrics of Nasta et al. (2021) and Dhungel et al. (2025). Section 3.5, on spatial structure, is new. |
+| 11 | The co-author's review, 23 October 2026: four products under test, gSSURGO and CoGTF reported apart; CoGTF never used as evidence; out-of-sample benchmarks (`22`) in its place; the kriged maps and their figure withdrawn; a reference from fitted van Genuchten curves (`21`); Introduction and Conclusions rebuilt around *D*~1~ and the E-to-Bh result. The version she annotated, and the one returned to her with tracked changes, are in `../archive/revisions/oct-23-golmohammadi/`. |
 
 ## Hydrology (MDPI) version
 

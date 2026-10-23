@@ -10,17 +10,18 @@
 ## the plot. A figure that plots numbers the reader could read from a table has
 ## not earned its place.
 ##
-## Figures are numbered in order of first mention in the manuscript:
+## The file stems are historical and the builder keys on them; the manuscript
+## numbers, set by first mention, are:
 ##
-##   Fig 1  where on the curve each product goes wrong          (Section 3.1)
-##   Fig 2  the Bh horizon, paired within profile               (Section 3.2)
-##   Fig 3  regional agreement against discrimination           (Section 3.4)
-##   Fig 4  predicted against reference, compression visible    (Section 3.4)
-##   Fig 5  the target family and its texture control           (Section 3.6)
-##   Fig 6  the filter sweep answering the population objection (Section 3.7)
+##   fig1_  Figure 2  where on the curve each product goes wrong      (3.1)
+##   fig2_  Figure 3  the Bh horizon, paired within profile           (3.2)
+##   fig3_  Figure 4  regional agreement against discrimination       (3.4)
+##   fig4_  Figure 5  predicted against reference                     (3.4)
+##   fig5_  Figure 7  the target family and its texture control       (3.7)
+##   fig6_  Figure 8  the population sweep and its control            (3.8)
 ##
 ## Two products are framed apart wherever panels allow it: CoGTF because it is an
-## in-domain benchmark rather than a product under test, and gSSURGO because it
+## in-domain comparison, trained on these records, rather than a product under test, and gSSURGO because it
 ## supplies no retention parameters and its curve was reconstructed here from
 ## three anchors, none of them in the interval that determines D1.
 
@@ -39,6 +40,10 @@ m  <- readRDS(file.path(D, "data/final_sandy_set.rds"))
 R  <- readRDS(file.path(D, "data/d1_corrected.rds"))
 SW <- as.data.frame(readRDS(file.path(D, "data/filter_sweep.rds")))
 TF <- readRDS(file.path(D, "data/target_family.rds"))
+## The out-of-sample benchmarks of analysis/22, added 23 October 2026: they take
+## over from CoGTF the role of showing what a prediction can reach here, because
+## CoGTF was trained on these records and its result is in sample.
+BM <- readRDS(file.path(D, "data/out_of_sample_benchmarks.rds"))
 num <- function(v) suppressWarnings(as.numeric(v))
 for (k in c("alpha","npar","theta_r","theta_s","hzn_top","hzn_bot","sand")) m[[k]] <- num(m[[k]])
 
@@ -184,11 +189,12 @@ render("fig2_bh_horizon", 6.9, 4.0, oma=c(0,0,0.3,0), draw=function(){
   text(length(ORD)+0.75, 0.06, "too wet", adj=0, cex=0.66, font=3, col="grey35", xpd=NA)
 })
 
-## ================================== FIGURE 3  the paper in one panel
-## Regional agreement on the abscissa, discrimination on the ordinate. A product
-## must be in the upper region to support a decision about a particular field.
-## Only the in-domain benchmark is. Agreement varies over 14 cm; discrimination
-## does not vary at all, because none of the external products has any.
+## ================================== FIGURE 4  agreement against discrimination
+## Regional agreement on the abscissa, discrimination on the ordinate. The two
+## black symbols are the out-of-sample benchmarks: a map kriged from the other
+## profiles, which shows what a map can reach at a profile it has not seen, and
+## measured texture fitted out of fold, which is the fair comparison for
+## ROSETTA 3 because ROSETTA 3 runs on each profile's own measured texture.
 render("fig3_agreement_vs_discrimination", 6.6, 4.6, oma=c(0,0,0,0), draw=function(){
   par(mar=c(4.3,4.3,2.6,1.2))
   plot(NA, xlim=c(-16.5,9.5), ylim=c(-0.42,0.88), axes=FALSE, xlab="", ylab="")
@@ -204,21 +210,33 @@ render("fig3_agreement_vs_discrimination", 6.6, 4.6, oma=c(0,0,0,0), draw=functi
     segments(MET[p,"err"], MET[p,"lo"], MET[p,"err"], MET[p,"hi"], col=COL[p], lwd=1.6)
     points(MET[p,"err"], MET[p,"rho"], pch=PCH[p], col=COL[p], bg="white", cex=1.5, lwd=1.6)
   }
-  lp <- list(polaris=c(0.9,0.075,4), ssurgo=c(0.9,-0.075,4), rosetta=c(0.9,0.075,4),
+  lp <- list(polaris=c(0.9,0.075,4), ssurgo=c(0.9,-0.075,4), rosetta=c(-0.9,0.075,2),
              solus_rosetta=c(-0.9,-0.085,2), schaap=c(-0.9,0.075,2), cogtf=c(-0.9,0,2))
-  for (p in names(PR)) text(MET[p,"err"]+lp[[p]][1], MET[p,"rho"]+lp[[p]][2], PR[[p]],
+  ## CoGTF is labelled as in sample: it was trained on these records, so its
+  ## position here is not evidence that the target can be ordered
+  for (p in names(PR)) text(MET[p,"err"]+lp[[p]][1], MET[p,"rho"]+lp[[p]][2],
+                            if (p == "cogtf") "CoGTF, in sample\n(trained on these records)" else PR[[p]],
                             adj=if(lp[[p]][3]==4) 0 else 1, cex=0.72, font=2, col=COL[p])
+  bm <- rbind(map = BM$map["km1", ], texture = BM$texture)
+  for (k in rownames(bm)) {
+    segments(bm[k,"err"], bm[k,"lo"], bm[k,"err"], bm[k,"hi"], col="black", lwd=1.6)
+    points(bm[k,"err"], bm[k,"rho"], pch=if (k=="map") 23 else 21, col="black",
+           bg=if (k=="map") "black" else "white", cex=1.5, lwd=1.6) }
+  text(bm["map","err"]-0.9, bm["map","rho"]+0.06, "map benchmark,\nout of sample",
+       adj=1, cex=0.66, font=2)
+  text(bm["texture","err"]+0.9, bm["texture","rho"]-0.13, "texture benchmark,\nout of sample",
+       adj=0, cex=0.66, font=2)
   axis(1, at=seq(-15,5,5), lwd=0, lwd.ticks=0.9)
   axis(2, at=seq(-0.4,0.8,0.2), lwd=0, lwd.ticks=0.9); box(lwd=0.9)
   mtext(expression("Regional agreement: median error in "*italic(D)[1]*" (cm)"), 1, line=2.3, cex=0.95)
   mtext("Discrimination: rank correlation with the reference", 2, line=2.8, las=0, cex=0.95)
-  mtext("Regional agreement and discrimination are unrelated", 3, line=1.25, font=2, cex=1.05)
-  mtext("bars are 95% bootstrap intervals over profiles; only the in-domain benchmark orders the profiles usefully at this target",
+  mtext("Regional agreement does not imply discrimination", 3, line=1.25, font=2, cex=1.05)
+  mtext("bars are 95% bootstrap intervals over profiles; black symbols are benchmarks tested on profiles they never saw",
         3, line=0.3, cex=0.62, font=3, col="grey35")
 })
 
 ## ============================================ FIGURE 4  predicted vs reference
-render("fig4_discrimination", 7.0, 5.0, oma=c(2.7,3.0,1.0,0.6), draw=function(){
+render("fig4_discrimination", 7.0, 5.0, oma=c(3.4,3.0,1.0,0.6), draw=function(){
   par(mfrow=c(2,3), mar=c(0.7,0.7,0.7,0.7), pty="s")
   LIM <- c(4,96)
   for (i in seq_along(ORD)) { p <- ORD[i]
@@ -243,7 +261,7 @@ render("fig4_discrimination", 7.0, 5.0, oma=c(2.7,3.0,1.0,0.6), draw=function(){
       legend=c(sprintf("rho = %+.2f", MET[p,"rho"]),
                sprintf("trimmed ratio = %.2f", MET[p,"sdt"]),
                sprintf("efficiency = %+.2f", MET[p,"nse"])))
-    if (p=="cogtf") text(LIM[2]-2, LIM[1]+3.5, "in-domain benchmark", adj=1,
+    if (p=="cogtf") text(LIM[2]-2, LIM[1]+3.5, "in-domain, trained on these records", adj=1,
                          cex=0.6, font=3, col="#009E73")
     if (p=="ssurgo") text(LIM[2]-2, LIM[1]+3.5, "curve reconstructed from three anchors",
                           adj=1, cex=0.6, font=3, col="grey35") }
@@ -273,7 +291,8 @@ render("fig5_target_family", 7.0, 4.0, oma=c(0,0,1.9,0), draw=function(){
   axis(1, at=TGT, lwd=0, lwd.ticks=0.8); axis(2, lwd=0, lwd.ticks=0.8); box(lwd=0.9)
   mtext("Water-table depth d (cm)", 1, line=2.2, cex=0.85)
   mtext("(a) Spearman, as computed", 3, adj=0.04, line=-1.3, font=2, cex=0.85)
-  legend("bottomright", bty="n", cex=0.6, legend=PR[ORD], col=COL[ORD],
+  legend("bottomright", bty="n", cex=0.6,
+         legend=ifelse(ORD == "cogtf", "CoGTF (in sample)", PR[ORD]), col=COL[ORD],
          lty=LTY[ORD], lwd=1.8, seg.len=2)
 
   pr <- function(oc,pc){ k <- is.finite(TF[[oc]])&is.finite(TF[[pc]])&is.finite(TF$sand120)&
@@ -291,7 +310,7 @@ render("fig5_target_family", 7.0, 4.0, oma=c(0,0,1.9,0), draw=function(){
   axis(1, at=TGT, lwd=0, lwd.ticks=0.8); axis(2, lwd=0, lwd.ticks=0.8); box(lwd=0.9)
   mtext("Water-table depth d (cm)", 1, line=2.2, cex=0.85)
   mtext("(b) Pearson, measured texture partialled out", 3, adj=0.04, line=-1.3, font=2, cex=0.85)
-  mtext("Correlation rises with depth in (a) and vanishes in (b), except for the in-domain benchmark",
+  mtext("Correlation rises with depth in (a); for the texture-driven arms it vanishes in (b)",
         3, outer=TRUE, line=0.5, cex=0.8, font=2)
   mtext("the control is linear, so (b) is a Pearson partial and the two panels are not the same statistic",
         3, outer=TRUE, line=-0.4, cex=0.62, font=3, col="grey35")
@@ -309,14 +328,21 @@ render("fig6_filter_sweep", 6.9, 4.2, oma=c(0,0,2.1,0), draw=function(){
   for (p in names(PR)) {
     lines(xs, sw[[p]], col=COL[p], lty=LTY[p], lwd=2)
     points(xs, sw[[p]], col=COL[p], bg="white", pch=PCH[p], cex=0.7, lwd=1.1)
-    yend <- sw[[p]][nrow(sw)] + switch(p, rosetta=-0.018, solus_rosetta=0.018, 0)
+    yend <- sw[[p]][nrow(sw)] + switch(p, rosetta=-0.018, solus_rosetta=0.018, schaap=0.035, 0)
     text(92.6, yend, PR[[p]], adj=0, cex=0.62, col=COL[p], xpd=NA) }
+  ## the control: the out-of-sample map benchmark, cross-validated within each
+  ## population, on the same settings
+  bw <- BM$sweep[BM$sweep$f==0.7 | BM$sweep$t==0, ]; bw <- bw[order(bw$t), ]
+  stopifnot(identical(as.numeric(bw$t), as.numeric(sw$t)))
+  lines(xs, bw$sdt, col="black", lwd=2.4)
+  points(xs, bw$sdt, col="black", bg="black", pch=23, cex=0.75)
+  text(92.6, bw$sdt[nrow(bw)] - 0.035, "map benchmark,\nout of sample", adj=0, cex=0.62, font=2, xpd=NA)
   axis(1, at=c(50,60,70,80,90), labels=c("none","60","70","80","90"), lwd=0, lwd.ticks=0.8)
   axis(2, lwd=0, lwd.ticks=0.8); box(lwd=0.9)
   text(51, 0.76, "no filter", cex=0.58, col="grey35", font=3, adj=0)
   mtext("Restricting the population by texture does not compress predictions mechanically",
         3, line=1.15, cex=0.85, font=2)
-  mtext("if it did, every line would fall together; the covariate-driven benchmark is flat while the texture-driven arms collapse",
+  mtext("if it did, every line would fall together; the out-of-sample benchmark holds while the texture-driven arms collapse",
         3, line=0.25, cex=0.62, font=3, col="grey35")
 })
 
@@ -338,13 +364,13 @@ render("graphical_abstract", 5.9, 3.4, oma=c(0,0,0,0), dpi=600, draw=function(){
   qo <- quantile(o,c(.01,.99)); qr <- quantile(r3,c(.01,.99))
   arrows(qo[1],0.032,qo[2],0.032, code=3, length=0.05, lwd=1.7, col="grey10")
   arrows(qr[1],0.672,qr[2],0.672, code=3, length=0.045, lwd=1.7, col="#0072B2")
-  text(mean(qo), 0.115, "42.0 cm measured spread", cex=0.78, font=2, col="grey10")
+  text(mean(qo), 0.115, "42.0 cm reference spread", cex=0.78, font=2, col="grey10")
   text(qr[2]+1.6, 0.672, "4.2 cm", cex=0.8, font=2, col="#0072B2", adj=0)
   text(61.5, 1.16, "ROSETTA 3\npredicted", adj=1, cex=0.74, font=2, col="#0072B2")
-  text(61.5, 0.40, "measured", adj=1, cex=0.74, font=2, col="grey20")
+  text(61.5, 0.40, "reference,\nfrom measurements", adj=1, cex=0.74, font=2, col="grey20")
   axis(1, lwd=0, lwd.ticks=0.9)
   mtext(expression(italic(D)[1]*", water-table depth releasing 1 cm of water (cm)"), 1, line=2.1, cex=0.78)
-  mtext("Agrees on average, blind between fields", 3, line=3.35, font=2, cex=1.02)
+  mtext("Agrees on average, does not separate fields", 3, line=3.35, font=2, cex=1.02)
   mtext(sprintf("%d Florida sandy profiles span %.1f cm of water-release depth.",
                 length(o), diff(quantile(o, c(.01,.99)))), 3, line=2.15, cex=0.76)
   mtext("A neural-network hydraulic product places 98% of them within 4.2 cm.", 3,

@@ -1,6 +1,6 @@
-**Table 6.** The efficiency identity evaluated per product: the dispersion ratio, the Pearson correlation, the achieved debiased efficiency, the attainable ceiling with its 95% interval, and the calibration diagnostic gamma - max(*r*, 0).
+**Table 6.** The efficiency identity evaluated per product: the dispersion ratio, the Pearson correlation, the achieved debiased efficiency, the attainable ceiling with its 95% interval, and the calibration diagnostic γ − max(*r*, 0).
 
-| Product | *n* | gamma | *r* (Pearson) | Achieved dbNSE | Ceiling | 95% CI on the ceiling | gamma - max(*r*, 0) |
+| Product | *n* | γ | *r* (Pearson) | Achieved dbNSE | Ceiling | 95% CI on the ceiling | γ − max(*r*, 0) |
 |---|---|---|---|---|---|---|---|
 | POLARIS | 573 | 0.192 | +0.022 | -0.0286 | 0.0005 | 0.000 to 0.009 | 0.170 |
 | ROSETTA 3 | 554 | 0.096 | +0.041 | -0.0014 | 0.0017 | 0.000 to 0.014 | 0.055 |
@@ -99,12 +99,12 @@
 | gSSURGO | 0.613 | 0.686 | 0.397 | 1.696 | 2.184 | 167 |
 | CoGTF | 0.190 | 0.103 | -0.013 | 0.281 | 0.295 | 312 |
 
-**Table 12.** Three choices that could each be argued to drive the dispersion result, varied in turn: the saturation reference, the scale statistic and the trimming fraction. The clamped reference is the like-for-like comparison and the reporting default of the main text.
+**Table 12.** Four choices that could each be argued to drive the result, varied in turn: the saturation reference, the scale statistic, the trimming fraction, and how the measured curve is drawn between the measured heads. The defaults of the main text are the clamped reference, the trimmed standard deviation, 5% trimming and linear interpolation in log *h*.
 
 
 **(a) The two saturation references.**
 
-| Product | Profiles | Median error, native (cm) | Median error, clamped (cm) | trimmed gamma, native | trimmed gamma, clamped | Spearman, native | Spearman, clamped | dbNSE, native | dbNSE, clamped |
+| Product | Profiles | Median error, native (cm) | Median error, clamped (cm) | trimmed γ, native | trimmed γ, clamped | Spearman, native | Spearman, clamped | dbNSE, native | dbNSE, clamped |
 |---|---|---|---|---|---|---|---|---|---|
 | POLARIS | 573 | -16.6 | -13.8 | 0.126 | 0.122 | +0.028 | +0.032 | -0.031 | -0.029 |
 | ROSETTA 3 | 554 | -2.5 | -2.5 | 0.074 | 0.081 | +0.065 | +0.066 | -0.001 | -0.001 |
@@ -163,6 +163,38 @@
 | CoGTF | 553 | 229 | 6% |
 
 
+**(f) The measured curve interpolated, or fitted with the van Genuchten function the products use.**
+
+| Reference built by | Profiles | Median (cm) | Trimmed SD (cm) | Spearman with the default | Median shift (cm) |
+|---|---|---|---|---|---|
+| Linear interpolation in log *h* (default) | 578 | 31.7 | 7.52 | 1.000 | +0.0 |
+| van Genuchten fitted here | 571 | 33.7 | 6.96 | 0.961 | +2.5 |
+| van Genuchten supplied with GSHP | 565 | 32.1 | 6.82 | 0.907 | +1.1 |
+
+Measured heads that set the interpolated reference between saturation and *D*~1~, those at or below *D*~1~ and the next one above it: 2 heads in 66 profiles (11%); 3 heads in 192 profiles (33%); 4 heads in 279 profiles (48%); 5 heads in 39 profiles (7%); 6 heads in 2 profiles (<1%).
+
+| Product | Reference | Profiles | Median error (cm) | Trimmed γ | Spearman ρ (95% CI) | dbNSE |
+|---|---|---|---|---|---|---|
+| POLARIS | interpolated | 573 | -13.8 | 0.122 | +0.032 (-0.05, +0.12) | -0.029 |
+|  | fitted here | 570 | -15.8 | 0.130 | +0.038 (-0.05, +0.12) | -0.017 |
+|  | fitted, GSHP | 564 | -14.2 | 0.133 | +0.052 (-0.03, +0.14) | -0.017 |
+| ROSETTA 3 | interpolated | 554 | -2.5 | 0.081 | +0.066 (-0.02, +0.15) | -0.001 |
+|  | fitted here | 554 | -4.3 | 0.088 | +0.072 (-0.01, +0.15) | -0.002 |
+|  | fitted, GSHP | 548 | -2.8 | 0.089 | -0.024 (-0.10, +0.06) | -0.020 |
+| SOLUS100 + ROSETTA 3 | interpolated | 459 | -3.6 | 0.102 | +0.001 (-0.10, +0.10) | -0.021 |
+|  | fitted here | 452 | -5.6 | 0.105 | +0.012 (-0.08, +0.11) | -0.020 |
+|  | fitted, GSHP | 447 | -3.9 | 0.107 | -0.052 (-0.15, +0.04) | -0.036 |
+| Schaap et al. | interpolated | 228 | +4.4 | 0.552 | -0.026 (-0.16, +0.10) | -0.315 |
+|  | fitted here | 226 | +1.9 | 0.606 | -0.022 (-0.16, +0.11) | -0.313 |
+|  | fitted, GSHP | 224 | +4.0 | 0.599 | -0.080 (-0.21, +0.05) | -0.415 |
+| gSSURGO | interpolated | 289 | -7.2 | 0.269 | -0.280 (-0.39, -0.16) | -1.202 |
+|  | fitted here | 285 | -9.0 | 0.282 | -0.298 (-0.41, -0.18) | -0.629 |
+|  | fitted, GSHP | 283 | -7.4 | 0.280 | -0.253 (-0.37, -0.13) | -0.588 |
+| CoGTF | interpolated | 553 | +0.7 | 0.704 | +0.720 (+0.67, +0.77) | +0.509 |
+|  | fitted here | 547 | -1.2 | 0.749 | +0.804 (+0.76, +0.84) | +0.632 |
+|  | fitted, GSHP | 544 | +0.4 | 0.750 | +0.826 (+0.79, +0.86) | +0.665 |
+
+
 **Table 16.** Correlation with the reference for the drained volume at four water-table depths, with the measured-texture control; *D*~1~ is one level set of *V*(*d*). The raw columns are Spearman rank correlations and the partials are Pearson, so the two blocks are not the same statistic.
 
 
@@ -205,7 +237,7 @@
 
 *q = 0.5 cm released. Reference D_q: n = 575, median 23.2 cm, 1st to 99th percentile span 35.8 cm.*
 
-| Product | Profiles | Median error (cm) | Trimmed gamma | Spearman (95% CI) | dbNSE |
+| Product | Profiles | Median error (cm) | Trimmed γ | Spearman ρ (95% CI) | dbNSE |
 |---|---|---|---|---|---|
 | POLARIS | 556 | -9.8 | 0.092 | +0.026 (-0.05, +0.11) | -0.021 |
 | ROSETTA 3 | 537 | 1.0 | 0.030 | -0.028 (-0.11, +0.05) | -0.005 |
@@ -216,7 +248,7 @@
 
 *q = 1 cm released. Reference D_q: n = 573, median 31.6 cm, 1st to 99th percentile span 41.7 cm.*
 
-| Product | Profiles | Median error (cm) | Trimmed gamma | Spearman (95% CI) | dbNSE |
+| Product | Profiles | Median error (cm) | Trimmed γ | Spearman ρ (95% CI) | dbNSE |
 |---|---|---|---|---|---|
 | POLARIS | 556 | -13.7 | 0.116 | +0.017 (-0.06, +0.10) | -0.028 |
 | ROSETTA 3 | 537 | -2.4 | 0.078 | +0.071 (-0.02, +0.15) | -0.001 |
@@ -227,7 +259,7 @@
 
 *q = 2 cm released. Reference D_q: n = 567, median 41.3 cm, 1st to 99th percentile span 50.2 cm.*
 
-| Product | Profiles | Median error (cm) | Trimmed gamma | Spearman (95% CI) | dbNSE |
+| Product | Profiles | Median error (cm) | Trimmed γ | Spearman ρ (95% CI) | dbNSE |
 |---|---|---|---|---|---|
 | POLARIS | 556 | -16.6 | 0.149 | +0.002 (-0.08, +0.09) | -0.038 |
 | ROSETTA 3 | 537 | -5.0 | 0.154 | +0.186 (+0.10, +0.26) | +0.026 |
@@ -238,7 +270,7 @@
 
 *q = 5 cm released. Reference D_q: n = 560, median 58.0 cm, 1st to 99th percentile span 58.1 cm.*
 
-| Product | Profiles | Median error (cm) | Trimmed gamma | Spearman (95% CI) | dbNSE |
+| Product | Profiles | Median error (cm) | Trimmed γ | Spearman ρ (95% CI) | dbNSE |
 |---|---|---|---|---|---|
 | POLARIS | 556 | -17.7 | 0.198 | -0.007 (-0.09, +0.08) | -0.063 |
 | ROSETTA 3 | 537 | -7.1 | 0.246 | +0.321 (+0.24, +0.39) | +0.085 |
@@ -259,67 +291,62 @@
 | CoGTF | +0.639 | +0.641 | +0.724 | +0.728 | +0.782 | +0.786 | +0.782 | +0.784 |
 
 
-**Table 18.** The restriction objection answered three ways, every quantity on the clamped reference. CoGTF, which predicts from environmental covariates rather than from texture, is the control: if restriction compressed predictions mechanically, every column would fall together. The number of profiles changes with the setting by construction, from 989 to 312, so these are not the same profiles throughout.
+**Table 18.** The restriction objection answered three ways, every quantity on the clamped reference. The control is the out-of-sample map benchmark of Table 4, refitted and cross-validated within each population: if restriction compressed predictions mechanically, it would fall with the products. The number of profiles changes with the setting by construction, from 989 to 312, so these are not the same profiles throughout.
 
 
 
-**(a) A sweep across 19 population definitions.**
+**(a) A sweep across 19 population definitions: trimmed dispersion ratio, with the reference's own trimmed standard deviation.**
 
-| Sand threshold | Fraction of layers | n profiles | POLARIS | ROSETTA 3 | SOLUS100 + ROSETTA 3 | Schaap et al. | gSSURGO | CoGTF |
-|---|---|---|---|---|---|---|---|---|
-| none | n/a | 989 | 0.194 | 0.396 | 0.343 | 0.599 | 0.533 | 0.706 |
-| 60% | 50% | 927 | 0.165 | 0.247 | 0.234 | 0.581 | 0.413 | 0.706 |
-| 70% | 50% | 881 | 0.148 | 0.172 | 0.177 | 0.551 | 0.350 | 0.715 |
-| 75% | 50% | 852 | 0.140 | 0.141 | 0.155 | 0.548 | 0.334 | 0.711 |
-| 80% | 50% | 806 | 0.128 | 0.110 | 0.127 | 0.517 | 0.266 | 0.705 |
-| 85% | 50% | 758 | 0.123 | 0.092 | 0.109 | 0.516 | 0.240 | 0.697 |
-| 90% | 50% | 646 | 0.119 | 0.069 | 0.085 | 0.476 | 0.232 | 0.696 |
-| 60% | 70% | 889 | 0.154 | 0.209 | 0.205 | 0.562 | 0.392 | 0.715 |
-| 70% | 70% | 798 | 0.133 | 0.126 | 0.146 | 0.540 | 0.306 | 0.716 |
-| 75% | 70% | 740 | 0.128 | 0.109 | 0.130 | 0.544 | 0.256 | 0.704 |
-| 80% | 70% | 653 | 0.119 | 0.094 | 0.114 | 0.558 | 0.259 | 0.708 |
-| 85% | 70% | 578 | 0.122 | 0.081 | 0.102 | 0.552 | 0.269 | 0.704 |
-| 90% | 70% | 473 | 0.122 | 0.063 | 0.082 | 0.509 | 0.294 | 0.722 |
-| 60% | 90% | 817 | 0.144 | 0.165 | 0.174 | 0.578 | 0.383 | 0.718 |
-| 70% | 90% | 674 | 0.125 | 0.102 | 0.121 | 0.561 | 0.252 | 0.710 |
-| 75% | 90% | 584 | 0.125 | 0.097 | 0.119 | 0.602 | 0.250 | 0.723 |
-| 80% | 90% | 472 | 0.126 | 0.091 | 0.109 | 0.611 | 0.270 | 0.721 |
-| 85% | 90% | 391 | 0.126 | 0.075 | 0.094 | 0.561 | 0.301 | 0.714 |
-| 90% | 90% | 312 | 0.127 | 0.056 | 0.080 | 0.514 | 0.304 | 0.728 |
-
-
-
-| Sand threshold | Fraction of layers | n profiles | POLARIS | ROSETTA 3 | SOLUS100 + ROSETTA 3 | Schaap et al. | gSSURGO | CoGTF |
-|---|---|---|---|---|---|---|---|---|
-| none | n/a | 989 | +0.108 | +0.211 | +0.134 | +0.053 | -0.270 | +0.718 |
-| 60% | 50% | 927 | +0.061 | +0.159 | +0.090 | +0.006 | -0.295 | +0.729 |
-| 70% | 50% | 881 | +0.047 | +0.139 | +0.078 | +0.009 | -0.299 | +0.738 |
-| 75% | 50% | 852 | +0.059 | +0.139 | +0.072 | +0.003 | -0.298 | +0.746 |
-| 80% | 50% | 806 | +0.057 | +0.144 | +0.082 | +0.019 | -0.305 | +0.743 |
-| 85% | 50% | 758 | +0.067 | +0.137 | +0.074 | +0.060 | -0.301 | +0.732 |
-| 90% | 50% | 646 | +0.049 | +0.094 | +0.037 | +0.029 | -0.293 | +0.730 |
-| 60% | 70% | 889 | +0.050 | +0.138 | +0.072 | -0.020 | -0.300 | +0.734 |
-| 70% | 70% | 798 | +0.053 | +0.121 | +0.064 | -0.025 | -0.298 | +0.743 |
-| 75% | 70% | 740 | +0.048 | +0.130 | +0.072 | +0.030 | -0.277 | +0.732 |
-| 80% | 70% | 653 | +0.020 | +0.076 | +0.015 | -0.022 | -0.274 | +0.721 |
-| 85% | 70% | 578 | +0.032 | +0.066 | +0.001 | -0.026 | -0.280 | +0.720 |
-| 90% | 70% | 473 | +0.046 | +0.043 | -0.029 | -0.102 | -0.274 | +0.737 |
-| 60% | 90% | 817 | +0.050 | +0.129 | +0.067 | -0.025 | -0.293 | +0.732 |
-| 70% | 90% | 674 | +0.071 | +0.116 | +0.054 | -0.001 | -0.286 | +0.743 |
-| 75% | 90% | 584 | +0.057 | +0.076 | -0.006 | -0.024 | -0.272 | +0.734 |
-| 80% | 90% | 472 | +0.067 | +0.055 | +0.015 | -0.029 | -0.311 | +0.721 |
-| 85% | 90% | 391 | +0.056 | +0.052 | +0.003 | -0.017 | -0.275 | +0.732 |
-| 90% | 90% | 312 | +0.037 | +0.056 | -0.068 | -0.101 | -0.273 | +0.722 |
+| Sand threshold | Fraction of layers | n profiles | Reference trimmed SD (cm) | Benchmark | POLARIS | ROSETTA 3 | SOLUS100 + ROSETTA 3 | Schaap et al. | gSSURGO | CoGTF |
+|---|---|---|---|---|---|---|---|---|---|---|
+| none | n/a | 989 | 8.50 | 0.555 | 0.194 | 0.396 | 0.343 | 0.599 | 0.533 | 0.706 |
+| 60% | 50% | 927 | 8.23 | 0.550 | 0.165 | 0.247 | 0.234 | 0.581 | 0.413 | 0.706 |
+| 70% | 50% | 881 | 8.21 | 0.559 | 0.148 | 0.172 | 0.177 | 0.551 | 0.350 | 0.715 |
+| 75% | 50% | 852 | 8.15 | 0.588 | 0.140 | 0.141 | 0.155 | 0.548 | 0.334 | 0.711 |
+| 80% | 50% | 806 | 8.14 | 0.584 | 0.128 | 0.110 | 0.127 | 0.517 | 0.266 | 0.705 |
+| 85% | 50% | 758 | 8.07 | 0.580 | 0.123 | 0.092 | 0.109 | 0.516 | 0.240 | 0.697 |
+| 90% | 50% | 646 | 7.94 | 0.579 | 0.119 | 0.069 | 0.085 | 0.476 | 0.232 | 0.696 |
+| 60% | 70% | 889 | 8.17 | 0.530 | 0.154 | 0.209 | 0.205 | 0.562 | 0.392 | 0.715 |
+| 70% | 70% | 798 | 8.08 | 0.577 | 0.133 | 0.126 | 0.146 | 0.540 | 0.306 | 0.716 |
+| 75% | 70% | 740 | 7.90 | 0.572 | 0.128 | 0.109 | 0.130 | 0.544 | 0.256 | 0.704 |
+| 80% | 70% | 653 | 7.71 | 0.542 | 0.119 | 0.094 | 0.114 | 0.558 | 0.259 | 0.708 |
+| 85% | 70% | 578 | 7.52 | 0.526 | 0.122 | 0.081 | 0.102 | 0.552 | 0.269 | 0.704 |
+| 90% | 70% | 473 | 7.39 | 0.511 | 0.122 | 0.063 | 0.082 | 0.509 | 0.294 | 0.722 |
+| 60% | 90% | 817 | 8.03 | 0.550 | 0.144 | 0.165 | 0.174 | 0.578 | 0.383 | 0.718 |
+| 70% | 90% | 674 | 7.80 | 0.554 | 0.125 | 0.102 | 0.121 | 0.561 | 0.252 | 0.710 |
+| 75% | 90% | 584 | 7.48 | 0.563 | 0.125 | 0.097 | 0.119 | 0.602 | 0.250 | 0.723 |
+| 80% | 90% | 472 | 7.35 | 0.515 | 0.126 | 0.091 | 0.109 | 0.611 | 0.270 | 0.721 |
+| 85% | 90% | 391 | 7.37 | 0.480 | 0.126 | 0.075 | 0.094 | 0.561 | 0.301 | 0.714 |
+| 90% | 90% | 312 | 7.36 | 0.495 | 0.127 | 0.056 | 0.080 | 0.514 | 0.304 | 0.728 |
 
 
+**The same sweep: Spearman rank correlation.**
 
-
-
-
+| Sand threshold | Fraction of layers | n profiles | Benchmark | POLARIS | ROSETTA 3 | SOLUS100 + ROSETTA 3 | Schaap et al. | gSSURGO | CoGTF |
+|---|---|---|---|---|---|---|---|---|---|
+| none | n/a | 989 | +0.455 | +0.108 | +0.211 | +0.134 | +0.053 | -0.270 | +0.718 |
+| 60% | 50% | 927 | +0.462 | +0.061 | +0.159 | +0.090 | +0.006 | -0.295 | +0.729 |
+| 70% | 50% | 881 | +0.460 | +0.047 | +0.139 | +0.078 | +0.009 | -0.299 | +0.738 |
+| 75% | 50% | 852 | +0.477 | +0.059 | +0.139 | +0.072 | +0.003 | -0.298 | +0.746 |
+| 80% | 50% | 806 | +0.473 | +0.057 | +0.144 | +0.082 | +0.019 | -0.305 | +0.743 |
+| 85% | 50% | 758 | +0.481 | +0.067 | +0.137 | +0.074 | +0.060 | -0.301 | +0.732 |
+| 90% | 50% | 646 | +0.473 | +0.049 | +0.094 | +0.037 | +0.029 | -0.293 | +0.730 |
+| 60% | 70% | 889 | +0.435 | +0.050 | +0.138 | +0.072 | -0.020 | -0.300 | +0.734 |
+| 70% | 70% | 798 | +0.476 | +0.053 | +0.121 | +0.064 | -0.025 | -0.298 | +0.743 |
+| 75% | 70% | 740 | +0.464 | +0.048 | +0.130 | +0.072 | +0.030 | -0.277 | +0.732 |
+| 80% | 70% | 653 | +0.464 | +0.020 | +0.076 | +0.015 | -0.022 | -0.274 | +0.721 |
+| 85% | 70% | 578 | +0.432 | +0.032 | +0.066 | +0.001 | -0.026 | -0.280 | +0.720 |
+| 90% | 70% | 473 | +0.495 | +0.046 | +0.043 | -0.029 | -0.102 | -0.274 | +0.737 |
+| 60% | 90% | 817 | +0.455 | +0.050 | +0.129 | +0.067 | -0.025 | -0.293 | +0.732 |
+| 70% | 90% | 674 | +0.449 | +0.071 | +0.116 | +0.054 | -0.001 | -0.286 | +0.743 |
+| 75% | 90% | 584 | +0.482 | +0.057 | +0.076 | -0.006 | -0.024 | -0.272 | +0.734 |
+| 80% | 90% | 472 | +0.407 | +0.067 | +0.055 | +0.015 | -0.029 | -0.311 | +0.721 |
+| 85% | 90% | 391 | +0.442 | +0.056 | +0.052 | +0.003 | -0.017 | -0.275 | +0.732 |
+| 90% | 90% | 312 | +0.454 | +0.037 | +0.056 | -0.068 | -0.101 | -0.273 | +0.722 |
 
 **(b) The unrestricted population**
 
-| Product | n eligible | trimmed gamma | Spearman | RMSE (cm) | dbNSE | n all | trimmed gamma | Spearman | RMSE (cm) | dbNSE |
+| Product | n eligible | trimmed γ | Spearman | RMSE (cm) | dbNSE | n all | trimmed γ | Spearman | RMSE (cm) | dbNSE |
 |---|---|---|---|---|---|---|---|---|---|---|
 | POLARIS | 573 | 0.122 | +0.032 | 16.40 | -0.03 | 970 | 0.194 | +0.108 | 19.44 | +0.01 |
 | ROSETTA 3 | 554 | 0.081 | +0.066 | 9.61 | -0.00 | 915 | 0.396 | +0.211 | 12.85 | -0.09 |
@@ -382,20 +409,20 @@
 | Product | Target | *n* | As issued | Best in-sample | Out-of-fold | Fitted slope |
 |---|---|---|---|---|---|---|
 | POLARIS | D1 | 573 | -0.029 | +0.000 | -0.008 | +0.113 |
-| gSSURGO | D1 | 289 | -1.202 | +0.011 | -0.408 | -0.103 |
 | ROSETTA 3 | D1 | 554 | -0.001 | +0.002 | -0.005 | +0.425 |
-| SOLUS100 + R3 | D1 | 459 | -0.021 | +0.000 | -0.011 | -0.074 |
+| SOLUS100 + ROSETTA 3 | D1 | 459 | -0.021 | +0.000 | -0.011 | -0.074 |
 | Schaap et al. | D1 | 228 | -0.315 | +0.000 | -0.025 | +0.016 |
+| gSSURGO | D1 | 289 | -1.202 | +0.011 | -0.408 | -0.103 |
 | CoGTF | D1 | 553 | +0.509 | +0.511 | +0.501 | +0.940 |
 | POLARIS | V(120) | 573 | +0.029 | +0.050 | +0.035 | +0.605 |
-| gSSURGO | V(120) | 289 | -0.057 | +0.058 | +0.020 | +0.415 |
 | ROSETTA 3 | V(120) | 554 | +0.239 | +0.248 | +0.234 | +1.242 |
-| SOLUS100 + R3 | V(120) | 459 | +0.063 | +0.092 | +0.071 | +0.641 |
+| SOLUS100 + ROSETTA 3 | V(120) | 459 | +0.063 | +0.092 | +0.071 | +0.641 |
 | Schaap et al. | V(120) | 228 | -0.215 | +0.050 | +0.002 | +0.303 |
+| gSSURGO | V(120) | 289 | -0.057 | +0.058 | +0.020 | +0.415 |
 | CoGTF | V(120) | 553 | +0.542 | +0.546 | +0.535 | +0.921 |
 
 
-**Table 4.** Reliability of the reference *D*~1~ and its structure by mapped soil series. The reference was recomputed 500 times per profile with the measured-minus-fitted residual curves resampled, so that a near-zero rank correlation cannot be attributed to noise in the reference.
+**Table 4.** The reference *D*~1~: its reliability, its structure by mapped soil series, and what a prediction reaches at profiles it has not seen. The reliability recomputes the reference 500 times per profile with whole measured-minus-fitted residual curves resampled; an error that displaces a whole curve leaves no residual, so it is a partial estimate.
 
 
 **(a) Reliability.**
@@ -436,6 +463,30 @@
 | gSSURGO | 59 | 6.58 | 9.29 | 1.412 |
 | CoGTF | 97 | 6.21 | 5.29 | 0.851 |
 
+
+**(d) Out-of-sample benchmarks over the 578 eligible profiles, each profile predicted without its own value.**
+
+| Benchmark | Profiles | Median error (cm) | Trimmed γ | *r* | Spearman ρ (95% CI) | dbNSE |
+|---|---|---|---|---|---|---|
+| Map: kriged from other profiles, no exclusion | 578 | -0.3 | 0.545 | +0.483 | +0.479 (+0.41, +0.55) | +0.227 |
+| Map: kriged from other profiles, none within 1 km (reported) | 578 | -0.2 | 0.526 | +0.437 | +0.432 (+0.35, +0.50) | +0.180 |
+| Map: kriged from other profiles, none within 5 km | 578 | +0.4 | 0.454 | +0.345 | +0.363 (+0.29, +0.44) | +0.109 |
+| Map: kriged from other profiles, none within 10 km | 578 | +0.5 | 0.365 | +0.278 | +0.286 (+0.21, +0.36) | +0.069 |
+| Series: mean of the other profiles in the same mapped component | 578 | -0.3 | 0.477 | +0.263 | +0.249 (+0.17, +0.32) | -0.027 |
+| Texture: measured texture, out of fold | 578 | -0.5 | 0.147 | +0.093 | +0.063 (-0.02, +0.14) | +0.002 |
+
+
+**(e) The map benchmark on each product's own profiles, beside the product.**
+
+| Product | Profiles | Benchmark ρ (95% CI) | Benchmark dbNSE | Product ρ | Product dbNSE |
+|---|---|---|---|---|---|
+| POLARIS | 573 | +0.440 (+0.37, +0.51) | +0.187 | +0.032 | -0.029 |
+| ROSETTA 3 | 554 | +0.442 (+0.37, +0.51) | +0.188 | +0.066 | -0.001 |
+| SOLUS100 + ROSETTA 3 | 459 | +0.424 (+0.34, +0.50) | +0.179 | +0.001 | -0.021 |
+| Schaap et al. | 228 | +0.289 (+0.15, +0.41) | +0.023 | -0.026 | -0.315 |
+| gSSURGO | 289 | +0.453 (+0.36, +0.54) | +0.196 | -0.280 | -1.202 |
+| CoGTF | 553 | +0.418 (+0.34, +0.49) | +0.159 | +0.720 | +0.509 |
+
 **Table 8.** The five constants that decide which profiles are evaluated and how Figure 1b is drawn, with what each rests on. They do not have the same standing, and the difference is stated here rather than left to be inferred.
 
 
@@ -443,8 +494,8 @@
 
 | Constant | Value | What it rests on |
 |---|---|---|
-| Layer sand content | 85% | External. The sand content at which the USDA sand class begins (Soil Survey Staff, 2022). The full class definition adds a condition on silt and clay, so this criterion also admits some loamy sands; Table S2 reports the strict class separately |
-| Fraction of layers meeting it | 0.70 | A convention with no external basis, and swept for that reason. Table S7 crosses six sand thresholds with three fractions and adds the unfiltered population, 19 definitions in all |
+| Layer sand content | 85% | External. The sand content at which the USDA sand class begins (Soil Science Division Staff, 2017). The full class definition adds a condition on silt and clay, so this criterion also admits some loamy sands; Table 10 reports the strict class separately |
+| Fraction of layers meeting it | 0.70 | A convention with no external basis, and swept for that reason. Table 18 crosses six sand thresholds with three fractions and adds the unfiltered population, 19 definitions in all |
 | Minimum measured layers | 2 | Structural. The target integrates over a layered column, and one layer carries no vertical structure. Costs 11 of 1,003 profiles; the thickness rule then reduces the 992 to 989 |
 | Grid cell of Figure 1b | 0.50 degrees | Display only. Swept in (b) below |
 | Profiles required per cell | 5 | Display only. Swept in (b) below |
@@ -531,7 +582,7 @@
 | CoGTF | 553 | -0.313 | -0.219 |
 
 
-**Table 14.** The spatial half of the functional evaluation: the fitted semi-variograms, the ordinary kriging and the distribution checks behind Figures 6 and 7. Whether to transform the target was tested rather than assumed.
+**Table 14.** The spatial half of the functional evaluation: the fitted semi-variograms and the distribution checks behind Figure 6. Whether to transform the target was tested rather than assumed.
 
 
 **(a) Is a transformation needed?**
@@ -558,22 +609,5 @@
 | Schaap et al. | single | 7.14 | 19.66 | 0.36 | 119 | - | 0.80 | 0.208 |
 | gSSURGO | single | 3.72 | 11.41 | 0.33 | 91 | - | 0.86 | 0.121 |
 | CoGTF | nested | 3.51 | 51.82 | 0.07 | 16 | 366 | 0.99 | 0.549 |
-
-
-**(c) Ordinary kriging.**
-
-| Series | Map min | Map max | Map SD | Kriging SD | Map SD / reference | r with reference map | rho |
-|---|---|---|---|---|---|---|---|
-| reference | 20.1 | 46.2 | 3.83 | 8.66 | 1.000 | +1.000 | +1.000 |
-| POLARIS | 17.6 | 19.7 | 0.48 | 1.11 | 0.125 | -0.302 | -0.277 |
-| ROSETTA 3 | 29.0 | 32.4 | 0.35 | 0.68 | 0.090 | -0.156 | -0.175 |
-| SOLUS100 + R3 | 27.5 | 34.6 | 0.55 | 0.86 | 0.143 | -0.304 | -0.269 |
-| Schaap et al. | 31.4 | 45.6 | 2.55 | 3.95 | 0.666 | -0.234 | -0.225 |
-| gSSURGO | 17.8 | 46.7 | 3.95 | 2.57 | 1.032 | -0.220 | -0.370 |
-| CoGTF | 20.2 | 54.1 | 4.22 | 5.20 | 1.102 | +0.821 | +0.792 |
-
-
-FIGURE10IMAGE
-
 
 

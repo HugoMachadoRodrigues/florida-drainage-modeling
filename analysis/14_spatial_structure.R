@@ -1,12 +1,24 @@
 ## ============================================================================
-##  MAPPING THE SPATIAL STRUCTURE OF THE WATER-RELEASE DEPTH
+##  THE SPATIAL STRUCTURE OF THE WATER-RELEASE DEPTH
 ##
-##  One script, four steps, in order:
+##  One script, three steps, in order:
 ##
 ##    1  EMPIRICAL VARIOGRAMS   robust and classical, on uneven lag classes
 ##    2  MODEL FITTING          single structure against nested, chosen by AICc
-##    3  ORDINARY KRIGING       each series on its own selected model
-##    4  TWO FIGURES            the variograms, and the maps
+##    3  ONE FIGURE             the variograms
+##
+##  Until 23 October 2026 there was a fourth step: each series was kriged onto a
+##  0.1 degree grid of the whole state and the maps were drawn as Figure 7, with
+##  the correlation between each kriged map and the kriged reference map printed
+##  beneath it. The co-author's review removed it, for three reasons that hold:
+##  those correlations carried no statement of their uncertainty; two of the
+##  maps were close to one colour; and the grid covered south Florida, where few
+##  profiles were measured, so much of every map there was interpolation rather
+##  than information. What the maps were standing in for, whether a map can
+##  place variation correctly at a profile it has not seen, is now tested at the
+##  measured profiles themselves by the cross-validated kriging of
+##  analysis/22_out_of_sample_benchmarks.R. The variogram code that both scripts
+##  need moved to analysis/_shared.R on the same day.
 ##
 ##  ---------------------------------------------------------------------------
 ##  WHY EACH CHOICE IS WHAT IT IS
@@ -42,38 +54,23 @@
 ##  figures printed below are computed, not copied from this header, which said
 ##  74% and a half until 14 October 2026.
 ##
-##  ---------------------------------------------------------------------------
-##  HOW TO READ THE MAPS
-##
-##  Kriging shrinks toward the local mean in proportion to the nugget, so the
-##  spread of a kriged map is not on its own a virtue: a series with a small
-##  nugget keeps more of its variation whatever that variation is worth. What
-##  separates a useful map from a merely varying one is whether it varies in the
-##  same places as the reference map. That is the correlation reported beside
-##  each map, and it is the number to read first.
-##
 ##  Reads only:   data/final_sandy_set.rds, data/d1_corrected.rds
 ##  Writes only:  data/spatial_structure.rds
 ##                figures/variograms.png
-##                figures/kriged_maps.png
 ## ============================================================================
 
 suppressWarnings(suppressMessages(library(stats)))
-library(maps)
 set.seed(20260728)
 
 ## ---------------------------------------------------------------- SETTINGS
 D   <- Sys.getenv("FDM_ROOT", unset = ".")
 FIG <- file.path(D, "figures"); dir.create(FIG, showWarnings = FALSE, recursive = TRUE)
 
-LAG   <- c(0, 2, 5, 8, 12, 17, 25, 35, 50, 70, 100, 140, 190, 250, 320, 400)
-MINP  <- 60               # a lag class is fitted only with at least this many pairs
-AMAX  <- 400 / sqrt(3)    # no component may range beyond the study area
-DAICC <- -2               # the nested model is taken only if it wins by more than this
-KN    <- 40               # neighbours entering each kriging system
-CELL  <- 0.10             # grid spacing of the maps, degrees
+source(file.path(D, "analysis/_shared.R"))
+LAG   <- FDM_LAG
+MINP  <- FDM_MINP
 DPI   <- 600
-## Both figures carry eight panels. Drawn 12 inches wide and printed at the
+## The figure carries eight panels. Drawn 12 inches wide and printed at the
 ## journal's 180 mm they were reduced by a factor of 1.7, which took 12 pt type
 ## down to about 7 pt on the page. They are now drawn three panels across on a
 ## 10 inch canvas at 17 pt, so the same reduction lands near 12 pt.
@@ -107,13 +104,7 @@ G <- G[is.finite(G$lon) & is.finite(G$lat), ]
 CL <- setNames(paste0(ORD, ".c"), ORD)
 series <- function(s) if (s == "reference") G$obs else G[[CL[s]]]
 
-## great-circle distance in km, adequate over one state
-gcd <- function(lo1, la1, lo2, la2) {
-  lam <- outer(la1, la2, function(a, b) (a + b) / 2) * pi / 180
-  6371 * sqrt((outer(la1, la2, "-") * pi / 180)^2 +
-              (cos(lam) * outer(lo1, lo2, "-") * pi / 180)^2)
-}
-DM <- gcd(G$lon, G$lat, G$lon, G$lat)
+DM <- fdm_gcd(G$lon, G$lat, G$lon, G$lat)
 UT <- upper.tri(DM)
 
 cat("\n", strrep("=", 78), "\n", sep = "")
@@ -128,19 +119,7 @@ cat(sprintf("\n%d profiles, %s pairs, %d closer than 10 km, %d closer than 2 km\
 ##  1. EMPIRICAL VARIOGRAMS
 ## ===========================================================================
 
-vario <- function(z, robust = TRUE) {
-  ok  <- is.finite(z)
-  dd  <- DM[ok, ok]; zz <- z[ok]
-  u   <- upper.tri(dd)
-  dif <- outer(zz, zz, "-")[u]
-  b   <- cut(dd[u], LAG)
-  g <- if (robust)
-    tapply(dif, b, function(v) { n <- length(v)
-      (mean(abs(v)^0.5)^4) / (0.457 + 0.494/n + 0.045/n^2) / 2 })
-  else tapply(dif, b, function(v) mean(v^2) / 2)
-  data.frame(h = as.numeric(tapply(dd[u], b, mean)), gamma = as.numeric(g),
-             pairs = as.numeric(tapply(dif, b, length)))
-}
+vario <- function(z, robust = TRUE) fdm_vario(z, DM, robust)
 
 
 ## ---- is a transformation needed before any of this? ------------------------
@@ -181,45 +160,7 @@ cat("  problem and take the estimator solution above.\n")
 ##  2. MODEL FITTING
 ## ===========================================================================
 
-gmod <- function(h, p) {            # p = c0, c1, a1 [, c2, a2]
-  y <- p[1] + p[2] * (1 - exp(-(h / p[3])^1.5))
-  if (length(p) == 5) y <- y + p[4] * (1 - exp(-(h / p[5])^1.5))
-  ifelse(h <= 0, 0, y)
-}
-
-## Parameters are squared so they stay non-negative, and a2 is built as a1 plus
-## something so the long component cannot slide under the short one and swap
-## identities. The range is capped at the study area: an essentially flat
-## variogram is otherwise fitted by an arbitrarily long range with an
-## arbitrarily large partial sill, which is what POLARIS did before the cap.
-unpack <- function(q) {
-  if (length(q) == 3) c(q[1]^2, q[2]^2, min(q[3]^2, AMAX))
-  else c(q[1]^2, q[2]^2, min(q[3]^2, AMAX), q[4]^2, min(q[3]^2 + q[5]^2, AMAX))
-}
-
-fit_one <- function(v, nested) {
-  v  <- v[is.finite(v$gamma) & v$pairs >= MINP, ]
-  w  <- v$pairs / pmax(v$gamma, 1e-8)^2
-  ss <- function(q) sum(w * (v$gamma - gmod(v$h, unpack(q)))^2)
-  g0 <- max(v$gamma)
-  starts <- if (!nested)
-    lapply(c(10, 30, 80, 200), function(a) c(sqrt(g0/2), sqrt(g0/2), sqrt(a)))
-  else
-    unlist(lapply(c(3, 8, 20), function(a1) lapply(c(60, 150, 300), function(a2)
-      c(sqrt(g0/3), sqrt(g0/3), sqrt(a1), sqrt(g0/3), sqrt(a2 - a1)))),
-      recursive = FALSE)
-  best <- NULL
-  for (s0 in starts) {
-    o <- optim(s0, ss, method = "Nelder-Mead",
-               control = list(maxit = 8000, reltol = 1e-12))
-    if (is.null(best) || o$value < best$value) best <- o
-  }
-  p  <- unpack(best$par); n <- nrow(v); np <- length(p)
-  wm <- weighted.mean(v$gamma, w)
-  list(p = p, nested = nested,
-       r2   = 1 - best$value / sum(w * (v$gamma - wm)^2),
-       aicc = n * log(best$value / n) + 2*np + 2*np*(np + 1) / max(1, n - np - 1))
-}
+gmod <- fdm_gmod
 
 sill_of   <- function(p) sum(p[c(1, 2, if (length(p) == 5) 4)])
 ranges_of <- function(p) sqrt(3) * p[c(3, if (length(p) == 5) 5)]
@@ -227,8 +168,7 @@ ranges_of <- function(p) sqrt(3) * p[c(3, if (length(p) == 5) 5)]
 VG <- NULL; VE <- list()
 for (s in SER) {
   vr <- vario(series(s), TRUE); vm <- vario(series(s), FALSE)
-  f1 <- fit_one(vr, FALSE); f2 <- fit_one(vr, TRUE)
-  f  <- if (f2$aicc - f1$aicc < DAICC) f2 else f1
+  fv <- fdm_fit_variogram(vr); f1 <- fv$single; f2 <- fv$nested; f <- fv$fit
   rg <- ranges_of(f$p); sl <- sill_of(f$p)
   VE[[s]] <- list(robust = vr, matheron = vm, fit = f, single = f1, nested = f2)
   VG <- rbind(VG, data.frame(
@@ -255,7 +195,8 @@ cat(sprintf("\n  The nested form is selected for %d of the seven series: %s.\n",
 cat("  The reference and the in-domain benchmark both resolve a short component\n")
 cat("  near 17 km and a long one near 370 km; SOLUS100 with ROSETTA 3 nests at 9\n")
 cat("  and 313 km in a sill that is 1.0% of the reference, which is structure\n")
-cat("  without magnitude. The other four under test have nothing to nest.\n")
+cat("  without magnitude. POLARIS, ROSETTA 3, Schaap et al. and gSSURGO are each\n")
+cat("  fitted by a single structure: they have nothing to nest.\n")
 cat(sprintf("\n  Fitted with one structure the reference reads as %.0f%% nugget; fitted with\n",
             100 * VE$reference$single$p[1] / sill_of(VE$reference$single$p)))
 cat(sprintf("  two it is %.0f%%. A %s of what the single structure called nugget is a\n",
@@ -268,84 +209,14 @@ cat("  component with a range near 17 km, so the single-structure fit overstates
 cat("  how unstructured the reference is.\n")
 
 
-## ===========================================================================
-##  3. ORDINARY KRIGING
-## ===========================================================================
-
-fl  <- map("state", "florida", plot = FALSE, fill = TRUE)
-gx  <- seq(-87.7, -79.9, by = CELL)
-gy  <- seq( 24.4,  31.1, by = CELL)
-GRD <- expand.grid(lon = gx, lat = gy)
-GRD <- GRD[grepl("^florida", map.where("state", GRD$lon, GRD$lat)), ]
-cat(sprintf("\n  kriging grid %.2f degrees, %d cells on land, %d neighbours per system\n",
-            CELL, nrow(GRD), KN))
-
-krige <- function(z, p) {
-  keep <- is.finite(z)
-  x <- G$lon[keep]; y <- G$lat[keep]; v <- z[keep]
-  DD <- gcd(x, y, x, y)
-  d0 <- gcd(GRD$lon, GRD$lat, x, y)
-  pred <- numeric(nrow(GRD)); sdev <- numeric(nrow(GRD))
-  for (i in seq_len(nrow(GRD))) {
-    nb  <- order(d0[i, ])[seq_len(min(KN, length(v)))]
-    k   <- length(nb)
-    A   <- matrix(1, k + 1, k + 1); A[k + 1, k + 1] <- 0
-    A[1:k, 1:k] <- gmod(DD[nb, nb], p)
-    b   <- c(gmod(d0[i, nb], p), 1)
-    sol <- tryCatch(solve(A, b), error = function(e) NULL)
-    if (is.null(sol)) { pred[i] <- mean(v[nb]); sdev[i] <- NA_real_; next }
-    lam <- sol[1:k]
-    pred[i] <- sum(lam * v[nb])
-    sdev[i] <- sqrt(max(0, sum(lam * gmod(d0[i, nb], p)) + sol[k + 1]))
-  }
-  list(pred = pred, sd = sdev)
-}
-
-KR <- list()
-for (s in SER) KR[[s]] <- krige(series(s), VE[[s]]$fit$p)
-
-MAP <- data.frame(
-  series   = unname(NM[SER]),
-  n_loc    = vapply(SER, function(s) sum(is.finite(series(s))), 0),
-  map_min  = vapply(SER, function(s) min(KR[[s]]$pred), 0),
-  map_max  = vapply(SER, function(s) max(KR[[s]]$pred), 0),
-  map_sd   = vapply(SER, function(s) sd(KR[[s]]$pred), 0),
-  krige_sd = vapply(SER, function(s) mean(KR[[s]]$sd, na.rm = TRUE), 0),
-  map_r    = vapply(SER, function(s) cor(KR[[s]]$pred, KR$reference$pred), 0),
-  map_rho  = vapply(SER, function(s)
-               cor(KR[[s]]$pred, KR$reference$pred, method = "spearman"), 0))
-MAP$map_sd_ratio <- MAP$map_sd / MAP$map_sd[1]
-rownames(MAP) <- NULL
-
-cat("\n", strrep("-", 78), "\n", sep = "")
-cat("3. WHAT THE KRIGED MAPS CARRY\n")
-cat(strrep("-", 78), "\n\n", sep = "")
-cat(sprintf("  %-15s %7s %8s %8s %8s %10s %9s %9s %8s\n", "series", "n loc",
-            "map min", "map max", "map SD", "kriging SD", "SD / ref", "r vs ref", "rho"))
-for (i in seq_len(nrow(MAP))) { z <- MAP[i, ]
-  cat(sprintf("  %-15s %7.0f %8.1f %8.1f %8.2f %10.2f %9.3f %+9.3f %+8.3f\n", z$series,
-              z$n_loc, z$map_min, z$map_max, z$map_sd, z$krige_sd, z$map_sd_ratio,
-              z$map_r, z$map_rho)) }
-cat("\n  The location counts differ by design: each series is kriged where it is\n")
-cat("  defined, so coverage and skill are not separated in these panels. The\n")
-cat("  comparison a reader should trust is the correlation, which is taken\n")
-cat("  between kriged surfaces on one common grid.\n")
-cat("\n  Read the correlation before the spread. Every product under test gives a\n")
-cat("  map that disagrees with the reference map, and gSSURGO does so while\n")
-cat(sprintf("  carrying %.0f%% of its variation: it varies in the wrong places, which is\n",
-            100 * MAP$map_sd_ratio[6]))
-cat("  worse than a flat map for anyone choosing between two fields. Only the\n")
-cat(sprintf("  in-domain benchmark agrees, at %+.2f.\n", MAP$map_r[7]))
-
-saveRDS(list(variogram = VG, empirical = VE, kriged = KR, grid = GRD, maps = MAP,
-             distribution = DIST,
-             lags = LAG, neighbours = KN, cell = CELL, min_pairs = MINP),
+saveRDS(list(variogram = VG, empirical = VE, distribution = DIST,
+             lags = LAG, min_pairs = MINP),
         file.path(D, "data/spatial_structure.rds"))
 cat("\nwritten: data/spatial_structure.rds\n")
 
 
 ## ===========================================================================
-##  4. FIGURES
+##  3. THE FIGURE
 ## ===========================================================================
 
 if (!interactive()) pdf(file.path(tempdir(), "screen.pdf"), width = 10, height = 10.4)
@@ -408,95 +279,10 @@ for (target in c("screen", "file")) {
   if (target == "file") dev.off()
 }
 
-## ---- the kriged maps -------------------------------------------------------
-ASP <- 1 / cos(27.5 * pi / 180)
-BRK <- seq(10, 45, length.out = 9)
-KEY <- colorRampPalette(c("#08306B", "#4292C6", "#F7F7F7", "#EF8A62", "#67001F"))(length(BRK) - 1)
-
-for (target in c("screen", "file")) {
-  if (target == "file")
-    png(file.path(FIG, "kriged_maps.png"), width = 10, height = 10.8, units = "in",
-        res = DPI, pointsize = PS, family = "Helvetica", bg = "white")
-  par(mfrow = c(3, 3), mar = c(1.9, 2.1, 3.6, 0.5), oma = c(5.5, 0.8, 3.6, 0.8),
-      xaxs = "i", yaxs = "i")
-
-  ## A map carries coordinates, a scale and a north arrow (journal requirement,
-  ## and Figure 1 already does). Coordinates on every panel; the scale bar and
-  ## the arrow once, on the reference panel, in the water off the south-west and
-  ## north-east corners of the extent so they cover no land.
-  lon_at <- seq(-87, -81, 2); lat_at <- seq(25, 31, 2)
-  for (s in SER) {
-    i <- which(SER == s)
-    plot(NA, xlim = range(gx), ylim = range(gy), xlab = "", ylab = "",
-         axes = FALSE, asp = ASP)
-    axis(1, at = lon_at, labels = paste0(abs(lon_at), "\u00b0W"), lwd = 0,
-         lwd.ticks = 0.8, cex.axis = 0.62, mgp = c(0, 0.35, 0), tck = -0.02)
-    axis(2, at = lat_at, labels = paste0(lat_at, "\u00b0N"), lwd = 0,
-         lwd.ticks = 0.8, cex.axis = 0.62, mgp = c(0, 0.45, 0), tck = -0.02, las = 1)
-    rect(min(gx), min(gy), max(gx), max(gy), col = "#F4F8FB", border = NA)
-    polygon(fl$x, fl$y, col = "white", border = NA)
-    kk <- pmax(1, pmin(length(KEY),
-                findInterval(KR[[s]]$pred, BRK, rightmost.closed = TRUE)))
-    rect(GRD$lon - CELL/2, GRD$lat - CELL/2, GRD$lon + CELL/2, GRD$lat + CELL/2,
-         col = KEY[kk], border = NA)
-    polygon(fl$x, fl$y, border = "grey30", lwd = 1.0)
-    if (s == "reference") {
-      dx <- 150 / (111.320 * cos(27.5 * pi / 180))   # 150 km in degrees of longitude
-      x0 <- min(gx) + 0.35; y0 <- min(gy) + 0.55
-      segments(x0, y0, x0 + dx, y0, lwd = 2.2)
-      segments(c(x0, x0 + dx), y0 - 0.12, c(x0, x0 + dx), y0 + 0.12, lwd = 2.2)
-      text(x0 + dx / 2, y0 + 0.38, "150 km", cex = 0.72)
-      xn <- max(gx) - 0.45; yn <- max(gy) - 1.55
-      arrows(xn, yn, xn, yn + 0.8, length = 0.07, lwd = 1.9)
-      text(xn, yn + 1.12, "N", cex = 0.9, font = 2)
-    }
-    box(lwd = if (s == "reference") 2.6 else 1.0,
-        col = if (s == "reference") "black" else "grey40")
-    mtext(sprintf("(%s) %s", letters[i], NM[[s]]), 3, line = 1.85,
-          adj = 0, font = 2, cex = 0.98)
-    mtext(if (s == "reference") sprintf("map SD %.2f cm", MAP$map_sd[1])
-          else sprintf("map SD %.2f cm, %.0f%% of ref.",
-                       MAP$map_sd[i], 100 * MAP$map_sd_ratio[i]),
-          3, line = 0.95, adj = 0, cex = 0.68, col = "grey25")
-    mtext(if (s == "reference")
-            sprintf("nugget %.0f%% of sill", 100 * VG$nugget_ratio[1])
-          else sprintf("r with reference %+.2f", MAP$map_r[i]),
-          3, line = 0.20, adj = 0, cex = 0.68,
-          col = if (s != "reference" && MAP$map_r[i] < 0) "#8B1A1A" else "grey25")
-  }
-
-  par(mar = c(0.5, 0.5, 3.6, 0.5))   # the note panel keeps the pre-axis margins
-  plot.new()
-  legend("center", bty = "n", cex = 0.85, adj = 0,
-         legend = c(
-           "Each map is kriged on its own",
-           sprintf("variogram, from the %d to %d", min(MAP$n_loc), max(MAP$n_loc)),
-           "locations where that series is",
-           "defined, on one colour scale.",
-           "",
-           "Read the correlation before the",
-           "spread: kriging shrinks toward the",
-           "local mean in proportion to the",
-           "nugget, so spread alone rewards a",
-           "small nugget, not a useful map.",
-           "",
-           sprintf("gSSURGO carries %.0f%% of the", 100 * MAP$map_sd_ratio[6]),
-           sprintf("reference variation at r = %+.2f.", MAP$map_r[6]),
-           "It varies in the wrong places."))
-
-  par(mfrow = c(1, 1), oma = c(0, 0, 0, 0), mar = c(0, 0, 0, 0), fig = c(0, 1, 0, 1))
-  par(new = TRUE)
-  plot(NA, xlim = c(0, 1), ylim = c(0, 1), axes = FALSE, xlab = "", ylab = "")
-  kx <- seq(0.30, 0.70, length.out = length(BRK))
-  rect(kx[-length(kx)], 0.050, kx[-1], 0.074, col = KEY, border = "white", lwd = 0.5)
-  rect(min(kx), 0.050, max(kx), 0.074, border = "grey35", lwd = 0.6)
-  text(kx, 0.030, sprintf("%.0f", BRK), cex = 0.92)
-  text(0.5, 0.098, expression("ordinary kriging estimate of "*D[1]*", cm"), cex = 1.0)
-  mtext("Ordinary kriging of the release depth", 3, line = -2.0, cex = 1.15, font = 2)
-  if (target == "file") dev.off()
-}
 if (!interactive()) invisible(dev.off())
 
+## the kriged maps were Figure 7 until 23 October 2026; a stale copy must not
+## survive in figures/ to be mistaken for a current one
 unlink(file.path(FIG, outer(c("variograms", "kriged_maps"), c(".eps", ".tif"), paste0)))
-cat("written: figures/variograms.png\n")
-cat("written: figures/kriged_maps.png\n\n")
+unlink(file.path(FIG, "kriged_maps.png"))
+cat("written: figures/variograms.png\n\n")
