@@ -109,7 +109,7 @@ def embed_copy(png):
 # pronouns and adverbs do not, so "Is", "Are", "Its", "How", "Not" are capitalised
 SMALL = {"a", "an", "the", "of", "in", "on", "at", "to", "for", "and", "or", "nor",
          "from", "with", "as", "by", "than", "into", "under", "over", "upon", "vs",
-         "via", "but", "per", "against"}
+         "via", "but", "per", "against", "through", "without", "within", "between"}
 
 
 def title_case(s):
@@ -447,7 +447,9 @@ def derive_markdown():
     # back matter, MDPI form. The Data Availability text is kept whole; the
     # supplement description is compressed to the MDPI list form.
     das = re.search(r"## Data Availability Statement\n\n(.*?)(?=\n## )", back, re.S).group(1).strip()
-    das = das.replace("corresponding author", "author")
+    # "the corresponding author" is kept: the paper has two authors, and the
+    # replacement by "the author", left over from the single-author build, did
+    # not say which of them holds the data until the review of 23 October 2026.
     # The split is the one the Vadose Zone Journal version states, in the
     # initials form MDPI uses.
     contrib = ("Conceptualization, H.R. and G.G.; methodology, H.R.; software, "

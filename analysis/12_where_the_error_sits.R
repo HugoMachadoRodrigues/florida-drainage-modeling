@@ -67,10 +67,14 @@ for (p in names(PR)) {
   tr<-num(m[[paste0(p,"_theta_r")]]);ts<-num(m[[paste0(p,"_theta_s")]])
   for (r in seq_along(sel)) {
     i0 <- sel[r]; q <- D1$profile_id[i0]; d0 <- D1$raw_log[i0]
-    x <- which(m$profile_id == q); if (!length(x)) next
     yy <- seq(0.5, min(d0,150)-0.5, 1)
-    li <- vapply(yy, function(z){ j <- x[m$hzn_top[x]<=z & m$hzn_bot[x]>z]
-      if(length(j)) j[1] else x[which.min(ifelse(z<m$hzn_top[x], m$hzn_top[x]-z, z-m$hzn_bot[x]))]}, 1L)
+    ## the column assembled by the shared rule, as for D1 itself: horizons
+    ## sorted, zero-thickness ones dropped, the nearest horizon filling gaps.
+    ## Until the pre-submission review of 23 October 2026 this script built its
+    ## own column, unsorted and with zero-thickness horizons, which in one
+    ## profile assigned 10 of 41 cells differently from the D1 integrator.
+    col <- fdm_column(m, q, fdm_grid(150L)$HG); if (is.null(col)) next
+    li <- col$rows[seq_along(yy)]
     adm <- ADM[[p]][li]        # the screen of Section 2.5, from analysis/_shared.R
     if (any(!adm)) next
     dv <- vapply(seq_along(yy), function(k){ i2 <- li[k]; hh <- d0-yy[k]

@@ -143,4 +143,18 @@ for (p in names(PR)) {
     cat(sprintf("%12.3f", suppressWarnings(cor(o[k], y[k], method="spearman")))) }
   cat("\n")
 }
-cat(sprintf("\nwritten: data/target_family.rds  (%d profiles)\n", nrow(TF)))
+## The partial correlations above, with their 95% intervals, stored so that the
+## text can say which of them is distinguishable from zero (added at the
+## pre-submission review of 23 October 2026).
+TC <- NULL
+for (p in names(PR)) for (cc in list(c("D1", "obs", paste0(p, ".c")), c("V(120)", "obs120", paste0(p, "120")))) {
+  k <- is.finite(TF[[cc[2]]]) & is.finite(TF[[cc[3]]]) & is.finite(TF$sand120) &
+       is.finite(TF$clay120) & is.finite(TF$maxdep)
+  d <- data.frame(x = TF[[cc[2]]][k], y = TF[[cc[3]]][k], s = TF$sand120[k], c = TF$clay120[k], z = TF$maxdep[k])
+  ct <- cor.test(resid(lm(x ~ s + c + z, d)), resid(lm(y ~ s + c + z, d)))
+  TC <- rbind(TC, data.frame(product = PR[[p]], target = cc[1], n = nrow(d), raw = cor(d$x, d$y),
+                             partial = unname(ct$estimate), lo = ct$conf.int[1], hi = ct$conf.int[2],
+                             p = ct$p.value))
+}
+saveRDS(TC, file.path(D, "data/texture_control.rds"))
+cat(sprintf("\nwritten: data/target_family.rds  (%d profiles), data/texture_control.rds\n", nrow(TF)))

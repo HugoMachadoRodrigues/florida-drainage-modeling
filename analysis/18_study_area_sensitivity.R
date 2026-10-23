@@ -328,12 +328,12 @@ for (target in c("screen", "file")) {
       box(lwd = if (pub) 3.0 else 1.0, col = if (pub) "#67000D" else "black")
 
       row <- C2[C2$cell == cl & C2$floor == fl_min, ]
-      mtext(sprintf("%.2f° cells, n >= %d", cl, fl_min), 3, line = 1.35,
+      mtext(sprintf("%.2f° cells, n ≥ %d", cl, fl_min), 3, line = 1.35,
             font = 2, cex = 1.15)
       mtext(sprintf("%d cells, %.0f%% of profiles, diff %+.2f",
                     row$cells_shaded, row$pct_profiles, row$diff),
             3, line = 0.25, cex = 0.92, col = "grey25")
-      if (pub) mtext("published setting", 1, line = -1.4, cex = 0.92,
+      if (pub) mtext("setting of Figure 1b", 1, line = -1.4, cex = 0.92,
                      font = 3, col = "#67000D")
     }
   }

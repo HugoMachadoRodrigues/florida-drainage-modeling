@@ -137,7 +137,7 @@ fdm_folds <- function(comp, K = 10L, seed = 20260728L) {
 ## choices, and why each is what it is, are set out at the top of 14.
 FDM_LAG   <- c(0, 2, 5, 8, 12, 17, 25, 35, 50, 70, 100, 140, 190, 250, 320, 400)
 FDM_MINP  <- 60             # a lag class is fitted only with at least this many pairs
-FDM_AMAX  <- 400 / sqrt(3)  # no component may range beyond the study area
+FDM_AMAX  <- 400 / sqrt(3)  # no reported range, sqrt(3) a, may exceed the longest lag fitted, 400 km
 FDM_DAICC <- -2             # the nested model is taken only if it wins by more than this
 FDM_KN    <- 40             # neighbours entering each kriging system
 

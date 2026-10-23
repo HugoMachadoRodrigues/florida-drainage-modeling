@@ -96,6 +96,7 @@ x$Bh <- as.numeric(x$hz == "Bh")
 idx <- split(seq_len(nrow(x)), x$profile_id)
 stopifnot(sum(lengths(idx)) == nrow(x), !anyNA(x$profile_id))
 np <- length(idx)
+SHAPE <- NULL
 cat(sprintf("%-14s %24s %24s %10s\n","product","Bh effect, unadjusted","adjusted for shape","reduction"))
 for (p in names(PR)) {
   x$b <- bias(p, x)
@@ -112,4 +113,12 @@ for (p in names(PR)) {
   cat(sprintf("%-14s %9.3f (%6.3f,%6.3f) %9.3f (%6.3f,%6.3f) %9.0f%%\n", PR[[p]],
       est[1], ci[1,1], ci[2,1], est[2], ci[1,2], ci[2,2],
       100*(1 - est[2]/est[1])))
+  SHAPE <- rbind(SHAPE, data.frame(product = PR[[p]], profiles = nn, layers = nrow(xx),
+    unadjusted = est[1], unadj_lo = ci[1,1], unadj_hi = ci[2,1],
+    adjusted = est[2], adj_lo = ci[1,2], adj_hi = ci[2,2], reduction = 1 - est[2]/est[1],
+    row.names = NULL))
 }
+## Stored since the pre-submission review of 23 October 2026: the 33 to 87% and
+## the five-of-six count in Section 3.2 had no stored object until then.
+saveRDS(SHAPE, file.path(Sys.getenv("FDM_ROOT", unset = "."), "data/shape_adjustment.rds"))
+cat("\nwritten: data/shape_adjustment.rds\n")

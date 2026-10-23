@@ -46,6 +46,7 @@ FE  <- readRDS(file.path(D, "data/functional_evaluation_metrics.rds"))
 SP  <- readRDS(file.path(D, "data/spatial_structure.rds"))
 RCN <- readRDS(file.path(D, "data/reference_construction.rds"))
 BM  <- readRDS(file.path(D, "data/out_of_sample_benchmarks.rds"))
+source(file.path(D, "analysis/_shared.R"))   # FDM_TS_HI, the screen's theta_s ceiling
 num <- function(x) suppressWarnings(as.numeric(x))
 vg <- function(h,a,n,tr,ts) tr + (ts-tr)/(1+(a*h)^n)^(1-1/n)
 for (k in c("alpha","npar","theta_r","theta_s","sand","silt","clay")) m[[k]] <- num(m[[k]])
@@ -59,14 +60,28 @@ PR <- c(polaris="POLARIS", ssurgo="gSSURGO", rosetta="ROSETTA 3",
 ORD <- c("polaris","rosetta","solus_rosetta","schaap","ssurgo","cogtf")
 gp <- function(p,w) num(m[[paste0(p,"_",w)]])
 ADM <- MET$admissible
-con <- file(OUT, "w"); wr <- function(...) cat(..., "\n", sep="", file=con)
+con <- file(OUT, "w")
+## Every table row passes through one formatter, so that the computed tables
+## print numbers the way the text and the hand-written tables do: the minus sign
+## U+2212 rather than a hyphen, no plus sign on a zero, and the product names of Table 1.
+## Added at the pre-submission review of 23 October 2026.
+fmt_row <- function(x) {
+  if (!startsWith(x, "|") || grepl("^\\|(-+\\|)+$", x)) return(x)
+  x <- gsub("(?<![\\w.])\\+(0\\.0+)(?![0-9])", "\\1", x, perl = TRUE)
+  x <- gsub("(?<![\\w.\\-])-(?=[0-9.])", "\u2212", x, perl = TRUE)
+  gsub("SOLUS100 + R3", "SOLUS100 + ROSETTA 3", x, fixed = TRUE)
+}
+wr <- function(...) cat(fmt_row(paste0(...)), "\n", sep = "", file = con)
+big <- function(k) formatC(k, big.mark = ",", format = "d")
+sci <- function(x) { e <- floor(log10(abs(x))); sprintf("%.3g × 10^%s^", x / 10^e, sub("^-", "\u2212", e)) }
 
-wr("**Table 6.** The efficiency identity evaluated per product: the dispersion ",
-   "ratio, the Pearson correlation, the achieved debiased efficiency, the ",
+wr("**Table 6.** The efficiency identity evaluated per product: the untrimmed ",
+   "dispersion ratio γ = SD(*p*)/SD(*o*), on which the identity is exact, the ",
+   "Pearson correlation, the achieved debiased efficiency, the ",
    "attainable ceiling with its 95% interval, and the calibration diagnostic ",
    "γ − max(*r*, 0).")
 wr("")
-wr("| Product | *n* | γ | *r* (Pearson) | Achieved dbNSE | Ceiling | 95% CI on the ceiling | γ − max(*r*, 0) |")
+wr("| Product | *n* | γ (untrimmed) | *r* (Pearson) | Achieved dbNSE | Ceiling | 95% CI on the ceiling | γ − max(*r*, 0) |")
 wr("|---|---|---|---|---|---|---|---|")
 rowof <- function(p) IC[IC$product == c(PR[p], "SOLUS100 + R3")[1 + (p=="solus_rosetta")], ]
 for (p in ORD) { z <- rowof(p)
@@ -83,15 +98,16 @@ wr("**Table 3.** The physical bounds applied to every product's parameters ",
    "sentinels, which carry *n* exactly 1, and 70 divergent gSSURGO fits.")
 wr("")
 wr("")
-wr("| Product | Layers with finite parameters | Admissible | Removed | % | Reason |")
+wr("| Product | Layers with finite α and *n* | Admissible | Removed | % | Reason |")
 wr("|---|---|---|---|---|---|")
 for (p in ORD) {
   a <- gp(p,"alpha"); n <- gp(p,"npar"); fin <- is.finite(a) & is.finite(n)
   ok <- ADM[[p]]
-  why <- if (p=="schaap") sprintf("%d nodata sentinels carrying n = 1 exactly, reported as valid by the status field", sum(fin & n==1, na.rm=TRUE))
-         else if (p=="ssurgo") sprintf("%d divergent fits with alpha above 0.5 cm^-1, maximum %.3g", sum(fin & a>0.5, na.rm=TRUE), max(a[fin], na.rm=TRUE))
-         else "none of consequence"
-  wr("| ", PR[[p]], " | ", sum(fin), " | ", sum(ok), " | ", sum(fin)-sum(ok), " | ",
+  why <- if (p=="schaap") sprintf("%s nodata sentinels carrying *n* = 1 exactly, reported as valid by the status field", big(sum(fin & n==1, na.rm=TRUE)))
+         else if (p=="ssurgo") sprintf("%d divergent fits with α above 0.5 cm^−1^, maximum %s cm^−1^", sum(fin & a>0.5, na.rm=TRUE), sci(max(a[fin], na.rm=TRUE)))
+         else { tsv <- gp(p, "theta_s"); k <- sum(fin & !ok & tsv > FDM_TS_HI, na.rm = TRUE)
+                if (k) sprintf("%d with θ~s~ above 0.80", k) else "none" }
+  wr("| ", PR[[p]], " | ", big(sum(fin)), " | ", big(sum(ok)), " | ", big(sum(fin)-sum(ok)), " | ",
      sprintf("%.1f", 100*(sum(fin)-sum(ok))/max(1,sum(fin))), " | ", why, " |")
 }
 wr("")
@@ -101,13 +117,15 @@ wr("")
 wr("**Table 10.** Median difference in volumetric water content, prediction ",
    "minus measurement, at the ten standardized heads under five definitions ",
    "of the evaluated population, after the screen of Table 3. Positive ",
-   "means too wet. The sign of every product, the ordering among products ",
-   "and the head at which each bias peaks are unchanged across the three ",
-   "sand-class definitions.")
+   "means too wet. The sign of every product's bias and the head at which ",
+   "each bias peaks are unchanged across the three sand-class definitions, ",
+   "and the same in (e) except that POLARIS at 60 cm, within 0.001 of zero, ",
+   "turns negative there; the ordering among products is unchanged except ",
+   "that POLARIS and ROSETTA 3 exchange places at 30 cm in (b).")
 wr("")
 wr("")
 POPS <- list(
-  "(a) sand at least 85%, the population used in the main text" = m$sand >= 85,
+  "(a) sand at least 85%, the population used throughout" = m$sand >= 85,
   "(b) sand at least 92% and clay at most 6%" = m$sand >= 92 & m$clay <= 6,
   "(c) USDA texture class sand" = m$usda == "sand",
   "(d) USDA texture class loamy sand" = m$usda == "loamy sand",
@@ -120,12 +138,12 @@ for (nm in names(POPS)) {
   wr("|---|", paste(rep("---", length(HDL)+1), collapse="|"), "|")
   wr("| Measured | ", paste(sprintf("%.3f", vapply(HD, function(h)
      median(m[[paste0("w.",h)]][base], na.rm=TRUE), numeric(1))), collapse=" | "),
-     " | ", length(base), " |")
+     " | ", big(length(base)), " |")
   for (p in ORD) {
     k <- base[ADM[[p]][base]]
     b <- vapply(HD, function(h) median(vg(h, gp(p,"alpha")[k], gp(p,"npar")[k],
          gp(p,"theta_r")[k], gp(p,"theta_s")[k]) - m[[paste0("w.",h)]][k], na.rm=TRUE), numeric(1))
-    wr("| ", PR[[p]], " | ", paste(sprintf("%+.3f", b), collapse=" | "), " | ", length(k), " |")
+    wr("| ", PR[[p]], " | ", paste(sprintf("%+.3f", b), collapse=" | "), " | ", big(length(k)), " |")
   }
   wr("")
 }
@@ -133,10 +151,11 @@ for (nm in names(POPS)) {
 ## ------------------------------------------------------------------- S3
 wr("**Table 11.** Excess water released by each product at each profile's ",
    "own reference *D*~1~, attributed to the depth band it came from, as ",
-   "means over the 320 eligible profiles whose reference *D*~1~ reaches 30 ",
-   "cm, so the bands sum to the total exactly. This is the contribution of ",
-   "the 0 to 30 cm interval and not a decomposition of the whole profile. ",
-   "Both sides are on the clamped reference.")
+   "means over each product's profiles among the 320 eligible profiles whose ",
+   "reference *D*~1~ reaches 30 cm (last column), so the bands sum to the ",
+   "total exactly. This is the contribution of the 0 to 30 cm interval and ",
+   "not a decomposition of the whole profile. Both sides are on the clamped ",
+   "reference, except in the column that repeats the total on the native one.")
 wr("")
 wr("")
 wr("")
@@ -151,9 +170,13 @@ wr("")
 wr("**Table 12.** Four choices that could each be argued to drive the ",
    "result, varied in turn: the saturation reference, the scale statistic, ",
    "the trimming fraction, and how the measured curve is drawn between the ",
-   "measured heads. The defaults of the main text are the clamped reference, ",
+   "measured heads. The defaults used throughout are the clamped reference, ",
    "the trimmed standard deviation, 5% trimming and linear interpolation in ",
-   "log *h*.")
+   "log *h*. (d) gives the bootstrap standard error of each spread statistic ",
+   "and, as rel., that error divided by the statistic; (e) the number of ",
+   "distinct values of *D*~1~ at 0.1 cm and the share of profiles in the five ",
+   "commonest; (f) the reference itself under each construction, the measured ",
+   "heads that set it, and the four criteria per product on each.")
 wr("")
 wr("")
 wr("**(a) The two saturation references.**")
@@ -162,7 +185,7 @@ wr("| Product | Profiles | Median error, native (cm) | Median error, clamped (cm
 wr("|---|---|---|---|---|---|---|---|---|---|")
 RF <- DR$reference
 for (p in ORD) { z <- RF[p, ]
-  wr("| ", PR[[p]], " | ", sprintf("%.0f | %.1f | %.1f | %.3f | %.3f | %+.3f | %+.3f | %+.3f | %+.3f |",
+  wr("| ", PR[[p]], " | ", sprintf("%.0f | %+.1f | %+.1f | %.3f | %.3f | %+.3f | %+.3f | %+.3f | %+.3f |",
      z["clamped.n"], z["free.err"], z["clamped.err"], z["free.trim"], z["clamped.trim"],
      z["free.rho"], z["clamped.rho"], z["free.nse"], z["clamped.nse"])) }
 wr("")
@@ -249,11 +272,10 @@ prt <- function(oc,pc){ k <- is.finite(TF[[oc]])&is.finite(TF[[pc]])&is.finite(T
 wr("**Table 16.** Correlation with the reference for the drained volume at ",
    "four water-table depths, with the measured-texture control; *D*~1~ is ",
    "one level set of *V*(*d*). The raw columns are Spearman rank ",
-   "correlations and the partials are Pearson, so the two blocks are not ",
-   "the same statistic.")
+   "correlations and the partials are Pearson, so the two sets of columns are ",
+   "not the same statistic.")
 wr("")
-wr("")
-wr("")
+wr("**(a) The drained volume at each water-table depth: Spearman ρ as computed, and Pearson *r* after partialling out depth-weighted measured sand and clay over 0 to 120 cm and maximum measured depth.**")
 wr("")
 wr("| Product | ", paste(sprintf("V(%d) Spearman", TGT), collapse=" | "), " | ",
    paste(sprintf("V(%d) Pearson partial", TGT), collapse=" | "), " |")
@@ -265,10 +287,9 @@ for (p in ORD) {
      paste(sprintf("%+.3f", par2), collapse=" | "), " |")
 }
 wr("")
+wr("**(b) Spearman ρ for the increments of drained volume between successive water-table depths. These are increments of water-table depth, not bands of soil depth: each includes water released by the whole column above the deeper water table.**")
 wr("")
-wr("")
-wr("")
-wr("| Product | 0 to 30 | 30 to 60 | 60 to 90 | 90 to 120 |")
+wr("| Product | V(30) | V(60) − V(30) | V(90) − V(60) | V(120) − V(90) |")
 wr("|---|---|---|---|---|")
 for (p in ORD) {
   v <- c(sp("obs30", paste0(p,"30")))
@@ -289,7 +310,7 @@ wr("**Table 17.** *D*~q~ at four release thresholds, holding the depth ",
    "one fixed set of profiles, those for which its *D*~q~ is defined at all ",
    "four thresholds.")
 wr("")
-wr("")
+wr("**(a) The fixed sample of each product, and what it costs against *q* = 1 cm under the same censoring.**")
 wr("")
 wr("| Product | Fixed sample | Defined at q = 1 alone | Cost |")
 wr("|---|---|---|---|")
@@ -301,18 +322,19 @@ wr("")
 for (qq in as.character(QS)) {
   M <- RES[[qq]]
   d <- RT$Dq[[qq]]; o <- d$obs[is.finite(d$obs)]
-  wr("*q = ", qq, " cm released. Reference D_q: n = ", length(o), ", median ",
+  if (qq == as.character(QS[1])) { wr("**(b) The four criteria at each threshold, on the fixed samples.**"); wr("") }
+  wr("*q* = ", qq, " cm released. Reference *D*~q~: n = ", length(o), ", median ",
      sprintf("%.1f", median(o)), " cm, 1st to 99th percentile span ",
-     sprintf("%.1f", diff(quantile(o, c(.01,.99)))), " cm.*")
+     sprintf("%.1f", diff(quantile(o, c(.01,.99)))), " cm.")
   wr("")
   wr("| Product | Profiles | Median error (cm) | Trimmed γ | Spearman ρ (95% CI) | dbNSE |")
   wr("|---|---|---|---|---|---|")
   for (p in ORD) { if (!p %in% rownames(M)) next; z <- M[p, ]
-    wr("| ", PR[[p]], " | ", sprintf("%.0f | %.1f | %.3f | %+.3f (%+.2f, %+.2f) | %+.3f |",
+    wr("| ", PR[[p]], " | ", sprintf("%.0f | %+.1f | %.3f | %+.3f (%+.2f, %+.2f) | %+.3f |",
        z["n"], z["err"], z["sdt"], z["rho"], z["lo"], z["hi"], z["nse"])) }
   wr("")
 }
-wr("")
+wr("**(c) The texture control: Pearson *r* with the reference, raw and after partialling out depth-weighted measured sand and clay over 0 to 120 cm and maximum measured depth, on the profiles for which *D*~q~ is defined at that threshold rather than on the fixed samples above.**")
 wr("")
 CT <- RT$control
 wr("| Product | ", paste(sprintf("q = %g raw | q = %g partial", QS, QS), collapse=" | "), " |")
@@ -341,7 +363,7 @@ SWB <- BM$sweep
 wr("**Table 18.** The restriction objection answered three ways, every ",
    "quantity on the clamped reference. The control is the out-of-sample map ",
    "benchmark of Table 4, refitted and cross-validated within each ",
-   "population: if restriction compressed predictions mechanically, it would ",
+   "population: if restriction compressed the reference, the benchmark would ",
    "fall with the products. The number of profiles changes with the setting ",
    "by construction, from 989 to 312, so these are not the same profiles ",
    "throughout.")
@@ -383,17 +405,17 @@ for (p in ORD) { a <- st(E,paste0(p,".c")); b <- st(RA,paste0(p,".c"))
      sprintf("%.0f | %.3f | %+.3f | %.2f | %+.2f |", b[1],b[2],b[3],b[4],b[5])) }
 wr("")
 wr("")
-wr("**(c) Is the pooled association a between-stratum artefact?**")
+wr("**(c) Is the pooled association a between-stratum artifact? Computed on the profiles with a measured sand median, 981 of the 989, so the pooled column differs slightly from the Spearman correlation of (b).**")
 wr("")
 dm <- function(v,g){ g <- as.character(g); v - unname(tapply(v,g,mean,na.rm=TRUE)[g]) }
 RA$dec <- cut(RA$sand, quantile(RA$sand, seq(0,1,.1), na.rm=TRUE), include.lowest=TRUE)
-wr("| Product | Pooled | Demeaned within stratum | Demeaned within sand decile | Partialled on profile sand |")
-wr("|---|---|---|---|---|")
+wr("| Product | Profiles | Pooled | Demeaned within stratum | Demeaned within sand decile | Partialled on profile sand |")
+wr("|---|---|---|---|---|---|")
 for (p in ORD) {
   cp <- paste0(p, ".c")
   ok <- is.finite(RA$obs)&is.finite(RA[[cp]])&!is.na(RA$dec); d <- RA[ok,]
   rx <- resid(lm(d$obs ~ d$sand)); ry <- resid(lm(d[[cp]] ~ d$sand))
-  wr("| ", PR[[p]], " | ", sprintf("%+.3f | %+.3f | %+.3f | %+.3f |",
+  wr("| ", PR[[p]], " | ", sprintf("%d | %+.3f | %+.3f | %+.3f | %+.3f |", nrow(d),
      cor(d$obs,d[[cp]],method="spearman"),
      cor(dm(d$obs,d$elig), dm(d[[cp]],d$elig), method="spearman"),
      cor(dm(d$obs,d$dec),  dm(d[[cp]],d$dec),  method="spearman"),
@@ -409,28 +431,31 @@ wr("**Table 5.** The component-clustered simultaneous band and the ",
    "components rather than profiles, reuses one draw at every target and ",
    "applies a sup-t multiplier, so that it covers all five targets jointly ",
    "with 95% probability; the multipliers are 2.32 to 2.43 against the 1.96 ",
-   "a pointwise normal interval would use.")
+   "a pointwise normal interval would use. The slope in (b) is that of the ",
+   "in-sample recalibration of the reference on the prediction, *r*/γ, not ",
+   "the slope of prediction on reference that Section 3.4 reports.")
 wr("")
+wr("**(a) Spearman ρ with the reference at each target of the depth family, with simultaneous and pointwise 95% intervals.**")
 wr("")
 wr("| Product | Target | Spearman | Simultaneous 95% | Pointwise 95% |")
 wr("|---|---|---|---|---|")
 for (p in ORD) { b <- BAND[[p]]
   for (i in seq_len(nrow(b)))
-    wr("| ", if (i==1) PR[[p]] else "", " | ", b$target[i], " | ",
+    wr("| ", if (i==1) PR[[p]] else "", " | ", sub("^D1$", "*D*~1~", b$target[i]), " | ",
        sprintf("%+.3f | (%+.2f, %+.2f) | (%+.2f, %+.2f) |",
                b$rho[i], b$sim_lo[i], b$sim_hi[i], b$pw_lo[i], b$pw_hi[i])) }
 wr("")
-wr("")
+wr("**(b) Efficiency as issued (debiased), and after a free-slope affine recalibration fitted in sample and out of fold.**")
 wr("")
 ## rows in the order of every other table: the four under test, then gSSURGO,
 ## then CoGTF; 06 stores them in its own loop order
 CVLAB <- c("POLARIS", "ROSETTA 3", "SOLUS100 + R3", "Schaap et al.", "gSSURGO", "CoGTF")
 stopifnot(all(CV$product %in% CVLAB))
 CV <- CV[order(match(CV$target, unique(CV$target)), match(CV$product, CVLAB)), ]
-wr("| Product | Target | *n* | As issued | Best in-sample | Out-of-fold | Fitted slope |")
+wr("| Product | Target | *n* | As issued | Best in-sample | Out-of-fold | Slope, reference on prediction |")
 wr("|---|---|---|---|---|---|---|")
 for (i in seq_len(nrow(CV))) { z <- CV[i,]
-  wr("| ", sub("SOLUS100 + R3", "SOLUS100 + ROSETTA 3", z$product, fixed = TRUE), " | ", z$target, " | ", z$n, " | ",
+  wr("| ", sub("SOLUS100 + R3", "SOLUS100 + ROSETTA 3", z$product, fixed = TRUE), " | ", sub("^D1$", "*D*~1~", z$target), " | ", z$n, " | ",
      sprintf("%+.3f | %+.3f | %+.3f | %+.3f |", z$raw, z$insample, z$oof, z$slope)) }
 wr("")
 wr("")
@@ -443,13 +468,13 @@ wr("**Table 4.** The reference *D*~1~: its reliability, its structure by ",
    "displaces a whole curve leaves no residual, so it is a partial estimate.")
 wr("")
 wr("")
-wr("**(a) Reliability.**")
+wr("**(a) Reliability, and each product's Spearman ρ with the reference as computed and as corrected for attenuation by it.**")
 wr("")
 wr("| Quantity | Value |")
 wr("|---|---|")
-wr("| Variance of the reference D1 across profiles | ", sprintf("%.2f cm2", RR$var_total), " |")
-wr("| Variance within profiles across replicates | ", sprintf("%.2f cm2", RR$var_error), " |")
-wr("| **Reliability, 1 - Var(error)/Var(total)** | **", sprintf("%.2f", RR$reliability), "** |")
+wr("| Variance of the reference *D*~1~ across profiles | ", sprintf("%.2f cm^2^", RR$var_total), " |")
+wr("| Variance within profiles across replicates | ", sprintf("%.2f cm^2^", RR$var_error), " |")
+wr("| **Reliability, 1 − Var(error)/Var(total)** | **", sprintf("%.2f", RR$reliability), "** |")
 wr("")
 wr("")
 wr("| Product | As computed | Disattenuated | Shift |")
@@ -458,15 +483,15 @@ for (p in ORD) { z <- RR$disattenuation[p, ]
   wr("| ", PR[[p]], " | ", sprintf("%+.3f | %+.3f | %+.3f |", z["rho"], z["dis"], z["shift"])) }
 wr("")
 wr("")
-wr("**(b) Structure by mapped soil series.**")
+wr("**(b) Structure by mapped soil series: the intraclass correlation (ICC), over the series holding at least two profiles, with the within-series variance.**")
 wr("")
-wr("| Quantity | ICC | Profiles | Series |")
-wr("|---|---|---|---|")
-wr("| Reference D1 | ", sprintf("%.3f | %.0f | %.0f |", RR$icc_d1["icc"], RR$icc_d1["n"], RR$icc_d1["groups"]))
-wr("| Profile sand | ", sprintf("%.3f | %.0f | %.0f |", RR$icc_sand["icc"], RR$icc_sand["n"], RR$icc_sand["groups"]))
+wr("| Quantity | ICC | Profiles | Series | Within-series variance |")
+wr("|---|---|---|---|---|")
+wr("| Reference *D*~1~ | ", sprintf("%.3f | %.0f | %.0f | %.2f cm^2^ |", RR$icc_d1["icc"], RR$icc_d1["n"], RR$icc_d1["groups"], RR$icc_d1["within"]))
+wr("| Profile sand | ", sprintf("%.3f | %.0f | %.0f | %.1f %%^2^ |", RR$icc_sand["icc"], RR$icc_sand["n"], RR$icc_sand["groups"], RR$icc_sand["within"]))
 wr("")
 wr("")
-wr("**(c) Between-series dispersion ratio.**")
+wr("**(c) Between-series dispersion ratio: the SD of the series means of the prediction over that of the reference.**")
 wr("")
 wr("| Product | Series | SD of series mean reference (cm) | SD of series mean prediction (cm) | Ratio |")
 wr("|---|---|---|---|---|")
@@ -518,7 +543,7 @@ wr("| Minimum measured layers | 2 | Structural. The target integrates over a lay
 wr("| Grid cell of Figure 1b | 0.50 degrees | Display only. Swept in (b) below |")
 wr("| Profiles required per cell | 5 | Display only. Swept in (b) below |")
 wr("")
-wr("**(b) The two display constants.**")
+wr("**(b) The two display constants. The panhandle is taken as west of 83.5° W and the peninsula is divided at 29° N; the shares carry score intervals, and their difference a normal-approximation interval with a chi-square test, without continuity correction.**")
 wr("")
 wr("| Check | Result |")
 wr("|---|---|")
@@ -526,23 +551,23 @@ for (i in seq_len(nrow(SA$no_grid))) { z <- SA$no_grid[i, ]
   wr("| Share with a described Bh, ", z$region, ", no grid | ",
      sprintf("%.3f of %d profiles, 95%% CI %.3f to %.3f", z$share, z$n, z$lo, z$hi), " |") }
 wr("| Peninsula minus panhandle, no grid | ",
-   sprintf("%.3f, 95%% CI %.3f to %.3f, p = %s", SA$no_grid_contrast$diff,
+   sprintf("%.3f, 95%% CI %.3f to %.3f, *p* = %s", SA$no_grid_contrast$diff,
            SA$no_grid_contrast$ci[1], SA$no_grid_contrast$ci[2],
-           format.pval(SA$no_grid_contrast$p, digits = 2, eps = 1e-16)), " |")
+           sci(SA$no_grid_contrast$p)), " |")
 wr("| Nine grids, cell 0.25/0.50/1.00 by floor 3/5/10 | ",
    sprintf("difference %.3f to %.3f, positive in %d of %d", min(SA$sweep$diff),
            max(SA$sweep$diff), sum(SA$sweep$diff > 0), nrow(SA$sweep)), " |")
-wr("| Panhandle boundary moved from 85.0 to 82.5 W | ",
+wr("| Panhandle boundary moved from 85.0° W to 82.5° W (default 83.5° W) | ",
    sprintf("difference %.3f to %.3f, positive in %d of %d", min(SA$boundary$diff, na.rm = TRUE),
            max(SA$boundary$diff, na.rm = TRUE), sum(SA$boundary$diff > 0, na.rm = TRUE),
            sum(is.finite(SA$boundary$diff))), " |")
 wr("| Agreement between resolutions, floor removed | ",
-   sprintf("Spearman %.3f for adjacent cell sizes, %.3f across the widest span",
-           max(SA$resolution$rho), min(SA$resolution$rho)), " |")
+   with(SA$resolution, sprintf("Spearman %.3f for 0.25 against 0.50 degrees, %.3f for 0.50 against 1.00 and %.3f for 0.25 against 1.00",
+           rho[a == 0.25 & b == 0.5], rho[a == 0.5 & b == 1], rho[a == 0.25 & b == 1])), " |")
 wr("")
 wr("**(c) The nine grids in full.**")
 wr("")
-wr("| Cell, degrees | Profiles per cell required | Cells shaded | Profiles in a shaded cell | Panhandle | Peninsula | Difference |")
+wr("| Cell, degrees | Profiles per cell required | Cells shaded | Profiles in a shaded cell | Panhandle, mean cell share | Peninsula, mean cell share | Difference |")
 wr("|---|---|---|---|---|---|---|")
 for (i in seq_len(nrow(SA$sweep))) { z <- SA$sweep[i, ]
   wr("| ", sprintf("%.2f | %d | %d | %.0f%% | %.3f | %.3f | %+.3f |", z$cell, z$floor,
@@ -560,14 +585,18 @@ wr("**Table 9.** Predicted against measured water content over the layers ",
    "integrates over ln(*h*) for each layer and is reported as the median ",
    "over layers, over the full measured span and over the wet end from 3.5 ",
    "to 100 cm. Here *r*^2^ is the squared Pearson correlation over the ",
-   "pooled layer-by-head cells, not 1 − SSE/SST.")
+   "pooled layer-by-head cells, not 1 − SSE/SST. For POLARIS and gSSURGO, ",
+   "MRE and IMD differ in sign: MRE averages relative errors, which ",
+   "are largest at the dry heads, where water contents are small and both ",
+   "products are too wet, while IMD keeps the larger dry bias of the steep ",
+   "interval.")
 wr("")
 wr("")
 wr("| Product | Layers | RMSE | *r*^2^ | MRE % | IMD, full span | IMD, wet end |")
 wr("|---|---|---|---|---|---|---|")
 for (i in seq_len(nrow(FE$parametric))) { z <- FE$parametric[i, ]
-  wr("| ", z$product, " | ", sprintf("%d | %.4f | %.2f | %+.1f | %+.4f | %+.4f |",
-     z$layers, z$rmse, z$r2, z$mre, z$imd_all, z$imd_wet)) }
+  wr("| ", z$product, " | ", sprintf("%s | %.4f | %.2f | %+.1f | %+.4f | %+.4f |",
+     big(z$layers), z$rmse, z$r2, z$mre, z$imd_all, z$imd_wet)) }
 wr("")
 wr("")
 wr("")
@@ -575,14 +604,21 @@ wr("")
 ## ------------------------------------------------------------------ S12
 wr("**Table 13.** The release depth *D*~1~ in cm, on the clamped saturation ",
    "reference, over each product's own screened profiles, in the format of ",
-   "Dhungel et al. (2025). MAD is the mean absolute difference from the ",
-   "reference, and the SD ratio is the standard deviation of the prediction ",
-   "against that of the reference on those same profiles.")
+   "Dhungel et al. (2025). MAE is the mean absolute error, the mean absolute ",
+   "difference from the reference, and the SD ratio is the standard deviation ",
+   "of the prediction against that of the reference on those same profiles. ",
+   "In (c) the parametric error is the profile mean of 1 − *P*/*O* over the ",
+   "heads from 3.5 to 100 cm, positive when the product is too dry as in ",
+   "Table 9, and the functional error is the relative *D*~1~ error, ",
+   "(predicted − reference)/reference, positive when the predicted *D*~1~ ",
+   "is too deep; a product that is too dry releases water sooner, so the ",
+   "correlation is negative. Section 3.3 reports the same coupling with both ",
+   "errors as prediction minus measurement, where it is positive.")
 wr("")
 wr("")
 wr("**(a) Descriptive comparison.**")
 wr("")
-wr("| Series | n | Mean | SD | Min | Max | Median | MAD | RMSE | Pearson r | SD ratio |")
+wr("| Series | n | Mean | SD | Min | Max | Median | MAE | RMSE | Pearson *r* | SD ratio |")
 wr("|---|---|---|---|---|---|---|---|---|---|---|")
 for (i in seq_len(nrow(FE$functional))) { z <- FE$functional[i, ]
   wr("| ", z$product, " | ", sprintf("%d | %.1f | %.2f | %.1f | %.1f | %.1f | %s | %s | %s | %.3f |",
@@ -600,7 +636,7 @@ for (i in seq_len(nrow(FE$bins))) { z <- FE$bins[i, ]
 wr("")
 wr("**(c) Does the parametric error predict the functional error?**")
 wr("")
-wr("| Product | n | Pearson r | Spearman rho |")
+wr("| Product | n | Pearson *r* | Spearman ρ |")
 wr("|---|---|---|---|")
 for (i in seq_len(nrow(FE$link))) { z <- FE$link[i, ]
   wr("| ", z$product, " | ", sprintf("%d | %+.3f | %+.3f |", z$n, z$r, z$rho)) }
@@ -610,7 +646,11 @@ wr("")
 ## ------------------------------------------------------------------ S13
 wr("**Table 14.** The spatial half of the functional evaluation: the fitted ",
    "semi-variograms and the distribution checks behind Figure 6. Whether to ",
-   "transform the target was tested rather than assumed.")
+   "transform the target was tested rather than assumed. Ranges are √3 *a*, ",
+   "the lag at which a component reaches 90% of its partial sill; a range ",
+   "of 400 km is the upper bound imposed on the fit, not an estimate. ",
+   "Sill/reference divides each sill by the reference sill over all 578 ",
+   "profiles, whereas each product's variogram is fitted on its own profiles.")
 wr("")
 wr("")
 wr("**(a) Is a transformation needed?**")
@@ -624,11 +664,11 @@ wr("")
 wr("")
 wr("**(b) Fitted variograms.**")
 wr("")
-wr("| Series | Model | Nugget | Sill | Nugget/sill | Range 1, km | Range 2, km | R2 | Sill/reference |")
+wr("| Series | Model | Nugget | Sill | Nugget/sill | Range 1, km | Range 2, km | *R*^2^ | Sill/reference |")
 wr("|---|---|---|---|---|---|---|---|---|")
 for (i in seq_len(nrow(SP$variogram))) { z <- SP$variogram[i, ]
-  wr("| ", z$series, " | ", sprintf("%s | %.2f | %.2f | %.2f | %.0f | %s | %.2f | %.3f |",
-     z$model, z$nugget, z$sill, z$nugget_ratio, z$range1,
+  wr("| ", z$series, " | ", sprintf("%s | %.2f | %.2f | %.2f | %s | %s | %.2f | %.3f |",
+     z$model, z$nugget, z$sill, z$nugget_ratio, if (z$range1 >= 400 - 1e-6) "400 (bound)" else sprintf("%.0f", z$range1),
      ifelse(is.na(z$range2), "-", sprintf("%.0f", z$range2)), z$r2, z$sill_ratio)) }
 wr("")
 wr("")

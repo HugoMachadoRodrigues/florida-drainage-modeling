@@ -118,7 +118,7 @@ render("fig1_retention_bias", 6.9, 3.6, oma=c(0,0,1.9,0), draw=function(){
   lines(HD, th, col="white", lwd=4.5); lines(HD, th, lwd=2.4)
   points(HD, th, pch=21, bg="white", cex=0.85, lwd=1.5)
   logax(1, c(5,10,30,100,300)); axis(2, lwd=0, lwd.ticks=0.8); box(lwd=0.9)
-  text(4.2, 0.03, "operational range of a\nshallow water table", adj=0, cex=0.58, col="grey30")
+  text(4.2, 0.03, "3.5 to 60 cm", adj=0, cex=0.58, col="grey30")
   mtext("(a)", 3, adj=0.03, line=-1.25, font=2)
 
   plot(NA, xlim=c(3.3,360), ylim=c(-0.135,0.135), log="x", axes=FALSE,
@@ -138,7 +138,7 @@ render("fig1_retention_bias", 6.9, 3.6, oma=c(0,0,1.9,0), draw=function(){
   mtext("(b)", 3, adj=0.03, line=-1.25, font=2)
 
   op <- par(fig=c(0,1,0,1), oma=c(0,0,0,0), mar=c(0,0,0,0), new=TRUE)
-  plot(0,0,type="n",axes=FALSE); legend("top", ncol=4, bty="n", cex=0.66, seg.len=2.4,
+  plot(0,0,type="n",axes=FALSE); legend("top", ncol=4, bty="n", cex=0.66, seg.len=2.4, text.width=0.30,
     xpd=TRUE, legend=c("Measured", PR[ORD]), col=c("black", COL[ORD]),
     lty=c(1,LTY[ORD]), lwd=c(2.4,rep(1.7,6)), pch=c(21,PCH[ORD]),
     pt.bg="white", pt.cex=0.7); par(op)
@@ -183,7 +183,7 @@ render("fig2_bh_horizon", 6.9, 4.0, oma=c(0,0,0.3,0), draw=function(){
   mtext(expression("Prediction bias at 30 to 60 cm suction ("*cm^3~cm^-3*")"), 2, line=3.0, las=0, cex=0.95)
   mtext("Every product under-predicts the rise in retention from E to Bh",
         3, line=1.25, font=2, cex=1.0)
-  mtext("arrows run from the eluvial E horizon to the Bh of the same profile; the percentage is how often the product falls further behind at Bh",
+  mtext("arrows run from the eluvial E horizon to the Bh of the same profile; the percentage is how often the product under-predicts the rise from E to Bh",
         3, line=0.3, cex=0.6, font=3, col="grey35")
   text(length(ORD)+0.75, -0.06, "too dry", adj=0, cex=0.66, font=3, col="grey35", xpd=NA)
   text(length(ORD)+0.75, 0.06, "too wet", adj=0, cex=0.66, font=3, col="grey35", xpd=NA)
@@ -264,7 +264,12 @@ render("fig4_discrimination", 7.0, 5.0, oma=c(3.4,3.0,1.0,0.6), draw=function(){
     if (p=="cogtf") text(LIM[2]-2, LIM[1]+3.5, "in-domain, trained on these records", adj=1,
                          cex=0.6, font=3, col="#009E73")
     if (p=="ssurgo") text(LIM[2]-2, LIM[1]+3.5, "curve reconstructed from three anchors",
-                          adj=1, cex=0.6, font=3, col="grey35") }
+                          adj=1, cex=0.6, font=3, col="grey35")
+    ## a value beyond the axes is said, not silently clipped
+    nout <- sum(y > LIM[2] | y < LIM[1])
+    if (nout) text(LIM[2]-2, LIM[2]-3, sprintf("%d profile%s beyond the axes, at %s cm", nout,
+                   if (nout > 1) "s" else "", paste(sprintf("%.1f", y[y > LIM[2] | y < LIM[1]]), collapse = ", ")),
+                   adj=1, cex=0.6, col="grey35") }
   mtext(expression("Reference "*italic(D)[1]*" (cm)"), 1, outer=TRUE, line=1.3, cex=0.95)
   mtext(expression("Predicted "*italic(D)[1]*" (cm)"), 2, outer=TRUE, line=1.2, las=0, cex=0.95)
   mtext("Grey density on the abscissa is the reference spread; the coloured density on the ordinate is what the product returns",
@@ -275,8 +280,8 @@ render("fig4_discrimination", 7.0, 5.0, oma=c(3.4,3.0,1.0,0.6), draw=function(){
 ## The rank correlation rises with the depth at which the drained volume is
 ## taken, and the control shows why: the target becomes resolvable from measured
 ## texture, and each texture-driven product tracks that and nothing else.
-render("fig5_target_family", 7.0, 4.0, oma=c(0,0,1.9,0), draw=function(){
-  par(mfrow=c(1,2), mar=c(3.8,3.9,0.8,0.8))
+render("fig5_target_family", 7.0, 4.4, oma=c(0,0,2.6,0), draw=function(){
+  par(mfrow=c(1,2), mar=c(3.8,3.9,1.6,0.8))
   TGT <- c(30,60,90,120); xs <- TGT
   sp <- function(oc,pc){ k <- is.finite(TF[[oc]])&is.finite(TF[[pc]])
     suppressWarnings(cor(TF[[oc]][k], TF[[pc]][k], method="spearman")) }
@@ -290,7 +295,7 @@ render("fig5_target_family", 7.0, 4.0, oma=c(0,0,1.9,0), draw=function(){
     points(xs, y, col=COL[p], bg="white", pch=PCH[p], cex=0.8, lwd=1.2) }
   axis(1, at=TGT, lwd=0, lwd.ticks=0.8); axis(2, lwd=0, lwd.ticks=0.8); box(lwd=0.9)
   mtext("Water-table depth d (cm)", 1, line=2.2, cex=0.85)
-  mtext("(a) Spearman, as computed", 3, adj=0.04, line=-1.3, font=2, cex=0.85)
+  mtext("(a) Spearman, as computed", 3, adj=0.04, line=0.3, font=2, cex=0.85)
   legend("bottomright", bty="n", cex=0.6,
          legend=ifelse(ORD == "cogtf", "CoGTF (in sample)", PR[ORD]), col=COL[ORD],
          lty=LTY[ORD], lwd=1.8, seg.len=2)
@@ -309,11 +314,11 @@ render("fig5_target_family", 7.0, 4.0, oma=c(0,0,1.9,0), draw=function(){
     points(xs, y, col=COL[p], bg="white", pch=PCH[p], cex=0.8, lwd=1.2) }
   axis(1, at=TGT, lwd=0, lwd.ticks=0.8); axis(2, lwd=0, lwd.ticks=0.8); box(lwd=0.9)
   mtext("Water-table depth d (cm)", 1, line=2.2, cex=0.85)
-  mtext("(b) Pearson, measured texture partialled out", 3, adj=0.04, line=-1.3, font=2, cex=0.85)
+  mtext("(b) Pearson, measured texture partialled out", 3, adj=0.04, line=0.3, font=2, cex=0.85)
   mtext("Correlation rises with depth in (a); for the texture-driven arms it vanishes in (b)",
-        3, outer=TRUE, line=0.5, cex=0.8, font=2)
+        3, outer=TRUE, line=1.3, cex=0.8, font=2)
   mtext("the control is linear, so (b) is a Pearson partial and the two panels are not the same statistic",
-        3, outer=TRUE, line=-0.4, cex=0.62, font=3, col="grey35")
+        3, outer=TRUE, line=0.4, cex=0.62, font=3, col="grey35")
 })
 
 ## ============================================ FIGURE 6  the filter sweep
@@ -364,14 +369,14 @@ render("graphical_abstract", 5.9, 3.4, oma=c(0,0,0,0), dpi=600, draw=function(){
   qo <- quantile(o,c(.01,.99)); qr <- quantile(r3,c(.01,.99))
   arrows(qo[1],0.032,qo[2],0.032, code=3, length=0.05, lwd=1.7, col="grey10")
   arrows(qr[1],0.672,qr[2],0.672, code=3, length=0.045, lwd=1.7, col="#0072B2")
-  text(mean(qo), 0.115, "42.0 cm reference spread", cex=0.78, font=2, col="grey10")
+  text(mean(qo), 0.115, "42.0 cm: the central 98% of the reference", cex=0.78, font=2, col="grey10")
   text(qr[2]+1.6, 0.672, "4.2 cm", cex=0.8, font=2, col="#0072B2", adj=0)
   text(61.5, 1.16, "ROSETTA 3\npredicted", adj=1, cex=0.74, font=2, col="#0072B2")
   text(61.5, 0.40, "reference,\nfrom measurements", adj=1, cex=0.74, font=2, col="grey20")
   axis(1, lwd=0, lwd.ticks=0.9)
   mtext(expression(italic(D)[1]*", water-table depth releasing 1 cm of water (cm)"), 1, line=2.1, cex=0.78)
   mtext("Agrees on average, does not separate fields", 3, line=3.35, font=2, cex=1.02)
-  mtext(sprintf("%d Florida sandy profiles span %.1f cm of water-release depth.",
+  mtext(sprintf("The central 98%% of %d Florida sandy profiles spans %.1f cm of water-release depth.",
                 length(o), diff(quantile(o, c(.01,.99)))), 3, line=2.15, cex=0.76)
   mtext("A neural-network hydraulic product places 98% of them within 4.2 cm.", 3,
         line=1.25, cex=0.76, col="#0072B2", font=2)

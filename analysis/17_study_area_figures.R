@@ -213,8 +213,8 @@ for (target in c("screen", "file")) {
   legend("bottomright", bty = "n", cex = 1.0, pt.cex = c(0.9, 1.1), inset = c(0.01, 0.01),
          pch = c(1, 21), col = c("grey60", "#08306B"),
          pt.bg = c(NA, adjustcolor("#0072B2", 0.75)),
-         legend = c(sprintf("all profiles (%d)", nrow(P)),
-                    sprintf("eligible (%d)", nrow(E))))
+         legend = c(sprintf("all profiles (%s)", format(nrow(P), big.mark = ",")),
+                    sprintf("eligible (%s)", format(nrow(E), big.mark = ","))))
   mtext("(a) measured profiles", 3, line = 0.8, adj = 0, font = 2, cex = 1.15)
 
   ## ---------------------------------------------------- (b) spodic occurrence
@@ -258,7 +258,7 @@ for (target in c("screen", "file")) {
   rect(kx[-length(kx)], 24.72, kx[-1], 25.16, col = key, border = "white", lwd = 0.5)
   rect(min(kx), 24.72, max(kx), 25.16, border = "grey35", lwd = 0.6)
   text(kx, 24.47, sprintf("%.1f", brk), cex = 0.9)
-  text(mean(kx), 25.52, sprintf("share with Bh, %g° cells, n >= %d",
+  text(mean(kx), 25.52, sprintf("share with Bh, %g° cells, n ≥ %d",
                                 CELL, MIN_IN_CELL), cex = 0.95)
   mtext("(b) spodic occurrence, from the field descriptions", 3, line = 0.8,
         adj = 0, font = 2, cex = 1.15)

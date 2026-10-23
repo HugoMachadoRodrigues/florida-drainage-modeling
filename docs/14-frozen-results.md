@@ -65,6 +65,69 @@ unchanged throughout.
 
 ---
 
+## Pre-submission review of 23 October 2026
+
+An eight-reviewer audit of the whole manuscript, each finding verified by a
+second agent, confirmed 126 findings (2 high, 31 medium, 93 low), most of them
+repeats of one another. What changed in the analysis and what the text may now
+say; this section supersedes anything below it that it contradicts.
+
+**Analysis changes, all small.**
+- `12_where_the_error_sits.R` assembles the column with `fdm_column()`, like the
+  D1 integrator; it had its own unsorted copy. Table 11: SOLUS100+R3 n 256,
+  total 1.893; gSSURGO total 1.694; the rest unchanged at the third decimal.
+- `11_shape_mediation.R` now stores `data/shape_adjustment.rds` (reductions 33 to
+  87%, five of six intervals excluding zero), and `04_target_family.R` stores
+  `data/texture_control.rds` (partials with 95% intervals: at V(120) only
+  gSSURGO's, 0.126 (0.011, 0.238), excludes zero).
+- `21_reference_construction.R` now also tabulates the ROSETTA 3 model codes
+  over the study layers (code 2 on all 5,880 that returned parameters, −1 on 39,
+  89 not submitted) and the 3 profiles with no mapped component, and counts the
+  nearest-horizon fill above D1 (45
+  profiles: 38 with the first horizon below the surface, by at most 30 cm, 2 with
+  internal gaps, 5 with D1 below the deepest horizon) and the layers without a
+  particle-size analysis (89 of 6,008, 78 of them O horizons; 28 in eligible
+  profiles, 23 O). The 70% rule is taken over layers with a particle-size
+  analysis; counting the others as failing would drop 12 profiles.
+- The fitted reference floors theta_s at 0.15; no reported value moved.
+
+**Wording now fixed.**
+- The E-to-Bh comparison is profile median over Bh layers against profile median
+  over E layers, both at 85% sand or more. **Forbidden** "the E horizon
+  immediately above", "below its paired E by construction".
+- 400 km is the longest lag fitted, not the extent of the study area (the
+  profiles span about 870 km).
+- Variogram ranges are √3 a, the lag at which a component of the exponent-1.5
+  model reaches **90%** of its partial sill, following Nasta et al. (2021), whose
+  "95%" holds only for exponent 2. **Forbidden** "practical range" for these
+  values. POLARIS's 400 km is the bound of the fit.
+- The ROSETTA standalone arm ran R3H2 on all 5,880 layers that returned
+  parameters. **Forbidden** "5,883 of 5,951": 32 rows of the code file are not
+  study layers.
+- Depth-family increments are increments of water-table depth. **Forbidden** "no
+  product under test has skill in the upper 30 cm"; allowed "at V(30)".
+- The in-sample texture correlation (0.16 at D1) is not attainable out of fold
+  (0.09). **Forbidden** "ROSETTA 3 captures 25% of the texture ceiling at D1" and
+  "as well as measured texture allows"; allowed "orders the profiles no better
+  than measured texture fitted out of fold (0.07 and 0.06)".
+- At q = 5 cm, besides ROSETTA 3: SOLUS100+R3 rho 0.139 (0.048, 0.230), dbNSE
+  −0.015; gSSURGO −0.064 (−0.19, 0.07), no longer detectable; Schaap trimmed
+  gamma 1.18. At 2 and 5 cm no product under test is within 3.6 cm of the
+  reference median (nearest ROSETTA 3, −5.0 and −7.1 cm).
+- The common set discards 87% of the data, not 86%; "the conclusions hold on the
+  common profiles" is **forbidden** (POLARIS turns detectably negative there).
+- "The reference values span 42.0 cm" is the central 98%, and says so.
+- The 2-of-68 wells sentence is withdrawn: it has no producing script.
+- Nasta et al. (2021): Hydrus-1D along an experimental transect near Acerra,
+  southern Italy; ROSETTA's precision "partly" because it "is somewhat unable to
+  reflect large parametric variability in the European data set" (verified
+  against the PDF). **Forbidden** "a European transect", the quote without
+  "partly".
+- References carry DOIs, checked against Crossref; Weber et al. (2024) lists all
+  28 authors.
+
+---
+
 ## Revision of 23 October 2026: the co-author's review
 
 Golmar Golmohammadi read the 15 October build and left seven comments
@@ -280,8 +343,9 @@ Product minus measured θ, cm³ cm⁻³, at ten standardised heads.
 - **interval** none reported; sensitivity instead: thresholds 85/90/92%, USDA
   sand, compound designations excluded (n = 3,861): the pattern holds in all
   three. It does **not** hold in the USDA loamy sand class, a flatter-curved
-  texture class in which gSSURGO stops reversing sign, CoGTF turns dry beyond
-  60 cm, and the POLARIS peak moves from 30 to 45 cm
+  texture class in which neither POLARIS nor gSSURGO turns wet beyond 60 cm, CoGTF turns dry beyond
+  60 cm, and the peak moves for four of six: POLARIS from 30 to 45 cm, the two
+  ROSETTA 3 arms and CoGTF to the dry end, 200 to 345 cm
 - **CoGTF** separated, marked, never averaged with the five
 
 | head, cm | 3.5 | 20 | 30 | 45 | 60 | 80 | 100 | 150 | 200 | 345 |
@@ -411,12 +475,12 @@ inside every cell; and only α > 0, n > 1 were tested rather than the full scree
 
 | product | 0–10 cm | 10–20 | 20–30 | **total** | share 0–10 | n | total, native |
 |---|---|---|---|---|---|---|---|
-| POLARIS | 1.246 | 1.238 | 0.749 | **3.233** | 39% | 319 | 3.957 |
-| ROSETTA 3 | 0.758 | 0.473 | 0.128 | **1.359** | 56% | 314 | 1.367 |
-| SOLUS100+R3 | 1.098 | 0.631 | 0.159 | **1.888** | 58% | 255 | 1.892 |
+| POLARIS | 1.246 | 1.238 | 0.749 | **3.233** | 39% | 319 | 3.956 |
+| ROSETTA 3 | 0.757 | 0.473 | 0.128 | **1.358** | 56% | 314 | 1.366 |
+| SOLUS100+R3 | 1.101 | 0.633 | 0.159 | **1.893** | 58% | 256 | 1.897 |
 | Schaap | 0.045 | 0.124 | 0.029 | **0.197** | 23% | 158 | 0.233 |
-| gSSURGO | 0.613 | 0.686 | 0.397 | **1.696** | 36% | 167 | 2.184 |
-| CoGTF \* | 0.190 | 0.103 | −0.013 | **0.281** | 68% | 312 | 0.295 |
+| gSSURGO | 0.611 | 0.686 | 0.397 | **1.694** | 36% | 167 | 2.182 |
+| CoGTF \* | 0.190 | 0.103 | −0.013 | **0.280** | 68% | 312 | 0.295 |
 
 > **Forbidden** the native-reference totals 3.949, 2.413, 1.892, 1.367, 0.234,
 > 0.295 and the unscreened n of 320 and 175.
@@ -485,8 +549,11 @@ from `data/study_area.rds`: `sum(rowSums(pre) == 6)` is 213 and
 Table 1 reports pre-screen coverage, Tables 3 and 7 the
 post-screen counts, and the text says so. There is no Table 5.
 
-**ROSETTA member.** `model_code` is 2, the texture-only member, in 5,883 of 5,951
-layers; 3 in 29 and −1 in 39. Measured bulk density is finite in **0 of 6,008**
+**ROSETTA member.** `model_code` is 2, the texture-only member, on all 5,880
+study layers that returned parameters, and −1 on 39 that returned none; 89
+without a complete texture were not submitted, and the remaining 32 rows of
+`data/rosetta3_model_codes.csv` (including all 29 code-3 rows) are not study
+layers. Measured bulk density is finite in **0 of 6,008**
 records, which is why. SOLUS supplies its own on 5,952 layers, so that arm ran R3H3.
 
 **Discreteness**, on the **CLAMPED** columns of `data/d1_corrected.rds`, produced
@@ -574,7 +641,7 @@ association on this subset.
 > "regional agreement improves for ROSETTA 3 and SOLUS on this subset, to 0.6 and
 > 0.6 cm, and they still order the profiles no better than chance."
 >
-> **Forbidden** presenting n = 78 as the headline population; it discards 86% of
+> **Forbidden** presenting n = 78 as the headline population; it discards 87% of
 > the data. The free-reference common-set values (POLARIS 0.142, gSSURGO 0.583)
 > alongside clamped ones. "Every conclusion of Section 3.4 holds on this subset":
 > POLARIS's rank correlation does not; it moves from +0.03 to −0.31.
@@ -716,11 +783,14 @@ rises with depth: ROSETTA 3 from +0.066 at D1 to +0.508 at V(120), SOLUS from
 and clay over 0 to 120 cm plus maximum measured depth collapses ROSETTA 3's
 Pearson r at V(120) from **0.498 to 0.008** and SOLUS from 0.303 to −0.009, while
 CoGTF moves only 0.739 to 0.709. The measured-texture ceiling on the target rises
-from r = 0.162 at D1 to r = 0.514 at V(120). ROSETTA 3 captures 25% of that
-ceiling at D1 and 97% at V(120).
+from r = 0.162 at D1 to r = 0.514 at V(120). ROSETTA 3 reaches 97% of that
+in-sample correlation at V(120) (0.498 against 0.514); at D1 the in-sample 0.162
+is not attainable out of fold (0.093), and the 25% that stood here for D1 is
+withdrawn.
 
 Non-overlapping increments, ROSETTA 3: +0.034 (0 to 30 cm), +0.372 (30 to 60),
-+0.370 (60 to 90), +0.548 (90 to 120). No product under test has skill in the upper 30 cm.
++0.370 (60 to 90), +0.548 (90 to 120): increments of water-table depth, not
+soil bands. No product under test has skill at V(30).
 
 > **Allowed** "the apparent improvement as the target deepens largely reflects
 > the increasing predictability of the target from measured texture rather than
@@ -825,7 +895,7 @@ October 2026 the products under test are four, and the licensed forms below read
 | "no product preserved the dispersion / ordering / beat a constant" | CoGTF is one of the six and does all three: γ 0.704, ρ +0.720, dbNSE +0.509 | "of the four under test, none ..." |
 | "the rank correlation does not move from zero for any of the five" | gSSURGO is −0.280 (−0.39, −0.16), which excludes zero | "none of the four under test is distinguishable from zero; gSSURGO's is negative" |
 | "no efficiency reaches zero on either reference" | CoGTF is +0.507 and +0.509 | "no product under test reaches zero on either" |
-| "no skill in the upper 30 cm at any target" | CoGTF is +0.704 at V(30) and on the 0–30 cm increment | "no product under test has skill in the upper 30 cm" |
+| "no skill in the upper 30 cm at any target" | CoGTF is +0.704 at V(30), and the increments are of water-table depth, not soil depth | "no product under test has skill at V(30)" |
 | "no external product carries usable information" | gSSURGO carries a detectable inverse association, which is worse than none | "no product under test orders the profiles usefully at this target" |
 | "each texture-driven product delivers the textural component and nothing else" | a partial correlation collapsing to ~0 bounds the linear residue; POLARIS, Schaap and gSSURGO retain 0.07–0.13 at V(120) | "most of the recoverable between-site information is associated with the textural component" |
 

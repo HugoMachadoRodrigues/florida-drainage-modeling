@@ -190,7 +190,57 @@ for (k in names(HEADS))
 cat(sprintf("  median %.0f: for a profile at the reference median, the heads at 3.5, 20, 30 and 45 cm\n",
             median(heads_used, na.rm = TRUE)))
 
+## ------------------------------------------------------- 4. how the column is filled
+## fdm_column() gives a depth outside every described horizon the nearest one.
+## Counted here, above each profile's reference D1, so the text can state how
+## often the rule acts. Added at the pre-submission review of 23 October 2026.
+COLFILL <- t(vapply(R$profile_id, function(q) {
+  ix <- which(m$profile_id == q)
+  ix <- ix[is.finite(m$hzn_top[ix]) & is.finite(m$hzn_bot[ix]) & m$hzn_bot[ix] > m$hzn_top[ix]]
+  d <- R$obs[R$profile_id == q]; cells <- HG[HG < d]
+  cov <- vapply(cells, function(z) any(m$hzn_top[ix] <= z & m$hzn_bot[ix] > z), TRUE)
+  top <- min(m$hzn_top[ix]); bot <- max(m$hzn_bot[ix])
+  c(top_gap = as.numeric(top > 0), top = top,
+    internal = as.numeric(any(!cov & cells > top & cells < bot)),
+    below = as.numeric(d > bot), uncovered = sum(!cov))
+}, numeric(5)))
+cat("\n\n=== 4. CELLS ABOVE D1 FILLED BY THE NEAREST HORIZON ===\n\n")
+cat(sprintf("  first described horizon begins below the surface: %d profiles, by at most %.0f cm\n",
+            sum(COLFILL[, "top_gap"]), max(COLFILL[COLFILL[, "top_gap"] == 1, "top"])))
+cat(sprintf("  internal gap between described horizons: %d profiles\n", sum(COLFILL[, "internal"])))
+cat(sprintf("  reference D1 below the deepest described horizon: %d profiles\n", sum(COLFILL[, "below"])))
+cat(sprintf("  any such cell: %d profiles\n", sum(COLFILL[, "uncovered"] > 0)))
+
+## The 70% rule of the population is taken over layers with a particle-size
+## analysis; layers without one do not enter the fraction.
+sand_na <- !is.finite(m$sand)
+elig_l  <- m$profile_id %in% R$profile_id
+ps_fail <- tapply(m$sand, m$profile_id, function(v) mean(is.finite(v) & v >= 85))
+PSA <- c(layers_no_sand = sum(sand_na), organic_no_sand = sum(sand_na & grepl("^O", m$hzn_desgn)),
+         eligible_layers = sum(elig_l), eligible_no_sand = sum(sand_na & elig_l),
+         eligible_organic_no_sand = sum(sand_na & elig_l & grepl("^O", m$hzn_desgn)),
+         would_fail_if_counted = sum(ps_fail[R$profile_id] < 0.7))
+cat("\n=== 5. LAYERS WITHOUT A PARTICLE-SIZE ANALYSIS ===\n\n")
+print(PSA)
+
+## ------------------------------------------------------- 6. the ROSETTA member
+## The model code the ROSETTA 3 interface returned for each layer, restricted to
+## the study's layers. 32 rows of the file are not study layers and are dropped.
+MC <- read.csv(file.path(D, "data/rosetta3_model_codes.csv"), colClasses = c(layer_id = "character"))
+MC <- MC[MC$layer_id %in% as.character(m$layer_id), ]
+has_par <- is.finite(num(m$rosetta_alpha)) & is.finite(num(m$rosetta_npar))
+code_of <- MC$model_code[match(as.character(m$layer_id), MC$layer_id)]
+RMEMBER <- c(study_rows = nrow(MC), with_parameters = sum(has_par),
+             code2_with_parameters = sum(has_par & code_of %in% 2),
+             code_minus1 = sum(code_of %in% -1), not_submitted = sum(is.na(code_of)))
+cat("\n=== 6. ROSETTA 3 MODEL CODES OVER THE STUDY LAYERS ===\n\n"); print(RMEMBER)
+stopifnot(RMEMBER[["code2_with_parameters"]] == RMEMBER[["with_parameters"]])
+
+unmapped <- sum(startsWith(fdm_component(m, R$profile_id), "_unresolved_"))
+
 saveRDS(list(fits = FIT, unfitted_layers = sum(unfit), d1 = REF, compare = COMPARE,
+             rosetta_member = RMEMBER, unmapped_profiles = unmapped,
+             column_fill = COLFILL, particle_size = PSA,
              metrics = MET, labels = REFS, heads_used = heads_used, heads_table = HEADS,
              on_grid = on_grid, gshp_admissible_layers = sum(admG)),
         file.path(D, "data/reference_construction.rds"))

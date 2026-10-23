@@ -46,7 +46,10 @@
 ##      two    gamma(h) = c0 + c1 [1 - exp(-(h/a1)^1.5)]
 ##                          + c2 [1 - exp(-(h/a2)^1.5)],      a2 > a1
 ##
-##  with gamma(0) = 0. The practical range of a component is sqrt(3) a.
+##  with gamma(0) = 0. The range reported for a component is sqrt(3) a, following
+##  Nasta et al. (2021). For this exponent that is the lag at which the component
+##  reaches 90% of its partial sill, not the 95% that defines a practical range,
+##  which is 3^(2/3) a; the manuscript states which it reports.
 ##
 ##  The nested form matters. Fitted with one structure the reference reads as
 ##  48% nugget; fitted with two it is 38%, because a seventh of what the single
@@ -238,8 +241,7 @@ for (target in c("screen", "file")) {
     lines(hh, gmod(hh, VE[[s]]$fit$p), col = COL[[s]], lty = LTY[[s]],
           lwd = if (s == "reference") 3.2 else 1.9)
   mtext("(a) fitted models, shared axis", 3, line = 1.85, adj = 0, font = 2, cex = 0.95)
-  legend("right", bty = "n", cex = 0.76, lwd = c(3.2, rep(1.9, 6)),
-         lty = LTY[SER], col = COL[SER], legend = unname(NM[SER]))
+  ## the key sits in the ninth slot, so it hides none of the sill plateaus
 
   for (s in SER) {
     i <- which(SER == s)
@@ -260,20 +262,23 @@ for (target in c("screen", "file")) {
     mtext(sprintf("nugget %.2f, sill %.2f", p[1], sl),
           3, line = 0.95, adj = 0, cex = 0.62, col = "grey25")
     mtext(if (length(rg) == 2) sprintf("%s, ranges %.0f and %.0f km", VG$model[i], rg[1], rg[2])
-          else sprintf("%s, range %.0f km", VG$model[i], rg[1]),
+          else sprintf("%s, range %.0f km%s", VG$model[i], rg[1], if (rg[1] >= 400 - 1e-6) " (bound)" else ""),
           3, line = 0.20, adj = 0, cex = 0.62, col = "grey25")
   }
   ## the ninth slot carries what would otherwise run off the foot of the figure
+  ## the ninth slot holds the key of panel (a) above a short note; its margins
+  ## are released so that both fit without overlapping
+  op9 <- par(mar = c(0.2, 0.5, 0.5, 0.2))
   plot.new()
-  legend("center", bty = "n", cex = 0.85, adj = 0,
-         legend = c("Panel (a) shares one axis, so the",
-                    "sills can be compared. Every other",
-                    "panel has its own, so the nugget",
-                    "and the ranges can be read.",
-                    "",
-                    "Dashed line the nugget.",
-                    "Dotted line the sill.",
-                    "Vertical lines the ranges."))
+  legend("top", bty = "n", cex = 0.8, lwd = c(3.2, rep(1.9, 6)), seg.len = 2.2,
+         lty = LTY[SER], col = COL[SER], legend = unname(NM[SER]), y.intersp = 0.95)
+  legend("bottom", bty = "n", cex = 0.72, adj = 0, y.intersp = 0.95,
+         legend = c("(a) shares one axis, so the sills",
+                    "compare; the other panels have",
+                    "their own, for nugget and ranges.",
+                    "Dashed line the nugget, dotted the",
+                    "sill, vertical lines the ranges."))
+  par(op9)
   mtext("Semi-variograms of the water-release depth", 3, outer = TRUE,
         line = 1.0, font = 2, cex = 1.15)
   if (target == "file") dev.off()
