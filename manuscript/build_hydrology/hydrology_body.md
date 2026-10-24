@@ -811,7 +811,7 @@ the code. Every derived quantity has a producing
 script, and a record of the population, filters, sampling unit and
 interval attaching to each reported number is held with the code. Every table and figure the argument relies on is in the article itself; there is no supplemental file. The code and the derived quantities are in the repository named in the Data Availability Statement.
 
-During the preparation of this work the authors used Grammarly to check grammar and improve the readability of the text. After using this tool the authors reviewed and edited the content as needed and take full responsibility for the content of the published article. No generative AI or AI-assisted tool was used to create or alter any figure, image, datum or result.
+During the preparation of this work the authors used Grammarly to check grammar and improve the readability of the text. After using this tool the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
 
 ## 3. Results
 

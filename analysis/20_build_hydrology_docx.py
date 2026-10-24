@@ -409,9 +409,7 @@ def derive_markdown():
     ai = ("During the preparation of this work the authors used Grammarly to check "
           "grammar and improve the readability of the text. After using this tool "
           "the authors reviewed and edited the content as needed and take full "
-          "responsibility for the content of the published article. No generative "
-          "AI or AI-assisted tool was used to create or alter any figure, image, "
-          "datum or result.")
+          "responsibility for the content of the published article.")
     i = body.index("## 3. Results")
     body = body[:i].rstrip("\n") + "\n\n" + ai + "\n\n" + body[i:]
 

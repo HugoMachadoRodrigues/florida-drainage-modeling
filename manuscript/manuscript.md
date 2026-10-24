@@ -1263,9 +1263,7 @@ The authors declare no conflict of interest.
 During the preparation of this work the authors used Grammarly in order to check
 grammar and improve the readability and language of the manuscript. After using
 this tool the authors reviewed and edited the content as needed and take full
-responsibility for the content of the published article. No generative AI or
-AI-assisted tool was used to create or alter any figure, image, datum or result,
-and no AI tool is listed or cited as an author.
+responsibility for the content of the published article.
 
 ## References
 

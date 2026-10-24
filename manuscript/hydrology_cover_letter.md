@@ -20,7 +20,7 @@ We are submitting the manuscript "Evaluation of Six Soil Hydraulic Products agai
 
 **Reproducibility.** Every number in the manuscript is produced by a scripted chain from the stored data, with a record of the population, filters, sampling unit and interval attached to each reported value. The harmonized measured extract, the analysis code and every derived quantity are held in a repository that will be made public on acceptance and is available to the editors and reviewers on request before then. The acquisition script names the endpoint of every product and re-fetches from it, so the product values can be checked against their sources.
 
-**Declarations.** We confirm that neither the manuscript nor any parts of its content are currently under consideration for publication with or published in another journal. All authors have approved the manuscript and agree with its submission to *Hydrology*. We declare no conflict of interest. The work received no external funding. Grammarly was used to check grammar and readability; no generative AI tool contributed to the analysis, the figures or the results.
+**Declarations.** We confirm that neither the manuscript nor any parts of its content are currently under consideration for publication with or published in another journal. All authors have approved the manuscript and agree with its submission to *Hydrology*. We declare no conflict of interest. The work received no external funding. Grammarly was used to check grammar and readability.
 
 Thank you for considering this submission.
 
