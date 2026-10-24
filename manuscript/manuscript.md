@@ -1280,8 +1280,12 @@ in soils of the USA: A review. *Soil Science Society of America Journal*, *75*,
 994–1005.
 
 Carlisle, V. W., Sodek, F., Collins, M. E., Hammond, L. C., & Harris, W. G.
-(1988–1989). *Characterization data for selected Florida soils* (Soil Science
-Research Report Nos. 88-1 and 89-1). University of Florida.
+(1988). *Characterization data for selected Florida soils* (Soil Science Research
+Report No. 88-1). University of Florida.
+
+Carlisle, V. W., Sodek, F., Collins, M. E., Hammond, L. C., & Harris, W. G.
+(1989). *Characterization data for selected Florida soils* (Soil Science Research
+Report No. 89-1). University of Florida.
 
 Chaney, N. W., Minasny, B., Herman, J. D., Nauman, T. W., Brungard, C. W.,
 Morgan, C. L. S., McBratney, A. B., Wood, E. F., & Yimam, Y. (2019). POLARIS soil

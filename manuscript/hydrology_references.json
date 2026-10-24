@@ -16,8 +16,13 @@
  },
  {
   "key": "Carlisle|1988",
-  "mdpi": "Carlisle, V.W.; Sodek, F.; Collins, M.E.; Hammond, L.C.; Harris, W.G. *Characterization Data for Selected Florida Soils*; Soil Science Research Report Nos. 88-1 and 89-1; University of Florida: Gainesville, FL, USA, 1988–1989.",
-  "notes": "Kept as one reference spanning two report numbers and two years, as in the source. Publisher location supplied from the publisher's known seat, not present in the APA entry; MDPI requires a city and country."
+  "mdpi": "Carlisle, V.W.; Sodek, F.; Collins, M.E.; Hammond, L.C.; Harris, W.G. *Characterization Data for Selected Florida Soils*; Soil Science Research Report No. 88-1; University of Florida: Gainesville, FL, USA, 1988.",
+  "notes": "Two reports, listed separately since 24 October 2026; authors, numbers and publisher confirmed against the Literature Cited of Proc. Fla. State Hort. Soc. 110 (1997), which cites both."
+ },
+ {
+  "key": "Carlisle|1989",
+  "mdpi": "Carlisle, V.W.; Sodek, F.; Collins, M.E.; Hammond, L.C.; Harris, W.G. *Characterization Data for Selected Florida Soils*; Soil Science Research Report No. 89-1; University of Florida: Gainesville, FL, USA, 1989.",
+  "notes": "Two reports, listed separately since 24 October 2026; authors, numbers and publisher confirmed against the Literature Cited of Proc. Fla. State Hort. Soc. 110 (1997), which cites both."
  },
  {
   "key": "Chaney|2019",

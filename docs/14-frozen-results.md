@@ -124,7 +124,10 @@ say; this section supersedes anything below it that it contradicts.
   against the PDF). **Forbidden** "a European transect", the quote without
   "partly".
 - References carry DOIs, checked against Crossref; Weber et al. (2024) lists all
-  28 authors.
+  28 authors. The two Carlisle et al. reports, 88-1 (1988) and 89-1 (1989), are
+  separate entries since 24 October 2026 (43 references); authors and numbers
+  confirmed against Proc. Fla. State Hort. Soc. 110 (1997). The builder now
+  numbers every year of a multi-year citation, which it used to drop.
 
 ---
 

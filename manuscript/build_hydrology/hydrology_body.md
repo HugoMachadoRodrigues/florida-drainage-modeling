@@ -44,28 +44,28 @@ products evaluated here are built, and no product tested takes organic carbon,
 extractable aluminum or an index of spodicity as an input. Whether the products
 reproduce the difference in retention between a Bh horizon and the eluvial E
 horizon of the same profile bears directly on the wet end of the curve. The state holds an
-unusually deep laboratory archive with which to test it [15,16], harmonized in the Global Soil Hydraulic Properties
-database [17].
+unusually deep laboratory archive with which to test it [15–17], harmonized in the Global Soil Hydraulic Properties
+database [18].
 
 A common evaluation compares predicted with measured hydraulic properties and
 reports an aggregate error statistic: root-mean-square error, mean error, or
 coefficient of determination. Functional evaluation, in which parameters are
 propagated through the model that will consume them, was proposed three decades
-ago [18] and applied periodically since [19–22].
-Nasta et al. [19] ran its two-stage design, parametric then functional, across
+ago [19] and applied periodically since [20–23].
+Nasta et al. [20] ran its two-stage design, parametric then functional, across
 three European databases and two functional targets, found that predictive skill
 deteriorates from the first stage to the second, and attributed the precision of
 ROSETTA in simulated water storage partly to its being "somewhat unable to
 reflect large parametric variability" in their data. Where no measurement exists,
-products can only be compared with each other [23]. An
+products can only be compared with each other [24]. An
 aggregate error does not by itself show whether between-site variation has been
 preserved, because a predictor fitted under squared error estimates a conditional
 mean, which approaches the population mean where its covariates carry little
 information. That smoothing is not a defect of the learner: kriging smooths for
 the same reason, and where spatial variability is itself the quantity of
 interest the accepted remedy is conditional simulation rather than the estimate
-[24]. The components of established efficiency decompositions
-separate the properties involved [25–27], and they are reported here under three names: **regional agreement**,
+[25]. The components of established efficiency decompositions
+separate the properties involved [26–28], and they are reported here under three names: **regional agreement**,
 whether the central tendency of the prediction matches that of the reference;
 **dispersion**, whether the spread of the predictions matches the reference
 spread; and **discrimination**, whether their ordering matches the reference
@@ -87,9 +87,9 @@ to rank the products.
 ### 2.1. Reference Measurements and Evaluated Population
 
 Measured water-retention data were taken from the Florida block of the Global
-Soil Hydraulic Properties database (GSHP) [17], which harmonizes
+Soil Hydraulic Properties database (GSHP) [18], which harmonizes
 laboratory determinations at standardized pressure heads. The Florida records
-originate in the University of Florida soil characterization program [15,16] and substantially predate that
+originate in the University of Florida soil characterization program [15–17] and substantially predate that
 compilation. All are laboratory determinations, and the procedure behind each
 individual curve is not recoverable because the method field is unpopulated.
 
@@ -107,7 +107,7 @@ column; 26 horizons have no thickness and one inverts, 27 in all across 5
 profiles. The single-layer rule alone costs
 11 profiles. Sand content has a median of 92.2% (interquartile range 80.2 to
 96.2). Layer-scale results are reported for the 4,077 layers containing at least
-85% sand, which is the sand content at which the USDA sand class begins [28] rather than a value chosen here. The full class
+85% sand, which is the sand content at which the USDA sand class begins [29] rather than a value chosen here. The full class
 definition
 adds a condition on silt and clay, so this criterion also admits some loamy
 sands; applying the complete definition leaves the layer-scale result unchanged
@@ -138,7 +138,7 @@ any cell is drawn and surviving every cell size and count threshold tested
 Six products were queried at the coordinate and depth interval of every measured
 horizon and converted to canonical units (Table 1). Five supply van Genuchten
 parameters directly, and four of them are the products under test: POLARIS,
-ROSETTA 3, SOLUS100 with ROSETTA 3, and the maps of Schaap et al. [29]. The
+ROSETTA 3, SOLUS100 with ROSETTA 3, and the maps of Schaap et al. [30]. The
 fifth, CoGTF, was trained on these Florida records; it is reported as an
 in-domain comparison, and no conclusion below rests on it. The sixth, gSSURGO, the Gridded Soil Survey Geographic database,
 supplies no hydraulic parameters, and its curve had to be reconstructed here; it
@@ -157,7 +157,7 @@ comparison, then the in-domain comparison.
 | POLARIS | Random forest (DSMART-HPC) | environmental covariates, SSURGO | 30 m | 577 |
 | ROSETTA 3 | Neural network, 1,000 bootstrap replicas | measured sand, silt, clay (R3H2) | point | 554 |
 | SOLUS100 + ROSETTA 3 | Tree ensemble feeding a neural network | covariates to particle size and bulk density, then R3H3 | 100 m | 459 |
-| Schaap et al. [29] | Neural network on machine-learned maps | SoilGrids+ property maps (R3H3) | 100 m, 7 depths | 552 |
+| Schaap et al. [30] | Neural network on machine-learned maps | SoilGrids+ property maps (R3H3) | 100 m, 7 depths | 552 |
 | gSSURGO ‡ | Not learned; curve reconstructed here | expert-delineated map unit components | polygon | 309 |
 | CoGTF † | Random forest | environmental covariates, global | 1 km | 553 |
 
@@ -168,7 +168,7 @@ after screening are in Table 3 and in Table 7.
 
 **Artificial neural network ensembles.** ROSETTA 3 [4] is a
 neural network calibrated on 1,000 bootstrap replicas, applied here to measured
-sand, silt and clay. Schaap et al. [29] apply the same network to the
+sand, silt and clay. Schaap et al. [30] apply the same network to the
 machine-learned property maps of Ramcharan et al. [8].
 
 **Tree ensembles.** POLARIS [5] applies random forests within
@@ -178,7 +178,7 @@ from environmental covariates with tree-based learners, which are then passed to
 ROSETTA 3. CoGTF [6] predicts retention parameters directly
 from environmental covariates with random forests.
 
-**Survey-derived, curve reconstructed.** gSSURGO [30]
+**Survey-derived, curve reconstructed.** gSSURGO [31]
 supplies expert-delineated map unit components with no hydraulic parameters. Its
 curve was solved here from the saturated water content together with water contents at
 33 and 1500 kPa. No anchor lies between saturation and 336 cm, which is the
@@ -194,7 +194,7 @@ interface and recording the returned model code shows that the standalone arm ra
 as R3H2, the particle-size-only member, on every one of the 5,880 layers for
 which it returned parameters, because measured bulk density is finite in 0 of
 6,008 records. The SOLUS100 arm supplies bulk
-density and so ran as R3H3, the member on which the Schaap et al. [29] maps are
+density and so ran as R3H3, the member on which the Schaap et al. [30] maps are
 also built (Table 1). What is supplied therefore also fixes which member responds, and
 the two cannot be separated in this design. And the
 Florida observations lie inside the CoGTF training block, so its result is in
@@ -231,8 +231,8 @@ nearest described horizon where none does. The drained volume is
 $$V(d)=\int_{0}^{d}\left[\theta_{s}(y)-\theta\!\left(y,\;h=d-y\right)\right]\mathrm{d}y$$
 
 This is the hydrostatic, drained-to-equilibrium relation used by field-scale
-drainage models [31] and treated analytically for layered profiles by
-Xiao et al. [32]. Because suction above a hydrostatic water table equals height
+drainage models [32] and treated analytically for layered profiles by
+Xiao et al. [33]. Because suction above a hydrostatic water table equals height
 above it, an error in the retention curve appears directly as an error in depth.
 The nearest-horizon rule, applied identically to the measurements and to every
 product, acts above the reference *D*~1~ in 45 of the 578 profiles: 38 whose
@@ -240,7 +240,7 @@ first described horizon begins below the surface, by at most 30 cm, 2 with a gap
 between described horizons, and 5 whose reference *D*~1~ lies below the deepest
 described horizon. *D*~1~ is not censored at the measured depth, unlike *D*~q~ in Section 3.7.
 It was evaluated on a 1 cm grid with water contents following the Mualem
-constraint *m* = 1 − 1/*n* [33,34].
+constraint *m* = 1 − 1/*n* [34,35].
 
 The evaluated target is
 
@@ -264,7 +264,7 @@ of the layers into a column, hydrostatic integration, and the level set above. W
 therefore refer throughout to the **reference** *D*~1~, or to
 measurement-derived *D*~1~, and never to an observed *D*~1~. The relation is an
 equilibrium construct and therefore an upper bound on what a falling water table
-releases in finite time [35,36]. Applying the identical
+releases in finite time [36,37]. Applying the identical
 construct to measurements and to predictions makes the comparison internally
 consistent; it does not make either side a field observation.
 
@@ -322,7 +322,7 @@ and no product under test reaches a debiased efficiency of zero on either.
 
 Horizon-scale error is the bias in water content, prediction minus measurement,
 averaged over the 30, 45 and 60 cm heads, where the measured curve falls most steeply. Horizons are
-stratified by USDA designation [37].
+stratified by USDA designation [38].
 
 The spodic comparison is made within profiles: in each profile with both, the
 median over its Bh layers is compared with the median over its E layers, all of
@@ -399,7 +399,7 @@ spreads them correctly.
 **The same three quantities in the metrics of the prior functional evaluations.**
 So that the results can be placed beside published work rather than only read on
 their own terms, each stage is also reported in the statistics those studies use
-[19,23].
+[20,24].
 
 At the parametric stage these are the root mean square error (RMSE), the mean relative
 error MRE = *N*^-1^ Σ(1 − *P*~i~/*O*~i~) × 100 for predictions *P* against
@@ -430,7 +430,7 @@ the *N*(*h*) pairs falling in each lag class,
 $$\gamma(h)=\frac{1}{2N(h)}\sum_{i=1}^{N(h)}
 \left[z(x_{i})-z(x_{i}+h)\right]^{2}$$
 
-Each empirical variogram is summarized by the model of Nasta et al. [19], with a nugget restored and fitted both with one
+Each empirical variogram is summarized by the model of Nasta et al. [20], with a nugget restored and fitted both with one
 structure and with two:
 
 $$\gamma(h)=c_{0}+c_{1}\left[1-\exp\!\left(-(h/a_{1})^{1.5}\right)\right]
@@ -454,7 +454,7 @@ transformed before a variogram is estimated. That would be the wrong repair here
 the reference is the one series already close to symmetric, and a logarithm makes
 it worse, while every product under test, and gSSURGO, stays right-skewed after
 one (Table 14). The heavy tails are handled instead by the robust
-estimator of Cressie and Hawkins [38], which replaces the mean square
+estimator of Cressie and Hawkins [39], which replaces the mean square
 difference by
 
 $$\bar{\gamma}(h)=\frac{1}{2}\left[\frac{1}{N(h)}\sum_{i=1}^{N(h)}
@@ -474,7 +474,7 @@ site? Zero means it does not.
 **The three criteria are linked, and the link sets a ceiling.** For a prediction
 from which the mean offset has been removed, the Nash-Sutcliffe efficiency can be
 written as a function of the Pearson correlation *r* and the untrimmed
-dispersion ratio γ alone. This follows established decompositions of model efficiency [25–27] and is used here as a diagnostic rather
+dispersion ratio γ alone. This follows established decompositions of model efficiency [26–28] and is used here as a diagnostic rather
 than offered as a result. Maximizing over the affine rescalings available to a
 user, which have non-negative slope and therefore leave *r* unchanged while γ
 ranges over [0, ∞), gives the largest
@@ -676,10 +676,10 @@ for the dispersion ratio. The debiased Nash-Sutcliffe efficiency is then
 
 $$\mathrm{NSE}_{\mathrm{db}} = 2\gamma r - \gamma^{2}$$
 
-This is the Nash-Sutcliffe decomposition of Gupta et al. [25], specialized to a
+This is the Nash-Sutcliffe decomposition of Gupta et al. [26], specialized to a
 mean-debiased prediction so that the bias term vanishes; the corresponding
-mean-square-error skill decomposition is Murphy [27], and the efficiency built
-directly from the three components is the Kling-Gupta efficiency of Gupta et al. [25], modified by Kling et al. [26]. It is an algebraic
+mean-square-error skill decomposition is Murphy [28], and the efficiency built
+directly from the three components is the Kling-Gupta efficiency of Gupta et al. [26], modified by Kling et al. [27]. It is an algebraic
 identity and not an approximation: evaluated against the efficiencies computed
 directly from the residuals, the largest absolute difference over the six
 products is 1.8 × 10^-15^.
@@ -770,7 +770,7 @@ the evaluated population rests on; Section 3.8 reports the sweep.
 
 | Constant | Value | What it rests on |
 |---|---|---|
-| Layer sand content | 85% | External. The sand content at which the USDA sand class begins [28]. The full class definition adds a condition on silt and clay, so this criterion also admits some loamy sands; Table 10 reports the strict class separately |
+| Layer sand content | 85% | External. The sand content at which the USDA sand class begins [29]. The full class definition adds a condition on silt and clay, so this criterion also admits some loamy sands; Table 10 reports the strict class separately |
 | Fraction of layers meeting it | 0.70 | A convention with no external basis, and swept for that reason. Table 18 crosses six sand thresholds with three fractions and adds the unfiltered population, 19 definitions in all |
 | Minimum measured layers | 2 | Structural. The target integrates over a layered column, and one layer carries no vertical structure. Costs 11 of 1,003 profiles; the thickness rule then reduces the 992 to 989 |
 | Grid cell of Figure 1b | 0.50 degrees | Display only. Swept in (b) below |
@@ -804,9 +804,9 @@ the evaluated population rests on; Section 3.8 reports the sweep.
 
 ### 2.7. Software and Reproducibility
 
-All computation is in R 4.6.1 [39], using base packages and, for
+All computation is in R 4.6.1 [40], using base packages and, for
 the Florida outline and land mask of the study-area figures, the contributed
-package maps 3.4.3 [40], and the acquisition script that re-fetches the product values uses the contributed packages terra and httr2; the platform of record is given with
+package maps 3.4.3 [41], and the acquisition script that re-fetches the product values uses the contributed packages terra and httr2; the platform of record is given with
 the code. Every derived quantity has a producing
 script, and a record of the population, filters, sampling unit and
 interval attaching to each reported number is held with the code. Every table and figure the argument relies on is in the article itself; there is no supplemental file. The code and the derived quantities are in the repository named in the Data Availability Statement.
@@ -853,7 +853,7 @@ sign of their bias reverses beyond 60 cm and the two halves partly cancel. The
 wet-end value is the one that governs a release depth, and reporting only the
 whole-curve value would understate the error in the interval that matters.
 
-**Table 9.** Predicted against measured water content over the layers containing at least 85% sand, after the parameter screen, in the metrics of Nasta et al. [19]. A positive MRE or IMD means the product is systematically too dry, which is their sign convention. IMD integrates over ln(*h*) for each layer and is reported as the median over layers, over the full measured span and over the wet end from 3.5 to 100 cm. Here *r*^2^ is the squared Pearson correlation over the pooled layer-by-head cells, not 1 − SSE/SST. For POLARIS and gSSURGO, MRE and IMD differ in sign: MRE averages relative errors, which are largest at the dry heads, where water contents are small and both products are too wet, while IMD keeps the larger dry bias of the steep interval.
+**Table 9.** Predicted against measured water content over the layers containing at least 85% sand, after the parameter screen, in the metrics of Nasta et al. [20]. A positive MRE or IMD means the product is systematically too dry, which is their sign convention. IMD integrates over ln(*h*) for each layer and is reported as the median over layers, over the full measured span and over the wet end from 3.5 to 100 cm. Here *r*^2^ is the squared Pearson correlation over the pooled layer-by-head cells, not 1 − SSE/SST. For POLARIS and gSSURGO, MRE and IMD differ in sign: MRE averages relative errors, which are largest at the dry heads, where water contents are small and both products are too wet, while IMD keeps the larger dry bias of the steep interval.
 
 
 | Product | Layers | RMSE | *r*^2^ | MRE % | IMD, full span | IMD, wet end |
@@ -990,7 +990,7 @@ across profiles with the signed *D*~1~ error, at 0.49 to 0.56 for the four
 products under test and 0.62 for gSSURGO, all *p* < 10^-4^. The mean absolute
 horizon error is much more weakly associated with the absolute *D*~1~ error, at
 0.10 to 0.35 for the four and 0.22 for gSSURGO. Measured with relative errors, as
-Nasta et al. [19] measure it, the same coupling is negative, only because of
+Nasta et al. [20] measure it, the same coupling is negative, only because of
 the sign conventions (Table 13).
 
 Attributing each product's excess release to depth bands at each profile's own
@@ -1217,7 +1217,7 @@ class, and gSSURGO 86.9%. Schaap et al. is displaced rather than narrow, placing
 79.8% between 30 and 40 cm. A product that returns one class for nine profiles in
 ten cannot separate the fields either side of it, whatever its mean error.
 
-**Table 13.** The release depth *D*~1~ in cm, on the clamped saturation reference, over each product's own screened profiles, in the format of Dhungel et al. [23]. MAE is the mean absolute error, the mean absolute difference from the reference, and the SD ratio is the standard deviation of the prediction against that of the reference on those same profiles. In (c) the parametric error is the profile mean of 1 − *P*/*O* over the heads from 3.5 to 100 cm, positive when the product is too dry as in Table 9, and the functional error is the relative *D*~1~ error, (predicted − reference)/reference, positive when the predicted *D*~1~ is too deep; a product that is too dry releases water sooner, so the correlation is negative. Section 3.3 reports the same coupling with both errors as prediction minus measurement, where it is positive.
+**Table 13.** The release depth *D*~1~ in cm, on the clamped saturation reference, over each product's own screened profiles, in the format of Dhungel et al. [24]. MAE is the mean absolute error, the mean absolute difference from the reference, and the SD ratio is the standard deviation of the prediction against that of the reference on those same profiles. In (c) the parametric error is the profile mean of 1 − *P*/*O* over the heads from 3.5 to 100 cm, positive when the product is too dry as in Table 9, and the functional error is the relative *D*~1~ error, (predicted − reference)/reference, positive when the predicted *D*~1~ is too deep; a product that is too dry releases water sooner, so the correlation is negative. Section 3.3 reports the same coupling with both errors as prediction minus measurement, where it is positive.
 
 ⟦TFOOT⟧**(a) Descriptive comparison.**
 
@@ -1257,7 +1257,7 @@ ten cannot separate the fields either side of it, whatever its mean error.
 ### 3.5. The Spatial Structure of the Reference and of the Predictions
 
 A mapped product is asked to reproduce spatial structure as well as marginal
-values, and a semi-variogram tests that directly [19]. Fitted
+values, and a semi-variogram tests that directly [20]. Fitted
 with the model of Section 2.5 over lags to 400 km (Figure 6, Table 14), the reference *D*~1~
 resolves two scales, a component of range 17 km and a second near
 363 km, over a nugget of 35.65 cm^2^ in a sill of 94.44. The nugget, 38% of the
@@ -1735,7 +1735,7 @@ covariate-driven map should be expected to recover.
 
 **The phenomenon has been seen before and read as a virtue.** Evaluating four
 pedotransfer functions with Hydrus-1D along an experimental transect in southern
-Italy, Nasta et al. [19] found ROSETTA the most precise of the four in simulated
+Italy, Nasta et al. [20] found ROSETTA the most precise of the four in simulated
 water storage and attributed that precision partly to the same mechanism reported
 here: the method, in their words, is "somewhat unable to reflect large parametric
 variability in the European data set". They measured the quantity and named it precision.
@@ -1788,10 +1788,10 @@ about the target cannot be rescaled into one that does.
 
 The three quantities that separated these results are not new. The bias, the
 ratio of standard deviations and the correlation are the components into which
-Gupta et al. [25] decompose the mean squared error and the Nash-Sutcliffe
+Gupta et al. [26] decompose the mean squared error and the Nash-Sutcliffe
 efficiency, and from which they build the Kling-Gupta efficiency, later modified
-by Kling et al. [26]; the compression of between-site variation by a
-pedotransfer function was reported by Nasta et al. [19]. What this study adds
+by Kling et al. [27]; the compression of between-site variation by a
+pedotransfer function was reported by Nasta et al. [20]. What this study adds
 is their use at the functional stage, on a target expressed in water-table depth,
 with two departures the data required. The dispersion ratio is taken on a
 trimmed scale, because an untrimmed ratio can conceal a compressed body with
@@ -1814,7 +1814,7 @@ than replace them.
 
 **The reference is laboratory retention, not field behavior.** Determinations on
 small or repacked cores are known to misstate near-saturated behavior in
-structured field soils [41,42], and *D*~1~
+structured field soils [42,43], and *D*~1~
 as computed is an equilibrium quantity describing the drying branch only.
 Between the measured heads it is interpolated, and fitting the van Genuchten
 function instead moves its location by a median of 2.5 cm (Section 3.6). No
@@ -1924,7 +1924,7 @@ products inform site-specific decisions in these soils they should be reported.
 
 ⟦BACK⟧**Funding:** This research received no external funding.
 
-⟦BACK⟧**Data Availability Statement:** The measured data are the Florida block of the GSHP database [17], archived by those authors at https://doi.org/10.5281/zenodo.6640246 under
+⟦BACK⟧**Data Availability Statement:** The measured data are the Florida block of the GSHP database [18], archived by those authors at https://doi.org/10.5281/zenodo.6640246 under
 a Creative Commons Attribution 4.0 license. The harmonized Florida extract used
 here, the analysis code, and every derived quantity are held in a repository that
 will be made publicly available at
@@ -1932,7 +1932,7 @@ https://github.com/HugoMachadoRodrigues/florida-drainage-modeling on acceptance,
 and are available from the corresponding author before then; the GSHP extract is
 redistributed there under that license with attribution to its authors. Product
 extractions rely on POLARIS v1.0, gSSURGO via Soil Data Access, the ROSETTA 3
-interface, SOLUS100, CoGTF and the maps of Schaap et al. [29]. The endpoint of
+interface, SOLUS100, CoGTF and the maps of Schaap et al. [30]. The endpoint of
 each, the unit conversion it requires and the rule matching a measured horizon to
 its native depth interval are given in `analysis/00_acquire_products.R`. That
 script also re-fetches a random sample of eight stored layers from the endpoints
@@ -2003,7 +2003,9 @@ The following abbreviations are used in this manuscript:
 
 ⟦REF⟧Rabenhorst, M.C.; Hill, R.L. Strength characteristics of spodic horizons in soils of the Atlantic Coastal Plain, U.S.A. In *Soil Micromorphology: Studies in Management and Genesis*; Ringrose-Voase, A.J., Humphreys, G.S., Eds.; Developments in Soil Science 22; Elsevier: Amsterdam, The Netherlands, 1993; pp. 855–863. https://doi.org/10.1016/s0166-2481(08)70469-0
 
-⟦REF⟧Carlisle, V.W.; Sodek, F.; Collins, M.E.; Hammond, L.C.; Harris, W.G. *Characterization Data for Selected Florida Soils*; Soil Science Research Report Nos. 88-1 and 89-1; University of Florida: Gainesville, FL, USA, 1988–1989.
+⟦REF⟧Carlisle, V.W.; Sodek, F.; Collins, M.E.; Hammond, L.C.; Harris, W.G. *Characterization Data for Selected Florida Soils*; Soil Science Research Report No. 88-1; University of Florida: Gainesville, FL, USA, 1988.
+
+⟦REF⟧Carlisle, V.W.; Sodek, F.; Collins, M.E.; Hammond, L.C.; Harris, W.G. *Characterization Data for Selected Florida Soils*; Soil Science Research Report No. 89-1; University of Florida: Gainesville, FL, USA, 1989.
 
 ⟦REF⟧Sodek, F.; Carlisle, V.W.; Collins, M.E.; Hammond, L.C.; Harris, W.G. *Characterization Data for Selected Florida Soils*; Soil Science Research Report No. 90-1; University of Florida: Gainesville, FL, USA, 1990.
 

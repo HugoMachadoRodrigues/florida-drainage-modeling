@@ -208,7 +208,7 @@ CITE_PART = re.compile(
     r"(?P<etal>\s+et\s+al\.)?"
     r"(?:\s+(?:&|and)\s+[A-Z][\w\-']+)?"
     r",?\s+(?P<year>(?:19|20)\d\d[a-z]?|n\.d\.)"
-    r"(?:,\s*(?:19|20)\d\d)?$", re.S)
+    r"(?P<more>(?:,\s*(?:19|20)\d\d[a-z]?)*)$", re.S)
 
 PAREN_CITE = re.compile(
     r"\(([^()]*?\b(?:(?:19|20)\d\d[a-z]?|n\.d\.)[^()]*?)\)", re.S)
@@ -275,8 +275,12 @@ class Numberer:
             q = re.sub(r"\s+", " ", p)
             cm = CITE_PART.match(q)
             if cm:
-                n = self.number(norm_key(cm.group("auth"), cm.group("year")))
-                if n: nums.append(n); continue
+                # "Carlisle et al., 1988, 1989" cites two works, so each year is
+                # numbered. Until 24 October 2026 the second year was matched and
+                # silently dropped, which is why the two reports shared one entry.
+                years = [cm.group("year")] + re.findall(r"(?:19|20)\d\d[a-z]?", cm.group("more") or "")
+                ns = [self.number(norm_key(cm.group("auth"), y)) for y in years]
+                if all(ns): nums.extend(ns); continue
             keep.append(p)
         if not nums:
             return m.group(0)
