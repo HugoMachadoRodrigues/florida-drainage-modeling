@@ -352,37 +352,169 @@ render("fig6_filter_sweep", 6.9, 4.2, oma=c(0,0,2.1,0), draw=function(){
 })
 
 ## ============================================ GRAPHICAL ABSTRACT
-render("graphical_abstract", 5.9, 3.4, oma=c(0,0,0,0), dpi=600, draw=function(){
-  par(mar=c(3.4,0.7,5.0,0.7))
-  ## Paired, and the pairing is not optional. The spans compared here are the
-  ## reference against ROSETTA 3, so both must be read on the profiles where both
-  ## are defined. docs/14 allows "42.0 cm against 4.2 cm on the same 554 profiles"
-  ## and forbids the unpaired figure. Taking each series on its own finite set
-  ## gave 554 for the prediction and 578 for the reference, whose span is 41.6,
-  ## and printed it as 42.0.
-  k  <- is.finite(R$obs) & is.finite(R$rosetta.c)
-  o  <- R$obs[k]; r3 <- R$rosetta.c[k]
-  plot(NA, xlim=c(5,63), ylim=c(0,1.30), axes=FALSE, xlab="", ylab="")
-  do <- density(o); dr <- density(r3)
-  polygon(do$x, do$y/max(do$y)*0.56+0.05, col="grey85", border="grey15", lwd=1.5)
-  polygon(dr$x, dr$y/max(dr$y)*0.52+0.70, col=blend("#0072B2",0.32), border="#0072B2", lwd=1.5)
-  qo <- quantile(o,c(.01,.99)); qr <- quantile(r3,c(.01,.99))
-  arrows(qo[1],0.032,qo[2],0.032, code=3, length=0.05, lwd=1.7, col="grey10")
-  arrows(qr[1],0.672,qr[2],0.672, code=3, length=0.045, lwd=1.7, col="#0072B2")
-  text(mean(qo), 0.115, "42.0 cm: the central 98% of the reference", cex=0.78, font=2, col="grey10")
-  text(qr[2]+1.6, 0.672, "4.2 cm", cex=0.8, font=2, col="#0072B2", adj=0)
-  text(61.5, 1.16, "ROSETTA 3\npredicted", adj=1, cex=0.74, font=2, col="#0072B2")
-  text(61.5, 0.40, "reference,\nfrom measurements", adj=1, cex=0.74, font=2, col="grey20")
-  axis(1, lwd=0, lwd.ticks=0.9)
-  mtext(expression(italic(D)[1]*", water-table depth releasing 1 cm of water (cm)"), 1, line=2.1, cex=0.78)
-  mtext("Agrees on average, does not separate fields", 3, line=3.35, font=2, cex=1.02)
-  mtext(sprintf("The central 98%% of %d Florida sandy profiles spans %.1f cm of water-release depth.",
-                length(o), diff(quantile(o, c(.01,.99)))), 3, line=2.15, cex=0.76)
-  mtext("A neural-network hydraulic product places 98% of them within 4.2 cm.", 3,
-        line=1.25, cex=0.76, col="#0072B2", font=2)
-  mtext("Median error 2.5 cm, rank correlation 0.07, and no better than predicting the mean.",
-        3, line=0.30, cex=0.68, col="grey30", font=3)
-  box(lwd=0.9)
+## A schematic of the whole study rather than a figure from the body, which MDPI
+## does not allow: what D1 is, what is tested against what, and the four
+## verdicts. The profile is a drawing, not data; every number printed is
+## computed here from the stored objects, as in the abstract.
+GA_BH <- readRDS(file.path(D, "data/bh_vs_e.rds"))
+GA_SA <- readRDS(file.path(D, "data/study_area.rds"))$eligible
+render("graphical_abstract", 8, 4, dpi=600, draw=function(){
+  par(mar=c(0,0,0,0), xaxs="i", yaxs="i")
+  plot.new(); plot.window(xlim=c(0,100), ylim=c(0,50))   # 12.5 units per inch both ways
+  NAVY <- "#1F3A5F"; WATER <- "#1F78C8"; PRED <- "#0072B2"; MEAS <- "grey35"
+  OKC <- "#1A9850"; NOC <- "#D55E00"
+  m1 <- function(v, d) sub("^-", "−", formatC(v, format="f", digits=d))
+  rrect <- function(x0, y0, x1, y1, r=0.9, ...) { a <- seq(0, pi/2, length.out=12)
+    cx <- c(x1-r, x0+r, x0+r, x1-r); cy <- c(y1-r, y1-r, y0+r, y0+r); xs <- ys <- NULL
+    for (i in 1:4) { aa <- a + (i-1)*pi/2; xs <- c(xs, cx[i]+r*cos(aa)); ys <- c(ys, cy[i]+r*sin(aa)) }
+    polygon(xs, ys, ...) }
+  circ <- function(x, y, r, ...) { t <- seq(0, 2*pi, length.out=60); polygon(x+r*cos(t), y+r*sin(t), ...) }
+  hdr <- function(x, y, k, s) { circ(x, y, 1.15, col=NAVY, border=NA)
+    text(x, y, k, col="white", font=2, cex=0.95)
+    text(x+1.9, y, s, adj=c(0, 0.5), font=2, cex=1.12, col=NAVY) }
+  chev <- function(x, y) polygon(c(x-0.5, x+0.6, x-0.5), c(y+1.7, y, y-1.7), col="grey70", border=NA)
+
+  ## the numbers, all from the stored objects
+  TEST <- c("polaris", "rosetta", "solus_rosetta", "schaap")
+  ok   <- is.finite(R$obs); nprof <- sum(ok); medo <- median(R$obs[ok])
+  ae   <- sort(abs(MET[TEST, "err"]))
+  sdr  <- round(100*range(MET[TEST, "sdt"]))
+  rr   <- range(MET[TEST, "rho"])
+  bmk  <- BM$map["km1", "rho"]
+  und  <- round(range(GA_BH$under))
+  stopifnot(nprof == nrow(GA_SA), all(MET[TEST, "nse"] <= 0))
+
+  text(50, 47.2, "Do soil hydraulic products predict how Florida sands release water?",
+       font=2, cex=1.38, col=NAVY)
+  for (b in list(c(1, 27.7), c(30.4, 58.6), c(60.6, 99)))
+    rrect(b[1], 8.0, b[2], 44.3, r=1.0, col="#F5F7FA", border="#DCE2E9", lwd=0.8)
+  chev(29.05, 26); chev(59.6, 26)
+
+  ## 1  the quantity: a flatwoods Spodosol as the water table falls to D1
+  hdr(3.2, 42.1, "1", "The quantity")
+  x0 <- 6.6; x1 <- 16.2; ys <- 36; kd <- 0.2; yd <- function(d) ys - kd*d
+  D1 <- medo; xs <- seq(x0, x1, length.out=90)
+  bnd <- list(rep(0, 90), 9 + 0.7*sin(xs*1.3), 62 + 3*sin(xs*0.9+1) + 1.4*sin(xs*2.3),
+              92 + 1.5*sin(xs*1.1+2), rep(112, 90))
+  HC  <- c("#4B433C", "#ECE6D8", "#5B3920", "#CDBB98")
+  TF <- c(0.30, 0.30, 0.12, 0.22)
+  HCs <- vapply(1:4, function(i) blend(WATER, TF[i], HC[i]), "")
+  for (i in 1:4) polygon(c(xs, rev(xs)), c(yd(bnd[[i]]), rev(yd(bnd[[i+1]]))), col=HC[i], border=NA)
+  clip(x0, x1, yd(112), yd(D1))
+  for (i in 1:4) polygon(c(xs, rev(xs)), c(yd(bnd[[i]]), rev(yd(bnd[[i+1]]))), col=HCs[i], border=NA)
+  do.call(clip, as.list(par("usr")))
+  set.seed(11)
+  sp <- data.frame(x=runif(260, x0+0.25, x1-0.25), d=c(runif(170, 12, 56), runif(90, 96, 110)))
+  sp$c <- ifelse(sp$d < 60, "#CFC6B3", "#B29E78")
+  sp$c[sp$d > D1] <- vapply(sp$c[sp$d > D1], function(cc) blend(WATER, 0.26, cc), "")
+  points(sp$x, yd(sp$d), pch=16, cex=0.13, col=sp$c)
+  rect(x0, yd(112), x1, ys, border="grey30", lwd=0.8)
+  for (xi in seq(x0+0.5, x1-0.4, by=0.95))
+    segments(xi, ys, xi + c(-0.35, 0, 0.35), ys + c(0.85, 1.25, 0.85), col="#4E7F35", lwd=1.1)
+  segments(x0-0.9, yd(D1), x1+0.9, yd(D1), col=WATER, lwd=1.8)
+  polygon(c(x1-1.9, x1-0.7, x1-1.3), c(yd(D1)+1.15, yd(D1)+1.15, yd(D1)+0.2), col=WATER, border=NA)
+  arrows(11.4, ys-0.7, 11.4, yd(D1)+0.45, length=0.045, lwd=1.4, col=WATER)
+  arrows(5.2, ys, 5.2, yd(D1), code=3, length=0.04, lwd=1.0, col="grey15")
+  text(4.6, (ys+yd(D1))/2, expression(italic(D)[1]), adj=c(1, 0.5), cex=1.15, font=2)
+  t <- seq(0, 2*pi, length.out=60); dx <- 19.9; dy <- 31.7
+  arrows(x1+0.2, dy+0.4, dx-1.2, dy+0.4, length=0.035, lwd=1.0, col=WATER)
+  polygon(dx + 1.0*sin(t)*sin(t/2), dy - 0.15 + 1.35*cos(t), col=WATER, border=NA)
+  text(21.3, dy+0.2, "1 cm\nreleased", adj=c(0, 0.5), cex=0.8, col=WATER, font=2)
+  text(x1+0.9, yd(42), "E, eluvial", adj=c(0, 0.5), cex=0.8, col="grey20")
+  text(x1+0.9, yd(77), "Bh, spodic", adj=c(0, 0.5), cex=0.8, col="grey20")
+  text(14.3, 11.0, expression(italic(D)[1]*": the water-table depth at which"), cex=0.78)
+  text(14.3, 9.5, "the profile has released 1 cm of water", cex=0.78)
+
+  ## 2  the test
+  hdr(32.6, 42.1, "2", "The test")
+  fl <- maps::map("state", "florida", plot=FALSE, fill=TRUE)
+  ky <- 1.95; kx <- ky*cos(28*pi/180)
+  mx <- function(lon) 31.6 + (lon + 87.7)*kx; my <- function(lat) 25.6 + (lat - 24.4)*ky
+  polygon(mx(fl$x), my(fl$y), col="white", border="grey45", lwd=0.6)
+  points(mx(GA_SA$lon), my(GA_SA$lat), pch=16, cex=0.2, col="grey15")
+  text(46.3, 37.0, format(nprof, big.mark=","), adj=c(0, 0.5), font=2, cex=2.0, col=NAVY)
+  text(46.3, 32.6, "sandy profiles\nwith measured\nretention curves", adj=c(0, 0.5), cex=0.8)
+  ## a retention-curve icon, schematic
+  vgi <- function(h, a, n, tr, ts) tr + (ts-tr)/(1+(a*h)^n)^(1-1/n)
+  hx <- function(h) 32.4 + (log10(h) - log10(3.5))/2*6.6
+  ty <- function(th) 13.6 + th/0.42*8.6
+  segments(32.4, 13.6, 32.4, 22.6, col="grey30", lwd=0.8); segments(32.4, 13.6, 39.4, 13.6, col="grey30", lwd=0.8)
+  hh <- exp(seq(log(3.5), log(345), length.out=80))
+  PAR <- list(polaris=c(0.050, 3.0, 0.05, 0.37), rosetta=c(0.035, 3.3, 0.05, 0.38),
+              solus_rosetta=c(0.042, 3.1, 0.06, 0.39), schaap=c(0.024, 2.6, 0.04, 0.36))
+  for (p in names(PAR)) { q <- PAR[[p]]; lines(hx(hh), ty(vgi(hh, q[1], q[2], q[3], q[4])), col=COL[p], lwd=1.3) }
+  HDi <- c(3.5, 10, 20, 30, 45, 60, 100, 200, 345)
+  points(hx(HDi), ty(vgi(HDi, 0.036, 3.4, 0.05, 0.385)), pch=21, bg="white", col="grey10", cex=0.55, lwd=1)
+  text(32.0, 18.1, "water", srt=90, cex=0.62, col="grey30")
+  text(35.9, 12.8, "suction", cex=0.62, col="grey30")
+  PL <- c(polaris="POLARIS", rosetta="ROSETTA 3", solus_rosetta="SOLUS100 + ROSETTA 3",
+          schaap="Schaap et al. 2024", ssurgo="gSSURGO, survey-derived", cogtf="CoGTF, in-domain")
+  text(41.2, 23.4, "Under test", adj=c(0, 0.5), cex=0.72, font=3, col="grey35")
+  yy <- c(21.9, 20.5, 19.1, 17.7, 14.8, 13.4)
+  text(41.2, 16.3, "For comparison", adj=c(0, 0.5), cex=0.72, font=3, col="grey35")
+  for (i in seq_along(PL)) { p <- names(PL)[i]
+    segments(41.3, yy[i], 42.6, yy[i], col=COL[p], lwd=3.2, lend=1)
+    text(43.1, yy[i], PL[[p]], adj=c(0, 0.5), cex=0.76) }
+  text(44.5, 10.9, expression("the same "*italic(D)[1]*" calculation on product"), cex=0.74)
+  text(44.5, 9.4, "and measured curves, profile by profile", cex=0.74)
+
+  ## 3  the result
+  hdr(62.8, 42.1, "3", "The result")
+  rect(84.6, 41.65, 85.5, 42.55, col="grey55", border=NA)
+  text(85.9, 42.1, "measured", adj=c(0, 0.5), cex=0.7)
+  rect(91.4, 41.65, 92.3, 42.55, col=PRED, border=NA)
+  text(92.7, 42.1, "products", adj=c(0, 0.5), cex=0.7)
+  ROW <- list(
+    list(ok=TRUE,  t="Right on average",
+         d=c(sprintf("two of four products within %.1f cm", ae[2]),
+             sprintf("of the measured median, %.1f cm", medo))),
+    list(ok=FALSE, t="Too uniform across sites",
+         d=c("spread among sites predicted at",
+             sprintf("%d to %d%% of the measured spread", sdr[1], sdr[2]))),
+    list(ok=FALSE, t="Sites not told apart",
+         d=c(sprintf("rank correlation %s to %s; a map kriged", m1(rr[1], 2), m1(rr[2], 2)),
+             sprintf("from other profiles reaches %.2f", bmk))),
+    list(ok=FALSE, t="Spodic Bh contrast too weak",
+         d=c("every product under-predicts the E-to-Bh",
+             sprintf("rise in retention, in %d to %d%% of profiles", und[1], und[2]))))
+  for (i in seq_along(ROW)) {
+    yt <- 40.2 - 7.75*(i-1); yc <- yt - 3.85; r <- ROW[[i]]
+    if (i > 1) segments(61.6, yt, 98, yt, col="#DCE2E9", lwd=0.8)
+    ic <- 65.3
+    if (i == 1) { circ(ic, yc, 2.7, col="white", border="grey60", lwd=0.8)
+      circ(ic, yc, 1.8, col="grey90", border="grey60", lwd=0.8)
+      circ(ic, yc, 0.9, col="grey65", border=NA)
+      circ(ic+0.45, yc+0.3, 0.42, col=PRED, border="white", lwd=0.8) }
+    if (i == 2) { xg <- seq(-3.6, 3.6, length.out=120); b0 <- yc - 2.5
+      polygon(ic+xg, b0 + 2.3*exp(-xg^2/(2*1.25^2)), col="grey85", border=MEAS, lwd=1)
+      polygon(ic+xg, b0 + 4.9*exp(-xg^2/(2*0.22^2)), col=blend(PRED, 0.35), border=PRED, lwd=1)
+      segments(ic-3.7, b0, ic+3.7, b0, col="grey30", lwd=0.8) }
+    if (i == 3) { rect(ic-3.2, yc-2.7, ic+3.2, yc+2.7, col="white", border="grey60", lwd=0.8)
+      segments(ic-3.2, yc-2.7, ic+3.2, yc+2.7, col="grey60", lty=2, lwd=0.8)
+      set.seed(5); px <- runif(34, -2.9, 2.9); py <- rnorm(34, 0, 0.32)
+      points(ic+px, yc+py, pch=16, cex=0.42, col=PRED) }
+    if (i == 4) { b0 <- yc - 2.2
+      rect(ic-3.0, b0, ic-2.0, b0+1.5, col="grey55", border=NA)
+      rect(ic-1.9, b0, ic-0.9, b0+1.3, col=PRED, border=NA)
+      rect(ic+0.9, b0, ic+1.9, b0+4.6, col="grey55", border=NA)
+      rect(ic+2.0, b0, ic+3.0, b0+2.0, col=PRED, border=NA)
+      segments(ic-3.4, b0, ic+3.4, b0, col="grey30", lwd=0.8)
+      text(ic-1.95, b0-0.8, "E", cex=0.66); text(ic+1.95, b0-0.8, "Bh", cex=0.66) }
+    mx3 <- 71.4
+    circ(mx3, yc+0.2, 1.15, col=if (r$ok) OKC else NOC, border=NA)
+    if (r$ok) lines(mx3 + c(-0.55, -0.12, 0.58), yc+0.2 + c(0.0, -0.45, 0.48), col="white", lwd=2.2)
+    else { segments(mx3-0.42, yc+0.2-0.42, mx3+0.42, yc+0.2+0.42, col="white", lwd=2.2)
+           segments(mx3-0.42, yc+0.2+0.42, mx3+0.42, yc+0.2-0.42, col="white", lwd=2.2) }
+    text(73.4, yc+1.75, r$t, adj=c(0, 0.5), font=2, cex=0.95, col=if (r$ok) OKC else NOC)
+    text(73.4, yc-0.05, r$d[1], adj=c(0, 0.5), cex=0.76)
+    text(73.4, yc-1.5, r$d[2], adj=c(0, 0.5), cex=0.76)
+  }
+
+  ## the conclusion
+  rrect(1, 0.9, 99, 6.7, r=1.0, col=NAVY, border=NA)
+  text(50, 4.85, "Two of the four products under test match the regional average,",
+       col="white", font=2, cex=0.98)
+  text(50, 2.75, "but none tells one site from another or beats a constant prediction of the mean.", col="white", font=2, cex=0.98)
 })
 
 ## names retired when the figures were renumbered to match first mention, and
