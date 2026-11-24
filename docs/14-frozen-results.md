@@ -11,6 +11,54 @@ Read the fields as: **script** → **object** → **population and filters** →
 
 ---
 
+## First round of review at Hydrology, November 2026 (major revision)
+
+Editor and two reviewers on hydrology-4696923. Every new number is computed by
+`analysis/23_revision_round1.R` into `data/revision_round1.rds`; this section
+supersedes anything below it that it contradicts.
+
+**Design and length.** Title: "Evaluation of four soil hydraulic products and
+two comparisons against water-release depth in Florida sands". Three authors in
+the source (K. Mohammadi, PLANET Engineering, affiliation 2). **No
+supplement**: what the argument needs is in the text, and the rest was removed. Removed: Figure 9, Table 8(b, c), Table 10(b to e), Table 12(b,
+c, d, f), Table 15, Table 17(a, c), Table 18. Old Table 16 is Table 15; old
+Table 17(b) is Table 16; Table 12 is now (a) saturation references and (b)
+discreteness. 16 tables, 8 figures.
+
+**What the text may now assert.**
+- Bh above the reference *D*~1~ in 27 of 578 profiles (254 with a Bh, median
+  depth 66 cm; above 60/90/120 cm in 106/176/206). Shortfall vs *D*~1~ error,
+  products under test: rho −0.15 to −0.02; with the Bh above *D*~1~, p ≥ 0.34;
+  with V(60 to 120) errors |rho| ≤ 0.21. The E-to-Bh result is horizon-scale.
+- Map benchmark: 0.43 at 1 km, 0.36 / 0.29 / 0.21 / 0.12 / 0.09 at 5 / 10 / 17 /
+  25 / 50 km; 0.18 with 0.5° block folds, 0.11 with 1.0°. "Mostly from
+  neighbors within 17 km". **Forbidden** presenting 0.43 as attainable at any
+  distance.
+- SOLUS100 fine + very fine sand share (upper 60 cm, predicted): rho 0.46 (0.39
+  to 0.54) with the reference, partial on texture 0.47; texture benchmark out of
+  fold 0.07 → 0.47, dbNSE +0.01 → +0.27 (0.5° blocks: −0.01 → 0.46, +0.26).
+  **Forbidden** calling it a measured or independent test: it is a predicted
+  proxy and a candidate control.
+- Monotonicity: 157 of 3,456 layers rise with suction (22 > 0.01); PAVA moves
+  *D*~1~ by ≤ 1.1 cm. Without the 45 extrapolated profiles, upper 30/60 cm
+  sandy (563/554), without the 11 O-horizon profiles: no rho or trimmed gamma of
+  a product under test moves by more than 0.02; rho stays −0.03 to 0.07.
+- Schaap screen: 324 of 552 profiles removed, all by sentinels; kept vs removed
+  *D*~1~ 30.8 vs 32.1 cm (p = 0.42), sand 94.7 vs 95.9% (p < 1e-6), panhandle
+  31 vs 10%.
+- Sill ratios on each product's own profiles: 0.5, 0.9, 1.6, 25.4% (Schaap),
+  gSSURGO 12.6%; Table 14 carries both columns.
+- Block bootstrap (0.25° and 0.5°): every rho interval of a product under test
+  spans zero, gSSURGO's excludes it; dbNSE upper limits ≤ +0.015.
+- Common 78: panhandle 41 vs 18%, sand 94.2 vs 95.5% (p = 0.003), *D*~1~ 29.1
+  vs 31.7 cm (p = 0.14).
+- Texture control on ranks and splines: unchanged; at *D*~5~ ROSETTA 3 keeps
+  0.12 (0.04 to 0.21) with splines.
+- Intact or repacked samples: not recorded in the harmonized records; say so,
+  never assert either.
+
+---
+
 ## Terminology and notation, fixed at revision 1
 
 The first criterion is **regional agreement**: the difference between the median

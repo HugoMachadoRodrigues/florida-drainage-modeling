@@ -80,3 +80,7 @@ manuscript/build_hydrology/*.docx
 
 # python bytecode, written by py_compile checks
 __pycache__/
+
+# Peer-review material (reviewer reports, response letters): never in the repository,
+# which goes public on acceptance
+Review/

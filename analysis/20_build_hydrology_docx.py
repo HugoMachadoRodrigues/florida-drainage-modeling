@@ -52,15 +52,19 @@ BUILD = ROOT / "manuscript" / "build_hydrology"
 OUT = ROOT / "manuscript" / "Hydrology_manuscript_Hugo_Golmar.docx"
 PKG = ROOT / "submission_hydrology"
 
-# Two authors sharing one affiliation; Golmohammadi corresponds, as in the VZJ
-# version. MDPI wants full first and last names, every author's e-mail in the
-# affiliation line, and the corresponding address repeated below it.
-AUTHORS = [("Hugo Rodrigues", "H.R.", "rodrigues.h@ufl.edu", False),
-           ("Golmar Golmohammadi", "G.G.", "g.golmohammadi@ufl.edu", True)]
-AUTHOR = " and ".join(a[0] for a in AUTHORS)
-AFFIL = ("Range Cattle Research and Education Center, Institute of Food and "
-         "Agricultural Sciences, University of Florida, 3401 Experiment Station, "
-         "Ona, FL 33865, USA")
+# Three authors as submitted on 30 October 2026: Kourosh Mohammadi was added by
+# hand in the submitted Word file, and the source caught up at the first round
+# of review (November 2026). Golmohammadi corresponds. MDPI wants full first
+# and last names, every author's e-mail in its affiliation line, and the
+# corresponding address repeated below it. The last field is the affiliation.
+AUTHORS = [("Hugo Rodrigues", "H.R.", "rodrigues.h@ufl.edu", False, 1),
+           ("Golmar Golmohammadi", "G.G.", "g.golmohammadi@ufl.edu", True, 1),
+           ("Kourosh Mohammadi", "K.M.", "kourosh.mohammadi@planeteng.ca", False, 2)]
+AUTHOR = ", ".join(a[0] for a in AUTHORS[:-1]) + " and " + AUTHORS[-1][0]
+AFFILS = {1: ("Range Cattle Research and Education Center, Institute of Food and "
+              "Agricultural Sciences, University of Florida, 3401 Experiment Station, "
+              "Ona, FL 33865, USA"),
+          2: "PLANET Engineering Inc., Mississauga, ON, Canada"}
 EMAIL = next(a[2] for a in AUTHORS if a[3])
 ARTICLE_TYPE = "Article"
 
@@ -70,8 +74,9 @@ FIG_FILES = {
     1: "studyarea_map.png", 2: "fig1_retention_bias.png", 3: "fig2_bh_horizon.png",
     4: "fig3_agreement_vs_discrimination.png", 5: "fig4_discrimination.png",
     6: "variograms.png", 7: "fig5_target_family.png", 8: "fig6_filter_sweep.png",
-    9: "studyarea_cellsweep.png",
 }
+# Figure 9, the cell sweep of Figure 1b, left the article at the first round of
+# review (November 2026); Table 8 states what it showed in one row.
 
 
 # MDPI body column: A4, 720 twips margins, 2608 twips indent for the sidebar
@@ -457,7 +462,7 @@ def derive_markdown():
     contrib = ("Conceptualization, H.R. and G.G.; methodology, H.R.; software, "
                "H.R.; formal analysis, H.R.; investigation, H.R.; data curation, "
                "H.R.; visualization, H.R.; writing, original draft, H.R.; "
-               "writing, review and editing, H.R. and G.G.; project "
+               "writing, review and editing, H.R., G.G. and K.M.; project "
                "administration, G.G.; resources, G.G.; supervision, G.G. All "
                "authors have read and agreed to the published version of the "
                "manuscript.")
@@ -737,12 +742,13 @@ def fill_front(tpl_xml, title, front):
     # The marker is one superscript token per author: "1" for a plain author,
     # "1,*" for the corresponding one. Splitting it into ^1,^ then *^ loses the
     # asterisk, because the inline parser reads the second ^ as a closing mark.
-    byline = " and ".join(f"{a[0]} ^1,*^" if a[3] else f"{a[0]} ^1^" for a in AUTHORS)
+    marks = [f"{a[0]} ^{a[4]},*^" if a[3] else f"{a[0]} ^{a[4]}^" for a in AUTHORS]
+    byline = ", ".join(marks[:-1]) + " and " + marks[-1]
     set_text(find("Firstname Lastname"), byline)
     i_aff1 = find("1Affiliation 1"); i_aff2 = find("2Affiliation 2"); i_corr = find("*Correspondence")
-    mails = "; ".join(f"{a[2]} ({a[1]})" for a in AUTHORS)
-    set_text(i_aff1, f"^1^ {AFFIL}; {mails}")
-    kids[i_aff2] = ("drop", "")
+    for k, i in ((1, i_aff1), (2, i_aff2)):
+        mails = "; ".join(f"{a[2]} ({a[1]})" for a in AUTHORS if a[4] == k)
+        set_text(i, f"^{k}^ {AFFILS[k]}; {mails}")
     set_text(i_corr, f"^*^ Correspondence: {EMAIL}")
     set_text(find("A single paragraph of about 200 words"), front["Abstract"])
     set_text(find("Keywords:"), "; ".join(front["kw"]), bold_label="Keywords: ")
@@ -896,11 +902,17 @@ def package():
     numbered = [p for p in PKG.glob("Figure*.png") if re.fullmatch(r"Figure\d+\.png", p.name)]
     for old in numbered + [PKG / "Figures_Hugo_Golmar.zip",
             PKG / "GraphicalAbstract.png", PKG / "MANIFEST.md", PKG / OUT.name,
-            PKG / "Hydrology_cover_letter_Hugo_Golmar.docx"]:
+]:
         if old.exists(): old.unlink()
     rows = []
+    # The cover letter in the package is never overwritten: the author edited it
+    # by hand before submitting on 30 October 2026, and a rebuild on 24 November
+    # 2026 replaced that edited copy (the submitted text survives in
+    # Hydrology_cover_letter.pdf). The build still writes its own copy into
+    # manuscript/build_hydrology/, and copies it here only if none is present.
     cover = build_cover()
-    if cover: shutil.copy2(cover, PKG / cover.name)
+    if cover and not (PKG / cover.name).exists(): shutil.copy2(cover, PKG / cover.name)
+    elif cover: print(f"  package: {cover.name} already present, left untouched")
     for n, stem in FIG_FILES.items():
         dst = PKG / f"Figure{n}.png"; shutil.copy2(FIGDIR / stem, dst)
         rows.append((dst.name, *stamp_dpi(dst)))
