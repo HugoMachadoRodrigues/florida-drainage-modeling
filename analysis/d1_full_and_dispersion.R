@@ -21,7 +21,7 @@ if (!nzchar(Sys.getenv("FDM_ALLOW_LEGACY")))
 ## 1. AUDIT THE SAMPLE. The D1 analysis ran on 500 of 579 eligible profiles.
 ##    That cap was a runtime bound on the per-centimetre raw-point integration -
 ##    NOT, as I said earlier, on the lambda grid, which belongs to a different
-##    script (paper2_allprofiles.R) and never touched this analysis. The
+##    script and never touched this analysis. The
 ##    selection is a simple random sample, unstratified, drawn with set.seed(7).
 ##    Here it is reproduced, and the 500 selected are compared with the 79 not
 ##    selected. A convenience cap must not silently bound the headline result, so

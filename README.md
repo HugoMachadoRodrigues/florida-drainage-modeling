@@ -164,20 +164,9 @@ agree on every profile except the one the guard corrected.
 | `archive/` | the closed arms: see its own [README](archive/README.md) | data and notes only |
 | `submission_hydrology/` | the Hydrology package | no, derived |
 
-Superseded **text and code** are not carried in this repository. The version
-written for Artificial Intelligence in Agriculture, the earlier Vadose Zone
-Journal draft it replaced, and the scripts of the field-scale arm were removed on
-6 August 2026 and are recoverable from the history rather than from a directory;
-`git show a748d76^:archive/` lists them. That is why the citations of
-`../scripts/*.R` in [`docs/10`](docs/10-geometry-screen.md),
-[`docs/12`](docs/12-preregistration.md) and
-[`docs/13`](docs/13-paper2-skeleton.md) do not resolve in the working tree.
-
-What the closed arms left behind as **data and design notes** is kept, under
-[`archive/`](archive/README.md), because the research log cites those files by
-path: the superseded run of this paper, the 68-well field design that the
-geometry screen in `docs/10` invalidated, and the DRAINMOD and SWATDRAIN
-specifications. Nothing under `archive/` is read by any step of `run_all()`.
+Superseded text and code are not carried in this repository; they are
+recoverable from its history. Nothing under `archive/` is read by any step of
+`run_all()`.
 
 ## How the results were audited
 
@@ -200,18 +189,9 @@ holds a trimmed dispersion ratio of 0.48 to 0.59 while the texture-driven arms
 collapse; the second rested on a false premise
 about storage precision.
 
-## Companion repositories
-
-| repository | role |
-|---|---|
-| `hzPTF` | whether horizon designation improves water-retention prediction |
-| `drainmodR` | writes DRAINMOD and SWATDRAIN inputs from measured curves |
-
 ## Licensing note
 
-DRAINMOD is licensed software of NC State University and is neither redistributed
-nor reverse engineered here. No file from any DRAINMOD installation is committed.
-Publisher PDFs are not redistributed either; they are cited in `REFERENCES.md`.
+Publisher PDFs are not redistributed; they are cited in `REFERENCES.md`.
 
 `data/final_sandy_set.rds` and `data/raw_curves_florida.rds` contain the
 harmonised Florida extract of the GSHP database, which Gupta et al. publish at
