@@ -1544,7 +1544,7 @@ screen of Section 2.5 (Table 10). (a) Median measured water content against
 matric suction, with each product's median prediction. (b) Median difference,
 prediction minus measurement, at each of the ten standardized heads; positive
 means too wet. The shaded band marks 3.5 to 60 cm. The four products under test
-are POLARIS, ROSETTA 3, SOLUS100 with ROSETTA 3 and Schaap et al.; gSSURGO is the
+are POLARIS, ROSETTA 3, SOLUS100 with ROSETTA 3 and the maps of Schaap et al. (2024); gSSURGO is the
 survey-derived comparison, whose curve was reconstructed from three anchors, and
 CoGTF, trained on these records, is in sample and shown only as an illustration
 of an upper bound.
@@ -1561,6 +1561,7 @@ the measurement. It does not mean the product places Bh drier than E, which
 happens in 7 to 31% of profiles. The Bh lies above the reference *D*~1~ in only
 27 of the 578 eligible profiles, so this is a horizon-scale result. CoGTF,
 trained on these records, is in sample.
+Schaap et al. in the figure denotes the maps of Schaap et al. (2024).
 
 **Fig. 4.** Regional agreement against discrimination for *D*~1~, the water-table depth at which a profile under hydrostatic equilibrium has released 1 cm of water, over the
 578 eligible profiles: the median error (median prediction minus median
@@ -1573,12 +1574,14 @@ profile within 1 km and measured texture fitted out of fold, neither of which se
 the profile it predicts. CoGTF, trained on these records, is in sample and drawn
 only as an illustration of an upper bound, not as a competing product. In the
 shaded region a product cannot order sites usefully.
+Schaap et al. in the figure denotes the maps of Schaap et al. (2024).
 
 **Fig. 5.** Predicted against reference *D*~1~, the water-table depth at which a profile under hydrostatic equilibrium has released 1 cm of water, one panel per product, over the
 eligible profiles for which that product supplies complete parameters after the
 physical parameter screen. The solid line is 1:1, the dashed line the least squares fit, and the
 marginal densities show the reference distribution against the predicted one;
-their asymmetry is the compression of predicted variance. CoGTF is the in-domain
+their asymmetry is the compression of predicted variance. The panel labeled
+Schaap et al. shows the maps of Schaap et al. (2024). CoGTF is the in-domain
 comparison, trained on these records and so in sample, and gSSURGO the survey-derived comparison
 whose curve was reconstructed from three anchors; one gSSURGO profile, at 106.9
 cm, lies beyond the axes.
@@ -1589,6 +1592,7 @@ each product on its own profiles. (a) All seven fitted models on one axis, which
 compared: a series with a sill of 0.5 cm^2^ drawn on an axis reaching 94 is a
 flat line whatever its structure. (b) to (h) Each series on its own axis, which
 is how the nugget and the ranges are read; the ninth slot gives the key and a note on how to read them. CoGTF, trained on these records, is in sample.
+Schaap et al. in the figure denotes the maps of Schaap et al. (2024).
 
 **Fig. 7.** Correlation with the reference values for the drained volume *V*(*d*),
 the water released by the profile when the water table stands at depth *d*, at
@@ -1598,6 +1602,7 @@ clay over 0 to 120 cm and maximum measured depth; the control is linear, so the
 two panels are not the same statistic. The shaded band is where a
 correlation cannot order sites usefully. CoGTF, trained on these records, is drawn
 for completeness; its correlations are in sample.
+Schaap et al. in the figure denotes the maps of Schaap et al. (2024).
 
 **Fig. 8.** Trimmed dispersion ratio of *D*~1~ (standard deviation of the
 prediction over that of the reference, each trimmed of 5% at each end) against
@@ -1606,6 +1611,7 @@ population and for each threshold at the 70% layer fraction used throughout. A t
 while the out-of-sample map benchmark of Table 4, refitted within each population
 and drawn in black, holds 0.48 to 0.59 across all 19 population definitions
 tested, including no filter at all. CoGTF, trained on these records, is in sample.
+Schaap et al. in the figure denotes the maps of Schaap et al. (2024).
 
 
 ---

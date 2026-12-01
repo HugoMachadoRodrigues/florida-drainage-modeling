@@ -78,6 +78,11 @@ logax <- function(side, at){ axis(side, at=at, labels=at, lwd=0, lwd.ticks=0.8)
   mm <- as.vector(outer(2:9, 10^(-1:3)))
   axis(side, at=mm[mm>=min(at)&mm<=max(at)], labels=FALSE, tcl=-0.15, lwd=0, lwd.ticks=0.6) }
 
+## Every axis that can reach below zero is labelled through this, so a negative
+## number carries U+2212 and not a hyphen, as the journal asked at proof stage.
+axisn <- function(side, at=axTicks(side), ...)
+  axis(side, at=at, labels=sub("-", "\u2212", format(zapsmall(at), trim=TRUE), fixed=TRUE), ...)
+
 tsd <- function(v){ q <- quantile(v,c(.05,.95)); sd(v[v>=q[1]&v<=q[2]]) }
 nse_db <- function(o,p){ p <- p-(mean(p)-mean(o)); 1-sum((p-o)^2)/sum((o-mean(o))^2) }
 bootci <- function(x,y,f,B=2000){ set.seed(20260728); n <- length(x)
@@ -103,7 +108,7 @@ ADMIS <- function(p) fdm_admissible(S, p)
 
 ## ======================================= MANUSCRIPT FIGURE 2  where on the curve
 render("fig1_retention_bias", 6.9, 3.6, oma=c(0,0,1.9,0), draw=function(){
-  par(mfrow=c(1,2), mar=c(3.4,3.6,0.6,0.8))
+  par(mfrow=c(1,2), mar=c(3.4,4.2,0.6,0.8))
   hs <- exp(seq(log(3.5), log(345), length.out=300))
   plot(NA, xlim=c(3.3,360), ylim=c(0,0.46), log="x", axes=FALSE,
        xlab="Matric suction |h| (cm)",
@@ -122,8 +127,8 @@ render("fig1_retention_bias", 6.9, 3.6, oma=c(0,0,1.9,0), draw=function(){
   mtext("(a)", 3, adj=0.03, line=-1.25, font=2)
 
   plot(NA, xlim=c(3.3,360), ylim=c(-0.135,0.135), log="x", axes=FALSE,
-       xlab="Matric suction |h| (cm)",
-       ylab=expression("Prediction bias ("*cm^3~cm^-3*")"))
+       xlab="Matric suction |h| (cm)", ylab="")
+  title(ylab=expression("Prediction bias ("*cm^3~cm^-3*")"), line=2.95)
   rect(3.5,-1,60,1, col="#F4F4F4", border=NA); grid0(v=c(10,100), h=seq(-0.1,0.1,0.05))
   abline(h=0, lwd=1.2)
   for (p in names(PR)) {
@@ -132,7 +137,7 @@ render("fig1_retention_bias", 6.9, 3.6, oma=c(0,0,1.9,0), draw=function(){
          gp(S,p,"theta_r"), gp(S,p,"theta_s")) - S[[paste0("w.",h)]])[k], na.rm=TRUE), numeric(1))
     lines(HD, b, col=COL[p], lty=LTY[p], lwd=1.7)
     points(HD, b, col=COL[p], bg="white", pch=PCH[p], cex=0.62, lwd=1.1) }
-  logax(1, c(5,10,30,100,300)); axis(2, lwd=0, lwd.ticks=0.8); box(lwd=0.9)
+  logax(1, c(5,10,30,100,300)); axisn(2, lwd=0, lwd.ticks=0.8); box(lwd=0.9)
   text(300, -0.115, "too dry", adj=1, cex=0.62, font=3, col="grey30")
   text(300, 0.118, "too wet", adj=1, cex=0.62, font=3, col="grey30")
   mtext("(b)", 3, adj=0.03, line=-1.25, font=2)
@@ -179,7 +184,7 @@ render("fig2_bh_horizon", 6.9, 4.0, oma=c(0,0,0.3,0), draw=function(){
     text(i, median(b)-0.012, "Bh", cex=0.7, col=COL[p], font=2)
     text(i, 0.105, sprintf("%.0f%%", 100*mean(b < e)), cex=0.72, font=2, col=COL[p]) }
   axis(1, at=seq_along(ORD), labels=PR[ORD], lwd=0, cex.axis=0.68)
-  axis(2, lwd=0, lwd.ticks=0.9); box(lwd=0.9)
+  axisn(2, lwd=0, lwd.ticks=0.9); box(lwd=0.9)
   mtext(expression("Prediction bias at 30 to 60 cm suction ("*cm^3~cm^-3*")"), 2, line=3.0, las=0, cex=0.95)
   mtext("Every product under-predicts the rise in retention from E to Bh",
         3, line=1.25, font=2, cex=1.0)
@@ -226,8 +231,8 @@ render("fig3_agreement_vs_discrimination", 6.6, 4.6, oma=c(0,0,0,0), draw=functi
        adj=1, cex=0.66, font=2)
   text(bm["texture","err"]+0.9, bm["texture","rho"]-0.13, "texture benchmark,\nout of sample",
        adj=0, cex=0.66, font=2)
-  axis(1, at=seq(-15,5,5), lwd=0, lwd.ticks=0.9)
-  axis(2, at=seq(-0.4,0.8,0.2), lwd=0, lwd.ticks=0.9); box(lwd=0.9)
+  axisn(1, at=seq(-15,5,5), lwd=0, lwd.ticks=0.9)
+  axisn(2, at=seq(-0.4,0.8,0.2), lwd=0, lwd.ticks=0.9); box(lwd=0.9)
   mtext(expression("Regional agreement: median error in "*italic(D)[1]*" (cm)"), 1, line=2.3, cex=0.95)
   mtext("Discrimination: rank correlation with the reference", 2, line=2.8, las=0, cex=0.95)
   mtext("Regional agreement does not imply discrimination", 3, line=1.25, font=2, cex=1.05)
@@ -257,17 +262,19 @@ render("fig4_discrimination", 7.0, 5.0, oma=c(3.4,3.0,1.0,0.6), draw=function(){
         lty=if(p=="ssurgo") 2 else 1,
         col=if(p=="ssurgo") "grey40" else "black")
     mtext(PR[[p]], 3, line=-1.2, adj=0.055, font=2, cex=0.78)
-    legend("topleft", bty="n", cex=0.62, adj=0, y.intersp=1.14, inset=c(0.015,0.13),
-      legend=c(sprintf("rho = %+.2f", MET[p,"rho"]),
+    legend("topleft", bty="n", cex=0.62, adj=0, y.intersp=1.14, inset=c(0.015,0.24),
+      ## negative values carry U+2212, as the journal asked at proof stage
+      legend=sub("= -", "= \u2212", fixed=TRUE, c(
+               sprintf("rho = %+.2f", MET[p,"rho"]),
                sprintf("trimmed ratio = %.2f", MET[p,"sdt"]),
-               sprintf("efficiency = %+.2f", MET[p,"nse"])))
+               sprintf("efficiency = %+.2f", MET[p,"nse"]))))
     if (p=="cogtf") text(LIM[2]-2, LIM[1]+3.5, "in-domain, trained on these records", adj=1,
                          cex=0.6, font=3, col="#009E73")
     if (p=="ssurgo") text(LIM[2]-2, LIM[1]+3.5, "curve reconstructed from three anchors",
                           adj=1, cex=0.6, font=3, col="grey35")
     ## a value beyond the axes is said, not silently clipped
     nout <- sum(y > LIM[2] | y < LIM[1])
-    if (nout) text(LIM[2]-2, LIM[2]-3, sprintf("%d profile%s beyond the axes, at %s cm", nout,
+    if (nout) text(LIM[2]-8, LIM[2]-3, sprintf("%d profile%s beyond the axes, at %s cm", nout,
                    if (nout > 1) "s" else "", paste(sprintf("%.1f", y[y > LIM[2] | y < LIM[1]]), collapse = ", ")),
                    adj=1, cex=0.6, col="grey35") }
   mtext(expression("Reference "*italic(D)[1]*" (cm)"), 1, outer=TRUE, line=1.3, cex=0.95)
@@ -293,7 +300,7 @@ render("fig5_target_family", 7.0, 4.4, oma=c(0,0,2.6,0), draw=function(){
     y <- vapply(TGT, function(g) sp(paste0("obs",g), paste0(p,g)), numeric(1))
     lines(xs, y, col=COL[p], lty=LTY[p], lwd=2)
     points(xs, y, col=COL[p], bg="white", pch=PCH[p], cex=0.8, lwd=1.2) }
-  axis(1, at=TGT, lwd=0, lwd.ticks=0.8); axis(2, lwd=0, lwd.ticks=0.8); box(lwd=0.9)
+  axis(1, at=TGT, lwd=0, lwd.ticks=0.8); axisn(2, lwd=0, lwd.ticks=0.8); box(lwd=0.9)
   mtext("Water-table depth d (cm)", 1, line=2.2, cex=0.85)
   mtext("(a) Spearman, as computed", 3, adj=0.04, line=0.3, font=2, cex=0.85)
   legend("bottomright", bty="n", cex=0.6,
@@ -312,7 +319,7 @@ render("fig5_target_family", 7.0, 4.4, oma=c(0,0,2.6,0), draw=function(){
     y <- vapply(TGT, function(g) pr(paste0("obs",g), paste0(p,g)), numeric(1))
     lines(xs, y, col=COL[p], lty=LTY[p], lwd=2)
     points(xs, y, col=COL[p], bg="white", pch=PCH[p], cex=0.8, lwd=1.2) }
-  axis(1, at=TGT, lwd=0, lwd.ticks=0.8); axis(2, lwd=0, lwd.ticks=0.8); box(lwd=0.9)
+  axis(1, at=TGT, lwd=0, lwd.ticks=0.8); axisn(2, lwd=0, lwd.ticks=0.8); box(lwd=0.9)
   mtext("Water-table depth d (cm)", 1, line=2.2, cex=0.85)
   mtext("(b) Pearson, measured texture partialled out", 3, adj=0.04, line=0.3, font=2, cex=0.85)
   mtext("Correlation rises with depth in (a); for the texture-driven arms it vanishes in (b)",
