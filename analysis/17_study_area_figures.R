@@ -213,8 +213,9 @@ for (target in c("screen", "file")) {
   legend("bottomright", bty = "n", cex = 1.0, pt.cex = c(0.9, 1.1), inset = c(0.01, 0.01),
          pch = c(1, 21), col = c("grey60", "#08306B"),
          pt.bg = c(NA, adjustcolor("#0072B2", 0.75)),
-         legend = c(sprintf("all profiles (%s)", format(nrow(P), big.mark = ",")),
-                    sprintf("eligible (%s)", format(nrow(E), big.mark = ","))))
+         ## MDPI style: no thousands separator below five digits.
+         legend = c(sprintf("all profiles (%d)", nrow(P)),
+                    sprintf("eligible (%d)", nrow(E))))
   mtext("(a) measured profiles", 3, line = 0.8, adj = 0, font = 2, cex = 1.15)
 
   ## ---------------------------------------------------- (b) spodic occurrence
