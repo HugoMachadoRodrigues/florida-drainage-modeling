@@ -220,8 +220,8 @@ print_urls <- function() {
   }
   cat("\nWorked examples of the two templates that are easy to get wrong:\n")
   cat("  ", sprintf(ENDPOINTS$polaris$template, "ksat", "mean", "0_5", 27, 28, -82, -81), "\n")
-  cat("  ", sprintf(ENDPOINTS$cogtf$vg, "alpha", 0L, 30L), "\n")
-  cat("  ", sprintf(ENDPOINTS$cogtf$ksat, 0L, 30L), "\n\n")
+  cat("  ", sprintf(ENDPOINTS$cogtf$vg, "alpha", 0L, 0L), "\n")
+  cat("  ", sprintf(ENDPOINTS$cogtf$ksat, 0L, 0L), "\n\n")
 }
 
 if (ONLY_URLS) { print_urls(); quit(save = "no") }
