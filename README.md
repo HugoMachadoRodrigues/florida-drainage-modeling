@@ -1,15 +1,23 @@
 # Do published soil hydraulic products carry site-level information?
 
-Six published soil hydraulic property products, five of them machine-learning
-models, evaluated against 6,008 measured Florida water-retention curves and
-propagated to the water-table depth that releases 1 cm of water.
+Code and data for the article by Hugo Rodrigues, Golmar Golmohammadi and Kourosh
+Mohammadi, "Evaluation of Four Soil Hydraulic Products and Two Comparisons
+Against Water-Release Depth in Florida Sands", *Hydrology* 2026, 13(12), 336,
+<https://doi.org/10.3390/hydrology13120336>.
+
+Four published soil hydraulic products, with gSSURGO and CoGTF as comparisons,
+are evaluated against measured Florida water-retention curves from the GSHP
+database (6,008 soil layers) and, in 578 sandy profiles, propagated to the
+water-table depth that releases 1 cm of water. All the data are public: the
+measured curves are at <https://doi.org/10.5281/zenodo.6640246>, and
+`Rscript analysis/00_acquire_products.R --urls` lists the address of every
+source.
 
 The finding is that regional agreement, dispersion and discrimination are
-separable properties of a learned spatial product, and that the products tested
-here have the first without the other two. One neural network reproduces the
-regional median release depth to 2.5 cm while placing 98% of profiles inside a
-4.2 cm window, where the same profiles span 42.0 cm measured, and while carrying
-no more information than predicting the population mean at every site.
+separable properties of a soil hydraulic product. Two of the four products
+reproduce the regional median release depth within 3.6 cm, yet none of the four
+preserves its dispersion, orders the profiles detectably or beats a constant
+prediction of the mean.
 
 ## Start here
 
@@ -32,7 +40,7 @@ missing. Then:
 ```r
 source("run_all.R")
 run_all(dry = TRUE)   # see the plan, touch nothing
-run_all()             # about six and a half minutes end to end, all 22 steps
+run_all()             # about six and a half minutes end to end, all 23 steps
 ```
 
 `run_all()` takes `to =` to stop after a named step, `only =` to run one, and
@@ -41,9 +49,10 @@ to rerun it alone.
 
 To drive it by hand instead, run from the repository root, in the order below,
 which is the order `run_all()` uses. The number in front of each script roughly
-follows the chain, with two exceptions written out here: `21` and `22`, added on
+follows the chain, with three exceptions written out here: `21` and `22`, added on
 23 October 2026 at the co-author's review, run after `14` and before the figures,
-and `15` is numbered where it belongs in the argument and must run after `18`.
+`23`, added at the first round of review, runs after `18`, and `15` is numbered
+where it belongs in the argument and must run after `18` and `23`.
 Run them as listed and the dependencies are satisfied:
 
 ```bash
@@ -66,6 +75,7 @@ Rscript analysis/22_out_of_sample_benchmarks.R      # kriging, texture and serie
 Rscript analysis/16_figures.R                       # Figures 2 to 5, 7, 8
 Rscript analysis/17_study_area_figures.R            # Figure 1, inventory, sample cascade
 Rscript analysis/18_study_area_sensitivity.R        # Figure 9, the CELL sweep
+Rscript analysis/23_revision_round1.R              # the analyses requested in review
 Rscript analysis/15_tables.R                        # the fourteen computed tables; after 18
 Rscript analysis/19_record_environment.R            # docs/environment.md
 python3 analysis/20_build_hydrology_docx.py        # every document, into submission_hydrology/
@@ -202,20 +212,6 @@ were not redistributed, which was false of this repository.
 
 ## Status
 
-**The repository stays private until the paper is accepted.** That is a settled
-decision, not an open question. The Data Availability Statement says the code and
-the derived quantities are available from the corresponding author until then,
-and public at this URL on acceptance. A reviewer suggested depositing with a DOI
-instead; that was declined. Do not raise either again.
-
-Target journal is **Hydrology** (MDPI), two authors, Golmohammadi
-corresponding. The paper moved to Artificial Intelligence in Agriculture first,
-then to Vadose Zone Journal after two audit rounds and a five-reviewer panel
-left it substantially a soil physics paper, then to Remote Sensing in September
-2026 and to Hydrology in October. The Vadose Zone Journal build was retired on
-14 October 2026 and is in the history. What made it a soil physics paper: the
-efficiency decomposition is Murphy (1988) and Gupta et al. (2009), the target
-family and texture control are soil physics, and one of the six products
-evaluated was itself published in VZJ. Soil science is absent from the AIIA
-stated scope, which was a standing desk-rejection risk. The superseded version is
-in the history, not in the working tree.
+Published in *Hydrology* (MDPI) on 11 December 2026,
+<https://doi.org/10.3390/hydrology13120336>. This repository is public. Golmar
+Golmohammadi is the corresponding author.
